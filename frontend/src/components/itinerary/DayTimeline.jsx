@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { Badge, EstimateTag } from "../ui";
 import { formatEstimate, formatMinutes, formatTime } from "../../lib/format";
 import { StopPhoto } from "./PhotoCredit";
@@ -19,16 +22,85 @@ function LunchRow({ lunch }) {
   );
 }
 
-function StopCard({ stop, number, info, entry, photo, tip, selected, onSelect, hoursNote }) {
+const small =
+  "rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50";
+
+/** Move, pin and remove controls for one stop: the keyboard and touch alternative to dragging. */
+function StopEditor({ stop, name, pin, edit }) {
+  const [time, setTime] = useState(pin ?? stop.start.slice(0, 5));
+  const id = stop.place_id;
+  return (
+    <div
+      className="mt-3 flex flex-wrap items-end gap-x-4 gap-y-2 rounded-lg bg-slate-50 p-3 text-sm"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <label className="flex flex-col gap-1 text-xs text-slate-600">
+        Move to day
+        <select
+          aria-label={`Move ${name} to day`}
+          value={edit.currentDay}
+          disabled={edit.disabled}
+          onChange={(e) => edit.onMove(id, Number(e.target.value))}
+          className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm"
+        >
+          {edit.dayOptions.map((d) => (
+            <option key={d.number} value={d.number}>
+              {d.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="flex items-end gap-2">
+        <label className="flex flex-col gap-1 text-xs text-slate-600">
+          Start at
+          <input
+            type="time"
+            aria-label={`Pin ${name} to a start time`}
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm"
+          />
+        </label>
+        <button
+          type="button"
+          className={small}
+          disabled={edit.disabled || !time}
+          onClick={() => edit.onPin(id, time)}
+        >
+          Pin time
+        </button>
+        {pin && (
+          <button type="button" className={small} disabled={edit.disabled} onClick={() => edit.onPin(id, null)}>
+            Unpin
+          </button>
+        )}
+      </div>
+      <button
+        type="button"
+        className={`${small} !border-red-200 !text-red-700 hover:!bg-red-50`}
+        disabled={edit.disabled}
+        onClick={() => edit.onRemove(id)}
+      >
+        Remove from plan
+      </button>
+    </div>
+  );
+}
+
+function StopCard({ stop, number, info, entry, photo, tip, selected, onSelect, hoursNote, edit, drag }) {
+  const [open, setOpen] = useState(false);
   const waits = stop.start !== stop.arrive;
   const name = info?.name ?? entry?.name;
+  const pin = edit?.pins?.[stop.place_id];
   return (
     <li
       id={`stop-${stop.place_id}`}
+      ref={drag?.setNodeRef}
+      style={drag?.style}
       onClick={() => onSelect(stop.place_id)}
       className={`cursor-pointer overflow-hidden rounded-xl border bg-white shadow-sm transition ${
         selected ? "border-amber-400 ring-2 ring-amber-200" : "border-slate-200"
-      }`}
+      } ${drag?.isDragging ? "relative z-10 opacity-80 shadow-lg" : ""}`}
     >
       <StopPhoto photo={photo} name={name} />
       <div className="p-4">
@@ -62,6 +134,31 @@ function StopCard({ stop, number, info, entry, photo, tip, selected, onSelect, h
               </p>
             )}
           </div>
+          {edit && (
+            <div className="flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className={small}
+                aria-expanded={open}
+                aria-label={`Edit ${name}`}
+                onClick={() => setOpen((v) => !v)}
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                ref={drag?.setActivatorNodeRef}
+                {...drag?.attributes}
+                {...drag?.listeners}
+                aria-label={`Drag ${name} to reorder or onto another day`}
+                disabled={edit.disabled}
+                style={{ touchAction: "none" }}
+                className={`${small} cursor-grab active:cursor-grabbing`}
+              >
+                ⠿
+              </button>
+            </div>
+          )}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {entry && (
@@ -69,20 +166,42 @@ function StopCard({ stop, number, info, entry, photo, tip, selected, onSelect, h
               {formatEstimate(entry.est_cost)} <EstimateTag />
             </span>
           )}
+          {pin && <Badge tone="sky">Pinned to {formatTime(pin)}</Badge>}
           {hoursNote && <Badge tone="amber">{hoursNote}</Badge>}
         </div>
         {tip && (
           <p className="mt-3 break-words rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{tip}</p>
         )}
+        {edit && open && <StopEditor stop={stop} name={name} pin={pin} edit={edit} />}
       </div>
     </li>
   );
 }
 
-/** One day: the writer's intro, then cards joined by travel rows, with lunch where it falls. */
-export default function DayTimeline({ day, intro, placesById, entriesById, tips, selectedId, onSelect }) {
+/** A card that can be dragged: the same card, wired to dnd-kit's sortable list. */
+function SortableStopCard(props) {
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
+    useSortable({ id: props.stop.place_id, disabled: props.edit.disabled });
+  const drag = {
+    setNodeRef,
+    setActivatorNodeRef,
+    attributes,
+    listeners,
+    isDragging,
+    style: { transform: CSS.Translate.toString(transform), transition },
+  };
+  return <StopCard {...props} drag={drag} />;
+}
+
+/**
+ * One day: the writer's intro, then cards joined by travel rows, with lunch where it falls.
+ * With `edit` (the owner's view of an editable trip) the cards can be dragged to reorder and have
+ * move / pin / remove controls; the drag itself is handled by the DndContext around this.
+ */
+export default function DayTimeline({ day, intro, placesById, entriesById, tips, selectedId, onSelect, edit }) {
   const items = [];
   let lunchPlaced = !day.lunch;
+  const Card = edit ? SortableStopCard : StopCard;
   day.stops.forEach((stop, i) => {
     if (!lunchPlaced && stop.start >= day.lunch.start) {
       items.push(<LunchRow key="lunch" lunch={day.lunch} />);
@@ -91,7 +210,7 @@ export default function DayTimeline({ day, intro, placesById, entriesById, tips,
     items.push(<TravelRow key={`t${i}`} minutes={stop.travel_min_from_previous} fromHotel={i === 0} />);
     const info = placesById[stop.place_id];
     items.push(
-      <StopCard
+      <Card
         key={stop.place_id}
         stop={stop}
         number={i + 1}
@@ -101,6 +220,7 @@ export default function DayTimeline({ day, intro, placesById, entriesById, tips,
         tip={tips[stop.place_id]}
         selected={selectedId === stop.place_id}
         onSelect={onSelect}
+        edit={edit}
         hoursNote={
           info && info.hours_confidence !== "verified"
             ? info.hours_confidence === "open_access_assumed"
@@ -113,10 +233,17 @@ export default function DayTimeline({ day, intro, placesById, entriesById, tips,
   });
   if (!lunchPlaced) items.push(<LunchRow key="lunch" lunch={day.lunch} />);
 
+  const list = <ol className="space-y-0">{items}</ol>;
   return (
-    <div>
+    <div aria-busy={edit?.disabled || undefined}>
       {intro && <p className="mb-4 break-words text-slate-700">{intro}</p>}
-      <ol className="space-y-0">{items}</ol>
+      {edit ? (
+        <SortableContext items={day.stops.map((s) => s.place_id)} strategy={verticalListSortingStrategy}>
+          {list}
+        </SortableContext>
+      ) : (
+        list
+      )}
       {day.stops.length > 0 && (
         <p className="mt-2 pl-5 text-xs text-slate-500">
           Back at your stay around {formatTime(day.hotel_return)} · {formatMinutes(day.travel_min)}{" "}

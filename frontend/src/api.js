@@ -14,9 +14,10 @@ const BASE = cleanBaseUrl(import.meta.env.VITE_API_BASE_URL);
 export const apiUrl = (path) => `${BASE}${path}`;
 
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, body = null) {
     super(message);
     this.status = status;
+    this.body = body; // the parsed JSON error body, e.g. an edit rejection with its fixes
   }
 }
 
@@ -82,7 +83,7 @@ async function request(path, { signal, patient = false, ...options } = {}) {
   if (!res.ok) {
     const fallback =
       res.status === 404 ? "Not found." : `The server returned an error (${res.status}).`;
-    throw new ApiError(describe(body?.detail) ?? fallback, res.status);
+    throw new ApiError(describe(body?.detail) ?? fallback, res.status, body);
   }
   if (body === null) {
     // 200 but not JSON: the request went to a host that is not our API (typically the frontend
@@ -104,6 +105,19 @@ export const createTrip = (body) =>
 
 export const getTrip = (id, signal) =>
   request(`/api/trips/${encodeURIComponent(id)}`, { signal, patient: true });
+
+/** Move, remove or pin stops. Resolves to the updated trip; a plan that cannot hold the change
+ *  rejects with an ApiError (status 409) whose `body.rejected` is true and which lists
+ *  `problems`, `violations` and `suggestions`. Nothing is saved in that case. */
+export const editTrip = (id, operations) =>
+  request(`/api/trips/${encodeURIComponent(id)}/items`, {
+    method: "PATCH",
+    body: JSON.stringify({ operations }),
+  });
+
+/** Go back to the plan as it was before the latest edit. Resolves to the restored trip. */
+export const undoTrip = (id) =>
+  request(`/api/trips/${encodeURIComponent(id)}/undo`, { method: "POST" });
 
 export const shareTrip = (id) =>
   request(`/api/trips/${encodeURIComponent(id)}/share`, { method: "POST" });

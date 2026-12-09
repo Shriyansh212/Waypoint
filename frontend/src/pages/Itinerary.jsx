@@ -1,5 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  pointerWithin,
+  useDroppable,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { getDemoTrip, getSharedTrip, getTrip } from "../api";
 import {
   Badge,
@@ -15,6 +26,7 @@ import ChatPanel from "../components/ChatPanel";
 import DayTimeline from "../components/itinerary/DayTimeline";
 import TransferCard from "../components/itinerary/TransferCard";
 import ShareControls from "../components/itinerary/ShareControls";
+import EditStatus from "../components/itinerary/EditStatus";
 import {
   ChecksPanel,
   ClimateCard,
@@ -25,8 +37,35 @@ import {
 } from "../components/itinerary/SidePanels";
 import TripMap from "../components/itinerary/TripMap";
 import { daysBetween, formatDay } from "../lib/format";
+import { useTripEdits } from "../hooks/useTripEdits";
 
 const index = (list, key) => Object.fromEntries(list.map((x) => [x[key], x]));
+
+// A card dropped on a day tab moves there; dropped on another card it takes that card's place.
+const collide = (args) => {
+  const within = pointerWithin(args);
+  return within.length ? within : closestCenter(args);
+};
+
+/** A day tab that is also a drop target for dragged stops. */
+function DayTab({ number, disabled, active, onClick, children }) {
+  const { setNodeRef, isOver } = useDroppable({ id: `day:${number}`, disabled });
+  return (
+    <button
+      ref={setNodeRef}
+      role="tab"
+      aria-selected={active}
+      onClick={onClick}
+      className={`min-w-[5.5rem] flex-1 rounded-lg border px-3 py-2 text-left text-sm sm:w-36 sm:flex-none focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+        active
+          ? "border-sky-600 bg-sky-600 text-white"
+          : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+      } ${isOver ? "ring-2 ring-amber-400" : ""}`}
+    >
+      {children}
+    </button>
+  );
+}
 
 function useLoad(load, key) {
   const [state, setState] = useState({ phase: "loading", data: null, error: null });
@@ -123,8 +162,16 @@ function LoadFailed({ error, retry, what }) {
   );
 }
 
-function TripView({ trip, tripId, readOnly = false, banner }) {
+function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
+  // The page owns the trip so an edit can replace it with the re-checked plan.
+  const [trip, setTrip] = useState(loaded);
   const { result: whole, request } = trip;
+  const editable = !readOnly && trip.editable === true;
+  const edits = useTripEdits(tripId, setTrip);
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
   // A multi-city trip carries one complete result per city; the top level is the merged view.
   // Everything per-city (days, map, stay, weather, tips) reads the selected city's result,
   // everything about the whole trip (checks, cost, sources) reads the merged one.
@@ -153,6 +200,7 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
   }, [days, entriesById]);
 
   const day = days[dayIndex];
+  const dayNumber = (d) => daysBetween(request.start_date, d.date);
   const hasStops = days.some((d) => d.stops.length > 0);
   const errors = whole.checks.items.filter((i) => i.severity === "error");
   const transferIn = multi && legIndex > 0 && dayIndex === 0 ? whole.transfers[legIndex - 1] : null;
@@ -182,16 +230,41 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
     document.getElementById(`stop-${pid}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
+  const leftReason = {
+    closed_all_days: "closed on every day of your trip",
+    removed_by_user: "removed by you",
+  };
   const left = result.dropped.map((d) => ({
-    name: entriesById[d.place_id]?.name ?? d.place_id,
-    reason:
-      d.reason === "closed_all_days"
-        ? "closed on every day of your trip"
-        : "did not fit in the schedule",
+    name: entriesById[d.place_id]?.name ?? placesById[d.place_id]?.name ?? d.place_id,
+    reason: leftReason[d.reason] ?? "did not fit in the schedule",
     mustDo: d.must_do,
   }));
 
+  const move = (pid, number, position) =>
+    edits.run([{ op: "move", place_id: pid, day: number, ...(position ? { position } : {}) }]);
+  const edit = editable && day && {
+    pins: trip.pins ?? {},
+    currentDay: dayNumber(day),
+    dayOptions: days.map((d) => ({ number: dayNumber(d), label: `Day ${dayNumber(d)} · ${formatDay(d.date)}` })),
+    disabled: edits.checking,
+    onMove: (pid, number) => number !== dayNumber(day) && move(pid, number),
+    onPin: (pid, time) => edits.run([{ op: "pin", place_id: pid, time }]),
+    onRemove: (pid) => edits.run([{ op: "remove", place_id: pid }]),
+  };
+  const onDragEnd = ({ active, over }) => {
+    if (!edit || !over || active.id === over.id) return;
+    const target = String(over.id);
+    if (target.startsWith("day:")) {
+      const number = Number(target.slice(4));
+      if (number !== edit.currentDay) move(active.id, number);
+      return;
+    }
+    const position = day.stops.findIndex((s) => s.place_id === target) + 1;
+    if (position > 0) move(active.id, edit.currentDay, position);
+  };
+
   return (
+    <DndContext sensors={sensors} collisionDetection={collide} onDragEnd={onDragEnd}>
     <Page wide>
       {readOnly && (
         <div
@@ -226,11 +299,28 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
             <PrimaryButton onClick={() => setChatOpen(true)}>Ask about this trip</PrimaryButton>
           )}
           {!readOnly && <ShareControls tripId={tripId} initialShareId={trip.share_id} />}
+          {editable && trip.version_count > 0 && (
+            <SecondaryButton onClick={edits.undo} disabled={edits.checking}>
+              Undo last change
+            </SecondaryButton>
+          )}
           <SecondaryButton onClick={() => window.print()} className="max-sm:hidden">
             Print
           </SecondaryButton>
         </div>
       </div>
+
+      {editable && (
+        <>
+          <EditStatus edits={edits} />
+          {edits.phase === "idle" && hasStops && (
+            <p className="mb-4 text-sm text-slate-600">
+              Drag a stop onto another day, or use Edit on a card to move, pin a start time or remove
+              it. Every change is re-checked against opening hours and travel times.
+            </p>
+          )}
+        </>
+      )}
 
       {trip.status === "needs_user_input" && (
         <ErrorState
@@ -281,30 +371,24 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
         <>
           <div role="tablist" aria-label="Days" className="mb-4 flex gap-2 overflow-x-auto pb-1">
             {days.map((d, i) => (
-              <button
+              <DayTab
                 key={d.date}
-                role="tab"
-                aria-selected={i === dayIndex}
+                number={dayNumber(d)}
+                disabled={!edit}
+                active={i === dayIndex}
                 onClick={() => {
                   setDayIndex(i);
                   setSelectedId(null);
                 }}
-                className={`min-w-[5.5rem] flex-1 rounded-lg border px-3 py-2 text-left text-sm sm:w-36 sm:flex-none focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
-                  i === dayIndex
-                    ? "border-sky-600 bg-sky-600 text-white"
-                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-                }`}
               >
-                <div className="font-medium">
-                  Day {multi ? daysBetween(request.start_date, d.date) : i + 1}
-                </div>
+                <div className="font-medium">Day {dayNumber(d)}</div>
                 <div className={`whitespace-nowrap text-xs ${i === dayIndex ? "text-sky-100" : "text-slate-500"}`}>
                   {formatDay(d.date)}
                 </div>
                 <div className={`whitespace-nowrap text-xs ${i === dayIndex ? "text-sky-100" : "text-slate-500"}`}>
                   {d.stops.length} stop{d.stops.length === 1 ? "" : "s"}
                 </div>
-              </button>
+              </DayTab>
             ))}
           </div>
 
@@ -339,6 +423,7 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
                   tips={result.texts?.place_tips ?? {}}
                   selectedId={selectedId}
                   onSelect={select}
+                  edit={edit || undefined}
                 />
               )}
               {transferOut && <TransferCard transfer={transferOut} />}
@@ -378,5 +463,6 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
       </div>
       {chatOpen && !readOnly && <ChatPanel tripId={tripId} onClose={closeChat} />}
     </Page>
+    </DndContext>
   );
 }
