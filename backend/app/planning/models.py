@@ -31,6 +31,20 @@ class ShortlistItem(BaseModel):
     hours_confidence: HoursConfidence = HoursConfidence.UNKNOWN
 
 
+class ItemConstraint(BaseModel):
+    """Hard limits on one place, set by an edit. Every field left None is unconstrained.
+
+    `day` fixes the date it is visited, `start` fixes the minute the visit begins (a pin),
+    `position` its 1-based place in that day's order (needs `day`), and `required` stops the
+    optimiser from dropping it to make room.
+    """
+
+    day: date | None = None
+    start: time | None = None
+    position: int | None = Field(default=None, ge=1)
+    required: bool = False
+
+
 class LunchRule(BaseModel):
     """Lunch must start no earlier than `window_start` and end no later than `window_end`."""
 
@@ -66,6 +80,7 @@ class DayPlan(BaseModel):
 class DropReason(StrEnum):
     CLOSED_ALL_DAYS = "closed_all_days"  # no trip day has a usable opening window
     NO_ROOM = "no_room"  # open on some day, but the optimiser could not fit it
+    REMOVED = "removed_by_user"  # taken out of the plan by the traveller
 
 
 class Dropped(BaseModel):

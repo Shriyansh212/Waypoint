@@ -30,6 +30,7 @@ from app.planning.models import (
     Dropped,
     DropReason,
     Hotel,
+    ItemConstraint,
     LunchBreak,
     LunchRule,
     ShortlistItem,
@@ -99,6 +100,21 @@ def _usable_windows(
     return sorted(windows)
 
 
+def _apply_limits(
+    per_day: list[list[tuple[int, int]]], days: list[date], limit: ItemConstraint
+) -> list[list[tuple[int, int]]]:
+    """Narrow a place's usable windows to its fixed day and pinned start."""
+    out = []
+    for day, windows in zip(days, per_day, strict=True):
+        if limit.day is not None and day != limit.day:
+            windows = []
+        if limit.start is not None:
+            at = _minutes(limit.start)
+            windows = [(at, at)] if any(lo <= at <= hi for lo, hi in windows) else []
+        out.append(windows)
+    return out
+
+
 def schedule(
     shortlist: list[ShortlistItem],
     days: list[date],
@@ -109,6 +125,7 @@ def schedule(
     time_limit_seconds: int = DEFAULT_TIME_LIMIT_SECONDS,
     max_stops_per_day: int | None = None,
     day_windows: dict[date, tuple[time, time]] | None = None,
+    constraints: dict[str, ItemConstraint] | None = None,
 ) -> tuple[list[DayPlan], list[Dropped]]:
     """Assign places to days and order them, maximising what fits and minimising travel.
 
@@ -118,6 +135,10 @@ def schedule(
     `day_windows` overrides `day_window` for individual dates: a travel day in a multi-city trip
     is free only before the departure or after the arrival. A window with no length closes the
     day: it gets no stops. Lunch is only planned on days whose window contains the lunch window.
+
+    `constraints` maps a place id to hard limits from a user edit (fixed day, fixed start time,
+    fixed position in the day, never dropped). A place whose limits cannot be met on any day is
+    reported as dropped (CLOSED_ALL_DAYS) without entering the solver.
 
     `matrix` is indexed through `hotel.matrix_index` and each item's `matrix_index`.
     Returns one DayPlan per entry of `days` (possibly with no stops) and the places left out.
@@ -154,6 +175,9 @@ def schedule(
         per_day = [
             _usable_windows(item, wd, lo, hi) for wd, (lo, hi) in zip(weekdays, bounds, strict=True)
         ]
+        limit = (constraints or {}).get(item.place_id)
+        if limit is not None:
+            per_day = _apply_limits(per_day, days, limit)
         if any(per_day):
             active.append(item)
             windows.append(per_day)
@@ -286,8 +310,18 @@ def schedule(
         # Disjunction = "this node may be skipped, at this price". It is what makes the model
         # able to drop places when a trip is overloaded instead of reporting infeasibility.
         # Must-dos get a penalty no combination of other places can outweigh.
-        penalty = MUST_DO_PENALTY if item.must_do else PENALTY_PER_PRIORITY * item.priority
+        limit = (constraints or {}).get(item.place_id)
+        required = item.must_do or (limit is not None and limit.required)
+        penalty = MUST_DO_PENALTY if required else PENALTY_PER_PRIORITY * item.priority
         routing.AddDisjunction([index], penalty)
+
+        # A fixed position: the Count cumul at a node is how many stops come before it, so
+        # position k means "k - 1 before me" on the day it is fixed to.
+        if limit is not None and limit.position is not None and limit.day in days:
+            v = days.index(limit.day)
+            not_this_day = solver.IsDifferentCstVar(vehicle_var, v)
+            at_position = solver.IsEqualCstVar(count_dim.CumulVar(index), limit.position - 1)
+            solver.Add(solver.Sum([not_this_day, at_position]) >= 1)
 
     # Lunch: a break interval per vehicle. The solver places it in the slack of the route,
     # never in the middle of a visit; `node_visit_transit` tells it how long each visit is so

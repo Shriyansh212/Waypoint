@@ -73,6 +73,26 @@ Send `legs` instead of `destination` and `end_date`: `{"start_date": "2027-02-09
 - **TRANSFER_DAY** (`validate_transfer_days`): in the city being left everything must be over by the departure; in the city reached nothing may start before the arrival. It runs on the joined plan, independently of the scheduler, which is only told the free hours per travel day.
 - A total budget is split across the cities by nights. Must-dos per city are supported by the API (`legs[].must_do`) but not yet by the form.
 
+## Editing a plan
+
+`PATCH /api/trips/{id}/items` takes `{"operations": [...]}` (1 to 10, applied together as one change):
+
+| operation | meaning |
+| --- | --- |
+| `{"op": "move", "place_id": "...", "day": 2, "position": 1}` | put a stop on trip day 2 (1 = the first day), optionally as the 1st stop; a position past the end means last |
+| `{"op": "remove", "place_id": "..."}` | take a stop out; it is listed under "Left out" as removed by the traveller |
+| `{"op": "pin", "place_id": "...", "time": "11:30"}` | the visit starts exactly then (`"time": null` unpins; `day` also moves it) |
+
+Only the scheduler and the validator run again; there are no LLM calls ([backend/app/services/plan_edit.py](backend/app/services/plan_edit.py)). Every stop already in the plan keeps its day, so one edit does not reshuffle the trip, and the scheduler gets the new constraints as hard limits: a fixed day, a fixed start time (a pin), a fixed position, and "never drop this" for every stop. Times, travel and lunch are recomputed, the road line is re-fetched for the days that changed, and the checks are re-run. A multi-city trip edits one city at a time and leaves the others and the transfers alone.
+
+- **A change that does not fit is not saved.** The API answers `409` with `{"rejected": true, "problems": [...], "violations": [...], "suggestions": [...]}`. Each suggestion was tried and works: remove the lowest-priority stop of the crowded day, or move it to another day. Send its `operation` together with the original ones to apply it. Must-dos and the stop being edited are never suggested for removal. If the plan already had errors, an edit is accepted as long as it adds no new ones.
+- **History.** Each saved edit pushes the state it replaced onto `versions[]` (the latest 10, kept on the trip document). `POST /api/trips/{id}/undo` restores the newest one; `GET /api/trips/{id}/versions` lists them. Pins are kept with the version. A write only lands if the trip is unchanged since it was read (`rev`), so two tabs cannot overwrite each other; the loser gets a `409` to retry.
+- **What an edit needs** is stored with the trip when it is planned (`plan_data`: opening hours and the travel matrix per city, never returned by the API). Trips planned before this existed report `editable: false` and a `409` explaining that they must be planned again.
+- Order within a day is only fixed for the edit that asks for a `position`; a later edit may reorder a day to cut travel. Pins stay.
+- The day introductions and tips written by the LLM are not rewritten after an edit.
+
+In the page, drag a stop's handle onto another day's tab or onto another card to reorder, or use **Edit** on a card (move to day, pin a start time, remove) for keyboard and touch use. The page shows "Re-checking your plan…", then the new times and the updated constraints panel, or the refusal with its fix buttons. **Undo last change** appears once there is something to undo. Share links and the demo trips stay read-only.
+
 ## Data tools and test fixtures
 
 `backend/app/tools/` holds the async data tools (geocode, search_places, place_details,

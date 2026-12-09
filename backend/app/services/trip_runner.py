@@ -15,7 +15,7 @@ from app.models.geo import Photo
 from app.models.trip import TripEvent
 from app.planner.llm import LLMUsage, UsageSink, create_llm_client
 from app.services.photos import photos_for_places
-from app.services.trip_result import build_result, merge_legs
+from app.services.trip_result import build_result, build_snapshot, merge_legs
 from app.services.usage import summarize_usage
 from app.store import trips
 
@@ -34,6 +34,19 @@ def default_deps_factory(db: AsyncDatabase, settings: Settings) -> DepsFactory:
         )
 
     return make
+
+
+def _plan_data(states, transfer_violations=(), transfer_checks: int = 0) -> dict | None:
+    """The per-city snapshots, in leg order, or None if any city has none (then the trip
+    cannot be edited, and the API says so)."""
+    snapshots = [build_snapshot(s) for s in states]
+    if not snapshots or any(sn is None for sn in snapshots):
+        return None
+    return {
+        "legs": [sn.model_dump(mode="json") for sn in snapshots if sn is not None],
+        "transfer_violations": [v.model_dump(mode="json") for v in transfer_violations],
+        "transfer_checks": transfer_checks,
+    }
 
 
 class TripRunner:
@@ -89,10 +102,10 @@ class TripRunner:
             )
             await trips.append_usage(self._db, trip_id, usage)
 
-        status, result, error = "failed", None, None
+        status, result, error, plan_data = "failed", None, None, None
         try:
             deps = self._make_deps(trip_id, emit, on_usage)
-            status, result_model, error = await self._plan(deps, request, emit)
+            status, result_model, error, plan_data = await self._plan(deps, request, emit)
             result = result_model.model_dump(mode="json") if result_model else None
             final = {
                 "complete": "Your trip is ready",
@@ -101,7 +114,9 @@ class TripRunner:
             }[status]
         except asyncio.CancelledError:
             error, final = "Planning was cancelled.", "Planning was cancelled"
-            await self._finish(trip_id, emit, usage_calls, status, result, error, final, "error")
+            await self._finish(
+                trip_id, emit, usage_calls, status, result, error, final, "error", plan_data
+            )
             raise
         except Exception:
             # Internals stay in the log; the client gets a generic message.
@@ -116,21 +131,25 @@ class TripRunner:
             error,
             final,
             "done" if status == "complete" else "error" if status == "failed" else "warning",
+            plan_data,
         )
 
     async def _plan(self, deps, request: UserRequest, emit):
-        """(status, TripResult | None, error) for a single-city or a multi-city request."""
+        """(status, TripResult | None, error, plan_data) for a single-city or multi-city request.
+
+        `plan_data` is what the editor needs later (see services/trip_editor.py)."""
         if not request.legs:
             state = await run_trip(build_graph(deps), request)
             photos = await self._photos(state, emit)
-            return state.status, build_result(state, photos), None
+            return state.status, build_result(state, photos), None, _plan_data([state])
 
         outcome = await plan_multi_city(deps, request)
         if not outcome.legs:
-            return outcome.status, None, outcome.error
+            return outcome.status, None, outcome.error, None
         results = [build_result(s, await self._photos(s, emit)) for s in outcome.legs]
         merged = merge_legs(results, outcome.transfers, outcome.violations, outcome.transfer_checks)
-        return outcome.status, merged, None
+        data = _plan_data(outcome.legs, outcome.violations, outcome.transfer_checks)
+        return outcome.status, merged, None, data
 
     async def _photos(self, state, emit) -> dict[str, Photo]:
         """Pictures for the scheduled places, after the plan is done. Never fails the trip."""
@@ -148,7 +167,9 @@ class TripRunner:
         await emit("photos", "done", f"Found photos for {len(photos)} of {len(places)} places")
         return photos
 
-    async def _finish(self, trip_id, emit, usage_calls, status, result, error, final, phase):
+    async def _finish(
+        self, trip_id, emit, usage_calls, status, result, error, final, phase, plan_data=None
+    ):
         summary = summarize_usage(usage_calls)
         cost = f", about ${summary.cost_usd:.2f}" if summary.cost_usd is not None else ""
         tokens = summary.input_tokens + summary.output_tokens
@@ -158,7 +179,9 @@ class TripRunner:
         # The last event is written before the status flips, so a client that sees a
         # terminal status has already been able to read every event.
         await emit("trip", phase, final + detail)
-        await trips.finish_trip(self._db, trip_id, status, result, error, datetime.now(UTC))
+        await trips.finish_trip(
+            self._db, trip_id, status, result, error, datetime.now(UTC), plan_data
+        )
         logger.info(
             "trip %s finished status=%s calls=%d tokens=%d cost_usd=%s",
             trip_id,

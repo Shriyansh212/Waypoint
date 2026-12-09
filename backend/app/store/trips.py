@@ -3,6 +3,11 @@
 Collection `trips`, one document per trip:
   _id, status, request, created_at, updated_at, events[], usage[], result, error,
   share_id (only while a read-only link exists; unique)
+Editing (Phase 10.2) adds, only to trips planned with editing support:
+  plan_data   per-city snapshot an edit re-schedules from (opening hours, travel matrix)
+  rev         bumped by every edit and undo; a write only lands if the rev it read is current
+  pins        {place_id: "HH:MM"} start times the traveller pinned
+  versions[]  the states before each edit, newest last (undo pops one); version_count mirrors it
 Events are appended with $push, so a page refresh (or a new process) can replay them.
 """
 
@@ -15,6 +20,9 @@ from app.models.trip import TripEvent
 from app.planner.llm import LLMUsage
 
 TRIPS = "trips"
+MAX_VERSIONS = 10  # each holds a full result, so the history is capped
+# Large, and only the editor needs them: left out unless asked for.
+HEAVY = {"plan_data": 0, "versions": 0}
 
 
 async def create_trip(
@@ -57,15 +65,72 @@ async def finish_trip(
     result: dict[str, Any] | None,
     error: str | None,
     now: datetime,
+    plan_data: dict[str, Any] | None = None,
 ) -> None:
-    await db[TRIPS].update_one(
-        {"_id": trip_id},
-        {"$set": {"status": status, "result": result, "error": error, "updated_at": now}},
+    fields: dict[str, Any] = {
+        "status": status,
+        "result": result,
+        "error": error,
+        "updated_at": now,
+    }
+    if plan_data is not None:
+        fields["plan_data"] = plan_data  # private: what an edit needs to re-schedule
+        fields["rev"] = 0  # bumped by every edit; see replace_plan
+    await db[TRIPS].update_one({"_id": trip_id}, {"$set": fields})
+
+
+async def get_trip(db: AsyncDatabase, trip_id: str, *, full: bool = False) -> dict[str, Any] | None:
+    return await db[TRIPS].find_one({"_id": trip_id}, None if full else HEAVY)
+
+
+async def save_edit(
+    db: AsyncDatabase,
+    trip_id: str,
+    expected_rev: int,
+    fields: dict[str, Any],
+    previous: dict[str, Any],
+    version_count: int,
+    now: datetime,
+) -> bool:
+    """Store an edited plan and push the state it replaces onto versions[]. False when the
+    trip changed since it was read (another edit won), in which case nothing is written."""
+    outcome = await db[TRIPS].update_one(
+        {"_id": trip_id, "rev": expected_rev},
+        {
+            "$set": {
+                **fields,
+                "rev": expected_rev + 1,
+                "version_count": min(version_count + 1, MAX_VERSIONS),
+                "updated_at": now,
+            },
+            "$push": {"versions": {"$each": [previous], "$slice": -MAX_VERSIONS}},
+        },
     )
+    return outcome.matched_count == 1
 
 
-async def get_trip(db: AsyncDatabase, trip_id: str) -> dict[str, Any] | None:
-    return await db[TRIPS].find_one({"_id": trip_id})
+async def save_undo(
+    db: AsyncDatabase,
+    trip_id: str,
+    expected_rev: int,
+    fields: dict[str, Any],
+    version_count: int,
+    now: datetime,
+) -> bool:
+    """Restore the newest version's fields and pop it. Same rev check as save_edit."""
+    outcome = await db[TRIPS].update_one(
+        {"_id": trip_id, "rev": expected_rev},
+        {
+            "$set": {
+                **fields,
+                "rev": expected_rev + 1,
+                "version_count": version_count - 1,
+                "updated_at": now,
+            },
+            "$pop": {"versions": 1},
+        },
+    )
+    return outcome.matched_count == 1
 
 
 async def mark_interrupted(db: AsyncDatabase, now: datetime) -> int:
@@ -106,4 +171,4 @@ async def unshare_trip(db: AsyncDatabase, trip_id: str) -> None:
 
 
 async def get_trip_by_share_id(db: AsyncDatabase, share_id: str) -> dict[str, Any] | None:
-    return await db[TRIPS].find_one({"share_id": share_id})
+    return await db[TRIPS].find_one({"share_id": share_id}, HEAVY)

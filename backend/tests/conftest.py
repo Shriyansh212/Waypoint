@@ -71,9 +71,15 @@ class FakeCollection:
                 return False
         return True
 
-    async def find_one(self, flt):
+    async def find_one(self, flt, projection=None):
         doc = next((d for d in self.docs.values() if self._matches(d, flt)), None)
-        return _bson_roundtrip(doc) if doc is not None else None
+        if doc is None:
+            return None
+        doc = _bson_roundtrip(doc)
+        for key, keep in (projection or {}).items():
+            assert keep == 0, "fake only supports exclusion projections"
+            doc.pop(key, None)
+        return doc
 
     async def replace_one(self, flt, doc, upsert=False):
         assert set(flt) == {"_id"}, "fake only supports _id filters"
@@ -90,15 +96,24 @@ class FakeCollection:
         for key in update.get("$unset", {}):
             doc.pop(key, None)
         for key, value in update.get("$push", {}).items():
-            doc.setdefault(key, []).append(value)
+            items = doc.setdefault(key, [])
+            if isinstance(value, dict) and "$each" in value:
+                items.extend(value["$each"])
+                if "$slice" in value:
+                    items[:] = items[value["$slice"] :]  # negative: keep the newest
+            else:
+                items.append(value)
+        for key in update.get("$pop", {}):
+            doc[key].pop()
 
     async def update_one(self, flt, update, upsert=False):
         assert "_id" in flt, "fake needs an _id in the filter"
         doc = self.docs.get(flt["_id"])
         if doc is None or not self._matches(doc, flt):
-            return  # the real driver no-ops when nothing matches
+            return SimpleNamespace(matched_count=0)  # the real driver no-ops when nothing matches
         self._apply(doc, update)
         self.docs[flt["_id"]] = _bson_roundtrip(doc)  # reject non-BSON values, like the driver
+        return SimpleNamespace(matched_count=1)
 
     async def update_many(self, flt, update):
         hits = [d for d in self.docs.values() if all(d.get(k) == v for k, v in flt.items())]

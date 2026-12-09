@@ -343,3 +343,77 @@ def test_morning_window_ends_before_the_transfer():
     morning = {MONDAY: (time(9, 0), time(12, 0))}
     plan, _ = run([item(1, 60), item(2, 60)], 1, day_windows=morning)
     assert plan[0].hotel_return <= time(12, 0)
+
+
+# --- per-item constraints (user edits) -------------------------------------------------
+
+
+def where(plans, place_id):
+    for plan in plans:
+        for position, stop in enumerate(plan.stops, start=1):
+            if stop.place_id == place_id:
+                return plan.date, position, stop
+    return None
+
+
+def test_constraint_fixes_the_day():
+    from app.planning.models import ItemConstraint
+
+    shortlist = [item(i) for i in range(1, 5)]
+    plans, dropped = run(
+        shortlist, 3, constraints={"p1": ItemConstraint(day=days(3)[2], required=True)}
+    )
+    assert not dropped
+    assert where(plans, "p1")[0] == days(3)[2]
+
+
+def test_constraint_pins_the_start_time():
+    from app.planning.models import ItemConstraint
+
+    shortlist = [item(i) for i in range(1, 4)]
+    plans, dropped = run(
+        shortlist,
+        1,
+        constraints={"p2": ItemConstraint(start=time(15, 0), required=True)},
+    )
+    assert not dropped
+    assert where(plans, "p2")[2].start == time(15, 0)
+
+
+def test_constraint_fixes_the_position():
+    from app.planning.models import ItemConstraint
+
+    shortlist = [item(i, duration=45) for i in range(1, 5)]
+    plans, dropped = run(
+        shortlist,
+        1,
+        constraints={"p4": ItemConstraint(day=days(1)[0], position=1, required=True)},
+    )
+    assert not dropped
+    assert where(plans, "p4")[1] == 1
+
+
+def test_pin_outside_opening_hours_cannot_be_placed():
+    from app.planning.models import ItemConstraint
+
+    shortlist = [item(1, opening=hours((0, "10:00", "12:00")))]
+    plans, dropped = run(
+        shortlist, 1, constraints={"p1": ItemConstraint(start=time(15, 0), required=True)}
+    )
+    assert [d.reason for d in dropped] == [DropReason.CLOSED_ALL_DAYS]
+    assert not plans[0].stops
+
+
+def test_required_place_is_not_dropped_for_a_better_one():
+    from app.planning.models import ItemConstraint
+
+    # One day, room for 3 hours of visits: a low-priority required place beats a priority-5 one.
+    shortlist = [item(1, duration=120, priority=1), item(2, duration=120, priority=5)]
+    plans, dropped = run(
+        shortlist,
+        1,
+        day_window=(time(9, 0), time(12, 0)),
+        lunch=None,
+        constraints={"p1": ItemConstraint(required=True)},
+    )
+    assert [d.place_id for d in dropped] == ["p2"]

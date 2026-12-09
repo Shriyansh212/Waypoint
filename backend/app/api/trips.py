@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import model_validator
 
 from app.graph.state import UserRequest
+from app.models.edit import EditRequest, VersionInfo
 from app.models.trip import (
     TERMINAL_STATUSES,
     CreateTripResponse,
@@ -17,6 +18,12 @@ from app.models.trip import (
     TripResponse,
 )
 from app.planner.llm import LLMUsage
+from app.services.trip_editor import (
+    EditConflict,
+    EditInvalid,
+    EditRefused,
+    EditUnavailable,
+)
 from app.services.usage import summarize_usage
 from app.store import trips
 
@@ -51,11 +58,7 @@ async def create_trip(body: CreateTripRequest, request: Request) -> JSONResponse
     return JSONResponse(CreateTripResponse(id=trip_id).model_dump(), status_code=202)
 
 
-@router.get("/{trip_id}")
-async def get_trip(trip_id: str, request: Request) -> TripResponse:
-    doc = await trips.get_trip(request.app.state.db, trip_id)
-    if doc is None:
-        raise HTTPException(404, "trip not found")
+def trip_response(doc: dict) -> TripResponse:
     calls = [LLMUsage.model_validate(u) for u in doc.get("usage", [])]
     return TripResponse(
         id=doc["_id"],
@@ -69,7 +72,59 @@ async def get_trip(trip_id: str, request: Request) -> TripResponse:
         error=doc.get("error"),
         event_count=len(doc.get("events", [])),
         share_id=doc.get("share_id"),
+        editable="rev" in doc,
+        version_count=doc.get("version_count", 0),
+        pins=doc.get("pins") or {},
     )
+
+
+@router.get("/{trip_id}")
+async def get_trip(trip_id: str, request: Request) -> TripResponse:
+    doc = await trips.get_trip(request.app.state.db, trip_id)
+    if doc is None:
+        raise HTTPException(404, "trip not found")
+    return trip_response(doc)
+
+
+@router.patch("/{trip_id}/items")
+async def edit_items(trip_id: str, body: EditRequest, request: Request):
+    """Move, remove or pin stops. Only the scheduler and validator run (no LLM). Moves and pins
+    are hard constraints. If the plan cannot hold the change, nothing is saved and the 409 body
+    lists the problems and fixes to try."""
+    app = request.app
+    try:
+        await app.state.trip_editor.edit(trip_id, body.operations)
+    except LookupError:
+        raise HTTPException(404, "trip not found") from None
+    except EditRefused as refused:
+        return JSONResponse(refused.rejection.model_dump(mode="json"), status_code=409)
+    except (EditUnavailable, EditConflict) as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except EditInvalid as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
+
+
+@router.post("/{trip_id}/undo")
+async def undo_edit(trip_id: str, request: Request) -> TripResponse:
+    """Go back to the plan as it was before the latest edit."""
+    app = request.app
+    try:
+        await app.state.trip_editor.undo(trip_id)
+    except LookupError:
+        raise HTTPException(404, "trip not found") from None
+    except (EditUnavailable, EditConflict) as exc:
+        raise HTTPException(409, str(exc)) from exc
+    return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
+
+
+@router.get("/{trip_id}/versions")
+async def list_versions(trip_id: str, request: Request) -> list[VersionInfo]:
+    """Saved states before each edit, oldest first. Undo restores the last one."""
+    try:
+        return await request.app.state.trip_editor.versions(trip_id)
+    except LookupError:
+        raise HTTPException(404, "trip not found") from None
 
 
 @router.post("/{trip_id}/share")

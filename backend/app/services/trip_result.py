@@ -6,8 +6,36 @@ from app.models.geo import Photo
 from app.models.trip import ChecksSummary, PlaceSummary, Source, TripResult
 from app.planning.models import TransferItem, Violation
 from app.planning.validator import count_checks
+from app.services.plan_edit import PlaceSnap, PlanSnapshot
 
 _WIKIVOYAGE = Source(name="Wikivoyage", url="https://en.wikivoyage.org", license="CC BY-SA 4.0")
+
+
+def build_snapshot(state: TripState) -> PlanSnapshot | None:
+    """What an edit needs to re-schedule this city later without the network."""
+    stay, cands, req = state.stay, state.candidates, state.request
+    if not (stay and cands and state.matrix and req.pace and state.plan):
+        return None
+    by_id = {p.id: p for p in cands.places}
+    return PlanSnapshot(
+        hotel=stay.hotel,
+        hotel_lat=stay.lat,
+        hotel_lon=stay.lon,
+        pace=req.pace,
+        budget=req.budget,
+        day_windows=state.day_windows,
+        places={
+            e.place_id: PlaceSnap(
+                lat=by_id[e.place_id].lat,
+                lon=by_id[e.place_id].lon,
+                opening_hours=by_id[e.place_id].opening_hours,
+                hours_confidence=by_id[e.place_id].hours_confidence,
+            )
+            for e in state.shortlist
+            if e.place_id in by_id
+        },
+        matrix=state.matrix,
+    )
 
 
 def build_result(state: TripState, photos: dict[str, Photo] | None = None) -> TripResult:

@@ -115,6 +115,10 @@ class TripResponse(BaseModel):
     error: str | None = None
     event_count: int = 0
     share_id: str | None = None  # set while a read-only link exists
+    # Editing (Phase 10.2). `editable` is False for trips planned before it existed.
+    editable: bool = False
+    version_count: int = 0  # how many edits can be undone
+    pins: dict[str, str] = Field(default_factory=dict)  # place id -> "HH:MM" pinned start
 
 
 class CreateTripResponse(BaseModel):
