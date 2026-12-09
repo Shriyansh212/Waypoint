@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     # "anthropic" calls the Messages API with ANTHROPIC_API_KEY (deployment).
     llm_provider: Literal["claude_cli", "anthropic"] = "claude_cli"
     claude_cli_path: str = "claude"
+    # Rate-limit (429) and server (5xx) errors from Claude are retried with backoff.
+    llm_max_retries: int = 4
+    llm_retry_base_seconds: float = 2.0
+    llm_retry_max_seconds: float = 30.0
 
     ors_base_url: str = "https://api.heigit.org/openrouteservice"
     # Wikimedia asks automated clients to identify themselves. Add contact details here

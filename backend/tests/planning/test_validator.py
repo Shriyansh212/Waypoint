@@ -273,3 +273,12 @@ def test_validator_does_not_import_the_scheduler():
         elif isinstance(node, ast.ImportFrom):
             imported.add(node.module or "")
     assert not any("scheduler" in m or "ortools" in m for m in imported)
+
+
+def test_count_checks_counts_each_rule_applied_to_each_item():
+    from app.planning.validator import count_checks
+
+    # 2 stops: 2 hours checks + 2 transfers; 1 return leg; 1 day length; budget; 1 must-do
+    assert count_checks(good_plan(), request(budget=100, must_do_ids=["a"])) == 8
+    assert count_checks(good_plan(), request()) == 6  # no budget, no must-do
+    assert count_checks([day([])], request()) == 1  # an empty day only has its length

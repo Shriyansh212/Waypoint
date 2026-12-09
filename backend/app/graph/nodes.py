@@ -22,6 +22,7 @@ from app.graph.schemas import BriefDraft, PickDraft, Preferences, WriterDraft
 from app.graph.state import ProgressEvent, TripState
 from app.graph.stay import build_stay, centroid
 from app.models.geo import LatLon, Profile
+from app.planner.llm import current_node
 from app.planning import scheduler as sched
 from app.planning.models import (
     STOPS_PER_DAY,
@@ -35,7 +36,7 @@ from app.planning.models import (
     Violation,
     day_window_for,
 )
-from app.planning.validator import has_errors, validate
+from app.planning.validator import count_checks, has_errors, validate
 from app.tools._http import NotFoundError, ToolError
 from app.tools.wikivoyage import MAX_SECTION_CHARS, rank_sections
 
@@ -56,19 +57,49 @@ def _ev(node: str, message: str, status: str = "done") -> ProgressEvent:
     return ProgressEvent(node=node, status=status, message=message)  # type: ignore[arg-type]
 
 
+START_MESSAGES = {
+    "parse_request": "Reading your request",
+    "research": "Reading Wikivoyage",
+    "find_places": "Searching for places",
+    "climate": "Checking typical weather",
+    "pick_places": "Choosing places",
+    "choose_stay": "Choosing where to stay",
+    "schedule": "Scheduling the days",
+    "validate": "Checking the plan",
+    "drop_and_continue": "Removing what does not fit",
+    "add_routes": "Fetching road routes",
+    "write": "Writing the trip copy",
+}
+
+
+def _start_message(name: str, state: TripState) -> str:
+    if name == "pick_places" and state.attempts:
+        return f"Choosing places (attempt {state.attempts + 1})"
+    return START_MESSAGES[name]
+
+
 def node(name: str) -> Callable[[NodeFn], NodeFn]:
-    """Skip when the run already stopped; turn a ToolError into a failed run."""
+    """Wrap a node: skip when the run already stopped, announce start and finish, attribute
+    LLM usage to the node, and turn a ToolError into a failed run."""
 
     def decorate(fn: NodeFn) -> NodeFn:
         @functools.wraps(fn)
         async def wrapper(self: "Nodes", state: TripState) -> dict[str, Any]:
             if state.status != "running":
                 return {}
+            token = current_node.set(name)
             try:
-                return await fn(self, state)
-            except ToolError as exc:
-                logger.warning("node %s failed: %s", name, exc)
-                return {"status": "failed", "progress": [_ev(name, str(exc), "error")]}
+                await self._emit(name, "start", _start_message(name, state))
+                try:
+                    update = await fn(self, state)
+                except ToolError as exc:
+                    logger.warning("node %s failed: %s", name, exc)
+                    update = {"status": "failed", "progress": [_ev(name, str(exc), "error")]}
+                for event in update.get("progress", []):
+                    await self._emit(name, event.status, event.message)
+                return update
+            finally:
+                current_node.reset(token)
 
         return wrapper
 
@@ -79,11 +110,32 @@ def _short_name(destination: str) -> str:
     return destination.split(",")[0].strip()
 
 
+def trip_request_for(state: TripState, entries) -> TripRequest:
+    """The validator's view of the trip: hotel, pace, budget and must-do ids."""
+    req, stay = state.request, state.stay
+    assert stay and req.pace
+    return TripRequest(
+        hotel=Hotel(id=stay.hotel.id, name=stay.hotel.name, matrix_index=0),
+        pace=req.pace,
+        budget=req.budget,
+        must_do_ids=[e.place_id for e in entries if e.must_do],
+    )
+
+
 class Nodes:
     def __init__(self, deps: GraphDeps) -> None:
         self.llm = deps.llm
         self.tools = deps.tools
         self.time_limit = deps.schedule_time_limit_s
+        self._emit_hook = deps.emit
+
+    async def _emit(self, node: str, phase: str, message: str) -> None:
+        if self._emit_hook is None:
+            return
+        try:
+            await self._emit_hook(node, phase, message)
+        except Exception:  # noqa: BLE001 - a broken event sink must not fail the trip
+            logger.exception("emitting progress for %s failed", node)
 
     # ---- parse_request -----------------------------------------------------
 
@@ -192,9 +244,7 @@ class Nodes:
                 "status": "failed",
                 "progress": [_ev("find_places", "No places found for these interests.", "error")],
             }
-        message = (
-            f"Found {len(candidates.places)} candidate places ({candidates.credits.total} credits)."
-        )
+        message = f"Found {len(candidates.places)} places"
         return {"candidates": candidates, "progress": [_ev("find_places", message)]}
 
     @node("climate")
@@ -315,7 +365,10 @@ class Nodes:
         matrix = await self.tools.travel_matrix(points, PROFILE)
         plan, dropped = await self._solve(entries, state, matrix)
         scheduled = sum(len(d.stops) for d in plan)
-        events = [_ev("schedule", f"Scheduled {scheduled} of {len(entries)} places.")]
+        days_used = sum(1 for d in plan if d.stops)
+        events = [
+            _ev("schedule", f"Scheduled {days_used} days ({scheduled} of {len(entries)} places)")
+        ]
         return {
             "shortlist": entries,
             "matrix": matrix,
@@ -371,21 +424,21 @@ class Nodes:
             )
             for e in entries
         }
-        request = TripRequest(
-            hotel=Hotel(id=stay.hotel.id, name=stay.hotel.name, matrix_index=0),
-            pace=req.pace,
-            budget=req.budget,
-            must_do_ids=[e.place_id for e in entries if e.must_do],
-        )
-        return validate(plan, request, facts, state.matrix)
+        return validate(plan, trip_request_for(state, entries), facts, state.matrix)
 
     @node("validate")
     async def validate(self, state: TripState) -> dict[str, Any]:
         violations = self._check(state, state.shortlist, state.plan)
         errors = sum(v.severity == "error" for v in violations)
         warnings = len(violations) - errors
+        total = count_checks(state.plan, trip_request_for(state, state.shortlist))
+        passed = max(total - errors, 0)
         status = "warning" if errors else "done"
-        message = f"{errors} error(s), {warnings} warning(s)."
+        message = f"{passed} checks passed" if not errors else f"{passed} of {total} checks passed"
+        if errors:
+            message += f", {errors} failed"
+        if warnings:
+            message += f", {warnings} warning{'s' if warnings != 1 else ''}"
         return {"violations": violations, "progress": [_ev("validate", message, status)]}
 
     # ---- drop_and_continue -------------------------------------------------

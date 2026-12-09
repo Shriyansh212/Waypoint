@@ -1,6 +1,7 @@
 import asyncio
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import bson
 import httpx
@@ -71,6 +72,25 @@ class FakeCollection:
     def find(self, flt):
         ids = flt["_id"]["$in"]
         return FakeCursor([_bson_roundtrip(d) for key, d in self.docs.items() if key in ids])
+
+    @staticmethod
+    def _apply(doc, update):
+        for key, value in update.get("$set", {}).items():
+            doc[key] = value
+        for key, value in update.get("$push", {}).items():
+            doc.setdefault(key, []).append(value)
+
+    async def update_one(self, flt, update, upsert=False):
+        assert set(flt) == {"_id"}, "fake only supports _id filters"
+        doc = self.docs[flt["_id"]]  # the real driver would no-op on a missing doc
+        self._apply(doc, update)
+        self.docs[flt["_id"]] = _bson_roundtrip(doc)  # reject non-BSON values, like the driver
+
+    async def update_many(self, flt, update):
+        hits = [d for d in self.docs.values() if all(d.get(k) == v for k, v in flt.items())]
+        for doc in hits:
+            self._apply(doc, update)
+        return SimpleNamespace(modified_count=len(hits))
 
     async def insert_many(self, docs):
         for doc in docs:

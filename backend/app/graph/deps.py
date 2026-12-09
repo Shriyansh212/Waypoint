@@ -36,11 +36,16 @@ class Tools:
     wikivoyage: Callable[[str], Awaitable[list[WikiSection]]]
 
 
+# emit(node, phase, message); phase is "start", "done", "warning" or "error".
+Emit = Callable[[str, str, str], Awaitable[None]]
+
+
 @dataclass
 class GraphDeps:
     llm: LLMClient
     tools: Tools
     schedule_time_limit_s: int = 5  # OR-Tools search budget per solve
+    emit: Emit | None = None  # progress hook; the API stores and streams these events
 
 
 def default_tools(

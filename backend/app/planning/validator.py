@@ -244,3 +244,17 @@ def validate(
 
 def has_errors(violations: list[Violation]) -> bool:
     return any(v.severity == Severity.ERROR for v in violations)
+
+
+def count_checks(plan: list[DayPlan], request: TripRequest) -> int:
+    """How many rule checks `validate` applies to this plan.
+
+    A check is one rule applied to one item: each stop is checked against its opening hours
+    and for the transfer into it; each non-empty day for the return leg; each day for its
+    length; the trip once for budget (when there is one); and each must-do for presence.
+    Used to report "N checks passed".
+    """
+    stops = sum(len(d.stops) for d in plan)
+    returns = sum(1 for d in plan if d.stops)
+    budget = 1 if request.budget is not None else 0
+    return 2 * stops + returns + len(plan) + budget + len(request.must_do_ids)

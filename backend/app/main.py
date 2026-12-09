@@ -1,11 +1,26 @@
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 
 from fastapi import FastAPI
+from pymongo.errors import PyMongoError
 
-from app.api import health
+from app.api import health, trips
 from app.config import get_settings
+from app.services.trip_runner import TripRunner
+from app.store import trips as trip_store
 from app.store.mongo import create_client
+
+logger = logging.getLogger("waypoint")
+# Show our own INFO logs (trip progress, per-call token usage) without touching the root
+# logger: httpx logs request URLs at INFO, and Geoapify puts its API key in the URL.
+if not logger.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+    logger.addHandler(_handler)
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
 
 
 @asynccontextmanager
@@ -13,11 +28,23 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     app.state.mongo = create_client(settings)
     app.state.db = app.state.mongo[settings.mongo_db]
+    app.state.settings = settings
+    app.state.tasks = set()  # running trip tasks, kept so they are not garbage collected
+    app.state.trip_runner = TripRunner(app.state.db, settings)
+    try:
+        failed = await trip_store.mark_interrupted(app.state.db, datetime.now(UTC))
+        if failed:
+            logger.warning("marked %d interrupted trip(s) as failed", failed)
+    except PyMongoError:
+        logger.warning("could not check for interrupted trips (Mongo unavailable)")
     try:
         yield
     finally:
+        for task in list(app.state.tasks):
+            task.cancel()
         await app.state.mongo.close()
 
 
 app = FastAPI(title="Waypoint", lifespan=lifespan)
 app.include_router(health.router)
+app.include_router(trips.router)
