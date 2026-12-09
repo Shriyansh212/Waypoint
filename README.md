@@ -65,6 +65,14 @@ uv run python -m scripts.seed_demo --force      # plan all three again
 uv run python -m scripts.seed_demo --export-only
 ```
 
+## Multi-city trips
+
+Send `legs` instead of `destination` and `end_date`: `{"start_date": "2027-02-09", "legs": [{"city": "Jaipur, RJ, India", "nights": 2}, {"city": "Agra, UP, India", "nights": 2}]}`. The trip runs from the start date for the sum of the nights (two to five cities). Each city is planned by the normal graph, side by side, with its own hotel and schedule. The day you move is shared: the last day of one city and the first of the next.
+
+- **Transfers** ([backend/app/planning/transfers.py](backend/app/planning/transfers.py)): the road time is OpenRouteService driving time between the city centres. Rail and flight times are estimates from the straight-line distance (60 km/h plus 30 min for trains; 750 km/h plus 3 h of airport time for flights, offered from 400 km), always labelled "estimate", with search links that have both cities and the date filled in. The fastest option sets the times: a journey over 2.5 h leaves at 09:00, a shorter hop at 13:00. An hour of buffer is kept either side.
+- **TRANSFER_DAY** (`validate_transfer_days`): in the city being left everything must be over by the departure; in the city reached nothing may start before the arrival. It runs on the joined plan, independently of the scheduler, which is only told the free hours per travel day.
+- A total budget is split across the cities by nights. Must-dos per city are supported by the API (`legs[].must_do`) but not yet by the form.
+
 ## Data tools and test fixtures
 
 `backend/app/tools/` holds the async data tools (geocode, search_places, place_details,

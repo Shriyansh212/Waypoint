@@ -14,7 +14,15 @@ from app.models.trip import TripEvent
 from app.planner.llm import LLMUsage, current_node
 from app.services.trip_runner import TripRunner
 from app.store import trips
-from tests.support.graph_fakes import EIGHT, FakeLLM, brief, make_tools, pick, writer
+from tests.support.graph_fakes import (
+    EIGHT,
+    FakeLLM,
+    brief,
+    make_tools,
+    pick,
+    three_city_tools,
+    writer,
+)
 
 BODY = {
     "destination": "Jaipur",
@@ -47,13 +55,18 @@ class UsageLLM(FakeLLM):
         return result
 
 
-def deps_factory(**handlers):
+def deps_factory(multi_city=False, **handlers):
     def make(trip_id, emit, on_usage):
         llm = UsageLLM(
             on_usage,
             **(handlers or {"BriefDraft": brief, "PickDraft": pick(*EIGHT), "WriterDraft": writer}),
         )
-        return GraphDeps(llm=llm, tools=make_tools()[0], emit=emit, schedule_time_limit_s=1)
+        return GraphDeps(
+            llm=llm,
+            tools=(three_city_tools() if multi_city else make_tools())[0],
+            emit=emit,
+            schedule_time_limit_s=1,
+        )
 
     return make
 
@@ -411,3 +424,52 @@ def test_unknown_or_revoked_links_are_404_and_unfinished_trips_cannot_be_shared(
     assert fresh.status_code == 200 and fresh.json()["share_id"] != share_id  # a new link
     assert unknown.status_code == 404 and missing.status_code == 404
     assert running.status_code == 409
+
+
+def test_multi_city_request_is_validated(run_async):
+    legs = [{"city": "Jaipur", "nights": 2}, {"city": "Agra", "nights": 2}]
+    ok = {"start_date": "2027-02-09", "interests": ["history"], "legs": legs}
+
+    async def post(body):
+        async with client() as c:
+            return await c.post("/api/trips", json=body)
+
+    bad_one = run_async(post({**ok, "legs": legs[:1]}))
+    assert bad_one.status_code == 422 and "at least two cities" in bad_one.text
+    same = run_async(post({**ok, "legs": [legs[0], legs[0]]}))
+    assert same.status_code == 422
+    wrong_end = run_async(post({**ok, "end_date": "2027-02-20"}))
+    assert wrong_end.status_code == 422 and "2027-02-13" in wrong_end.text
+    no_start = run_async(post({"interests": ["history"], "legs": legs}))
+    assert no_start.status_code == 422
+
+
+def test_a_multi_city_trip_is_stored_with_legs_and_transfers(run_async, fake_db, settings):
+    app.state.db, app.state.settings, app.state.tasks = fake_db, settings, set()
+    app.state.trip_runner = TripRunner(fake_db, settings, deps_factory(multi_city=True))
+    legs = [{"city": c, "nights": 1} for c in ("Jaipur", "Agra", "Delhi")]
+
+    async def go():
+        trip_id = await create_and_finish(
+            destination=None, start_date="2026-12-07", legs=legs, end_date=None
+        )
+        async with client() as http:
+            return (await http.get(f"/api/trips/{trip_id}")).json()
+
+    doc = run_async(go())
+    assert doc["status"] == "complete"
+    result = doc["result"]
+    assert [leg["city"] for leg in result["legs"]] == ["Jaipur", "Agra", "Delhi"]
+    assert len(result["transfers"]) == 2 and result["transfers"][0]["chosen_mode"] == "road"
+    assert doc["request"]["end_date"] == "2026-12-10"  # derived: 3 nights from the 7th
+
+    async def shared():
+        async with client() as http:
+            share = (await http.post(f"/api/trips/{doc['id']}/share")).json()["share_id"]
+            return (await http.get(f"/api/shared/{share}")).json()
+
+    public = run_async(shared())
+    assert len(public["result"]["legs"]) == 3 and len(public["request"]["legs"]) == 3
+    # debug fields never leave the server, in the merged result or in any city's result
+    assert "attempts" not in public["result"] and "geoapify_credits" not in public["result"]
+    assert all("attempts" not in leg for leg in public["result"]["legs"])

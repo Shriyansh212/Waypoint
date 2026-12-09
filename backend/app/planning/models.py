@@ -116,6 +116,7 @@ class ViolationCode(StrEnum):
     MUST_DO_MISSING = "MUST_DO_MISSING"
     UNVERIFIED_HOURS = "UNVERIFIED_HOURS"
     UNKNOWN_PLACE = "UNKNOWN_PLACE"  # plan names a place we have no data for
+    TRANSFER_DAY = "TRANSFER_DAY"  # sightseeing inside the window of a city-to-city transfer
 
 
 class Severity(StrEnum):
@@ -152,3 +153,47 @@ def day_window_for(pace: Pace) -> tuple[time, time]:
     end = DAY_START.hour * 60 + MAX_DAY_MINUTES[pace]
     end = min(end, LATEST_DAY_END.hour * 60)
     return DAY_START, time(end // 60, end % 60)
+
+
+# ---- city-to-city transfers (multi-city trips) --------------------------------------------
+
+
+class TransferMode(StrEnum):
+    ROAD = "road"
+    RAIL = "rail"
+    FLIGHT = "flight"
+
+
+class TransferLink(BaseModel):
+    label: str
+    url: str
+
+
+class TransferOption(BaseModel):
+    """One way to get between two cities. Only road is measured; rail and flight are estimates."""
+
+    mode: TransferMode
+    minutes: (
+        int  # door to door for flights (airport overhead included), station to station otherwise
+    )
+    distance_km: float
+    estimated: bool  # False only for the OpenRouteService driving time
+    basis: str  # what the number is, in words, for the UI
+    links: list[TransferLink] = Field(default_factory=list)
+
+
+class TransferItem(BaseModel):
+    """A travel day: leave `from_city` at `depart`, reach `to_city` at `arrive`, on `date`.
+
+    The times come from the fastest option (`chosen_mode`). On this date nothing may be
+    scheduled between `depart` and `arrive`, and the day's sightseeing in each city must fit
+    around them: that is what the TRANSFER_DAY rule checks.
+    """
+
+    date: date
+    from_city: str
+    to_city: str
+    options: list[TransferOption]
+    chosen_mode: TransferMode
+    depart: time
+    arrive: time

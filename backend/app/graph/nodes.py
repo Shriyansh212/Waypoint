@@ -431,6 +431,7 @@ class Nodes:
             day_window=day_window_for(req.pace),
             time_limit_seconds=self.time_limit,
             max_stops_per_day=STOPS_PER_DAY[req.pace][1],
+            day_windows=state.day_windows or None,
         )
 
     # ---- validate ----------------------------------------------------------

@@ -21,6 +21,8 @@ from app.tools.wikivoyage import wikivoyage_sections
 
 LODGING_CATEGORY = "accommodation.hotel"
 LODGING_LIMIT = 30
+CITY_SNAP_M = 5000  # a city centre may be this far from the nearest road
+PROFILE_DRIVING: Profile = "driving-car"
 
 
 @dataclass
@@ -34,6 +36,8 @@ class Tools:
     travel_matrix: Callable[[list[LatLon], Profile], Awaitable[TravelMatrix]]
     route_geometry: Callable[[list[LatLon], Profile], Awaitable[RouteGeometry]]
     wikivoyage: Callable[[str], Awaitable[list[WikiSection]]]
+    # Driving route between two city centres, for multi-city transfers; None where not provided.
+    city_route: Callable[[LatLon, LatLon], Awaitable[RouteGeometry]] | None = None
 
 
 # emit(node, phase, message); phase is "start", "done", "warning" or "error".
@@ -87,6 +91,11 @@ def default_tools(
     async def _route(points: list[LatLon], profile: Profile) -> RouteGeometry:
         return await route_geometry(points, profile, client=client, settings=settings)
 
+    async def _city_route(a: LatLon, b: LatLon) -> RouteGeometry:
+        return await route_geometry(
+            [a, b], PROFILE_DRIVING, client=client, settings=settings, snap_radius_m=CITY_SNAP_M
+        )
+
     async def _wikivoyage(city: str) -> list[WikiSection]:
         return await wikivoyage_sections(city, client=client, settings=settings)
 
@@ -98,4 +107,5 @@ def default_tools(
         travel_matrix=_matrix,
         route_geometry=_route,
         wikivoyage=_wikivoyage,
+        city_route=_city_route,
     )

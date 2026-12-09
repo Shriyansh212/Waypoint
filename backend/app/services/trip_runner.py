@@ -10,11 +10,12 @@ from pymongo.asynchronous.database import AsyncDatabase
 from app.config import Settings
 from app.graph import GraphDeps, UserRequest, build_graph, default_tools, run_trip
 from app.graph.deps import Emit
+from app.graph.multicity import plan_multi_city
 from app.models.geo import Photo
 from app.models.trip import TripEvent
 from app.planner.llm import LLMUsage, UsageSink, create_llm_client
 from app.services.photos import photos_for_places
-from app.services.trip_result import build_result
+from app.services.trip_result import build_result, merge_legs
 from app.services.usage import summarize_usage
 from app.store import trips
 
@@ -91,10 +92,8 @@ class TripRunner:
         status, result, error = "failed", None, None
         try:
             deps = self._make_deps(trip_id, emit, on_usage)
-            state = await run_trip(build_graph(deps), request)
-            photos = await self._photos(state, emit)
-            result = build_result(state, photos).model_dump(mode="json")
-            status = state.status
+            status, result_model, error = await self._plan(deps, request, emit)
+            result = result_model.model_dump(mode="json") if result_model else None
             final = {
                 "complete": "Your trip is ready",
                 "needs_user_input": "The plan needs your attention",
@@ -118,6 +117,20 @@ class TripRunner:
             final,
             "done" if status == "complete" else "error" if status == "failed" else "warning",
         )
+
+    async def _plan(self, deps, request: UserRequest, emit):
+        """(status, TripResult | None, error) for a single-city or a multi-city request."""
+        if not request.legs:
+            state = await run_trip(build_graph(deps), request)
+            photos = await self._photos(state, emit)
+            return state.status, build_result(state, photos), None
+
+        outcome = await plan_multi_city(deps, request)
+        if not outcome.legs:
+            return outcome.status, None, outcome.error
+        results = [build_result(s, await self._photos(s, emit)) for s in outcome.legs]
+        merged = merge_legs(results, outcome.transfers, outcome.violations, outcome.transfer_checks)
+        return outcome.status, merged, None
 
     async def _photos(self, state, emit) -> dict[str, Photo]:
         """Pictures for the scheduled places, after the plan is done. Never fails the trip."""

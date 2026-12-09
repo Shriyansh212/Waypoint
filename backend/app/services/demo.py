@@ -12,7 +12,8 @@ from app.models.geo import Photo
 from app.models.trip import SharedRequest, SharedTripResponse, TripResult
 
 # Debug and bookkeeping fields that never leave the server, even for a public plan.
-PRIVATE_RESULT_FIELDS = {"attempts", "geoapify_credits"}
+_PRIVATE = {"attempts": True, "geoapify_credits": True}
+PRIVATE_RESULT_FIELDS = {**_PRIVATE, "legs": {"__all__": _PRIVATE}}  # per-city results too
 
 
 class DemoCard(BaseModel):

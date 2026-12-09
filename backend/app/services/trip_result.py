@@ -1,9 +1,10 @@
 """Turn the graph's final state into the document the API serves."""
 
 from app.graph.nodes import trip_request_for
-from app.graph.state import TripState
+from app.graph.state import TripCopy, TripState
 from app.models.geo import Photo
 from app.models.trip import ChecksSummary, PlaceSummary, Source, TripResult
+from app.planning.models import TransferItem, Violation
 from app.planning.validator import count_checks
 
 _WIKIVOYAGE = Source(name="Wikivoyage", url="https://en.wikivoyage.org", license="CC BY-SA 4.0")
@@ -90,4 +91,75 @@ def build_result(state: TripState, photos: dict[str, Photo] | None = None) -> Tr
         estimated_cost_usd=round(cost, 2),
         geoapify_credits=candidates.credits.total if candidates else 0,
         sources=sources,
+    )
+
+
+def merge_legs(
+    legs: list[TripResult],
+    transfers: list[TransferItem],
+    transfer_violations: list[Violation],
+    transfer_checks: int,
+) -> TripResult:
+    """One result for a multi-city trip: the per-city results unchanged in `legs`, and a merged
+    top-level view (every day in date order, every place) for readers that want the whole trip,
+    such as the chat assistant and the summary cards."""
+    errors = sum(v.severity == "error" for v in transfer_violations)
+    warnings = len(transfer_violations) - errors
+    first = legs[0]
+
+    seen_places: set[str] = set()
+    places = []
+    for leg in legs:
+        for p in leg.places:
+            if p.id not in seen_places:
+                seen_places.add(p.id)
+                places.append(p)
+
+    texts = None
+    if any(leg.texts for leg in legs):
+        texts = TripCopy()
+        for leg in legs:
+            if leg.texts:
+                texts.day_intros |= leg.texts.day_intros
+                texts.place_tips |= leg.texts.place_tips
+                texts.packing_list += [
+                    x for x in leg.texts.packing_list if x not in texts.packing_list
+                ]
+
+    sources: list[Source] = []
+    for leg in legs:
+        for src in leg.sources:
+            if src not in sources:
+                sources.append(src)
+    if any(t.options for t in transfers):
+        sources.append(
+            Source(name="Road times: OpenRouteService", url="https://openrouteservice.org")
+        )
+
+    checks_total = sum(leg.checks.total for leg in legs) + transfer_checks
+    failed = sum(leg.checks.failed for leg in legs) + errors
+    return TripResult(
+        city=" → ".join((leg.city or "").split(",")[0] for leg in legs),
+        days=sorted((d for leg in legs for d in leg.days), key=lambda d: d.date),
+        places=places,
+        shortlist=[e for leg in legs for e in leg.shortlist],
+        dropped=[d for leg in legs for d in leg.dropped],
+        unmatched_must_dos=[m for leg in legs for m in leg.unmatched_must_dos],
+        stay=first.stay,
+        texts=texts,
+        brief=first.brief,
+        climate=first.climate,
+        checks=ChecksSummary(
+            total=checks_total,
+            passed=max(checks_total - failed, 0),
+            failed=failed,
+            warnings=sum(leg.checks.warnings for leg in legs) + warnings,
+            items=[v for leg in legs for v in leg.checks.items] + transfer_violations,
+        ),
+        attempts=[a for leg in legs for a in leg.attempts],
+        estimated_cost_usd=round(sum(leg.estimated_cost_usd for leg in legs), 2),
+        geoapify_credits=sum(leg.geoapify_credits for leg in legs),
+        sources=sources,
+        transfers=transfers,
+        legs=legs,
     )

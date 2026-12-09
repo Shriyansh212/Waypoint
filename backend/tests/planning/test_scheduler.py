@@ -310,3 +310,36 @@ def test_spread_never_beats_a_closed_day():
     plans, dropped = run(shortlist, 2, max_stops_per_day=3)
 
     assert dropped == [] and ids(plans[0]) == [] and len(plans[1].stops) == 2
+
+
+# ---- per-day windows (travel days of a multi-city trip) ----------------------------------
+
+
+def test_day_window_override_keeps_stops_inside_it():
+    afternoon = {MONDAY: (time(14, 0), time(20, 0))}
+    plan, dropped = run([item(1), item(2), item(3)], 1, day_windows=afternoon)
+    assert not dropped
+    day = plan[0]
+    assert day.hotel_depart >= time(14, 0)
+    assert all(s.start >= time(14, 0) for s in day.stops)
+    assert day.lunch is None  # the lunch window (12:00-14:00) is not inside this day
+
+
+def test_a_closed_day_gets_no_stops_and_the_places_move_to_other_days():
+    closed = {MONDAY: (time(9, 0), time(9, 0))}
+    plan, dropped = run([item(1), item(2), item(3)], 2, day_windows=closed)
+    assert plan[0].stops == []
+    assert len(plan[1].stops) == 3 and not dropped
+
+
+def test_a_closed_only_day_drops_the_places_instead_of_breaking_the_window():
+    closed = {MONDAY: (time(9, 0), time(9, 0))}
+    plan, dropped = run([item(1)], 1, day_windows=closed)
+    assert plan[0].stops == []
+    assert [d.place_id for d in dropped] == ["p1"]
+
+
+def test_morning_window_ends_before_the_transfer():
+    morning = {MONDAY: (time(9, 0), time(12, 0))}
+    plan, _ = run([item(1, 60), item(2, 60)], 1, day_windows=morning)
+    assert plan[0].hotel_return <= time(12, 0)

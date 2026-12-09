@@ -10,6 +10,8 @@ Rules and severity:
   BUDGET            error    estimated cost exceeds the budget
   MUST_DO_MISSING   error    a must-do is not scheduled
   UNKNOWN_PLACE     error    a stop names a place we have no data for
+  TRANSFER_DAY      error    sightseeing inside a city-to-city transfer window (multi-city;
+                             see validate_transfer_days)
   UNVERIFIED_HOURS  warning  the place's hours could not be verified
 """
 
@@ -23,6 +25,7 @@ from app.planning.models import (
     DayPlan,
     PlaceFacts,
     Severity,
+    TransferItem,
     TripRequest,
     Violation,
     ViolationCode,
@@ -258,3 +261,74 @@ def count_checks(plan: list[DayPlan], request: TripRequest) -> int:
     returns = sum(1 for d in plan if d.stops)
     budget = 1 if request.budget is not None else 0
     return 2 * stops + returns + len(plan) + budget + len(request.must_do_ids)
+
+
+def validate_transfer_days(
+    legs: list[list[DayPlan]], transfers: list[TransferItem]
+) -> list[Violation]:
+    """TRANSFER_DAY: on a travel day nothing may be scheduled inside the transfer window.
+
+    `legs[i]` is city i's plan and `transfers[i]` is the journey from city i to city i+1, on a
+    date that is the last day of `legs[i]` and the first day of `legs[i + 1]`. In the city being
+    left everything, hotel return included, must be over by the departure time; in the city
+    reached nothing may start (or leave the hotel) before the arrival time. Together that means
+    no stop overlaps the window between them.
+    """
+    violations: list[Violation] = []
+    for i, transfer in enumerate(transfers):
+        go, come = _minutes(transfer.depart), _minutes(transfer.arrive)
+        route = f"{transfer.from_city.split(',')[0]} to {transfer.to_city.split(',')[0]}"
+        window = f"{_clock(go)}-{_clock(come)}"
+        leaving = next((d for d in legs[i] if d.date == transfer.date), None)
+        reaching = next((d for d in legs[i + 1] if d.date == transfer.date), None)
+
+        def bad(item: str, what: str, transfer=transfer, route=route, window=window):
+            violations.append(
+                _error(
+                    ViolationCode.TRANSFER_DAY,
+                    item,
+                    f"On the {route} travel day ({window}): {what}.",
+                    transfer.date,
+                )
+            )
+
+        if leaving is not None:
+            for stop in leaving.stops:
+                if _minutes(stop.depart) > go:
+                    bad(
+                        stop.place_id,
+                        f"a visit runs until {_clock(_minutes(stop.depart))}, after the "
+                        f"transfer leaves at {_clock(go)}",
+                    )
+            if leaving.stops and _minutes(leaving.hotel_return) > go:
+                bad(
+                    f"day:{transfer.date.isoformat()}",
+                    f"the traveller is back at the hotel at "
+                    f"{_clock(_minutes(leaving.hotel_return))}, after the transfer leaves",
+                )
+        if reaching is not None:
+            for stop in reaching.stops:
+                if _minutes(stop.start) < come:
+                    bad(
+                        stop.place_id,
+                        f"a visit starts at {_clock(_minutes(stop.start))}, before the "
+                        f"transfer arrives at {_clock(come)}",
+                    )
+            if reaching.stops and _minutes(reaching.hotel_depart) < come:
+                bad(
+                    f"day:{transfer.date.isoformat()}",
+                    f"the traveller leaves the hotel at "
+                    f"{_clock(_minutes(reaching.hotel_depart))}, before the transfer arrives",
+                )
+    return violations
+
+
+def count_transfer_checks(legs: list[list[DayPlan]], transfers: list[TransferItem]) -> int:
+    """Checks applied by `validate_transfer_days`: each stop on a travel day, per transfer, plus
+    the hotel return and the hotel departure."""
+    total = 0
+    for i, transfer in enumerate(transfers):
+        for plan in (legs[i], legs[i + 1]):
+            day = next((d for d in plan if d.date == transfer.date), None)
+            total += (len(day.stops) + 1) if day else 0
+    return total

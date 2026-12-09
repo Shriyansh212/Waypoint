@@ -6,7 +6,7 @@ reaches this state.
 """
 
 import operator
-from datetime import date
+from datetime import date, time, timedelta
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, model_validator
@@ -18,9 +18,19 @@ from app.planning.models import DayPlan, Dropped, Hotel, Pace, Violation
 from app.services.candidates import CandidateSet
 
 MAX_TRIP_DAYS = 14
+MAX_LEGS = 5
+MAX_NIGHTS_PER_LEG = 10
 
 Status = Literal["running", "complete", "needs_user_input", "failed"]
 CostSource = Literal["llm", "category_default"]
+
+
+class Leg(BaseModel):
+    """One city of a multi-city trip, in travel order."""
+
+    city: str = Field(min_length=1, max_length=120)
+    nights: int = Field(ge=1, le=MAX_NIGHTS_PER_LEG)
+    must_do: list[str] = Field(default_factory=list)  # place names in this city
 
 
 class UserRequest(BaseModel):
@@ -35,9 +45,26 @@ class UserRequest(BaseModel):
     must_do: list[str] = Field(default_factory=list)  # place names, as the traveller wrote them
     travellers: int = Field(default=1, ge=1, le=20)
     free_text: str | None = None
+    # Multi-city: the cities in order. The trip runs from start_date for sum(nights) nights,
+    # so end_date is derived (and, if given, must agree). Empty means a single-city trip.
+    legs: list[Leg] = Field(default_factory=list, max_length=MAX_LEGS)
 
     @model_validator(mode="after")
     def _dates_make_sense(self) -> "UserRequest":
+        if self.legs:
+            if len(self.legs) < 2:
+                raise ValueError("a multi-city trip needs at least two cities")
+            names = [leg.city.split(",")[0].strip().casefold() for leg in self.legs]
+            if any(a == b for a, b in zip(names, names[1:], strict=False)):
+                raise ValueError("two neighbouring cities are the same")
+            if self.start_date is None:
+                raise ValueError("start_date is required for a multi-city trip")
+            last = self.start_date + timedelta(days=sum(leg.nights for leg in self.legs))
+            if self.end_date not in (None, last):
+                raise ValueError(f"end_date should be {last.isoformat()} for these nights")
+            self.end_date = last
+            if not self.destination:
+                self.destination = " → ".join(leg.city.split(",")[0].strip() for leg in self.legs)
         if self.start_date and self.end_date:
             days = (self.end_date - self.start_date).days + 1
             if days < 1:
@@ -156,4 +183,7 @@ class TripState(BaseModel):
     attempts: int = 0  # how many times pick_places has run
     history: Annotated[list[AttemptRecord], operator.add] = Field(default_factory=list)
     progress: Annotated[list[ProgressEvent], operator.add] = Field(default_factory=list)
+    # Per-date (earliest hotel departure, latest hotel return) overriding the pace window. Set by
+    # the multi-city planner so a travel day only offers the hours around the transfer.
+    day_windows: dict[date, tuple[time, time]] = Field(default_factory=dict)
     status: Status = "running"

@@ -5,12 +5,20 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.graph.state import AttemptRecord, Brief, ShortlistEntry, Stay, TripCopy, UserRequest
+from app.graph.state import (
+    AttemptRecord,
+    Brief,
+    Leg,
+    ShortlistEntry,
+    Stay,
+    TripCopy,
+    UserRequest,
+)
 from app.models.climate import ClimateSummary
 from app.models.geo import Photo
 from app.models.place import HoursConfidence
 from app.planner.llm import LLMUsage
-from app.planning.models import DayPlan, Dropped, Violation
+from app.planning.models import DayPlan, Dropped, TransferItem, Violation
 
 TripStatus = Literal["running", "complete", "needs_user_input", "failed"]
 TERMINAL_STATUSES: frozenset[str] = frozenset({"complete", "needs_user_input", "failed"})
@@ -88,6 +96,11 @@ class TripResult(BaseModel):
     estimated_cost_usd: float  # sum of per-place ESTIMATES for what is scheduled, not prices
     geoapify_credits: int
     sources: list[Source]
+    # Multi-city trips only. `legs` holds one complete single-city result per city, in travel
+    # order; the top-level fields above are then the merged view (all days, all places).
+    # `transfers[i]` is the travel day from city i to city i+1.
+    transfers: list[TransferItem] = Field(default_factory=list)
+    legs: list["TripResult"] = Field(default_factory=list)
 
 
 class TripResponse(BaseModel):
@@ -123,6 +136,7 @@ class SharedRequest(BaseModel):
     budget: float | None
     must_do: list[str]
     travellers: int
+    legs: list[Leg] = Field(default_factory=list)
 
 
 class SharedTripResponse(BaseModel):
@@ -131,3 +145,6 @@ class SharedTripResponse(BaseModel):
     status: TripStatus
     request: SharedRequest
     result: TripResult
+
+
+TripResult.model_rebuild()

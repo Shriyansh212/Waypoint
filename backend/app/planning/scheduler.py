@@ -108,11 +108,16 @@ def schedule(
     lunch: LunchRule | None = DEFAULT_LUNCH,
     time_limit_seconds: int = DEFAULT_TIME_LIMIT_SECONDS,
     max_stops_per_day: int | None = None,
+    day_windows: dict[date, tuple[time, time]] | None = None,
 ) -> tuple[list[DayPlan], list[Dropped]]:
     """Assign places to days and order them, maximising what fits and minimising travel.
 
     `max_stops_per_day` is a hard cap per day (the pace maximum); None means no cap. Stops are
     also spread across days: see the "Count" dimension below.
+
+    `day_windows` overrides `day_window` for individual dates: a travel day in a multi-city trip
+    is free only before the departure or after the arrival. A window with no length closes the
+    day: it gets no stops. Lunch is only planned on days whose window contains the lunch window.
 
     `matrix` is indexed through `hotel.matrix_index` and each item's `matrix_index`.
     Returns one DayPlan per entry of `days` (possibly with no stops) and the places left out.
@@ -128,6 +133,15 @@ def schedule(
         if _minutes(lunch.window_end) - _minutes(lunch.window_start) < lunch.duration_min:
             raise ValueError("lunch window is shorter than the lunch")
 
+    # Per-day bounds (earliest hotel departure, latest hotel return). A day whose override has
+    # no length is closed: start == end, so no visit can fit and the route stays empty.
+    bounds: list[tuple[int, int]] = []
+    for d in days:
+        lo, hi = (_minutes(t) for t in (day_windows or {}).get(d, day_window))
+        bounds.append((lo, max(lo, hi)))
+    clock_min = min(lo for lo, _ in bounds)
+    clock_max = max(hi for _, hi in bounds)
+
     # --- Work out, per place, which days it can be visited and in which time ranges. ------
     # Unusable places never enter the solver; that keeps the model small and the drop
     # reason precise.
@@ -137,7 +151,9 @@ def schedule(
     windows: list[list[list[tuple[int, int]]]] = []  # [place][day] -> ranges
     dropped: list[Dropped] = []
     for item in shortlist:
-        per_day = [_usable_windows(item, wd, day_start, day_end) for wd in weekdays]
+        per_day = [
+            _usable_windows(item, wd, lo, hi) for wd, (lo, hi) in zip(weekdays, bounds, strict=True)
+        ]
         if any(per_day):
             active.append(item)
             windows.append(per_day)
@@ -191,7 +207,7 @@ def schedule(
         return travel[from_node][manager.IndexToNode(to_index)] + service[from_node]
 
     time_callback = routing.RegisterTransitCallback(travel_plus_service)
-    routing.AddDimension(time_callback, day_end - day_start, day_end, False, "Time")
+    routing.AddDimension(time_callback, clock_max - clock_min, clock_max, False, "Time")
     time_dim = routing.GetDimensionOrDie("Time")
 
     # Count dimension: how many places a vehicle (day) has visited so far. Each place node
@@ -221,8 +237,9 @@ def schedule(
     for vehicle in range(n_days):
         # Leaving the hotel no earlier than the start of the day; the capacity already
         # forces the return by the end of the day.
-        time_dim.CumulVar(routing.Start(vehicle)).SetRange(day_start, day_end)
-        time_dim.CumulVar(routing.End(vehicle)).SetRange(day_start, day_end)
+        lo, hi = bounds[vehicle]
+        time_dim.CumulVar(routing.Start(vehicle)).SetRange(lo, hi)
+        time_dim.CumulVar(routing.End(vehicle)).SetRange(lo, hi)
         # Without these the solver is free to leave the hotel or get back at an arbitrary
         # point inside the allowed range, which would make the output non-canonical.
         # Minimising both gives the earliest consistent schedule.
@@ -276,7 +293,7 @@ def schedule(
     # never in the middle of a visit; `node_visit_transit` tells it how long each visit is so
     # it can respect that. Start range [window_start, window_end - duration] keeps the whole
     # lunch inside the window.
-    break_intervals = []
+    break_intervals: dict[int, object] = {}
     if lunch is not None:
         lunch_min = lunch.duration_min
         latest_start = _minutes(lunch.window_end) - lunch_min
@@ -284,12 +301,15 @@ def schedule(
         for i in range(routing.Size()):
             node_visit_transit[i] = service[manager.IndexToNode(i)]
         for vehicle in range(n_days):
+            lo, hi = bounds[vehicle]
+            if lo > _minutes(lunch.window_start) or hi < _minutes(lunch.window_end):
+                continue  # a partial day (travel day) that does not span the lunch window
             interval = solver.FixedDurationIntervalVar(
                 _minutes(lunch.window_start), latest_start, lunch_min, False, f"lunch_{vehicle}"
             )
             time_dim.SetBreakIntervalsOfVehicle([interval], vehicle, node_visit_transit)
             routing.AddIntervalToAssignment(interval)
-            break_intervals.append(interval)
+            break_intervals[vehicle] = interval
 
     # --- Solve. ------------------------------------------------------------------------------
     params = pywrapcp.DefaultRoutingSearchParameters()
@@ -345,7 +365,7 @@ def schedule(
         hotel_return = previous_depart + back
 
         lunch_break = None
-        if lunch is not None and stops:
+        if lunch is not None and stops and vehicle in break_intervals:
             lunch_start = assignment.StartValue(break_intervals[vehicle])
             lunch_end = lunch_start + lunch.duration_min
             # Only report lunch if it falls while the traveller is out; a day that ends

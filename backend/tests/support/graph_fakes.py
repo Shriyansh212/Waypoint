@@ -267,3 +267,33 @@ EIGHT = (
 
 def stops(state) -> list[str]:
     return [s.place_id for d in state.plan for s in d.stops]
+
+
+COORDS = {
+    "Jaipur": (26.9124, 75.7873),
+    "Agra": (27.1767, 78.0081),
+    "Delhi": (28.6139, 77.2090),
+}
+# minutes by road: Jaipur-Agra takes 4 h (a long hop: the morning is gone), Agra-Delhi 1 h 40
+# (a short hop: a morning in Agra, then an evening in Delhi)
+ROAD = {("Jaipur", "Agra"): 240.0, ("Agra", "Delhi"): 100.0}
+
+
+def three_city_tools():
+    async def resolve_city(name):
+        lat, lon = COORDS[name.split(",")[0]]
+        return GeocodeResult(lat=lat, lon=lon, name=name, fetched_at=NOW)
+
+    async def city_route(a, b):
+        names = {v: k for k, v in COORDS.items()}
+        pair = (names[(a.lat, a.lon)], names[(b.lat, b.lon)])
+        return RouteGeometry(
+            profile="driving-car",
+            coordinates=[(a.lat, a.lon), (b.lat, b.lon)],
+            distance_m=ROAD[pair] * 1000,
+            duration_min=ROAD[pair],
+            fetched_at=NOW,
+        )
+
+    tools, calls = make_tools(resolve_city=resolve_city, city_route=city_route)
+    return tools, calls

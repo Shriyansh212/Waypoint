@@ -63,8 +63,13 @@ async def route_geometry(
     *,
     client: httpx.AsyncClient | None = None,
     settings: Settings | None = None,
+    snap_radius_m: int = SNAP_RADIUS_M,
 ) -> RouteGeometry:
-    """The road route through the points in the given order, for drawing on a map."""
+    """The road route through the points in the given order, for drawing on a map.
+
+    `snap_radius_m` is how far each point may be from a road. City centres need more than a
+    place does (a centre can sit in a square or on a river bank).
+    """
     _check_profile(profile)
     if not 2 <= len(points) <= MAX_DIRECTIONS_WAYPOINTS:
         raise ValueError(f"need between 2 and {MAX_DIRECTIONS_WAYPOINTS} points")
@@ -82,7 +87,7 @@ async def route_geometry(
                 # Snap each waypoint to the nearest road within this distance. The default is
                 # 350 m, and a place on water or a hilltop (Jal Mahal, Nahargah) has no road
                 # that close, which fails the whole route.
-                "radiuses": [SNAP_RADIUS_M] * len(points),
+                "radiuses": [snap_radius_m] * len(points),
             },
         )
     feature = data["features"][0]

@@ -71,6 +71,7 @@ def build_graph(deps: GraphDeps):
     return graph.compile()
 
 
-async def run_trip(graph, request: UserRequest) -> TripState:
-    result = await graph.ainvoke(TripState(request=request), {"recursion_limit": RECURSION_LIMIT})
+async def run_trip(graph, request: UserRequest, day_windows=None) -> TripState:
+    state = TripState(request=request, day_windows=day_windows or {})
+    result = await graph.ainvoke(state, {"recursion_limit": RECURSION_LIMIT})
     return TripState.model_validate(result)
