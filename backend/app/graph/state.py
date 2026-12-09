@@ -120,6 +120,25 @@ class ProgressEvent(BaseModel):
     message: str
 
 
+class AttemptPick(BaseModel):
+    place_id: str
+    name: str
+    priority: int
+    duration_min: int
+    est_cost: float
+    must_do: bool
+
+
+class AttemptRecord(BaseModel):
+    """What one pass through pick -> schedule -> validate chose and how it was judged."""
+
+    attempt: int  # 1-based count of pick_places runs
+    stage: Literal["validate", "after_drops"]
+    picked: list[AttemptPick]
+    unscheduled: list[Dropped]  # picks the scheduler could not fit
+    violations: list[Violation]  # errors and warnings, exactly as the picker is shown them
+
+
 class TripState(BaseModel):
     request: UserRequest
     city: GeocodeResult | None = None
@@ -135,5 +154,6 @@ class TripState(BaseModel):
     unmatched_must_dos: list[str] = Field(default_factory=list)
     texts: TripCopy | None = None
     attempts: int = 0  # how many times pick_places has run
+    history: Annotated[list[AttemptRecord], operator.add] = Field(default_factory=list)
     progress: Annotated[list[ProgressEvent], operator.add] = Field(default_factory=list)
     status: Status = "running"

@@ -113,3 +113,18 @@ def test_missing_ors_key(run_async):
 
     with pytest.raises(MissingApiKeyError):
         run_async(go())
+
+
+def test_route_geometry_asks_ors_to_snap_every_waypoint_generously(
+    run_async, make_client, settings, load_fixture
+):
+    seen = []
+
+    async def go():
+        async with make_client(serve("ors_directions_foot.1.json", load_fixture, seen)) as client:
+            await route_geometry(POINTS[:2], "foot-walking", client=client, settings=settings)
+
+    run_async(go())
+
+    # the default 350 m fails for places such as Jal Mahal that have no road that close
+    assert json.loads(seen[0].content)["radiuses"] == [1000, 1000]

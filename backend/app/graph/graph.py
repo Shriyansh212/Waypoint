@@ -9,6 +9,7 @@ add_routes -> write -> END
 
 from langgraph.graph import END, START, StateGraph
 
+from app.graph import guards
 from app.graph.deps import GraphDeps
 from app.graph.nodes import MAX_PICK_ATTEMPTS, Nodes
 from app.graph.state import TripState, UserRequest
@@ -26,7 +27,10 @@ def route_after_parse(state: TripState):
 def route_after_validate(state: TripState) -> str:
     if not has_errors(state.violations):
         return "add_routes"
-    if state.attempts < MAX_PICK_ATTEMPTS:
+    can_help = guards.retry_can_help(
+        state.violations, state.shortlist, state.dropped, state.request.budget
+    )
+    if state.attempts < MAX_PICK_ATTEMPTS and can_help:
         return "pick_places"
     return "drop_and_continue"
 

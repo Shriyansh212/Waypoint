@@ -112,6 +112,30 @@ def test_violation_sends_the_picker_back_with_the_problem_in_the_prompt(run_asyn
     assert "REJECTED" not in first
     assert "REJECTED" in second and "[BUDGET]" in second and "estimates" in second
     assert "City Palace" in second  # it is told what it chose before
+    # the feedback carries the numbers it needs to change the shortlist
+    assert "| $20 | priority" in second  # each previous pick with its cost
+    assert "You were $60 over" in second  # 8 x $20 = $160 against $100
+    assert "do not lower est_cost" in second
+    # every attempt and its violations are kept, so the loop can be inspected afterwards
+    assert [(r.attempt, r.stage) for r in state.history] == [(1, "validate"), (2, "validate")]
+    first_errors = [v.code.value for v in state.history[0].violations if v.severity == "error"]
+    assert first_errors == ["BUDGET"]
+    assert not any(v.severity == "error" for v in state.history[1].violations)
+    assert len(state.history[0].picked) == 8 and state.history[0].picked[0].est_cost == 20.0
+
+
+def test_must_do_that_alone_exceeds_the_budget_skips_the_retries(run_async):
+    llm = FakeLLM(
+        BriefDraft=brief, PickDraft=pick("City Palace", "Amber Fort", cost=50.0), WriterDraft=writer
+    )
+
+    state = run(run_async, llm, request(must_do=["City Palace"], budget=5))  # table cost is $8
+
+    assert len(llm.prompts("PickDraft")) == 1  # no pointless second and third attempt
+    assert state.status == "needs_user_input"
+    assert any("skipping retries" in e.message for e in state.progress)
+    assert any(v.code.value == "BUDGET" for v in state.violations)
+    assert [e.name for e in state.shortlist] == ["City Palace"]  # must-do kept, rest dropped
 
 
 def test_after_two_retries_places_are_dropped_and_the_run_continues(run_async):
@@ -139,7 +163,8 @@ def test_unfixable_must_do_ends_needs_user_input_without_routes(run_async):
     # Weekend Fort is open Sat/Sun only; the trip is Mon-Tue.
     state = run(run_async, llm, request(must_do=["Weekend Fort"]), tools)
 
-    assert state.attempts == 3
+    # closed on every trip day: no shortlist can fix that, so the picker is not asked again
+    assert state.attempts == 1
     assert any(v.code.value == "MUST_DO_MISSING" for v in state.violations)
     assert state.status == "needs_user_input"
     assert calls["route_geometry"] == 0  # routes only once a plan passes
@@ -262,3 +287,20 @@ def test_no_lodging_falls_back_to_the_centre(run_async):
 
     assert state.status == "complete" and state.stay.source == "centre_fallback"
     assert state.stay.hotel.id == "centre"
+
+
+def test_failed_route_is_logged_and_reported_but_the_trip_goes_on(run_async, caplog):
+    async def broken(points, profile):
+        raise ProviderError("ors directions: no road within 350 m")
+
+    tools, _ = make_tools(route_geometry=broken)
+    llm = FakeLLM(BriefDraft=brief, PickDraft=pick(*EIGHT), WriterDraft=writer)
+
+    with caplog.at_level("WARNING", logger="waypoint.graph"):
+        state = run(run_async, llm, request(), tools)
+
+    assert state.status == "complete" and all(d.route is None for d in state.plan)
+    assert "no road within 350 m" in caplog.text and "route_geometry failed" in caplog.text
+    messages = [e.message for e in state.progress if e.node == "add_routes"]
+    assert any(m.startswith("Routes for 0 of") for m in messages)
+    assert any(m.startswith("No route for 2026-12-0") for m in messages)

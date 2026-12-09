@@ -142,3 +142,30 @@ def test_one_day_trip_still_gets_a_valid_checkout_and_empty_pool_a_fallback():
 
 def test_haversine_is_roughly_right():
     assert 110_000 < haversine_m(26.0, 75.0, 27.0, 75.0) < 112_500  # one degree of latitude
+
+
+def test_must_do_cost_comes_from_the_category_table_not_the_model():
+    places = [mk(1, "City Palace"), mk(2, "Hawa Mahal")]
+    view = candidate_view(places, {"history": [p.id for p in places]})
+    draft = PickDraft(
+        picks=[
+            PickItem(id="p01", duration_min=60, priority=5, est_cost=99.0, reason="must"),
+            PickItem(id="p02", duration_min=60, priority=3, est_cost=7.5, reason="other"),
+        ]
+    )
+
+    result = accept_picks(draft, view, ["geoapify:1"], max_total=5, travellers=3)
+
+    palace, other = result.entries
+    assert (palace.est_cost, palace.cost_source) == (24.0, "category_default")  # $8 x 3 people
+    assert (other.est_cost, other.cost_source) == (7.5, "llm")  # non-must-dos keep the estimate
+
+
+def test_must_do_the_model_left_out_is_costed_per_traveller():
+    places = [mk(1, "City Palace")]
+    view = candidate_view(places, {"history": [p.id for p in places]})
+
+    result = accept_picks(PickDraft(picks=[]), view, ["geoapify:1"], max_total=5, travellers=2)
+
+    assert result.forced_must_dos == ["geoapify:1"]
+    assert result.entries[0].est_cost == 16.0

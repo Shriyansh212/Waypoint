@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.graph.state import Brief, ShortlistEntry, Stay, TripCopy, UserRequest
+from app.graph.state import AttemptRecord, Brief, ShortlistEntry, Stay, TripCopy, UserRequest
 from app.models.climate import ClimateSummary
 from app.models.place import HoursConfidence
 from app.planner.llm import LLMUsage
@@ -82,6 +82,7 @@ class TripResult(BaseModel):
     brief: Brief | None
     climate: ClimateSummary | None
     checks: ChecksSummary
+    attempts: list[AttemptRecord]  # each pick -> validate pass, for debugging the retry loop
     estimated_cost_usd: float  # sum of per-place ESTIMATES for what is scheduled, not prices
     geoapify_credits: int
     sources: list[Source]

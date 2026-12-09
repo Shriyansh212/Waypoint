@@ -268,3 +268,45 @@ def test_invalid_parameters_are_rejected(kwargs, message):
 def test_empty_days_is_rejected():
     with pytest.raises(ValueError, match="days"):
         schedule([item(1)], [], HOTEL, matrix(2), time_limit_seconds=FAST)
+
+
+# ---- per-day stop cap and spread across days --------------------------------------------
+
+
+def test_no_day_exceeds_the_stop_cap():
+    # Ten-minute hops and short visits: time alone would let all six fit on one day.
+    shortlist = [item(n, duration=30) for n in range(1, 7)]
+
+    plans, dropped = run(shortlist, 2, max_stops_per_day=3)
+
+    assert dropped == []
+    assert [len(p.stops) for p in plans] == [3, 3]
+
+
+def test_cap_is_hard_so_overflow_is_dropped_lowest_priority_first():
+    shortlist = [item(1, priority=5), item(2, priority=4), item(3, priority=1), item(4, priority=2)]
+
+    plans, dropped = run(shortlist, 1, max_stops_per_day=2)
+
+    assert sorted(ids(plans[0])) == ["p1", "p2"]
+    assert sorted(d.place_id for d in dropped) == ["p3", "p4"]
+
+
+def test_stops_are_spread_so_no_day_is_left_empty():
+    shortlist = [item(n, duration=30) for n in range(1, 7)]
+
+    plans, dropped = run(shortlist, 3, max_stops_per_day=3)
+
+    assert dropped == []
+    # Fewer, longer days would cost less travel; the spread incentive is what prevents that.
+    assert [len(p.stops) for p in plans] == [2, 2, 2]
+
+
+def test_spread_never_beats_a_closed_day():
+    # Both places are Tuesday-only, so Monday must stay empty rather than break opening hours.
+    tuesday = hours((1, "09:00", "20:00"))
+    shortlist = [item(1, opening=tuesday), item(2, opening=tuesday)]
+
+    plans, dropped = run(shortlist, 2, max_stops_per_day=3)
+
+    assert dropped == [] and ids(plans[0]) == [] and len(plans[1].stops) == 2

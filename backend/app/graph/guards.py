@@ -21,7 +21,7 @@ from app.graph.state import (
 )
 from app.models.place import HoursConfidence, Place
 from app.models.wiki import WikiSection
-from app.planning.models import DayPlan, Violation, ViolationCode
+from app.planning.models import DayPlan, Dropped, DropReason, Violation, ViolationCode
 
 MAX_CANDIDATES_IN_PROMPT = 80
 MIN_DURATION_MIN, MAX_DURATION_MIN = 20, 300
@@ -136,8 +136,14 @@ def accept_picks(
     view: list[tuple[str, Place, list[str]]],
     must_do_ids: Iterable[str],
     max_total: int,
+    travellers: int = 1,
 ) -> PickResult:
-    """Turn the model's picks into shortlist entries, keeping only what we can vouch for."""
+    """Turn the model's picks into shortlist entries, keeping only what we can vouch for.
+
+    Must-dos are costed from the category table, never from the model's guess: they cannot be
+    dropped, so a noisy price (the same fort came back at $2, $8 and $14) would decide whether
+    a feasible trip passes the budget check. Table costs are per person, hence `travellers`.
+    """
     by_short = {short: place for short, place, _ in view}
     must_ids = set(must_do_ids)
     result = PickResult(entries=[])
@@ -151,7 +157,10 @@ def accept_picks(
         if place.id in seen:
             continue
         seen.add(place.id)
-        cost, source = _clean_cost(pick.est_cost, place)
+        if place.id in must_ids:
+            cost, source = default_cost(place) * travellers, "category_default"
+        else:
+            cost, source = _clean_cost(pick.est_cost, place)
         result.entries.append(
             ShortlistEntry(
                 place_id=place.id,
@@ -178,7 +187,7 @@ def accept_picks(
                 name=place.name,
                 duration_min=default_duration(place),
                 priority=5,
-                est_cost=default_cost(place),
+                est_cost=default_cost(place) * travellers,
                 cost_source="category_default",
                 reason="Requested by the traveller.",
                 must_do=True,
@@ -221,6 +230,40 @@ def build_brief(draft: BriefDraft, sections: list[tuple[str, WikiSection]]) -> B
         highlights=highlights,
         sources=[WikiLink(title=s.path, url=s.url) for _, s in sections],
     )
+
+
+# ---- retry ----------------------------------------------------------------
+
+
+def must_do_cost(shortlist: list[ShortlistEntry]) -> float:
+    return sum(e.est_cost for e in shortlist if e.must_do)
+
+
+def retry_can_help(
+    violations: list[Violation],
+    shortlist: list[ShortlistEntry],
+    dropped: list[Dropped],
+    budget: float | None,
+) -> bool:
+    """Whether asking the picker again could clear at least one error.
+
+    Some errors are not the picker's to fix: a must-do that costs more than the whole budget,
+    or a must-do that is closed on every trip day. Retrying those only burns tokens, so the
+    graph skips straight to drop_and_continue and tells the traveller.
+    """
+    closed_everywhere = {d.place_id for d in dropped if d.reason == DropReason.CLOSED_ALL_DAYS}
+    for v in violations:
+        if v.severity != "error":
+            continue
+        if v.code == ViolationCode.BUDGET and budget is not None:
+            if must_do_cost(shortlist) <= budget:
+                return True
+        elif v.code == ViolationCode.MUST_DO_MISSING:
+            if v.item not in closed_everywhere:
+                return True
+        else:
+            return True
+    return False
 
 
 # ---- drop_and_continue ----------------------------------------------------

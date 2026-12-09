@@ -49,6 +49,7 @@ FALLBACK_WINDOW = (9 * 60, 18 * 60)
 # any realistic detour, so priority decides who is dropped first, not geography.
 MUST_DO_PENALTY = 1_000_000
 PENALTY_PER_PRIORITY = 1_000
+COUNT_SPREAD_COST = 30  # per stop on the busiest day, in travel-minute units; see "Count"
 
 # A leg the router could not price (None in the matrix) is made too long to ever fit a day.
 UNROUTABLE_MIN = 24 * 60
@@ -106,8 +107,12 @@ def schedule(
     day_window: tuple[time, time] = DEFAULT_DAY_WINDOW,
     lunch: LunchRule | None = DEFAULT_LUNCH,
     time_limit_seconds: int = DEFAULT_TIME_LIMIT_SECONDS,
+    max_stops_per_day: int | None = None,
 ) -> tuple[list[DayPlan], list[Dropped]]:
     """Assign places to days and order them, maximising what fits and minimising travel.
+
+    `max_stops_per_day` is a hard cap per day (the pace maximum); None means no cap. Stops are
+    also spread across days: see the "Count" dimension below.
 
     `matrix` is indexed through `hotel.matrix_index` and each item's `matrix_index`.
     Returns one DayPlan per entry of `days` (possibly with no stops) and the places left out.
@@ -188,6 +193,30 @@ def schedule(
     time_callback = routing.RegisterTransitCallback(travel_plus_service)
     routing.AddDimension(time_callback, day_end - day_start, day_end, False, "Time")
     time_dim = routing.GetDimensionOrDie("Time")
+
+    # Count dimension: how many places a vehicle (day) has visited so far. Each place node
+    # adds 1, the hotel adds 0, so the cumul at the end of a route is that day's stop count.
+    # Two jobs: (1) the vehicle capacity is the pace maximum, a hard per-day cap, which the
+    # time dimension alone does not give (short hops let 8+ stops fit in a day); (2) the global
+    # span cost charges COUNT_SPREAD_COST per stop on the busiest day (span = latest end cumul
+    # minus earliest start cumul = the largest count), so the solver prefers 2+2+1 to 5+0+0 and
+    # does not leave day 1 empty. It is deliberately far below PENALTY_PER_PRIORITY: it may
+    # break ties and nudge a split, but it must never make dropping a place look attractive.
+    def stop_count(from_index: int) -> int:
+        return 0 if manager.IndexToNode(from_index) == 0 else 1
+
+    count_callback = routing.RegisterUnaryTransitCallback(stop_count)
+    cap = max_stops_per_day if max_stops_per_day is not None else max(len(active), 1)
+    routing.AddDimensionWithVehicleCapacity(count_callback, 0, [cap] * n_days, True, "Count")
+    count_dim = routing.GetDimensionOrDie("Count")
+    count_dim.SetGlobalSpanCostCoefficient(COUNT_SPREAD_COST)
+    # The span only looks at the busiest day, so 2+2+0 and 2+1+1 cost the same on it and the
+    # shorter-travel 2+2+0 wins, leaving a day empty. A soft lower bound on every day's count
+    # (the even share, rounded down) charges COUNT_SPREAD_COST per stop a day falls short.
+    even_share = min(len(active) // n_days, cap)
+    if even_share:
+        for vehicle in range(n_days):
+            count_dim.SetCumulVarSoftLowerBound(routing.End(vehicle), even_share, COUNT_SPREAD_COST)
 
     for vehicle in range(n_days):
         # Leaving the hotel no earlier than the start of the day; the capacity already

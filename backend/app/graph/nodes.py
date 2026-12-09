@@ -19,7 +19,7 @@ from app.data.interests import INTEREST_CATEGORIES
 from app.graph import guards, prompts
 from app.graph.deps import GraphDeps
 from app.graph.schemas import BriefDraft, PickDraft, Preferences, WriterDraft
-from app.graph.state import ProgressEvent, TripState
+from app.graph.state import AttemptPick, AttemptRecord, ProgressEvent, TripState
 from app.graph.stay import build_stay, centroid
 from app.models.geo import LatLon, Profile
 from app.planner.llm import current_node
@@ -108,6 +108,28 @@ def node(name: str) -> Callable[[NodeFn], NodeFn]:
 
 def _short_name(destination: str) -> str:
     return destination.split(",")[0].strip()
+
+
+def _attempt_record(
+    attempt: int, stage: str, entries, dropped: list[Dropped], violations: list[Violation]
+) -> AttemptRecord:
+    return AttemptRecord(
+        attempt=attempt,
+        stage=stage,  # type: ignore[arg-type]
+        picked=[
+            AttemptPick(
+                place_id=e.place_id,
+                name=e.name,
+                priority=e.priority,
+                duration_min=e.duration_min,
+                est_cost=e.est_cost,
+                must_do=e.must_do,
+            )
+            for e in entries
+        ],
+        unscheduled=dropped,
+        violations=violations,
+    )
 
 
 def trip_request_for(state: TripState, entries) -> TripRequest:
@@ -283,9 +305,12 @@ class Nodes:
             previous=state.shortlist if errors else [],
             violations=errors,
             stops_range=stops_range,
+            dropped=state.dropped,
         )
         draft = await self.llm.generate_structured(prompt, PickDraft, model=SONNET)
-        result = guards.accept_picks(draft, view, matches.values(), max_total)
+        result = guards.accept_picks(
+            draft, view, matches.values(), max_total, travellers=req.travellers
+        )
 
         events = [_ev("pick_places", f"Attempt {attempt}: picked {len(result.entries)} places.")]
         if result.rejected_ids:
@@ -405,6 +430,7 @@ class Nodes:
             matrix,
             day_window=day_window_for(req.pace),
             time_limit_seconds=self.time_limit,
+            max_stops_per_day=STOPS_PER_DAY[req.pace][1],
         )
 
     # ---- validate ----------------------------------------------------------
@@ -439,7 +465,22 @@ class Nodes:
             message += f", {errors} failed"
         if warnings:
             message += f", {warnings} warning{'s' if warnings != 1 else ''}"
-        return {"violations": violations, "progress": [_ev("validate", message, status)]}
+        record = _attempt_record(
+            state.attempts, "validate", state.shortlist, state.dropped, violations
+        )
+        events = [_ev("validate", message, status)]
+        if errors and not guards.retry_can_help(
+            violations, state.shortlist, state.dropped, state.request.budget
+        ):
+            events.append(
+                _ev(
+                    "validate",
+                    "Picking again cannot fix this (a must-do alone breaks the budget or is "
+                    "closed on every day), so skipping retries.",
+                    "warning",
+                )
+            )
+        return {"violations": violations, "history": [record], "progress": events}
 
     # ---- drop_and_continue -------------------------------------------------
 
@@ -463,11 +504,13 @@ class Nodes:
             violations = self._check(state, shortlist, plan)
         if has_errors(violations):
             events.append(_ev("drop_and_continue", "Some problems could not be fixed.", "warning"))
+        record = _attempt_record(state.attempts, "after_drops", shortlist, dropped, violations)
         return {
             "shortlist": shortlist,
             "plan": plan,
             "dropped": dropped,
             "violations": violations,
+            "history": [record],
             "progress": events,
         }
 
@@ -485,6 +528,8 @@ class Nodes:
         stay, by_id = state.stay, {p.id: p for p in state.candidates.places}  # type: ignore[union-attr]
         assert stay
 
+        failures: list[str] = []
+
         async def route_for(day: DayPlan) -> DayPlan:
             if not day.stops:
                 return day
@@ -494,7 +539,10 @@ class Nodes:
             ]
             try:
                 route = await self.tools.route_geometry([hotel, *stops, hotel], PROFILE)
-            except ToolError:
+            except ToolError as exc:
+                # A missing route only costs the map line, so the trip goes on, but say so.
+                logger.warning("route_geometry failed for %s: %s", day.date.isoformat(), exc)
+                failures.append(f"{day.date.isoformat()}: {exc}")
                 return day
             return day.model_copy(update={"route": route})
 
@@ -502,10 +550,9 @@ class Nodes:
         found = sum(d.route is not None for d in plan)
         wanted = sum(bool(d.stops) for d in plan)
         status = "done" if found == wanted else "warning"
-        return {
-            "plan": plan,
-            "progress": [_ev("add_routes", f"Routes for {found} of {wanted} days.", status)],
-        }
+        events = [_ev("add_routes", f"Routes for {found} of {wanted} days.", status)]
+        events += [_ev("add_routes", f"No route for {f}", "warning") for f in sorted(failures)]
+        return {"plan": plan, "progress": events}
 
     # ---- write -------------------------------------------------------------
 

@@ -80,6 +80,7 @@ def build_result(state: TripState) -> TripResult:
             warnings=warnings,
             items=state.violations,
         ),
+        attempts=state.history,
         estimated_cost_usd=round(cost, 2),
         geoapify_credits=candidates.credits.total if candidates else 0,
         sources=sources,

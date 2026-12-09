@@ -6,6 +6,7 @@ from app.tools._http import client_scope, now, request_json, require_key, resolv
 
 MAX_MATRIX_ELEMENTS = 3500  # ORS free-tier cap on origins x destinations per request
 MAX_DIRECTIONS_WAYPOINTS = 50
+SNAP_RADIUS_M = 1000  # how far a waypoint may be from a road and still be routed
 
 
 def _check_profile(profile: str) -> None:
@@ -76,7 +77,13 @@ async def route_geometry(
             f"{settings.ors_base_url}/v2/directions/{profile}/geojson",
             label="ors directions",
             headers=headers,
-            json={"coordinates": _lonlat(points)},
+            json={
+                "coordinates": _lonlat(points),
+                # Snap each waypoint to the nearest road within this distance. The default is
+                # 350 m, and a place on water or a hilltop (Jal Mahal, Nahargah) has no road
+                # that close, which fails the whole route.
+                "radiuses": [SNAP_RADIUS_M] * len(points),
+            },
         )
     feature = data["features"][0]
     summary = feature["properties"]["summary"]

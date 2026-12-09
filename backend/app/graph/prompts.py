@@ -8,7 +8,7 @@ from app.graph.state import Brief, ShortlistEntry, UserRequest
 from app.models.climate import ClimateSummary
 from app.models.place import Place
 from app.models.wiki import WikiSection
-from app.planning.models import DayPlan, Pace, Violation
+from app.planning.models import DayPlan, Dropped, DropReason, Pace, Violation, ViolationCode
 
 PACE_GUIDE = {
     Pace.RELAXED: "relaxed: exactly 3 stops per day",
@@ -64,6 +64,65 @@ def climate_line(climate: ClimateSummary | None) -> str:
     )
 
 
+def _money(x: float) -> str:
+    return f"${x:.2f}".rstrip("0").rstrip(".")
+
+
+def retry_block(
+    budget: float | None,
+    previous: list[ShortlistEntry],
+    violations: list[Violation],
+    dropped: list[Dropped],
+    short_of: dict[str, str],
+) -> str:
+    """What the picker is told when its last shortlist failed validation.
+
+    It sees the previous picks with their cost, priority and length (so it can choose what to
+    cut), what failed, and for each failure a concrete instruction, including the numbers the
+    validator worked from.
+    """
+
+    def row(e: ShortlistEntry) -> str:
+        tag = "  MUST-DO" if e.must_do else ""
+        return (
+            f"{short_of.get(e.place_id, e.place_id)} | {e.name} | {_money(e.est_cost)} | "
+            f"priority {e.priority} | {e.duration_min} min{tag}"
+        )
+
+    why_dropped = {d.place_id: d.reason for d in dropped}
+    fixes: list[str] = []
+    for v in violations:
+        line = f"- [{v.code.value}] {v.message}"
+        if v.code == ViolationCode.BUDGET and budget is not None:
+            total = sum(e.est_cost for e in previous)
+            fixed = sum(e.est_cost for e in previous if e.must_do)
+            cuttable = sorted((e for e in previous if not e.must_do), key=lambda e: -e.est_cost)
+            line += (
+                f" You were {_money(total - budget)} over. Must-dos cost {_money(fixed)} of that "
+                f"and cannot be cut, so remove at least {_money(total - budget)} from the rest, "
+                "starting with the most expensive: "
+                + ", ".join(
+                    f"{short_of.get(e.place_id, e.place_id)} {_money(e.est_cost)}"
+                    for e in cuttable[:5]
+                )
+                + ". Remove places; do not lower est_cost to make the total fit."
+            )
+        elif v.code == ViolationCode.MUST_DO_MISSING:
+            reason = why_dropped.get(v.item)
+            if reason == DropReason.NO_ROOM:
+                line += " It was open but did not fit: drop two or three other stops."
+        fixes.append(line)
+
+    return (
+        "\n\nYOUR PREVIOUS ATTEMPT WAS REJECTED.\n"
+        "Previous picks (id | name | est cost | priority | duration):\n"
+        + "\n".join(row(e) for e in previous)
+        + "\nIt failed validation:\n"
+        + "\n".join(fixes)
+        + "\nChoose a different set that fixes every problem above, keeping the must-dos."
+    )
+
+
 def pick_prompt(
     request: UserRequest,
     destination: str,
@@ -75,6 +134,7 @@ def pick_prompt(
     previous: list[ShortlistEntry],
     violations: list[Violation],
     stops_range: tuple[int, int],
+    dropped: list[Dropped] | None = None,
 ) -> str:
     assert request.pace
     lo, hi = stops_range
@@ -103,14 +163,7 @@ def pick_prompt(
 
     retry = ""
     if violations:
-        problems = "\n".join(f"- [{v.code.value}] {v.message}" for v in violations)
-        before = ", ".join(f"{short_of.get(e.place_id, e.place_id)} ({e.name})" for e in previous)
-        retry = f"""
-
-YOUR PREVIOUS ATTEMPT WAS REJECTED. You chose: {before}
-It failed validation:
-{problems}
-Choose a different set that fixes every problem above."""
+        retry = retry_block(request.budget, previous, violations, dropped or [], short_of)
 
     return f"""You are choosing which places to visit on a {n}-day trip to {destination}.
 Dates: {_weekday_list(request)}
