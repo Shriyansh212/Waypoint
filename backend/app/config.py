@@ -1,3 +1,4 @@
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -46,7 +47,14 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         # Exact origins only: scheme + host, no path and no trailing slash, never "*".
-        return [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
+        origins = []
+        for raw in self.cors_origins.split(","):
+            # A value pasted as a markdown link "[https://x](https://x)" means the URL inside.
+            link = re.search(r"\((https?://[^)\s]+)\)", raw)
+            origin = (link.group(1) if link else raw).strip().rstrip("/")
+            if origin:
+                origins.append(origin)
+        return origins
 
 
 @lru_cache

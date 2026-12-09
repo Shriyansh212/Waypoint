@@ -15,6 +15,11 @@ def test_origin_list_parsing():
     assert Settings(cors_origins="").cors_origin_list == []
 
 
+def test_origin_pasted_as_markdown_link():
+    link = "[https://a.vercel.app](https://a.vercel.app)"
+    assert Settings(cors_origins=link).cors_origin_list == ["https://a.vercel.app"]
+
+
 def test_wildcard_origin_is_refused():
     with pytest.raises(ValueError):
         install_cors(FastAPI(), ["*"])

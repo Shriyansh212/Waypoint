@@ -2,7 +2,15 @@
 
 // Where the backend lives. Empty in development (same origin, through the Vite proxy); in
 // production it is the Render address, baked in at build time from VITE_API_BASE_URL.
-const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+// Tolerates a value pasted as a markdown link, "[https://x](https://x)", which is easy to do from
+// chat or docs and otherwise turns every request into a broken relative path.
+export function cleanBaseUrl(raw) {
+  const text = String(raw ?? "").trim();
+  const link = /\((https?:\/\/[^)\s]+)\)/.exec(text);
+  const url = link ? link[1] : text;
+  return /^https?:\/\/[^\s[\]()]+$/.test(url) ? url.replace(/\/+$/, "") : "";
+}
+const BASE = cleanBaseUrl(import.meta.env.VITE_API_BASE_URL);
 export const apiUrl = (path) => `${BASE}${path}`;
 
 export class ApiError extends Error {
@@ -75,6 +83,11 @@ async function request(path, { signal, patient = false, ...options } = {}) {
     const fallback =
       res.status === 404 ? "Not found." : `The server returned an error (${res.status}).`;
     throw new ApiError(describe(body?.detail) ?? fallback, res.status);
+  }
+  if (body === null) {
+    // 200 but not JSON: the request went to a host that is not our API (typically the frontend
+    // itself, when VITE_API_BASE_URL was not set at build time).
+    throw new ApiError("The server sent an unexpected response. Is the API address set?", 0);
   }
   return body;
 }
@@ -162,7 +175,8 @@ export async function streamChat(tripId, message, history, onEvent, signal) {
 export async function pingBackend(signal) {
   try {
     const res = await fetch(apiUrl("/health"), { signal });
-    return res.ok;
+    // The frontend host answers unknown paths with index.html and a 200, so check the body.
+    return res.ok && (await res.json()).status === "ok";
   } catch {
     return false;
   }
