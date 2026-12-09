@@ -11,8 +11,10 @@ services:
     autoDeploy: true
     envVars:
       - key: LLM_PROVIDER
-        value: anthropic # the `claude` CLI does not exist on Render
-      - key: ANTHROPIC_API_KEY
+        value: groq # "groq" or "gemini"; the `claude` CLI does not exist on Render
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY # only needed if LLM_PROVIDER=gemini
         sync: false
       - key: GEOAPIFY_KEY
         sync: false

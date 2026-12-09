@@ -19,6 +19,7 @@ from contextvars import ContextVar
 from typing import Literal, Protocol, TypeVar
 
 import anthropic
+import httpx
 from pydantic import BaseModel, ValidationError
 
 from app.config import Settings, get_settings
@@ -324,6 +325,95 @@ class AnthropicApiClient:
         return response.parsed_output
 
 
+OPENAI_COMPAT_BASE_URLS = {
+    "groq": "https://api.groq.com/openai/v1",
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
+}
+OPENAI_COMPAT_DEFAULT_MODELS = {
+    "groq": "llama-3.3-70b-versatile",
+    "gemini": "gemini-2.5-flash",
+}
+OPENAI_COMPAT_TIMEOUT_SECONDS = 120.0
+
+
+class OpenAICompatClient:
+    """Groq or Gemini through their OpenAI-compatible chat endpoint, in JSON mode.
+
+    The per-call `model` hint is a Claude model name and is ignored: these providers run one
+    configured model. The schema is embedded in the prompt and the reply validated against it.
+    """
+
+    def __init__(
+        self,
+        provider: str,
+        api_key: str,
+        model: str | None = None,
+        on_usage: UsageSink | None = None,
+        http: httpx.AsyncClient | None = None,
+    ) -> None:
+        self._provider = provider
+        self._model = model or OPENAI_COMPAT_DEFAULT_MODELS[provider]
+        self._url = OPENAI_COMPAT_BASE_URLS[provider] + "/chat/completions"
+        self._api_key = api_key
+        self._on_usage = on_usage
+        self._http = http or httpx.AsyncClient(timeout=OPENAI_COMPAT_TIMEOUT_SECONDS)
+
+    async def generate_structured(
+        self, prompt: str, schema: type[T], *, model: str | None = None
+    ) -> T:
+        started = time.monotonic()
+        instruction = (
+            f"{prompt}\n\nRespond with a single JSON object that conforms to this JSON Schema, "
+            f"and nothing else:\n{json.dumps(schema.model_json_schema())}"
+        )
+        body = {
+            "model": self._model,
+            "messages": [{"role": "user", "content": instruction}],
+            "response_format": {"type": "json_object"},
+        }
+        try:
+            response = await self._http.post(
+                self._url, json=body, headers={"Authorization": f"Bearer {self._api_key}"}
+            )
+        except httpx.HTTPError as exc:  # includes timeouts
+            raise LLMTransientError(f"{self._provider} API connection failed: {exc}") from exc
+
+        if response.status_code >= 400:
+            message = f"{self._provider} API call failed ({response.status_code}): "
+            message += response.text[:500]
+            if response.status_code in TRANSIENT_STATUSES:
+                try:
+                    retry_after = float(response.headers.get("retry-after"))
+                except (TypeError, ValueError):
+                    retry_after = None
+                raise LLMTransientError(message, retry_after)
+            raise ToolError(message)
+
+        try:
+            data = response.json()
+            content = data["choices"][0]["message"]["content"]
+            parsed = schema.model_validate(json.loads(_strip_fences(content)))
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            # ValueError covers bad JSON and pydantic's ValidationError.
+            raise ToolError(
+                f"{self._provider} output does not match {schema.__name__}: {exc}"
+            ) from exc
+
+        usage = data.get("usage") or {}
+        await _report(
+            self._on_usage,
+            [
+                LLMUsage(
+                    model=self._model,
+                    input_tokens=int(usage.get("prompt_tokens", 0)),
+                    output_tokens=int(usage.get("completion_tokens", 0)),
+                    duration_ms=int((time.monotonic() - started) * 1000),
+                )
+            ],
+        )
+        return parsed
+
+
 class RetryingLLMClient:
     """Retries `LLMTransientError` with exponential backoff and jitter.
 
@@ -385,6 +475,12 @@ def create_llm_client(
     if settings.llm_provider == "anthropic":
         key = require_key(settings.anthropic_api_key, "ANTHROPIC_API_KEY")
         inner = AnthropicApiClient(key, on_usage=on_usage)
+    elif settings.llm_provider == "groq":
+        key = require_key(settings.groq_api_key, "GROQ_API_KEY")
+        inner = OpenAICompatClient("groq", key, settings.llm_model or None, on_usage)
+    elif settings.llm_provider == "gemini":
+        key = require_key(settings.gemini_api_key, "GEMINI_API_KEY")
+        inner = OpenAICompatClient("gemini", key, settings.llm_model or None, on_usage)
     else:
         inner = ClaudeCliClient(settings.claude_cli_path, on_usage=on_usage)
     return RetryingLLMClient(

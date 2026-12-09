@@ -24,7 +24,12 @@ class Settings(BaseSettings):
 
     # "claude_cli" shells out to the authenticated `claude` CLI (local dev, no API key);
     # "anthropic" calls the Messages API with ANTHROPIC_API_KEY (deployment).
-    llm_provider: Literal["claude_cli", "anthropic"] = "claude_cli"
+    # "groq" / "gemini" use their free-tier OpenAI-compatible APIs (deployment on Render).
+    llm_provider: Literal["claude_cli", "anthropic", "groq", "gemini"] = "claude_cli"
+    groq_api_key: SecretStr = SecretStr("")
+    gemini_api_key: SecretStr = SecretStr("")
+    # Overrides the groq/gemini default model; empty keeps the built-in default.
+    llm_model: str = ""
     claude_cli_path: str = "claude"
     # Rate-limit (429) and server (5xx) errors from Claude are retried with backoff.
     llm_max_retries: int = 4

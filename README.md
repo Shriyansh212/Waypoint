@@ -31,8 +31,9 @@ unreachable. Environment variables:
 
 | Variable | Value |
 |---|---|
-| `LLM_PROVIDER` | `anthropic` (set in the blueprint; the `claude` CLI does not exist on Render) |
-| `ANTHROPIC_API_KEY` | Anthropic API key |
+| `LLM_PROVIDER` | `groq` (set in the blueprint) or `gemini`; the `claude` CLI does not exist on Render. Locally leave it as `claude_cli` |
+| `GROQ_API_KEY` / `GEMINI_API_KEY` | key for the chosen provider |
+| `LLM_MODEL` | optional model override (defaults: `llama-3.3-70b-versatile` / `gemini-2.5-flash`) |
 | `GEOAPIFY_KEY` | Geoapify key |
 | `ORS_KEY` | OpenRouteService key |
 | `MONGO_URL` | the Atlas connection string |
