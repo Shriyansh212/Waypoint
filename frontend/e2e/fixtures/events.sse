@@ -1,0 +1,95 @@
+id: 1
+event: progress
+data: {"seq": 1, "node": "parse_request", "phase": "start", "message": "Reading your request", "at": "2026-12-09T17:17:48.130330+00:00"}
+
+id: 2
+event: progress
+data: {"seq": 2, "node": "parse_request", "phase": "done", "message": "Planning 3 days in Jaipur, RJ, India.", "at": "2026-12-09T17:17:49.411497+00:00"}
+
+id: 3
+event: progress
+data: {"seq": 3, "node": "climate", "phase": "start", "message": "Checking typical weather", "at": "2026-12-09T17:17:49.467448+00:00"}
+
+id: 4
+event: progress
+data: {"seq": 4, "node": "find_places", "phase": "start", "message": "Searching for places", "at": "2026-12-09T17:17:49.553370+00:00"}
+
+id: 5
+event: progress
+data: {"seq": 5, "node": "research", "phase": "start", "message": "Reading Wikivoyage", "at": "2026-12-09T17:17:49.629959+00:00"}
+
+id: 6
+event: progress
+data: {"seq": 6, "node": "climate", "phase": "done", "message": "Fetched typical weather.", "at": "2026-12-09T17:17:51.271789+00:00"}
+
+id: 7
+event: progress
+data: {"seq": 7, "node": "find_places", "phase": "done", "message": "Found 84 places", "at": "2026-12-09T17:18:03.965261+00:00"}
+
+id: 8
+event: progress
+data: {"seq": 8, "node": "research", "phase": "done", "message": "Wrote a brief from 6 Wikivoyage sections.", "at": "2026-12-09T17:18:07.908892+00:00"}
+
+id: 9
+event: progress
+data: {"seq": 9, "node": "pick_places", "phase": "start", "message": "Choosing places", "at": "2026-12-09T17:18:07.997657+00:00"}
+
+id: 10
+event: progress
+data: {"seq": 10, "node": "pick_places", "phase": "done", "message": "Attempt 1: picked 15 places.", "at": "2026-12-09T17:18:18.176012+00:00"}
+
+id: 11
+event: progress
+data: {"seq": 11, "node": "choose_stay", "phase": "start", "message": "Choosing where to stay", "at": "2026-12-09T17:18:18.235348+00:00"}
+
+id: 12
+event: progress
+data: {"seq": 12, "node": "choose_stay", "phase": "done", "message": "Stay area: Jaipur Haveli.", "at": "2026-12-09T17:18:19.311815+00:00"}
+
+id: 13
+event: progress
+data: {"seq": 13, "node": "schedule", "phase": "start", "message": "Scheduling the days", "at": "2026-12-09T17:18:19.383368+00:00"}
+
+id: 14
+event: progress
+data: {"seq": 14, "node": "schedule", "phase": "done", "message": "Scheduled 3 days (15 of 15 places)", "at": "2026-12-09T17:18:25.193510+00:00"}
+
+id: 15
+event: progress
+data: {"seq": 15, "node": "validate", "phase": "start", "message": "Checking the plan", "at": "2026-12-09T17:18:25.282782+00:00"}
+
+id: 16
+event: progress
+data: {"seq": 16, "node": "validate", "phase": "done", "message": "37 checks passed, 11 warnings", "at": "2026-12-09T17:18:25.352126+00:00"}
+
+id: 17
+event: progress
+data: {"seq": 17, "node": "add_routes", "phase": "start", "message": "Fetching road routes", "at": "2026-12-09T17:18:25.488616+00:00"}
+
+id: 18
+event: progress
+data: {"seq": 18, "node": "add_routes", "phase": "done", "message": "Routes for 3 of 3 days.", "at": "2026-12-09T17:18:26.616724+00:00"}
+
+id: 19
+event: progress
+data: {"seq": 19, "node": "write", "phase": "start", "message": "Writing the trip copy", "at": "2026-12-09T17:18:26.716576+00:00"}
+
+id: 20
+event: progress
+data: {"seq": 20, "node": "write", "phase": "done", "message": "Wrote the trip copy.", "at": "2026-12-09T17:18:37.698050+00:00"}
+
+id: 21
+event: progress
+data: {"seq": 21, "node": "photos", "phase": "start", "message": "Finding photos", "at": "2026-12-09T17:18:37.752865+00:00"}
+
+id: 22
+event: progress
+data: {"seq": 22, "node": "photos", "phase": "done", "message": "Found photos for 4 of 15 places", "at": "2026-12-09T17:18:39.600059+00:00"}
+
+id: 23
+event: progress
+data: {"seq": 23, "node": "trip", "phase": "done", "message": "Your trip is ready (5 Claude calls, 16,507 tokens, about $0.36)", "at": "2026-12-09T17:18:39.671925+00:00"}
+
+event: end
+data: {"status": "complete"}
+

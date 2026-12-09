@@ -1,0 +1,52 @@
+name: E2E (live)
+
+# Read-only smoke checks against the deployed site. They create no trips and write no data.
+#   - automatically when Vercel reports a successful Production deployment
+#   - on demand from the Actions tab (optionally against another URL)
+# Set the repository variable LIVE_URL (Settings > Secrets and variables > Actions > Variables)
+# to the stable frontend address, e.g. https://waypoint-gold-three.vercel.app
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Frontend address to test (defaults to the LIVE_URL variable)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    # deployment_status fires for every state of every environment; only a finished Production
+    # deployment is worth a run.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'Production')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      E2E_BASE_URL: ${{ inputs.base_url || vars.LIVE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: LIVE_URL must be set
+        run: test -n "$E2E_BASE_URL" || (echo "Set the LIVE_URL repository variable" && exit 1)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:live
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-live-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7

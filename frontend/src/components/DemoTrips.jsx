@@ -31,22 +31,28 @@ export default function DemoTrips() {
       <ul className="mt-4 grid gap-4 sm:grid-cols-3">
         {cards.map((c) => (
           <li key={c.slug} className="min-w-0">
-            <Link
-              to={`/demo/${c.slug}`}
-              className="block h-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-sky-300 hover:shadow"
-            >
-              {c.cover ? (
-                <StopPhoto photo={c.cover} name={c.destination} />
-              ) : (
-                <div className="h-24 bg-gradient-to-br from-sky-100 to-slate-100" />
-              )}
+            {/* The title link is stretched over the whole card; the photo credit's own links
+                sit above it, so no link is nested inside another. */}
+            <div className="relative h-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition focus-within:border-sky-300 hover:border-sky-300 hover:shadow">
+              <div className="relative z-10">
+                {c.cover ? (
+                  <StopPhoto photo={c.cover} name={c.destination} />
+                ) : (
+                  <div className="h-24 bg-gradient-to-br from-sky-100 to-slate-100" />
+                )}
+              </div>
               <div className="p-3">
-                <p className="break-words font-medium text-slate-900">{c.title}</p>
+                <Link
+                  to={`/demo/${c.slug}`}
+                  className="break-words font-medium text-slate-900 after:absolute after:inset-0"
+                >
+                  {c.title}
+                </Link>
                 <p className="mt-1 text-xs text-slate-600">
                   {c.stops} stops · about ${Math.round(c.estimated_cost_usd)} <EstimateTag />
                 </p>
               </div>
-            </Link>
+            </div>
           </li>
         ))}
       </ul>

@@ -1,0 +1,135 @@
+event: tool
+data: {"name": "get_trip", "label": "Reading your plan"}
+
+event: tool
+data: {"name": "search_guide", "label": "Searching the Wikivoyage guide"}
+
+event: delta
+data: {"text": "The guide recommends "}
+
+event: delta
+data: {"text": "taxis, especially if "}
+
+event: delta
+data: {"text": "you are alone "}
+
+event: delta
+data: {"text": "or going somewhere "}
+
+event: delta
+data: {"text": "unfamiliar. It describes "}
+
+event: delta
+data: {"text": "them as comfortable, "}
+
+event: delta
+data: {"text": "safer than auto-rickshaws, "}
+
+event: delta
+data: {"text": "and driven by "}
+
+event: delta
+data: {"text": "polite drivers, though "}
+
+event: delta
+data: {"text": "the guide says "}
+
+event: delta
+data: {"text": "taxi rates are "}
+
+event: delta
+data: {"text": "higher than auto-rickshaw "}
+
+event: delta
+data: {"text": "rates. Taxis are "}
+
+event: delta
+data: {"text": "hard to hail "}
+
+event: delta
+data: {"text": "on the street "}
+
+event: delta
+data: {"text": "outside major points "}
+
+event: delta
+data: {"text": "like the airport, "}
+
+event: delta
+data: {"text": "so book one "}
+
+event: delta
+data: {"text": "by phone, agree "}
+
+event: delta
+data: {"text": "on a fare "}
+
+event: delta
+data: {"text": "or the meter, "}
+
+event: delta
+data: {"text": "and note the "}
+
+event: delta
+data: {"text": "driver's number. Rideshare "}
+
+event: delta
+data: {"text": "apps are also "}
+
+event: delta
+data: {"text": "popular locally. Cycle-rickshaws "}
+
+event: delta
+data: {"text": "are cheaper but "}
+
+event: delta
+data: {"text": "slow, though they "}
+
+event: delta
+data: {"text": "can reach narrow "}
+
+event: delta
+data: {"text": "lanes; your plan's "}
+
+event: delta
+data: {"text": "drive legs run "}
+
+event: delta
+data: {"text": "5 to 42 "}
+
+event: delta
+data: {"text": "minutes between stops, "}
+
+event: delta
+data: {"text": "with 99 minutes "}
+
+event: delta
+data: {"text": "of driving on "}
+
+event: delta
+data: {"text": "Day 1. Our "}
+
+event: delta
+data: {"text": "sources do not "}
+
+event: delta
+data: {"text": "cover current fares, "}
+
+event: delta
+data: {"text": "so confirm them "}
+
+event: delta
+data: {"text": "with the driver "}
+
+event: delta
+data: {"text": "or app before "}
+
+event: delta
+data: {"text": "you ride."}
+
+event: sources
+data: {"sources": [{"id": "g1", "title": "Get around > By taxi", "url": "https://en.wikivoyage.org/wiki/Jaipur#By_taxi"}, {"id": "g2", "title": "Get around > By cycle-rickshaw", "url": "https://en.wikivoyage.org/wiki/Jaipur#By_cycle-rickshaw"}], "attribution": "From Wikivoyage, CC BY-SA 4.0", "attribution_url": "https://creativecommons.org/licenses/by-sa/4.0/"}
+
+event: done
+data: {}
+
