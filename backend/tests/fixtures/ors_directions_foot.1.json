@@ -1,0 +1,22 @@
+{
+ "_fixture": "HAND-AUTHORED from the ORS docs, not recorded. Replace with: uv run python -m scripts.record_fixtures (needs ORS_KEY).",
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "summary": {"distance": 1700.5, "duration": 1260.0},
+    "way_points": [0, 3]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [75.8267, 26.9239],
+     [75.8250, 26.9245],
+     [75.8240, 26.9252],
+     [75.8236, 26.9258]
+    ]
+   }
+  }
+ ]
+}

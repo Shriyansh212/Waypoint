@@ -7,6 +7,7 @@ dependencies = [
     "uvicorn",
     "pydantic-settings",
     "pymongo>=4.13",  # ships the async client (AsyncMongoClient); no motor needed
+    "httpx>=0.29.0",
 ]
 
 [dependency-groups]

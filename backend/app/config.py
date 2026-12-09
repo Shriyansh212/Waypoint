@@ -20,6 +20,11 @@ class Settings(BaseSettings):
     ors_key: SecretStr = SecretStr("")
     voyage_api_key: SecretStr = SecretStr("")
 
+    ors_base_url: str = "https://api.heigit.org/openrouteservice"
+    # Wikimedia asks automated clients to identify themselves. Add contact details here
+    # (via HTTP_USER_AGENT) if you deploy publicly; the default is deliberately generic.
+    http_user_agent: str = "Waypoint/0.1 (itinerary planner)"
+
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "waypoint"
 

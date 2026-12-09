@@ -1,0 +1,88 @@
+{
+ "claims": {
+  "P18": [
+   {
+    "mainsnak": {
+     "snaktype": "value",
+     "property": "P18",
+     "hash": "69905413399feff5d8a7c3cd3ea9271848194ac1",
+     "datavalue": {
+      "value": "Taj Mahal (Edited).jpeg",
+      "type": "string"
+     },
+     "datatype": "commonsMedia"
+    },
+    "type": "statement",
+    "id": "q9141$B6DFAD2E-AEAA-4F5E-A39A-6887C164C5F1",
+    "rank": "normal",
+    "references": [
+     {
+      "hash": "e71a7903858496c67eea189a7084d5559f788edb",
+      "snaks": {
+       "P143": [
+        {
+         "snaktype": "value",
+         "property": "P143",
+         "hash": "5d3b16d350189b0a81818758208505444c86c127",
+         "datavalue": {
+          "value": {
+           "entity-type": "item",
+           "numeric-id": 565,
+           "id": "Q565"
+          },
+          "type": "wikibase-entityid"
+         },
+         "datatype": "wikibase-item"
+        }
+       ]
+      },
+      "snaks-order": [
+       "P143"
+      ]
+     }
+    ]
+   },
+   {
+    "mainsnak": {
+     "snaktype": "value",
+     "property": "P18",
+     "hash": "1c4121da9b18d58d89c56d56639b74e8ee21e71c",
+     "datavalue": {
+      "value": "Taj Mahal, Agra, India edit3.jpg",
+      "type": "string"
+     },
+     "datatype": "commonsMedia"
+    },
+    "type": "statement",
+    "id": "Q9141$3279b34a-419c-0068-6dee-8526040bfc3c",
+    "rank": "preferred",
+    "references": [
+     {
+      "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+      "snaks": {
+       "P143": [
+        {
+         "snaktype": "value",
+         "property": "P143",
+         "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+         "datavalue": {
+          "value": {
+           "entity-type": "item",
+           "numeric-id": 328,
+           "id": "Q328"
+          },
+          "type": "wikibase-entityid"
+         },
+         "datatype": "wikibase-item"
+        }
+       ]
+      },
+      "snaks-order": [
+       "P143"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

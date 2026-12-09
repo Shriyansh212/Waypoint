@@ -15,6 +15,23 @@ scripts\test.ps1       # backend tests (network access is blocked)
 scripts\lint.ps1       # ruff check + format check
 ```
 
+## Data tools and test fixtures
+
+`backend/app/tools/` holds the async data tools (geocode, search_places, place_details,
+photo_for, travel_matrix, route_geometry, climate). Tests run against JSON files in
+`backend/tests/fixtures/` and never touch the network.
+
+To refresh the fixtures from the live APIs (the only code that makes real calls):
+
+```powershell
+cd backend
+uv run python -m scripts.record_fixtures
+```
+
+Open-Meteo, Wikidata and Commons are recorded without keys. Geoapify and ORS need
+`GEOAPIFY_KEY` / `ORS_KEY` in `backend/.env`. Any fixture containing a `_fixture` note was
+written by hand from the API docs and is waiting to be replaced by a real recording.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every push and pull request:

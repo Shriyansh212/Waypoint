@@ -1,0 +1,82 @@
+{
+ "_fixture": "HAND-AUTHORED from the Geoapify docs, not recorded. Ids and Wikidata ids are invented. Replace with: uv run python -m scripts.record_fixtures (needs GEOAPIFY_KEY).",
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Hawa Mahal",
+    "formatted": "Hawa Mahal, Badi Choupad, Jaipur, India",
+    "lon": 75.8267,
+    "lat": 26.9239,
+    "categories": ["tourism", "tourism.attraction"],
+    "place_id": "fixture-hawa-mahal",
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "raw": {
+      "opening_hours": "Mo-Su 09:00-16:30",
+      "website": "https://example.org/hawa-mahal",
+      "wikidata": "Q1000001"
+     }
+    }
+   },
+   "geometry": {"type": "Point", "coordinates": [75.8267, 26.9239]}
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "City Palace",
+    "formatted": "City Palace, Jaipur, India",
+    "lon": 75.8236,
+    "lat": 26.9258,
+    "categories": ["tourism", "tourism.attraction"],
+    "place_id": "fixture-city-palace",
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "raw": {"opening_hours": "Mo-Su 09:30-17:00; PH off", "wikidata": "Q1000002"}
+    }
+   },
+   "geometry": {"type": "Point", "coordinates": [75.8236, 26.9258]}
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Jantar Mantar",
+    "formatted": "Jantar Mantar, Jaipur, India",
+    "lon": 75.8245,
+    "lat": 26.9247,
+    "categories": ["tourism", "tourism.attraction"],
+    "place_id": "fixture-jantar-mantar",
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "raw": {"opening_hours": "Mo-Su sunrise-sunset"}
+    }
+   },
+   "geometry": {"type": "Point", "coordinates": [75.8245, 26.9247]}
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Amer Fort",
+    "formatted": "Amer Fort, Amer, Jaipur, India",
+    "lon": 75.8513,
+    "lat": 26.9855,
+    "categories": ["tourism", "tourism.attraction"],
+    "place_id": "fixture-amer-fort",
+    "datasource": {"sourcename": "openstreetmap", "raw": {"wikidata": "not-a-qid"}}
+   },
+   "geometry": {"type": "Point", "coordinates": [75.8513, 26.9855]}
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "formatted": "Unnamed viewpoint, Jaipur, India",
+    "lon": 75.80,
+    "lat": 26.95,
+    "categories": ["tourism"],
+    "place_id": "fixture-unnamed"
+   },
+   "geometry": {"type": "Point", "coordinates": [75.80, 26.95]}
+  }
+ ]
+}
