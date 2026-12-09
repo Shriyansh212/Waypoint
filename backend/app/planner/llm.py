@@ -354,9 +354,39 @@ class OpenAICompatClient:
         self._provider = provider
         self._model = model or OPENAI_COMPAT_DEFAULT_MODELS[provider]
         self._url = OPENAI_COMPAT_BASE_URLS[provider] + "/chat/completions"
-        self._api_key = api_key
+        # Several keys may be given, comma-separated. Calls rotate through them, and a key that
+        # is rate limited or rejected hands the same request to the next one.
+        self._api_keys = [k.strip() for k in re.split(r"[,\s]+", api_key) if k.strip()]
+        self._next_key = 0
         self._on_usage = on_usage
         self._http = http or httpx.AsyncClient(timeout=OPENAI_COMPAT_TIMEOUT_SECONDS)
+
+    async def _post(self, body: dict) -> httpx.Response:
+        count = len(self._api_keys)
+        start = self._next_key
+        self._next_key = (start + 1) % count
+        response: httpx.Response | None = None
+        for offset in range(count):
+            index = (start + offset) % count
+            try:
+                response = await self._http.post(
+                    self._url,
+                    json=body,
+                    headers={"Authorization": f"Bearer {self._api_keys[index]}"},
+                )
+            except httpx.HTTPError as exc:  # includes timeouts
+                raise LLMTransientError(f"{self._provider} API connection failed: {exc}") from exc
+            if response.status_code not in (401, 403, 429):
+                return response
+            logger.warning(
+                "%s key %d/%d returned %d; trying the next key",
+                self._provider,
+                index + 1,
+                count,
+                response.status_code,
+            )
+        assert response is not None
+        return response
 
     async def generate_structured(
         self, prompt: str, schema: type[T], *, model: str | None = None
@@ -371,12 +401,7 @@ class OpenAICompatClient:
             "messages": [{"role": "user", "content": instruction}],
             "response_format": {"type": "json_object"},
         }
-        try:
-            response = await self._http.post(
-                self._url, json=body, headers={"Authorization": f"Bearer {self._api_key}"}
-            )
-        except httpx.HTTPError as exc:  # includes timeouts
-            raise LLMTransientError(f"{self._provider} API connection failed: {exc}") from exc
+        response = await self._post(body)
 
         if response.status_code >= 400:
             message = f"{self._provider} API call failed ({response.status_code}): "
