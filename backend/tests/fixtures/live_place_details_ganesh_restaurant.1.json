@@ -1,0 +1,68 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "feature_type": "details",
+    "name": "Ganesh Restaurant",
+    "categories": [
+     "catering",
+     "catering.restaurant"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Ganesh Restaurant",
+      "osm_id": 2583229954,
+      "amenity": "restaurant",
+      "osm_type": "n"
+     }
+    },
+    "housenumber": "5",
+    "street": "Nehru Bazaar",
+    "city": "Jaipur",
+    "county": "Jaipur Tehsil",
+    "state": "Rajasthan",
+    "state_code": "RJ",
+    "state_district": "Jaipur",
+    "postcode": "302001",
+    "country": "India",
+    "country_code": "in",
+    "suburb": "Ramganj",
+    "formatted": "Ganesh Restaurant, 5, Nehru Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Ganesh Restaurant",
+    "address_line2": "5, Nehru Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "lat": 26.9168711,
+    "lon": 75.8201955,
+    "iso3166_2": "IN-RJ",
+    "timezone": {
+     "name": "Asia/Kolkata",
+     "offset_STD": "+05:30",
+     "offset_DST": "+05:30",
+     "offset_STD_seconds": 19800,
+     "offset_DST_seconds": 19800,
+     "abbreviation_STD": "IST",
+     "abbreviation_DST": "IST"
+    },
+    "place_id": "51e33444157ef4524059756f7d10b8ea3a40f00103f90102f6f8990000000092031147616e6573682052657374617572616e74"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8201955,
+     26.9168711
+    ]
+   },
+   "bbox": [
+    75.8201455,
+    26.9168211,
+    75.8202455,
+    26.9169211
+   ]
+  }
+ ]
+}

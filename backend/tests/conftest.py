@@ -2,8 +2,10 @@ import asyncio
 import json
 from pathlib import Path
 
+import bson
 import httpx
 import pytest
+from bson.codec_options import CodecOptions
 from pytest_socket import disable_socket, enable_socket
 
 from app.config import Settings
@@ -33,6 +35,60 @@ def run_async():
             loop.close()
 
     return _run
+
+
+_BSON = CodecOptions(tz_aware=True)
+
+
+def _bson_roundtrip(doc: dict) -> dict:
+    """Encode and decode like the real driver, so non-BSON values (e.g. datetime.time) fail."""
+    return bson.decode(bson.encode(doc), codec_options=_BSON)
+
+
+class FakeCursor:
+    def __init__(self, docs):
+        self._docs = docs
+
+    async def to_list(self, length=None):
+        return self._docs
+
+
+class FakeCollection:
+    """The slice of the async pymongo collection API that app.store.cache uses."""
+
+    def __init__(self):
+        self.docs: dict = {}
+        self._auto = 0
+
+    async def find_one(self, flt):
+        doc = self.docs.get(flt["_id"])
+        return _bson_roundtrip(doc) if doc is not None else None
+
+    async def replace_one(self, flt, doc, upsert=False):
+        assert set(flt) == {"_id"}, "fake only supports _id filters"
+        self.docs[flt["_id"]] = _bson_roundtrip(doc)
+
+    def find(self, flt):
+        ids = flt["_id"]["$in"]
+        return FakeCursor([_bson_roundtrip(d) for key, d in self.docs.items() if key in ids])
+
+    async def insert_many(self, docs):
+        for doc in docs:
+            self._auto += 1
+            self.docs[f"auto-{self._auto}"] = _bson_roundtrip(dict(doc))
+
+
+class FakeDb:
+    def __init__(self):
+        self._collections: dict[str, FakeCollection] = {}
+
+    def __getitem__(self, name: str) -> FakeCollection:
+        return self._collections.setdefault(name, FakeCollection())
+
+
+@pytest.fixture
+def fake_db():
+    return FakeDb()
 
 
 @pytest.fixture(autouse=True)

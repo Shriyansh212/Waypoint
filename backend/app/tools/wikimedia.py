@@ -1,5 +1,6 @@
 import html
 import re
+from urllib.parse import unquote
 
 import httpx
 
@@ -13,6 +14,45 @@ THUMB_WIDTH = 800
 
 _QID = re.compile(r"Q\d+")
 _TAGS = re.compile(r"<[^>]+>")
+# OSM `image` values that point at Wikimedia Commons. Anything else (a random website's
+# JPEG) has no known licence or author, so we cannot show it.
+_COMMONS_UPLOAD = re.compile(
+    r"https?://upload\.wikimedia\.org/wikipedia/commons/(?:thumb/)?[0-9a-f]/[0-9a-f]{2}/([^/?#]+)",
+    re.IGNORECASE,
+)
+_COMMONS_PAGE = re.compile(r"https?://commons\.wikimedia\.org/wiki/File:([^?#]+)", re.IGNORECASE)
+# The language comes from an untrusted OSM tag and becomes a hostname, so keep it strict.
+_LANG = re.compile(r"[a-z]{2,3}(?:-[a-z]{2,8})?")
+
+
+def parse_commons_file(value: str | None) -> str | None:
+    """A Commons file name from an OSM `image` / `wikimedia_commons` value, else None.
+
+    Accepts `File:Name.jpg`, upload.wikimedia.org URLs (including thumbnails) and
+    commons.wikimedia.org file-page URLs. Categories and foreign hosts return None.
+    """
+    if not value:
+        return None
+    value = value.strip()
+    if value.lower().startswith("file:"):
+        name = value[5:]
+    elif match := _COMMONS_UPLOAD.match(value) or _COMMONS_PAGE.match(value):
+        name = unquote(match.group(1))
+    else:
+        return None
+    name = name.replace("_", " ").strip()
+    return name or None
+
+
+def parse_wikipedia_tag(tag: str | None) -> tuple[str, str] | None:
+    """(language, title) from an OSM `wikipedia` tag like "fr:Fort Nahargarh", else None."""
+    if not tag:
+        return None
+    language, separator, title = tag.partition(":")
+    language, title = language.strip().lower(), title.strip()
+    if not separator or not title or not _LANG.fullmatch(language):
+        return None
+    return language, title
 
 
 async def photo_for(
@@ -30,36 +70,91 @@ async def photo_for(
         return None
     settings = resolve_settings(settings)
     async with client_scope(client, settings) as http:
-        claims = await request_json(
+        return await _photo_for_qid(http, wikidata_id)
+
+
+async def photo_for_commons_file(
+    filename: str,
+    *,
+    client: httpx.AsyncClient | None = None,
+    settings: Settings | None = None,
+) -> Photo | None:
+    """Attribution and renditions for a named Commons file (e.g. from an OSM `image` tag)."""
+    settings = resolve_settings(settings)
+    async with client_scope(client, settings) as http:
+        return await _commons_photo(http, filename)
+
+
+async def photo_for_wikipedia(
+    tag: str,
+    *,
+    client: httpx.AsyncClient | None = None,
+    settings: Settings | None = None,
+) -> Photo | None:
+    """Photo for an OSM `wikipedia` tag: article -> Wikidata item -> its main image."""
+    parsed = parse_wikipedia_tag(tag)
+    if parsed is None:
+        return None
+    language, title = parsed
+    settings = resolve_settings(settings)
+    async with client_scope(client, settings) as http:
+        data = await request_json(
             http,
             "GET",
-            WIKIDATA_URL,
-            label="wikidata claims",
-            params={
-                "action": "wbgetclaims",
-                "entity": wikidata_id,
-                "property": "P18",
-                "format": "json",
-            },
-        )
-        filename = _pick_filename(claims)
-        if filename is None:
-            return None
-        info = await request_json(
-            http,
-            "GET",
-            COMMONS_URL,
-            label="commons imageinfo",
+            f"https://{language}.wikipedia.org/w/api.php",
+            label="wikipedia pageprops",
             params={
                 "action": "query",
-                "titles": f"File:{filename}",
-                "prop": "imageinfo",
-                "iiprop": "url|extmetadata",
-                "iiurlwidth": THUMB_WIDTH,
+                "prop": "pageprops",
+                "ppprop": "wikibase_item",
+                "titles": title,
+                "redirects": 1,
                 "format": "json",
                 "formatversion": 2,
             },
         )
+        pages = (data.get("query") or {}).get("pages") or []
+        qid = ((pages[0].get("pageprops") or {}).get("wikibase_item")) if pages else None
+        if not isinstance(qid, str) or not _QID.fullmatch(qid):
+            return None
+        return await _photo_for_qid(http, qid)
+
+
+async def _photo_for_qid(http: httpx.AsyncClient, wikidata_id: str) -> Photo | None:
+    claims = await request_json(
+        http,
+        "GET",
+        WIKIDATA_URL,
+        label="wikidata claims",
+        params={
+            "action": "wbgetclaims",
+            "entity": wikidata_id,
+            "property": "P18",
+            "format": "json",
+        },
+    )
+    filename = _pick_filename(claims)
+    if filename is None:
+        return None
+    return await _commons_photo(http, filename)
+
+
+async def _commons_photo(http: httpx.AsyncClient, filename: str) -> Photo | None:
+    info = await request_json(
+        http,
+        "GET",
+        COMMONS_URL,
+        label="commons imageinfo",
+        params={
+            "action": "query",
+            "titles": f"File:{filename}",
+            "prop": "imageinfo",
+            "iiprop": "url|extmetadata",
+            "iiurlwidth": THUMB_WIDTH,
+            "format": "json",
+            "formatversion": 2,
+        },
+    )
     return _to_photo(info)
 
 

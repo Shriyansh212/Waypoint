@@ -1,0 +1,36 @@
+{
+ "claims": {
+  "P18": [
+   {
+    "mainsnak": {
+     "snaktype": "value",
+     "property": "P18",
+     "hash": "707bdd1e9d967ae4006636f9004f3e0af73dda5d",
+     "datavalue": {
+      "value": "Nahargarh fort jaipur.jpg",
+      "type": "string"
+     },
+     "datatype": "commonsMedia"
+    },
+    "type": "statement",
+    "id": "Q2723401$5eee6470-4078-f6b9-7605-d5e7291a5564",
+    "rank": "normal"
+   },
+   {
+    "mainsnak": {
+     "snaktype": "value",
+     "property": "P18",
+     "hash": "8752dcb8864bff38ede826e6e3c373cde51f585a",
+     "datavalue": {
+      "value": "Wall of Nahargarh.jpg",
+      "type": "string"
+     },
+     "datatype": "commonsMedia"
+    },
+    "type": "statement",
+    "id": "Q2723401$79E502BD-D442-4E40-AE36-D4B71D5C38C6",
+    "rank": "normal"
+   }
+  ]
+ }
+}

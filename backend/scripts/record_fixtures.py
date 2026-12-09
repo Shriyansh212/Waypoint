@@ -1,14 +1,16 @@
 """Record real provider responses into tests/fixtures/.
 
-Run from backend/:  uv run python -m scripts.record_fixtures
+Run from backend/:  uv run python -m scripts.record_fixtures [--keyless-only]
 
-Keyless APIs (Open-Meteo, Wikidata, Commons) are always recorded. Geoapify and ORS are
-recorded only when GEOAPIFY_KEY / ORS_KEY are set. API keys are scrubbed from the saved
+Keyless APIs (Open-Meteo, Wikipedia, Wikidata, Commons) are always recorded. Geoapify and
+ORS are recorded (as live_* files, costing credits) only when GEOAPIFY_KEY / ORS_KEY are set
+and --keyless-only is not given. API keys are scrubbed from the saved
 bodies. This is the only code that talks to live APIs; the tests never do.
 """
 
 import asyncio
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -18,6 +20,7 @@ from app.config import get_settings
 from app.models.geo import LatLon
 from app.tools import climate, geocode, photo_for, place_details, search_places
 from app.tools.ors import route_geometry, travel_matrix
+from app.tools.wikimedia import photo_for_commons_file, photo_for_wikipedia
 
 OUT = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
 PINNED_TODAY = date(2026, 12, 9)  # keeps the climate window (2016-2025) stable for tests
@@ -55,7 +58,7 @@ class RecordingTransport(httpx.AsyncHTTPTransport):
         )
 
 
-async def main() -> None:
+async def main(keyless_only: bool = False) -> None:
     settings = get_settings()
     OUT.mkdir(parents=True, exist_ok=True)
     transport = RecordingTransport(
@@ -72,14 +75,26 @@ async def main() -> None:
         transport.label = "photo_taj_mahal"
         await photo_for("Q9141", client=client)
 
+        # The two photo routes that do not start from a Wikidata id (seen in Jaipur's OSM data).
+        transport.label = "photo_nahargah_wikipedia"
+        await photo_for_wikipedia("fr:Fort Nahargarh", client=client)
+        transport.label = "photo_suraj_pol_file"
+        await photo_for_commons_file("Surajpol Gate.png", client=client)
+
+        if keyless_only:
+            print("skipped Geoapify and ORS (--keyless-only)")
+            return
+
+        # Geoapify/ORS recordings use a live_ prefix so they never overwrite the hand-built
+        # fixtures (geocode_jaipur, search_places_jaipur, ...) that tests depend on.
         if settings.geoapify_key.get_secret_value():
-            transport.label = "geocode_jaipur"
+            transport.label = "live_geocode_jaipur"
             found = await geocode("Jaipur", client=client)
-            transport.label = "search_places_jaipur"
+            transport.label = "live_search_places_jaipur"
             places = await search_places(
                 found.lat, found.lon, ["tourism.attraction"], 20, client=client
             )
-            transport.label = "place_details_jaipur"
+            transport.label = "live_place_details_jaipur"
             await place_details(places[0].id, client=client)
             points = [LatLon(lat=p.lat, lon=p.lon) for p in places[:4]]
         else:
@@ -87,13 +102,13 @@ async def main() -> None:
             points = []
 
         if settings.ors_key.get_secret_value() and len(points) >= 2:
-            transport.label = "ors_matrix_foot"
+            transport.label = "live_ors_matrix_foot"
             await travel_matrix(points, "foot-walking", client=client)
-            transport.label = "ors_directions_foot"
+            transport.label = "live_ors_directions_foot"
             await route_geometry(points, "foot-walking", client=client)
         else:
             print("skipped ORS: ORS_KEY not set (or no Geoapify points to route through)")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(keyless_only="--keyless-only" in sys.argv[1:]))

@@ -1,0 +1,1186 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Man Gate",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Chaura Rasta",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8206679,
+    "lat": 26.9167357,
+    "state_code": "RJ",
+    "formatted": "Chaura Rasta, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Chaura Rasta",
+    "address_line2": "Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.city_gate"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Man Gate",
+      "layer": -1,
+      "osm_id": 442768311,
+      "building": "yes",
+      "historic": "city_gate",
+      "name:alt": "New gate",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "city_gate"
+    },
+    "distance": 212,
+    "place_id": "5144a072d285f45240597e1d0430afea3a40f00102f901b71b641a000000009203084d616e2047617465"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82066785043668,
+     26.916735650067032
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ajmeri Gate",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Kishanpole Bazar Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8168184,
+    "lat": 26.9172212,
+    "state_code": "RJ",
+    "formatted": "Ajmeri Gate, Kishanpole Bazar Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Ajmeri Gate",
+    "address_line2": "Kishanpole Bazar Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.city_gate"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Ajmeri Gate",
+      "osm_id": 547207098,
+      "building": "yes",
+      "historic": "city_gate",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "city_gate"
+    },
+    "distance": 277,
+    "place_id": "515f02d0c046f4524059b6bc5a01cfea3a40f00102f901bab79d200000000092030b416a6d6572692047617465"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.81681843102841,
+     26.917221150066972
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ajmeri Gate",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Kishanpole Bazar Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8162801,
+    "lat": 26.9173414,
+    "state_code": "RJ",
+    "formatted": "Ajmeri Gate, Kishanpole Bazar Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Ajmeri Gate",
+    "address_line2": "Kishanpole Bazar Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.city_gate"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Ajmeri Gate",
+      "osm_id": 651439203,
+      "building": "yes",
+      "historic": "city_gate",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "city_gate"
+    },
+    "distance": 314,
+    "place_id": "5182bb17ef3df45240595ccef9e1d6ea3a40f00102f901632cd4260000000092030b416a6d6572692047617465"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.81628014867422,
+     26.917341350066962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ajmeri Gate",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Kishanpole Bazar Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8166389,
+    "lat": 26.9176017,
+    "state_code": "RJ",
+    "formatted": "Ajmeri Gate, Kishanpole Bazar Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Ajmeri Gate",
+    "address_line2": "Kishanpole Bazar Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.city_gate"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Ajmeri Gate",
+      "layer": 1,
+      "osm_id": 651439201,
+      "building": "yes",
+      "historic": "city_gate",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "city_gate"
+    },
+    "distance": 316,
+    "place_id": "51385f00d043f45240590acb15f1e7ea3a40f00102f901612cd4260000000092030b416a6d6572692047617465"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8166389468796,
+     26.917601650066935
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sanganeri Gate",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302003",
+    "street": "Johari Bazar",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8247172,
+    "lat": 26.9158666,
+    "state_code": "RJ",
+    "formatted": "Sanganeri Gate, Johari Bazar, Jaipur - 302003, Rajasthan, India",
+    "address_line1": "Sanganeri Gate",
+    "address_line2": "Johari Bazar, Jaipur - 302003, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.building"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Sanganeri Gate",
+      "layer": 1,
+      "osm_id": 170101097,
+      "name:bn": "সাঙ্গানারী গেট",
+      "name:hi": "सांगानेरी गेट",
+      "building": "yes",
+      "historic": "building",
+      "osm_type": "w",
+      "addr:city": "Jaipur",
+      "addr:street": "Johari Bazar",
+      "addr:district": "Rajasthan",
+      "addr:postcode": 302003
+     }
+    },
+    "name_international": {
+     "bn": "সাঙ্গানারী গেট",
+     "hi": "सांगानेरी गेट"
+    },
+    "historic": {
+     "type": "building"
+    },
+    "distance": 552,
+    "place_id": "51b01e8f2ac8f45240597ac9c63b76ea3a40f00102f9016989230a0000000092030e53616e67616e6572692047617465"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82471717812109,
+     26.915866600067126
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Chauhattar Pol",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8227627,
+    "lat": 26.9242984,
+    "state_code": "RJ",
+    "formatted": "Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Chauhattar Pol",
+    "address_line2": "Ramganj, Jaipur - 302001, Rajasthan, India",
+    "mappedTo": {
+     "lon": 75.8227627,
+     "lat": 26.9242984
+    },
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.city_gate"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "osm_id": 631482568,
+      "building": "yes",
+      "historic": "city_gate",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "city_gate"
+    },
+    "distance": 1010,
+    "place_id": "5134e66080a4f4524059cec1e2dea1ec3a40f00102f901c8a8a32500000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82254037344757,
+     26.924344950066192
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Diwan-i-Khas",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Chauhattar Pol",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.823864,
+    "lat": 26.926462,
+    "state_code": "RJ",
+    "formatted": "Diwan-i-Khas, Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Diwan-i-Khas",
+    "address_line2": "Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.monument"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Diwan-i-Khas",
+      "osm_id": 455721904,
+      "building": "roof",
+      "historic": "monument",
+      "osm_type": "w",
+      "description:en": "Hall of private audiences"
+     }
+    },
+    "description_international": {
+     "en": "Hall of private audiences"
+    },
+    "historic": {
+     "type": "monument"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 1296,
+    "place_id": "51268af12fbaf45240598e85409c2ced3a40f00102f901b0c3291b0000000092030c446977616e2d692d4b686173"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82386396968704,
+     26.926461950065963
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Moti Doongri Fort",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "district": "Sindhi Colony",
+    "suburb": "Adarsh Nagar",
+    "street": "Moti Doongri Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8167589,
+    "lat": 26.8936696,
+    "state_code": "RJ",
+    "formatted": "Moti Doongri Fort, Moti Doongri Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "Moti Doongri Fort",
+    "address_line2": "Moti Doongri Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.fort"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Moti Doongri Fort",
+      "osm_id": 230927025,
+      "building": "yes",
+      "historic": "fort",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "fort"
+    },
+    "distance": 2357,
+    "place_id": "51500f4ac745f4524059d4fa1287c7e43a40f00102f901b1aac30d000000009203114d6f746920446f6f6e67726920466f7274"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.81675894005207,
+     26.89366955006956
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Nahargah Fort",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "New Rambah Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8156963,
+    "lat": 26.9374355,
+    "state_code": "RJ",
+    "formatted": "Nahargah Fort, New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Nahargah Fort",
+    "address_line2": "New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.fort"
+    ],
+    "details": [
+     "details",
+     "details.wiki_and_media"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Nahargah Fort",
+      "osm_id": 2181610,
+      "alt_name": "Madhavendra Bhawan",
+      "building": "yes",
+      "historic": "fort",
+      "osm_type": "r",
+      "wikipedia": "fr:Fort Nahargarh"
+     }
+    },
+    "name_other": {
+     "alt_name": "Madhavendra Bhawan"
+    },
+    "wiki_and_media": {
+     "wikipedia": "fr:Fort Nahargarh"
+    },
+    "historic": {
+     "type": "fort"
+    },
+    "distance": 2401,
+    "place_id": "514caf325e34f452405936e3dec5fbef3a40f00101f901ea4921000000000092030d4e6168617267616820466f7274"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.81569628667529,
+     26.93743550006476
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sawai Man Singh II Tomb",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "New Rambah Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8245094,
+    "lat": 26.9427061,
+    "state_code": "RJ",
+    "formatted": "Sawai Man Singh II Tomb, New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Sawai Man Singh II Tomb",
+    "address_line2": "New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Sawai Man Singh II Tomb",
+      "osm_id": 705758643,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3063,
+    "place_id": "510b4df9c2c4f452405958c4062f55f13a40f00102f901b305112a000000009203175361776169204d616e2053696e676820494920546f6d62"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82450937600895,
+     26.942706050064174
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sawai Bhawani Singh Tomb",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "New Rambah Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.824878,
+    "lat": 26.9428003,
+    "state_code": "RJ",
+    "formatted": "Sawai Bhawani Singh Tomb, New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Sawai Bhawani Singh Tomb",
+    "address_line2": "New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Sawai Bhawani Singh Tomb",
+      "osm_id": 705758012,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3076,
+    "place_id": "51e40bfbcccaf4524059426f475c5bf13a40f00102f9013c03112a0000000092031853617761692042686177616e692053696e676820546f6d62"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82487797275786,
+     26.94280030006417
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sawai Madho Singh II’s tomb",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "New Rambah Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8246661,
+    "lat": 26.9429155,
+    "state_code": "RJ",
+    "formatted": "Sawai Madho Singh II’s tomb, New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Sawai Madho Singh II’s tomb",
+    "address_line2": "New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Sawai Madho Singh II’s tomb",
+      "osm_id": 705758644,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3084,
+    "place_id": "51b6833e54c7f4524059c4aa03e962f13a40f00102f901b405112a0000000092031d5361776169204d6164686f2053696e6768204949e280997320746f6d62"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82466608147556,
+     26.94291550006416
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8247433,
+    "lat": 26.9425714,
+    "state_code": "RJ",
+    "formatted": "Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Jaipur - 302001",
+    "address_line2": "Rajasthan, India",
+    "mappedTo": {
+     "lon": 75.8247433,
+     "lat": 26.9425714
+    },
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial"
+    ],
+    "details": [
+     "details.historic"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "osm_id": 1180485049,
+      "building": "yes",
+      "historic": "memorial",
+      "memorial": "cenotaph",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "memorial",
+     "memorial": "cenotaph"
+    },
+    "distance": 3106,
+    "place_id": "51a82b91fdc5f452405906c29e3f6df13a40f00102f901b9c55c4600000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82458438088236,
+     26.94307325006414
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8251547179744,
+    "lat": 26.943131365086554,
+    "state_code": "RJ",
+    "formatted": "Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Jaipur - 302001",
+    "address_line2": "Rajasthan, India",
+    "mappedTo": {
+     "lon": 75.8251547179744,
+     "lat": 26.943131365086554
+    },
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial"
+    ],
+    "details": [
+     "details.historic"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "osm_id": 1180485048,
+      "building": "yes",
+      "historic": "memorial",
+      "memorial": "cenotaph",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "memorial",
+     "memorial": "cenotaph"
+    },
+    "distance": 3110,
+    "place_id": "51ae834ab4c7f4524059a0521a9f6ef13a40f00102f901b8c55c4600000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8246889808349,
+     26.943094200064138
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8251418009793,
+    "lat": 26.943293346762545,
+    "state_code": "RJ",
+    "formatted": "Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Jaipur - 302001",
+    "address_line2": "Rajasthan, India",
+    "mappedTo": {
+     "lon": 75.8251418009793,
+     "lat": 26.943293346762545
+    },
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "osm_id": 705758015,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3123,
+    "place_id": "51fa49307ac5f452405983d7459a78f13a40f00102f9013f03112a00000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82455305782051,
+     26.943246500064117
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.82508933133994,
+    "lat": 26.943678764153702,
+    "state_code": "RJ",
+    "formatted": "Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Jaipur - 302001",
+    "address_line2": "Rajasthan, India",
+    "mappedTo": {
+     "lon": 75.82508933133994,
+     "lat": 26.943678764153702
+    },
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "osm_id": 705758798,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3175,
+    "place_id": "51ec37129accf45240591c306a7693f13a40f00102f9014e06112a00000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82498790530343,
+     26.943656350064074
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sawai Pratap Singh tomb",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "New Rambah Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.824429,
+    "lat": 26.9437397,
+    "state_code": "RJ",
+    "formatted": "Sawai Pratap Singh tomb, New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Sawai Pratap Singh tomb",
+    "address_line2": "New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Sawai Pratap Singh tomb",
+      "osm_id": 705760651,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3177,
+    "place_id": "510c4dae71c3f4524059b2f6f4eb98f13a40f00102f9018b0d112a000000009203175361776169205072617461702053696e676820746f6d62"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82442895909861,
+     26.943739650064067
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sawai Jai Singh ll Tomb",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "New Rambah Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8247528,
+    "lat": 26.9437843,
+    "state_code": "RJ",
+    "formatted": "Sawai Jai Singh ll Tomb, New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Sawai Jai Singh ll Tomb",
+    "address_line2": "New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Sawai Jai Singh ll Tomb",
+      "osm_id": 705758795,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3185,
+    "place_id": "51740edcbfc8f4524059de400fd99bf13a40f00102f9014b06112a000000009203175361776169204a61692053696e6768206c6c20546f6d62"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82475277414215,
+     26.94378430006406
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.82503322239947,
+    "lat": 26.943910671392167,
+    "state_code": "RJ",
+    "formatted": "Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Jaipur - 302001",
+    "address_line2": "Rajasthan, India",
+    "mappedTo": {
+     "lon": 75.82503322239947,
+     "lat": 26.943910671392167
+    },
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "osm_id": 705758796,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3198,
+    "place_id": "51c4455ebccbf45240597820f61ca2f13a40f00102f9014c06112a00000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82493504720975,
+     26.943879900064047
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ram Singh II tomb",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "New Rambah Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8247197,
+    "lat": 26.9439199,
+    "state_code": "RJ",
+    "formatted": "Ram Singh II tomb, New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Ram Singh II tomb",
+    "address_line2": "New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.tomb"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "name": "Ram Singh II tomb",
+      "osm_id": 1173501336,
+      "building": "roof",
+      "historic": "tomb",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "tomb"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 3199,
+    "place_id": "51bc330735c8f452405990d10cbca4f13a40f00102f9019835f2450000000092031152616d2053696e676820494920746f6d62"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82471967414216,
+     26.94391990006403
+    ]
+   }
+  }
+ ]
+}

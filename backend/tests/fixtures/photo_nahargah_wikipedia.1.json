@@ -1,0 +1,15 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 10120195,
+    "ns": 0,
+    "title": "Fort Nahargarh",
+    "pageprops": {
+     "wikibase_item": "Q2723401"
+    }
+   }
+  ]
+ }
+}

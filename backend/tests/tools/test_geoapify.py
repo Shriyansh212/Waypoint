@@ -140,3 +140,97 @@ def test_place_details_accepts_canonical_or_bare_id(
     windows = details.opening_hours.windows
     assert len(windows) == 11  # Mo-Fr split day, Sa, Su off
     assert all(w.weekday != 6 for w in windows)
+
+
+# ---- real Geoapify responses recorded for Jaipur (live_* fixtures) ----------------------
+
+
+def parse_live(run_async, make_client, settings, load_fixture, fixture):
+    async def go():
+        body = load_fixture(fixture)
+        async with make_client(lambda r: httpx.Response(200, json=body)) as client:
+            return await search_places(26.9, 75.8, ["x"], client=client, settings=settings)
+
+    return {p.name: p for p in run_async(go())}
+
+
+@pytest.fixture
+def live_sights(run_async, make_client, settings, load_fixture):
+    return parse_live(
+        run_async, make_client, settings, load_fixture, "live_places_tourism_sights_jaipur.1.json"
+    )
+
+
+def test_live_city_palace_has_media_refs_but_no_hours(live_sights):
+    palace = live_sights["City Palace"]
+    assert palace.wikidata_id == "Q2723395"
+    assert palace.wikipedia == "en:City Palace, Jaipur"
+    assert palace.website == "https://www.royaljaipur.in/"
+    # OSM simply has no opening_hours tag here: this is missing upstream data, not a parse failure.
+    assert palace.hours_parse_status is HoursParseStatus.MISSING
+    assert palace.hours_confidence is HoursConfidence.UNKNOWN
+    assert palace.opening_hours_raw is None
+
+
+def test_live_image_tags_become_commons_files_only_when_they_point_at_commons(live_sights):
+    assert live_sights["Suraj Pol Gate"].commons_file == "Surajpol Gate.png"
+    assert live_sights["Paanch Batti"].commons_file is None  # image hosted on a university site
+    assert live_sights["Paanch Batti"].wikidata_id is None
+
+
+def test_live_sights_with_only_a_wikidata_id(live_sights):
+    royal = live_sights["Royal Gaitor"]
+    assert royal.wikidata_id == "Q12424215"
+    assert royal.wikipedia is None
+
+
+def test_live_wikipedia_tag_without_wikidata_is_kept(
+    run_async, make_client, settings, load_fixture
+):
+    historic = parse_live(
+        run_async,
+        make_client,
+        settings,
+        load_fixture,
+        "live_places_building_historic_jaipur.1.json",
+    )
+    fort = historic["Nahargah Fort"]
+    assert fort.wikipedia == "fr:Fort Nahargarh"
+    assert fort.wikidata_id is None
+
+
+def test_live_cafe_hours_all_parse(run_async, make_client, settings, load_fixture):
+    cafes = parse_live(
+        run_async, make_client, settings, load_fixture, "live_places_catering_cafe_jaipur.1.json"
+    )
+    verified = {n: p for n, p in cafes.items() if p.hours_confidence is HoursConfidence.VERIFIED}
+    # 20 features, 2 unnamed dropped = 18 places; two share a name, so 17 dict entries.
+    assert len(cafes) == 17
+    assert {p.opening_hours_raw for p in verified.values()} == {
+        "Mo-Su 09:00-22:00",
+        "Mo-Su 08:00-21:00",
+        "24/7",
+        "Mo-Su 07:00-22:00",
+    }
+    assert all(len(p.opening_hours.windows) == 7 for p in verified.values())
+    # Nothing was left unparsed: every hours string Geoapify returned is a form we support.
+    assert not [p for p in cafes.values() if p.hours_parse_status is HoursParseStatus.UNPARSED]
+
+
+def test_live_place_details_adds_nothing_the_search_did_not_have(
+    run_async, make_client, settings, load_fixture
+):
+    async def go(fixture, place_id):
+        body = load_fixture(fixture)
+        async with make_client(lambda r: httpx.Response(200, json=body)) as client:
+            return await place_details(place_id, client=client, settings=settings)
+
+    palace = run_async(go("live_place_details_city_palace.1.json", "geoapify:abc"))
+    assert palace.wikidata_id == "Q2723395"
+    assert palace.wikipedia == "en:City Palace, Jaipur"
+    assert palace.website == "https://www.royaljaipur.in/"
+    assert palace.hours_parse_status is HoursParseStatus.MISSING
+
+    restaurant = run_async(go("live_place_details_ganesh_restaurant.1.json", "geoapify:def"))
+    assert restaurant.hours_parse_status is HoursParseStatus.MISSING
+    assert restaurant.wikidata_id is restaurant.wikipedia is restaurant.commons_file is None

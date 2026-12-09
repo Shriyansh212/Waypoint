@@ -1,0 +1,657 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sanganeri Gate",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302003",
+    "street": "Johari Bazar",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8247172,
+    "lat": 26.9158666,
+    "state_code": "RJ",
+    "formatted": "Sanganeri Gate, Johari Bazar, Jaipur - 302003, Rajasthan, India",
+    "address_line1": "Sanganeri Gate",
+    "address_line2": "Johari Bazar, Jaipur - 302003, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.building"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.915860974555002,
+      "lon": 75.82478580608448,
+      "city": "Jaipur",
+      "name": "Sanganeri Gate",
+      "layer": 1,
+      "osm_id": 170101097,
+      "street": "Johari Bazar",
+      "name:bn": "সাঙ্গানারী গেট",
+      "name:hi": "सांगानेरी गेट",
+      "building": "yes",
+      "district": "Rajasthan",
+      "historic": "building",
+      "osm_type": "w",
+      "postcode": 302003
+     }
+    },
+    "name_international": {
+     "bn": "সাঙ্গানারী গেট",
+     "hi": "सांगानेरी गेट"
+    },
+    "historic": {
+     "type": "building"
+    },
+    "distance": 578,
+    "place_id": "519fd5674ac9f45240597c6565dd75ea3a40f00102f9016989230a0000000092030e53616e67616e6572692047617465"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82478580608448,
+     26.915860974555002
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Paanch Batti",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Mirza Ismail Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8098572,
+    "lat": 26.9162485,
+    "state_code": "RJ",
+    "formatted": "Paanch Batti, Mirza Ismail Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "Paanch Batti",
+    "address_line2": "Mirza Ismail Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "access",
+     "access.yes",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.monument"
+    ],
+    "details": [
+     "details.wiki_and_media"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9162485,
+      "lon": 75.8098572,
+      "name": "Paanch Batti",
+      "image": "http://online.mnit.ac.in/About_Jaipur/images/panchbatti/panch1.jpg",
+      "access": "yes",
+      "osm_id": 6081535814,
+      "historic": "monument",
+      "osm_type": "n"
+     }
+    },
+    "wiki_and_media": {
+     "image": "http://online.mnit.ac.in/About_Jaipur/images/panchbatti/panch1.jpg"
+    },
+    "historic": {
+     "type": "monument"
+    },
+    "restrictions": {
+     "access": "permissive"
+    },
+    "distance": 911,
+    "place_id": "51871b4bb3d4f35240595182fe428fea3a40f00103f90146df7c6a0100000092030c5061616e6368204261747469"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8098572,
+     26.9162485
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "City Palace",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Chauhattar Pol",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8238346,
+    "lat": 26.9262096,
+    "state_code": "RJ",
+    "formatted": "City Palace, Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "City Palace",
+    "address_line2": "Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "tourism",
+     "tourism.attraction",
+     "tourism.sights",
+     "tourism.sights.castle"
+    ],
+    "details": [
+     "details",
+     "details.historic",
+     "details.wiki_and_media"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.926198149752217,
+      "lon": 75.82370530627888,
+      "url": "https://www.royaljaipur.in/",
+      "name": "City Palace",
+      "museum": "history",
+      "osm_id": 455720627,
+      "tourism": "attraction",
+      "alt_name": "The City Palace",
+      "historic": "castle",
+      "osm_type": "w",
+      "wikidata": "Q2723395",
+      "wikipedia": "en:City Palace, Jaipur",
+      "castle_type": "palace"
+     }
+    },
+    "website": "https://www.royaljaipur.in/",
+    "name_other": {
+     "alt_name": "The City Palace"
+    },
+    "wiki_and_media": {
+     "wikidata": "Q2723395",
+     "wikipedia": "en:City Palace, Jaipur"
+    },
+    "historic": {
+     "type": "castle",
+     "castle_type": "palace"
+    },
+    "distance": 1279,
+    "place_id": "519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82370530627888,
+     26.926198149752217
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Diwan-i-Khas",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Chauhattar Pol",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.823864,
+    "lat": 26.926462,
+    "state_code": "RJ",
+    "formatted": "Diwan-i-Khas, Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Diwan-i-Khas",
+    "address_line2": "Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.monument"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.926460876856204,
+      "lon": 75.82386406694067,
+      "name": "Diwan-i-Khas",
+      "osm_id": 455721904,
+      "building": "roof",
+      "historic": "monument",
+      "osm_type": "w",
+      "description:en": "Hall of private audiences"
+     }
+    },
+    "description_international": {
+     "en": "Hall of private audiences"
+    },
+    "historic": {
+     "type": "monument"
+    },
+    "building": {
+     "type": "roof"
+    },
+    "distance": 1312,
+    "place_id": "5106f75930baf4524059f21e3f8a2ced3a40f00102f901b0c3291b0000000092030c446977616e2d692d4b686173"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.82386406694067,
+     26.926460876856204
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Shaheed Smarak",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "Mirza Ismail Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8017776,
+    "lat": 26.9173959,
+    "state_code": "RJ",
+    "formatted": "Shaheed Smarak, Mirza Ismail Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Shaheed Smarak",
+    "address_line2": "Mirza Ismail Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial"
+    ],
+    "details": [
+     "details.historic"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.91741255727746,
+      "lon": 75.80164959841284,
+      "name": "Shaheed Smarak",
+      "osm_id": 862568914,
+      "historic": "memorial",
+      "memorial": "war_memorial",
+      "osm_type": "w"
+     }
+    },
+    "historic": {
+     "type": "memorial",
+     "memorial": "war_memorial"
+    },
+    "distance": 1735,
+    "place_id": "5138021e3a4ef35240594872a28cdbea3a40f00102f901d2c169330000000092030e5368616865656420536d6172616b"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.80164959841284,
+     26.91741255727746
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Police Shahid Smarak",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "TeenMurti Circle",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8162135,
+    "lat": 26.8988976,
+    "state_code": "RJ",
+    "formatted": "Police Shahid Smarak, TeenMurti Circle, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "Police Shahid Smarak",
+    "address_line2": "TeenMurti Circle, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial"
+    ],
+    "details": [
+     "details",
+     "details.historic"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.898896530925676,
+      "lon": 75.8162134918869,
+      "name": "Police Shahid Smarak",
+      "osm_id": 759848626,
+      "name:hi": "पुलिस शहीद स्मारक",
+      "historic": "memorial",
+      "memorial": "memorial",
+      "osm_type": "w"
+     }
+    },
+    "name_international": {
+     "hi": "पुलिस शहीद स्मारक"
+    },
+    "historic": {
+     "type": "memorial",
+     "memorial": "memorial"
+    },
+    "distance": 1855,
+    "place_id": "51538d83d73cf45240594ad042151ee63a40f00102f901b25e4a2d00000000920314506f6c6963652053686168696420536d6172616b"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8162134918869,
+     26.898896530925676
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Suraj Pol Gate",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Galta Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.844907,
+    "lat": 26.9191371,
+    "state_code": "RJ",
+    "formatted": "Suraj Pol Gate, Galta Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Suraj Pol Gate",
+    "address_line2": "Galta Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.monument"
+    ],
+    "details": [
+     "details.wiki_and_media"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.919162662690553,
+      "lon": 75.844920880675,
+      "name": "Suraj Pol Gate",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Surajpol_Gate.png",
+      "osm_id": 863303428,
+      "historic": "monument",
+      "osm_type": "w"
+     }
+    },
+    "wiki_and_media": {
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Surajpol_Gate.png"
+    },
+    "historic": {
+     "type": "monument"
+    },
+    "distance": 2609,
+    "place_id": "513a8d072f13f6524059d0f5873e4eeb3a40f00102f90104f774330000000092030e537572616a20506f6c2047617465"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.844920880675,
+     26.919162662690553
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Royal Gaitor",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "New Rambah Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8246486,
+    "lat": 26.9429814,
+    "state_code": "RJ",
+    "formatted": "Royal Gaitor, New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Royal Gaitor",
+    "address_line2": "New Rambah Road, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.memorial",
+     "tourism.sights.memorial.monument"
+    ],
+    "details": [
+     "details.wiki_and_media"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.942913272745294,
+      "lon": 75.8246611316466,
+      "name": "Royal Gaitor",
+      "osm_id": 263783904,
+      "barrier": "wall",
+      "historic": "monument",
+      "osm_type": "w",
+      "wikidata": "Q12424215"
+     }
+    },
+    "wiki_and_media": {
+     "wikidata": "Q12424215"
+    },
+    "historic": {
+     "type": "monument"
+    },
+    "distance": 3094,
+    "place_id": "5116ad7b3fc7f4524059c667a5c362f13a40f00102f901e005b90f0000000092030c526f79616c20476169746f72"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8246611316466,
+     26.942913272745294
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sisodiya Rani Bagh",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "street": "Old Agra Jaipur Bikaner Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8587376,
+    "lat": 26.8993813,
+    "state_code": "RJ",
+    "formatted": "Sisodiya Rani Bagh, Old Agra Jaipur Bikaner Road, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Sisodiya Rani Bagh",
+    "address_line2": "Old Agra Jaipur Bikaner Road, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.castle"
+    ],
+    "details": [
+     "details.historic",
+     "details.wiki_and_media"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.899364114615764,
+      "lon": 75.8587399752917,
+      "name": "Sisodiya Rani Bagh",
+      "osm_id": 1181148520,
+      "building": "yes",
+      "historic": "castle",
+      "osm_type": "w",
+      "wikidata": "Q7530898",
+      "wikipedia": "en:Sisodiya Rani Bagh",
+      "castle_type": "palace"
+     }
+    },
+    "wiki_and_media": {
+     "wikidata": "Q7530898",
+     "wikipedia": "en:Sisodiya Rani Bagh"
+    },
+    "historic": {
+     "type": "castle",
+     "castle_type": "palace"
+    },
+    "distance": 4333,
+    "place_id": "5153698398f5f6524059807803ba3ce63a40f00102f90168e56646000000009203125369736f646979612052616e692042616768"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8587399752917,
+     26.899364114615764
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Chulgiri Digamber Jain Temple",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "street": "Chulgiri Digamber Jain Temple Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8607414,
+    "lat": 26.8907664,
+    "state_code": "RJ",
+    "formatted": "Chulgiri Digamber Jain Temple Road, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Chulgiri Digamber Jain Temple Road",
+    "address_line2": "Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "building",
+     "building.historic",
+     "tourism",
+     "tourism.sights",
+     "tourism.sights.castle"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.890723236445304,
+      "lon": 75.8606595069912,
+      "name": "Chulgiri Digamber Jain Temple",
+      "layer": 1,
+      "osm_id": 554267131,
+      "name:en": "Chulgiri Digamber Jain Temple",
+      "name:hi": "चूलगिरी दिगंबर जैन मंदिर",
+      "building": "yes",
+      "historic": "castle",
+      "osm_type": "w"
+     }
+    },
+    "name_international": {
+     "en": "Chulgiri Digamber Jain Temple",
+     "hi": "चूलगिरी दिगंबर जैन मंदिर"
+    },
+    "historic": {
+     "type": "castle"
+    },
+    "distance": 4965,
+    "place_id": "5132e19c0b15f7524059e251227006e43a40f00102f901fb7109210000000092031d4368756c6769726920446967616d626572204a61696e2054656d706c65"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8606595069912,
+     26.890723236445304
+    ]
+   }
+  }
+ ]
+}

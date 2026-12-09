@@ -15,7 +15,14 @@ from app.tools._http import (
     require_key,
     resolve_settings,
 )
+from app.tools.credits import (
+    DETAILS_CREDITS,
+    GEOCODE_CREDITS,
+    CreditLedger,
+    places_credits,
+)
 from app.tools.opening_hours import parse_opening_hours
+from app.tools.wikimedia import parse_commons_file, parse_wikipedia_tag
 
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 PLACES_URL = "https://api.geoapify.com/v2/places"
@@ -30,6 +37,7 @@ async def geocode(
     *,
     client: httpx.AsyncClient | None = None,
     settings: Settings | None = None,
+    ledger: CreditLedger | None = None,
 ) -> GeocodeResult:
     """Resolve a free-text place name to coordinates. Raises NotFoundError if nothing matches."""
     settings = resolve_settings(settings)
@@ -42,6 +50,8 @@ async def geocode(
             label="geoapify geocode",
             params={"text": city, "limit": 1, "format": "json", "apiKey": key},
         )
+    if ledger:
+        ledger.record("geoapify.geocode", GEOCODE_CREDITS, text=city)
     results = data.get("results") or []
     if not results:
         raise NotFoundError(f"no geocoding result for {city!r}")
@@ -66,6 +76,7 @@ async def search_places(
     radius_m: int = 5000,
     client: httpx.AsyncClient | None = None,
     settings: Settings | None = None,
+    ledger: CreditLedger | None = None,
 ) -> list[Place]:
     """Places of the given Geoapify categories within radius_m, nearest first.
 
@@ -91,8 +102,17 @@ async def search_places(
                 "apiKey": key,
             },
         )
+    features = data.get("features", [])
+    if ledger:
+        ledger.record(
+            "geoapify.places",
+            places_credits(len(features)),
+            categories=categories,
+            results=len(features),
+            limit=limit,
+        )
     fetched_at = now()
-    places = (_to_place(feature, fetched_at) for feature in data.get("features", []))
+    places = (_to_place(feature, fetched_at) for feature in features)
     return [place for place in places if place is not None]
 
 
@@ -101,6 +121,7 @@ async def place_details(
     *,
     client: httpx.AsyncClient | None = None,
     settings: Settings | None = None,
+    ledger: CreditLedger | None = None,
 ) -> PlaceDetails:
     """Opening hours, website and Wikidata id for one place (canonical or bare id)."""
     bare_id = place_id.removeprefix(PLACE_ID_PREFIX)
@@ -114,18 +135,22 @@ async def place_details(
             label="geoapify place-details",
             params={"id": bare_id, "features": "details", "apiKey": key},
         )
-    hours_raw = website = wikidata_id = None
+    if ledger:
+        ledger.record("geoapify.place_details", DETAILS_CREDITS, place_id=bare_id)
+    hours_raw = website = None
+    refs: dict[str, str | None] = {"wikidata_id": None, "wikipedia": None, "commons_file": None}
     for feature in data.get("features", []):
         props = feature.get("properties", {})
         raw_tags = _raw_tags(props)
         hours_raw = hours_raw or props.get("opening_hours") or raw_tags.get("opening_hours")
         website = website or _website(props, raw_tags)
-        wikidata_id = wikidata_id or _wikidata(props, raw_tags)
+        found = _media_refs(props, raw_tags)
+        refs = {key: refs[key] or found[key] for key in refs}
     return PlaceDetails(
         id=f"{PLACE_ID_PREFIX}{bare_id}",
         fetched_at=now(),
         website=website,
-        wikidata_id=wikidata_id,
+        **refs,
         **_hours_fields(hours_raw).model_dump(),
     )
 
@@ -148,7 +173,7 @@ def _to_place(feature: dict[str, Any], fetched_at: datetime) -> Place | None:
         address=props.get("formatted"),
         categories=props.get("categories", []),
         website=_website(props, raw_tags),
-        wikidata_id=_wikidata(props, raw_tags),
+        **_media_refs(props, raw_tags),
         **_hours_fields(props.get("opening_hours") or raw_tags.get("opening_hours")).model_dump(),
     )
 
@@ -164,6 +189,28 @@ def _website(props: dict[str, Any], raw_tags: dict[str, Any]) -> str | None:
 def _wikidata(props: dict[str, Any], raw_tags: dict[str, Any]) -> str | None:
     candidate = (props.get("wiki_and_media") or {}).get("wikidata") or raw_tags.get("wikidata")
     return candidate if isinstance(candidate, str) and _QID.fullmatch(candidate) else None
+
+
+def _wikipedia(props: dict[str, Any], raw_tags: dict[str, Any]) -> str | None:
+    candidate = (props.get("wiki_and_media") or {}).get("wikipedia") or raw_tags.get("wikipedia")
+    return candidate if isinstance(candidate, str) and parse_wikipedia_tag(candidate) else None
+
+
+def _commons_file(props: dict[str, Any], raw_tags: dict[str, Any]) -> str | None:
+    media = props.get("wiki_and_media") or {}
+    for candidate in (raw_tags.get("wikimedia_commons"), media.get("image"), raw_tags.get("image")):
+        name = parse_commons_file(candidate if isinstance(candidate, str) else None)
+        if name:
+            return name
+    return None
+
+
+def _media_refs(props: dict[str, Any], raw_tags: dict[str, Any]) -> dict[str, str | None]:
+    return {
+        "wikidata_id": _wikidata(props, raw_tags),
+        "wikipedia": _wikipedia(props, raw_tags),
+        "commons_file": _commons_file(props, raw_tags),
+    }
 
 
 def _hours_fields(raw: str | None) -> HoursFields:

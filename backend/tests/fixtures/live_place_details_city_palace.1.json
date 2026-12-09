@@ -1,0 +1,236 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "feature_type": "details",
+    "website": "https://www.royaljaipur.in/",
+    "name": "City Palace",
+    "name_other": {
+     "alt_name": "The City Palace"
+    },
+    "wiki_and_media": {
+     "wikidata": "Q2723395",
+     "wikipedia": "en:City Palace, Jaipur"
+    },
+    "historic": {
+     "type": "castle",
+     "castle_type": "palace"
+    },
+    "categories": [
+     "tourism",
+     "tourism.attraction",
+     "tourism.sights",
+     "tourism.sights.castle"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "url": "https://www.royaljaipur.in/",
+      "name": "City Palace",
+      "museum": "history",
+      "osm_id": 455720627,
+      "tourism": "attraction",
+      "alt_name": "The City Palace",
+      "historic": "castle",
+      "osm_type": "w",
+      "wikidata": "Q2723395",
+      "wikipedia": "en:City Palace, Jaipur",
+      "castle_type": "palace"
+     }
+    },
+    "street": "Chauhattar Pol",
+    "city": "Jaipur",
+    "county": "Jaipur Tehsil",
+    "state": "Rajasthan",
+    "state_code": "RJ",
+    "state_district": "Jaipur",
+    "postcode": "302001",
+    "country": "India",
+    "country_code": "in",
+    "suburb": "Ramganj",
+    "formatted": "City Palace, Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "City Palace",
+    "address_line2": "Chauhattar Pol, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "lat": 26.9262096,
+    "lon": 75.8238346,
+    "iso3166_2": "IN-RJ",
+    "timezone": {
+     "name": "Asia/Kolkata",
+     "offset_STD": "+05:30",
+     "offset_DST": "+05:30",
+     "offset_STD_seconds": 19800,
+     "offset_DST_seconds": 19800,
+     "abbreviation_STD": "IST",
+     "abbreviation_DST": "IST"
+    },
+    "place_id": "51c37fb3b4b9f4524059e6455c131ced3a40f00102f901b3be291b0000000092030b436974792050616c616365"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       75.8227475,
+       26.9262414
+      ],
+      [
+       75.8230441,
+       26.9261779
+      ],
+      [
+       75.8228409,
+       26.9254231
+      ],
+      [
+       75.8230552,
+       26.9253772
+      ],
+      [
+       75.8233358,
+       26.9253198
+      ],
+      [
+       75.8233455,
+       26.9253574
+      ],
+      [
+       75.8241005,
+       26.9252033
+      ],
+      [
+       75.8241961,
+       26.9255757
+      ],
+      [
+       75.8242381,
+       26.9255672
+      ],
+      [
+       75.8242467,
+       26.9256022
+      ],
+      [
+       75.8242557,
+       26.9256359
+      ],
+      [
+       75.8243694,
+       26.9256395
+      ],
+      [
+       75.8244133,
+       26.9258037
+      ],
+      [
+       75.8246536,
+       26.9257661
+      ],
+      [
+       75.8248039,
+       26.9263227
+      ],
+      [
+       75.8247635,
+       26.9263314
+      ],
+      [
+       75.8247907,
+       26.9264321
+      ],
+      [
+       75.8247995,
+       26.9264302
+      ],
+      [
+       75.8248288,
+       26.9264239
+      ],
+      [
+       75.8248768,
+       26.9266014
+      ],
+      [
+       75.8246457,
+       26.9266503
+      ],
+      [
+       75.8244523,
+       26.9266883
+      ],
+      [
+       75.8243373,
+       26.926713
+      ],
+      [
+       75.8240703,
+       26.9267658
+      ],
+      [
+       75.8240834,
+       26.9268355
+      ],
+      [
+       75.8240988,
+       26.9269198
+      ],
+      [
+       75.8237613,
+       26.92699
+      ],
+      [
+       75.8232978,
+       26.9270864
+      ],
+      [
+       75.8232134,
+       26.927104
+      ],
+      [
+       75.8232319,
+       26.9271748
+      ],
+      [
+       75.823052,
+       26.9272119
+      ],
+      [
+       75.8230588,
+       26.9272382
+      ],
+      [
+       75.8228997,
+       26.927271
+      ],
+      [
+       75.8228803,
+       26.9271964
+      ],
+      [
+       75.8228333,
+       26.9270222
+      ],
+      [
+       75.8229509,
+       26.926997
+      ],
+      [
+       75.8227475,
+       26.9262414
+      ]
+     ]
+    ]
+   },
+   "bbox": [
+    75.8227475,
+    26.9252033,
+    75.8248768,
+    26.927271
+   ]
+  }
+ ]
+}

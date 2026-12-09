@@ -1,0 +1,1166 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Lassi Kachori",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Nehru Bazaar",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8192314,
+    "lat": 26.9170949,
+    "state_code": "RJ",
+    "formatted": "Lassi Kachori, Nehru Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Lassi Kachori",
+    "address_line2": "Nehru Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9170949,
+      "lon": 75.8192314,
+      "osm_id": 10075161117,
+      "amenity": "cafe",
+      "name:en": "Lassi Kachori",
+      "osm_type": "n"
+     }
+    },
+    "name_international": {
+     "en": "Lassi Kachori"
+    },
+    "distance": 183,
+    "place_id": "51ceb689496ef452405911d43abbc6ea3a40f00103f9011dc2865802000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8192314,
+     26.9170949
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Кафе",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Nehru Bazaar",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8169087,
+    "lat": 26.9175489,
+    "state_code": "RJ",
+    "formatted": "Dev Hotel, Nehru Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Dev Hotel",
+    "address_line2": "Nehru Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details",
+     "details.catering"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9175489,
+      "lon": 75.8169087,
+      "name": "Кафе",
+      "osm_id": 11609578469,
+      "amenity": "cafe",
+      "cuisine": "asian",
+      "name:en": "Dev Hotel",
+      "osm_type": "n",
+      "opening_hours": "Mo-Su 09:00-22:00"
+     }
+    },
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "name_international": {
+     "en": "Dev Hotel"
+    },
+    "catering": {
+     "cuisine": "asian"
+    },
+    "distance": 310,
+    "place_id": "5158946d3b48f452405914fb157ce4ea3a40f00103f901e51bfcb302000000920308d09ad0b0d184d0b5"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8169087,
+     26.9175489
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sahu Ki Chai",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Chaura Rasta",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8213095,
+    "lat": 26.9183926,
+    "state_code": "RJ",
+    "formatted": "Sahu Ki Chai, Chaura Rasta, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Sahu Ki Chai",
+    "address_line2": "Chaura Rasta, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9183926,
+      "lon": 75.8213095,
+      "name": "Sahu Ki Chai",
+      "osm_id": 6718124385,
+      "amenity": "cafe",
+      "osm_type": "n"
+     }
+    },
+    "distance": 399,
+    "place_id": "513999b85590f45240596fe305c71beb3a40f00103f90161716e900100000092030c53616875204b692043686169"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8213095,
+     26.9183926
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Heeralal's",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Motidungri Marg",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8196136,
+    "lat": 26.9113223,
+    "state_code": "RJ",
+    "formatted": "Heeralal's, Motidungri Marg, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "Heeralal's",
+    "address_line2": "Motidungri Marg, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9113223,
+      "lon": 75.8196136,
+      "osm_id": 11527985769,
+      "amenity": "cafe",
+      "name:en": "Heeralal's",
+      "osm_type": "n"
+     }
+    },
+    "name_international": {
+     "en": "Heeralal's"
+    },
+    "distance": 462,
+    "place_id": "51d6d6998c74f4524059919d126b4ce93a40f00103f901691a1faf02000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8196136,
+     26.9113223
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Cafe Coffee Day",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Motidungri Marg",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8197191,
+    "lat": 26.9112425,
+    "state_code": "RJ",
+    "formatted": "café coffee day, Motidungri Marg, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "café coffee day",
+    "address_line2": "Motidungri Marg, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe",
+     "catering.cafe.coffee",
+     "catering.cafe.coffee_shop"
+    ],
+    "details": [
+     "details",
+     "details.catering",
+     "details.facilities"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9112425,
+      "lon": 75.8197191,
+      "name": "Cafe Coffee Day",
+      "brand": "Cafe Coffee Day",
+      "osm_id": 5468492121,
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "name:en": "café coffee day",
+      "osm_type": "n",
+      "takeaway": "yes",
+      "brand:wikidata": "Q5017235"
+     }
+    },
+    "brand": "Cafe Coffee Day",
+    "brand_details": {
+     "wikidata": "Q5017235"
+    },
+    "name_international": {
+     "en": "café coffee day"
+    },
+    "facilities": {
+     "takeaway": true
+    },
+    "catering": {
+     "cuisine": "coffee_shop"
+    },
+    "distance": 473,
+    "place_id": "51059a194776f4524059ac39403047e93a40f00103f9015991f2450100000092030f4361666520436f6666656520446179"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8197191,
+     26.9112425
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "India Coffe House",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Mirza Ismail Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8145919,
+    "lat": 26.9171606,
+    "state_code": "RJ",
+    "formatted": "India Coffe Housepk look ii, Mirza Ismail Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "India Coffe Housepk look ii",
+    "address_line2": "Mirza Ismail Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9171606,
+      "lon": 75.8145919,
+      "name": "India Coffe House",
+      "osm_id": 4744500823,
+      "street": "Mirza Ismail Road",
+      "amenity": "cafe",
+      "name:en": "India Coffe Housepk look ii",
+      "operator": "ynwaphoto",
+      "osm_type": "n",
+      "opening_hours": "Mo-Su 08:00-21:00"
+     }
+    },
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "operator": "ynwaphoto",
+    "name_international": {
+     "en": "India Coffe Housepk look ii"
+    },
+    "distance": 475,
+    "place_id": "518985104622f4524059032e7e09cbea3a40f00103f9015756cb1a01000000920311496e64696120436f66666520486f757365"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8145919,
+     26.9171606
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "indian coffe house",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Mirza Ismail Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8145028,
+    "lat": 26.917149,
+    "state_code": "RJ",
+    "formatted": "indian coffe house, Mirza Ismail Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "indian coffe house",
+    "address_line2": "Mirza Ismail Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.917149,
+      "lon": 75.8145028,
+      "osm_id": 4793756923,
+      "amenity": "cafe",
+      "name:en": "indian coffe house",
+      "osm_type": "n"
+     }
+    },
+    "name_international": {
+     "en": "indian coffe house"
+    },
+    "distance": 483,
+    "place_id": "5107205ad020f4524059218fe046caea3a40f00103f901fbecba1d01000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8145028,
+     26.917149
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Noir Cafe",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Ashok Marg",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8125212,
+    "lat": 26.9147551,
+    "state_code": "RJ",
+    "formatted": "Noir Cafe, Ashok Marg, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "Noir Cafe",
+    "address_line2": "Ashok Marg, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe",
+     "internet_access"
+    ],
+    "details": [
+     "details",
+     "details.catering",
+     "details.facilities"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9147551,
+      "lon": 75.8125212,
+      "name": "Noir Cafe",
+      "osm_id": 13420769375,
+      "amenity": "cafe",
+      "website": "https://coffeebynoir.com/",
+      "osm_type": "n",
+      "opening_hours": "24/7",
+      "internet_access": "wlan",
+      "outdoor_seating": "no"
+     }
+    },
+    "website": "https://coffeebynoir.com/",
+    "opening_hours": "24/7",
+    "facilities": {
+     "internet_access": true,
+     "outdoor_seating": false
+    },
+    "distance": 646,
+    "place_id": "51a153eb5800f45240596659e6632dea3a40f00103f9015fb0f01f030000009203094e6f69722043616665"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8125212,
+     26.9147551
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "V2 Cafe Lounge",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Mirza Ismail Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8106707,
+    "lat": 26.916173,
+    "state_code": "RJ",
+    "formatted": "V2 Cafe Lounge, Mirza Ismail Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "V2 Cafe Lounge",
+    "address_line2": "Mirza Ismail Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe",
+     "internet_access"
+    ],
+    "details": [
+     "details",
+     "details.contact",
+     "details.facilities"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.916173,
+      "lon": 75.8106707,
+      "email": "v2cafelounge@gmail.com",
+      "osm_id": 4811264442,
+      "amenity": "cafe",
+      "name:en": "V2 Cafe Lounge",
+      "osm_type": "n",
+      "internet_access": "wlan"
+     }
+    },
+    "name_international": {
+     "en": "V2 Cafe Lounge"
+    },
+    "contact": {
+     "email": "v2cafelounge@gmail.com"
+    },
+    "facilities": {
+     "internet_access": true
+    },
+    "distance": 829,
+    "place_id": "51d4145c07e2f35240596c7a50508aea3a40f00103f901ba11c61e01000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8106707,
+     26.916173
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Bhagwandas Road",
+    "housenumber": "Silver Square Mall, Shop No. 15,16,17, C-18, Cinema Bhagwandas Marg, near Raj Mandir, C Scheme, Jaipur, Rajasthan 302001",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8099241,
+    "lat": 26.9151658,
+    "state_code": "RJ",
+    "formatted": "Silver Square Mall, Shop No. 15,16,17, C-18, Cinema Bhagwandas Marg, near Raj Mandir, C Scheme, Jaipur, Rajasthan 302001, Bhagwandas Road, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "Silver Square Mall, Shop No. 15,16,17, C-18, Cinema Bhagwandas Marg, near Raj Mandir, C Scheme, Jaipur, Rajasthan 302001, Bhagwandas Road",
+    "address_line2": "Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9151658,
+      "lon": 75.8099241,
+      "osm_id": 10904668786,
+      "amenity": "cafe",
+      "osm_type": "n",
+      "housenumber": "Silver Square Mall, Shop No. 15,16,17, C-18, Cinema Bhagwandas Marg, near Raj Mandir, C Scheme, Jaipur, Rajasthan 302001"
+     }
+    },
+    "distance": 900,
+    "place_id": "51816fe4cbd5f3524059ed6a4d4e48ea3a40f00103f901720af88902000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8099241,
+     26.9151658
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Emergency",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.815063,
+    "lat": 26.9075297,
+    "state_code": "RJ",
+    "formatted": "Emergency, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "Emergency",
+    "address_line2": "Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details.catering",
+     "details.facilities"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9075297,
+      "lon": 75.815063,
+      "osm_id": 8137399270,
+      "amenity": "cafe",
+      "osm_type": "n",
+      "outdoor_seating": "yes"
+     }
+    },
+    "facilities": {
+     "outdoor_seating": true
+    },
+    "distance": 961,
+    "place_id": "517f4b00fe29f452405911a6cddd53e83a40f00103f901e6db06e501000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.815063,
+     26.9075297
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "chai",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Tripolia Bazaar",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8203002,
+    "lat": 26.9241837,
+    "state_code": "RJ",
+    "formatted": "chai, Tripolia Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "chai",
+    "address_line2": "Tripolia Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9241837,
+      "lon": 75.8203002,
+      "name": "chai",
+      "osm_id": 12361795404,
+      "amenity": "cafe",
+      "osm_type": "n"
+     }
+    },
+    "distance": 976,
+    "place_id": "51bff968cc7ff45240590cff8e4d97ec3a40f00103f9014c07d2e00200000092030463686169"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8203002,
+     26.9241837
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "The Pizza Unlimited",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Baba Harish Chandra Marg",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8155246,
+    "lat": 26.9239758,
+    "state_code": "RJ",
+    "formatted": "The Pizza Unlimited, Baba Harish Chandra Marg, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "The Pizza Unlimited",
+    "address_line2": "Baba Harish Chandra Marg, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9239758,
+      "lon": 75.8155246,
+      "osm_id": 11533709369,
+      "amenity": "cafe",
+      "name:en": "The Pizza Unlimited",
+      "osm_type": "n"
+     }
+    },
+    "name_international": {
+     "en": "The Pizza Unlimited"
+    },
+    "distance": 1004,
+    "place_id": "515885178e31f4524059a24b93ad89ec3a40f00103f901397076af02000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8155246,
+     26.9239758
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "NOTHING BEFORE COFFEE",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Tripolia Bazaar",
+    "housenumber": "125",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.824011,
+    "lat": 26.9238475,
+    "state_code": "RJ",
+    "formatted": "NOTHING BEFORE COFFEE, 125, Tripolia Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "NOTHING BEFORE COFFEE",
+    "address_line2": "125, Tripolia Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe",
+     "catering.cafe.cake",
+     "catering.cafe.coffee",
+     "catering.cafe.coffee_shop",
+     "internet_access"
+    ],
+    "details": [
+     "details.catering",
+     "details.facilities"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9238475,
+      "lon": 75.824011,
+      "name": "NOTHING BEFORE COFFEE",
+      "osm_id": 11763678169,
+      "street": "Tripolia Bazaar",
+      "amenity": "cafe",
+      "cuisine": "cake;coffee_shop",
+      "osm_type": "n",
+      "housenumber": 125,
+      "internet_access": "wlan"
+     }
+    },
+    "facilities": {
+     "internet_access": true
+    },
+    "catering": {
+     "cuisine": "cake;coffee_shop"
+    },
+    "distance": 1055,
+    "place_id": "51d522a298bcf4524059cafd0e4581ec3a40f00103f901d97b2bbd020000009203154e4f5448494e47204245464f524520434f46464545"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.824011,
+     26.9238475
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "vind view cafe",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "district": "Hida Ki Mori",
+    "suburb": "Ramganj",
+    "street": "Ramganj Bazaar",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.827818,
+    "lat": 26.92264,
+    "state_code": "RJ",
+    "formatted": "vind view cafe, Ramganj Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "vind view cafe",
+    "address_line2": "Ramganj Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.92264,
+      "lon": 75.827818,
+      "name": "vind view cafe",
+      "osm_id": 11693091362,
+      "amenity": "cafe",
+      "osm_type": "n"
+     }
+    },
+    "distance": 1185,
+    "place_id": "51914259f8faf452405940fb912232ec3a40f00103f901226af6b80200000092030e76696e6420766965772063616665"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.827818,
+     26.92264
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "tattoo cafe",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "district": "Hida Ki Mori",
+    "suburb": "Ramganj",
+    "street": "Ramganj Bazaar",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.827839,
+    "lat": 26.922633,
+    "state_code": "RJ",
+    "formatted": "tattoo cafe, Ramganj Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "tattoo cafe",
+    "address_line2": "Ramganj Bazaar, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.922633,
+      "lon": 75.827839,
+      "name": "tattoo cafe",
+      "osm_id": 11693090731,
+      "amenity": "cafe",
+      "osm_type": "n"
+     }
+    },
+    "distance": 1186,
+    "place_id": "519dd66d50fbf4524059db3521ad31ec3a40f00103f901ab67f6b80200000092030b746174746f6f2063616665"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.827839,
+     26.922633
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Café coffee day",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Amer Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8268257,
+    "lat": 26.9237416,
+    "state_code": "RJ",
+    "formatted": "Café coffee day, Amer Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Café coffee day",
+    "address_line2": "Amer Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9237416,
+      "lon": 75.8268257,
+      "osm_id": 6255765085,
+      "amenity": "cafe",
+      "name:en": "Café coffee day",
+      "osm_type": "n"
+     }
+    },
+    "name_international": {
+     "en": "Café coffee day"
+    },
+    "distance": 1204,
+    "place_id": "51823f57b6eaf452405968f459547aec3a40f00103f9015d66df7401000000"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8268257,
+     26.9237416
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Cafe Coffee Day",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302006",
+    "suburb": "Bani Park",
+    "street": "Gopinath Marg",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8072435,
+    "lat": 26.918498,
+    "state_code": "RJ",
+    "formatted": "Cafe Coffee Day, Gopinath Marg, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "address_line1": "Cafe Coffee Day",
+    "address_line2": "Gopinath Marg, Bani Park, Jaipur - 302006, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe",
+     "catering.cafe.coffee",
+     "catering.cafe.coffee_shop"
+    ],
+    "details": [
+     "details",
+     "details.catering",
+     "details.facilities"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.918498,
+      "lon": 75.8072435,
+      "name": "Cafe Coffee Day",
+      "brand": "Cafe Coffee Day",
+      "osm_id": 14055707084,
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "osm_type": "n",
+      "takeaway": "yes",
+      "check_date": "2026-07-27",
+      "brand:wikidata": "Q5017235"
+     }
+    },
+    "brand": "Cafe Coffee Day",
+    "brand_details": {
+     "wikidata": "Q5017235"
+    },
+    "facilities": {
+     "takeaway": true
+    },
+    "catering": {
+     "cuisine": "coffee_shop"
+    },
+    "distance": 1214,
+    "place_id": "51261aa4e0a9f3524059007157af22eb3a40f00103f901cc11c9450300000092030f4361666520436f6666656520446179"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8072435,
+     26.918498
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Curious Life Coffee Roasters: RED",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302004",
+    "suburb": "Adarsh Nagar",
+    "street": "Sarojini Marg",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8086807,
+    "lat": 26.9093594,
+    "state_code": "RJ",
+    "formatted": "Curious Life Coffee Roasters: RED, Sarojini Marg, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "address_line1": "Curious Life Coffee Roasters: RED",
+    "address_line2": "Sarojini Marg, Adarsh Nagar, Jaipur - 302004, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [
+     "details",
+     "details.contact"
+    ],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9093594,
+      "lon": 75.8086807,
+      "name": "Curious Life Coffee Roasters: RED",
+      "phone": "+91 141 403 2456",
+      "osm_id": 13423773617,
+      "amenity": "cafe",
+      "website": "https://curiouslifecoffee.com/shop/",
+      "osm_type": "n",
+      "opening_hours": "Mo-Su 07:00-22:00"
+     }
+    },
+    "website": "https://curiouslifecoffee.com/shop/",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "contact": {
+     "phone": "+91 141 403 2456"
+    },
+    "distance": 1226,
+    "place_id": "5102dab16cc1f3524059684f13c7cbe83a40f00103f901b1871e2003000000920321437572696f7573204c69666520436f6666656520526f6173746572733a20524544"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8086807,
+     26.9093594
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Wind view cafe",
+    "country": "India",
+    "country_code": "in",
+    "state": "Rajasthan",
+    "county": "Jaipur Tehsil",
+    "state_district": "Jaipur",
+    "city": "Jaipur",
+    "postcode": "302001",
+    "suburb": "Ramganj",
+    "street": "Amer Road",
+    "iso3166_2": "IN-RJ",
+    "lon": 75.8272853,
+    "lat": 26.9237491,
+    "state_code": "RJ",
+    "formatted": "Wind view cafe, Amer Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "address_line1": "Wind view cafe",
+    "address_line2": "Amer Road, Ramganj, Jaipur - 302001, Rajasthan, India",
+    "categories": [
+     "catering",
+     "catering.cafe"
+    ],
+    "details": [],
+    "datasource": {
+     "sourcename": "openstreetmap",
+     "attribution": "© OpenStreetMap contributors",
+     "license": "Open Database License",
+     "url": "https://www.openstreetmap.org/copyright",
+     "raw": {
+      "lat": 26.9237491,
+      "lon": 75.8272853,
+      "name": "Wind view cafe",
+      "osm_id": 5344535321,
+      "amenity": "cafe",
+      "osm_type": "n"
+     }
+    },
+    "distance": 1235,
+    "place_id": "518afd0a3ef2f45240599d352ed27aec3a40f00103f90119238f3e0100000092030e57696e6420766965772063616665"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.8272853,
+     26.9237491
+    ]
+   }
+  }
+ ]
+}
