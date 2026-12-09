@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -19,6 +20,11 @@ class Settings(BaseSettings):
     geoapify_key: SecretStr = SecretStr("")
     ors_key: SecretStr = SecretStr("")
     voyage_api_key: SecretStr = SecretStr("")
+
+    # "claude_cli" shells out to the authenticated `claude` CLI (local dev, no API key);
+    # "anthropic" calls the Messages API with ANTHROPIC_API_KEY (deployment).
+    llm_provider: Literal["claude_cli", "anthropic"] = "claude_cli"
+    claude_cli_path: str = "claude"
 
     ors_base_url: str = "https://api.heigit.org/openrouteservice"
     # Wikimedia asks automated clients to identify themselves. Add contact details here
