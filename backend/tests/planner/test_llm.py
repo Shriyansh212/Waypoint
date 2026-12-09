@@ -192,3 +192,26 @@ def test_factory_anthropic_requires_key():
 def test_factory_anthropic_with_key():
     settings = Settings(_env_file=None, llm_provider="anthropic", anthropic_api_key="sk-test")
     assert isinstance(create_llm_client(settings), AnthropicApiClient)
+
+
+def test_cli_passes_the_model_flag_only_when_asked(cli, run_async):
+    cli.proc = FakeProc(stdout=envelope(structured_output=GOOD))
+    run_async(ClaudeCliClient().generate_structured("p", Answer, model="claude-haiku-5-5"))
+    args = cli.calls[0][0]
+    assert args[args.index("--model") + 1] == "claude-haiku-5-5"
+
+    cli.calls.clear()
+    cli.proc = FakeProc(stdout=envelope(structured_output=GOOD))
+    run_async(ClaudeCliClient().generate_structured("p", Answer))
+    assert "--model" not in cli.calls[0][0]
+
+
+def test_api_client_uses_the_per_call_model(run_async):
+    sdk = fake_sdk(parsed=Answer(**GOOD))
+    client = AnthropicApiClient("k", model="default-model", client=sdk)
+
+    run_async(client.generate_structured("p", Answer, model="claude-haiku-5-5"))
+    run_async(client.generate_structured("p", Answer))
+
+    models = [c.kwargs["model"] for c in sdk.messages.parse.call_args_list]
+    assert models == ["claude-haiku-5-5", "default-model"]

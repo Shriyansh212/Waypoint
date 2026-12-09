@@ -26,8 +26,14 @@ API_MAX_TOKENS = 16000
 
 
 class LLMClient(Protocol):
-    async def generate_structured(self, prompt: str, schema: type[T]) -> T:
-        """Return `prompt`'s answer as a validated instance of `schema`."""
+    async def generate_structured(
+        self, prompt: str, schema: type[T], *, model: str | None = None
+    ) -> T:
+        """Return `prompt`'s answer as a validated instance of `schema`.
+
+        `model` picks the Claude model for this call (e.g. a cheap one for parsing and a
+        stronger one for picking); None means the client's default.
+        """
         ...
 
 
@@ -47,7 +53,9 @@ class ClaudeCliClient:
         self._cli_path = cli_path
         self._timeout = timeout
 
-    async def generate_structured(self, prompt: str, schema: type[T]) -> T:
+    async def generate_structured(
+        self, prompt: str, schema: type[T], *, model: str | None = None
+    ) -> T:
         # which() resolves Windows shims such as claude.cmd that create_subprocess_exec
         # cannot find by bare name.
         resolved = shutil.which(self._cli_path)
@@ -66,6 +74,8 @@ class ClaudeCliClient:
             "--json-schema",
             json.dumps(schema.model_json_schema()),
         ]
+        if model:
+            args += ["--model", model]
         proc = await asyncio.create_subprocess_exec(
             *args,
             stdin=asyncio.subprocess.PIPE,
@@ -128,10 +138,12 @@ class AnthropicApiClient:
         self._model = model
         self._client = client or anthropic.AsyncAnthropic(api_key=api_key)
 
-    async def generate_structured(self, prompt: str, schema: type[T]) -> T:
+    async def generate_structured(
+        self, prompt: str, schema: type[T], *, model: str | None = None
+    ) -> T:
         try:
             response = await self._client.messages.parse(
-                model=self._model,
+                model=model or self._model,
                 max_tokens=API_MAX_TOKENS,
                 messages=[{"role": "user", "content": prompt}],
                 output_format=schema,

@@ -9,6 +9,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
+from app.models.geo import RouteGeometry
 from app.models.place import HoursConfidence, OpeningHours
 
 
@@ -59,6 +60,7 @@ class DayPlan(BaseModel):
     stops: list[Stop]
     lunch: LunchBreak | None = None
     travel_min: int  # total travel including hotel legs
+    route: RouteGeometry | None = None  # road geometry for the map, added after validation
 
 
 class DropReason(StrEnum):
@@ -74,14 +76,14 @@ class Dropped(BaseModel):
 
 class Pace(StrEnum):
     RELAXED = "relaxed"
-    MODERATE = "moderate"
+    BALANCED = "balanced"
     PACKED = "packed"
 
 
 # Longest allowed day, hotel departure to hotel return, lunch and travel included.
 MAX_DAY_MINUTES: dict[Pace, int] = {
     Pace.RELAXED: 8 * 60,
-    Pace.MODERATE: 10 * 60,
+    Pace.BALANCED: 10 * 60,
     Pace.PACKED: 12 * 60,
 }
 
@@ -90,7 +92,7 @@ class TripRequest(BaseModel):
     """What the validator needs to know about the traveller's request."""
 
     hotel: Hotel
-    pace: Pace = Pace.MODERATE
+    pace: Pace = Pace.BALANCED
     budget: float | None = None  # same currency as PlaceFacts.estimated_cost; None = no limit
     must_do_ids: list[str] = Field(default_factory=list)
 
@@ -127,3 +129,26 @@ class Violation(BaseModel):
     item: str  # a place id, or "day:YYYY-MM-DD" / "trip" for whole-day and whole-trip rules
     message: str
     day: date | None = None
+
+
+# Stops per day by pace: (minimum, maximum). The picker is asked for this range and code
+# enforces the maximum.
+STOPS_PER_DAY: dict[Pace, tuple[int, int]] = {
+    Pace.RELAXED: (3, 3),
+    Pace.BALANCED: (4, 5),
+    Pace.PACKED: (6, 6),
+}
+
+DAY_START = time(9, 0)
+LATEST_DAY_END = time(20, 0)
+
+
+def day_window_for(pace: Pace) -> tuple[time, time]:
+    """Scheduler window for a pace: starts at 09:00 and is no longer than the pace's limit.
+
+    Sizing the scheduler's day to the validator's DAY_TOO_LONG limit means scheduler output
+    cannot trip that rule.
+    """
+    end = DAY_START.hour * 60 + MAX_DAY_MINUTES[pace]
+    end = min(end, LATEST_DAY_END.hour * 60)
+    return DAY_START, time(end // 60, end % 60)

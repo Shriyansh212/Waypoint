@@ -1,0 +1,139 @@
+"""State carried through the planning graph.
+
+Every field a node writes is validated data, never free text from a model: the LLM nodes
+produce structured output that guard code in `guards.py` checks and converts before it
+reaches this state.
+"""
+
+import operator
+from datetime import date
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, Field, model_validator
+
+from app.models.climate import ClimateSummary
+from app.models.geo import GeocodeResult, TravelMatrix
+from app.models.place import Place
+from app.planning.models import DayPlan, Dropped, Hotel, Pace, Violation
+from app.services.candidates import CandidateSet
+
+MAX_TRIP_DAYS = 14
+
+Status = Literal["running", "complete", "needs_user_input", "failed"]
+CostSource = Literal["llm", "category_default"]
+
+
+class UserRequest(BaseModel):
+    """What the traveller gave us. `parse_request` fills the gaps and validates the rest."""
+
+    destination: str | None = None
+    start_date: date | None = None
+    end_date: date | None = None
+    interests: list[str] = Field(default_factory=list)
+    pace: Pace | None = None
+    budget: float | None = Field(default=None, gt=0)  # total, in USD; costs are estimates
+    must_do: list[str] = Field(default_factory=list)  # place names, as the traveller wrote them
+    travellers: int = Field(default=1, ge=1, le=20)
+    free_text: str | None = None
+
+    @model_validator(mode="after")
+    def _dates_make_sense(self) -> "UserRequest":
+        if self.start_date and self.end_date:
+            days = (self.end_date - self.start_date).days + 1
+            if days < 1:
+                raise ValueError("end_date must not be before start_date")
+            if days > MAX_TRIP_DAYS:
+                raise ValueError(f"trips are limited to {MAX_TRIP_DAYS} days")
+        return self
+
+    @property
+    def n_days(self) -> int:
+        assert self.start_date and self.end_date
+        return (self.end_date - self.start_date).days + 1
+
+
+class WikiLink(BaseModel):
+    title: str
+    url: str
+
+
+class BriefHighlight(BaseModel):
+    text: str
+    source: WikiLink  # always one of the retrieved sections, attached by code
+
+
+class Brief(BaseModel):
+    summary: str
+    highlights: list[BriefHighlight]
+    sources: list[WikiLink]  # every section the summary was based on
+
+
+class ShortlistEntry(BaseModel):
+    place_id: str  # canonical id from the candidate set, never the prompt's short id
+    name: str
+    duration_min: int
+    priority: int = Field(ge=1, le=5)
+    est_cost: float  # an ESTIMATE in USD, see cost_source
+    cost_source: CostSource
+    reason: str
+    must_do: bool = False
+    matrix_index: int | None = None  # set by schedule; row of this place in the travel matrix
+
+
+class Lodging(BaseModel):
+    place_id: str
+    name: str
+    lat: float
+    lon: float
+    address: str | None = None
+    distance_to_centre_m: int
+
+
+class BookingLink(BaseModel):
+    site: str
+    url: str
+
+
+class Stay(BaseModel):
+    hotel: Hotel  # matrix_index is always 0: the hotel is the first matrix point
+    lat: float
+    lon: float
+    source: Literal["lodging", "centre_fallback"]
+    centre_lat: float
+    centre_lon: float
+    alternatives: list[Lodging]
+    links: list[BookingLink]
+    pool: list[Place] = Field(default_factory=list, exclude=True)  # reused on retries
+
+
+class TripCopy(BaseModel):
+    """Writer output after code has merged it: text only, keyed by ids that exist in the plan."""
+
+    day_intros: dict[str, str] = Field(default_factory=dict)  # "day:YYYY-MM-DD" -> text
+    place_tips: dict[str, str] = Field(default_factory=dict)  # place id -> text
+    packing_list: list[str] = Field(default_factory=list)
+
+
+class ProgressEvent(BaseModel):
+    node: str
+    status: Literal["done", "warning", "error"]
+    message: str
+
+
+class TripState(BaseModel):
+    request: UserRequest
+    city: GeocodeResult | None = None
+    brief: Brief | None = None
+    candidates: CandidateSet | None = None
+    climate: ClimateSummary | None = None
+    shortlist: list[ShortlistEntry] = Field(default_factory=list)
+    stay: Stay | None = None
+    matrix: TravelMatrix | None = None
+    plan: list[DayPlan] = Field(default_factory=list)
+    dropped: list[Dropped] = Field(default_factory=list)  # scheduler's drops, latest attempt
+    violations: list[Violation] = Field(default_factory=list)
+    unmatched_must_dos: list[str] = Field(default_factory=list)
+    texts: TripCopy | None = None
+    attempts: int = 0  # how many times pick_places has run
+    progress: Annotated[list[ProgressEvent], operator.add] = Field(default_factory=list)
+    status: Status = "running"

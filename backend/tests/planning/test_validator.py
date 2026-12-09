@@ -174,7 +174,7 @@ def test_day_too_long_depends_on_pace():
     plan = [day([stop("a", "09:10", "10:10")], depart="09:00", back="19:30")]  # 10h30m
 
     relaxed = validate(plan, request(pace=Pace.RELAXED), PLACES, matrix())
-    moderate = validate(plan, request(pace=Pace.MODERATE), PLACES, matrix())
+    moderate = validate(plan, request(pace=Pace.BALANCED), PLACES, matrix())
     packed = validate(plan, request(pace=Pace.PACKED), PLACES, matrix())
 
     assert ViolationCode.DAY_TOO_LONG in codes(relaxed)
