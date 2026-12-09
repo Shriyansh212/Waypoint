@@ -2,10 +2,11 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ApiError, createTrip, searchCities, searchPlaces, waitForBackend } from "../api";
 import Autocomplete from "../components/Autocomplete";
+import CityList, { MAX_NIGHTS, newLeg } from "../components/CityList";
 import DemoTrips from "../components/DemoTrips";
 import { Card, ErrorState, Page, PrimaryButton, Spinner } from "../components/ui";
 import { useBackendStatus } from "../hooks/useBackendStatus";
-import { daysBetween, todayIso } from "../lib/format";
+import { addDaysIso, daysBetween, formatDay, todayIso } from "../lib/format";
 
 const MAX_DAYS = 14;
 const MAX_MUST_DOS = 10;
@@ -37,17 +38,39 @@ function destinationName(city) {
     : `${city.title}, ${city.subtitle}`;
 }
 
+const totalNights = (legs) => legs.reduce((sum, l) => sum + (Number(l.nights) || 0), 0);
+
 function validate(form) {
   const errors = {};
-  if (!form.city) errors.city = "Pick a destination from the list.";
-  if (!form.start || !form.end) {
-    errors.dates = "Choose both a start and an end date.";
-  } else if (form.start < todayIso()) {
-    errors.dates = "The trip cannot start in the past.";
-  } else if (form.end < form.start) {
-    errors.dates = "The end date must not be before the start date.";
-  } else if (daysBetween(form.start, form.end) > MAX_DAYS) {
-    errors.dates = `Trips are limited to ${MAX_DAYS} days.`;
+  if (form.multi) {
+    // Cities in order; the trip runs from the start date for the sum of the nights.
+    if (!form.start) errors.dates = "Choose a start date.";
+    else if (form.start < todayIso()) errors.dates = "The trip cannot start in the past.";
+    const perCity = form.legs.map((l) => {
+      const n = Number(l.nights);
+      if (!l.city) return "Pick a city from the list.";
+      if (!Number.isInteger(n) || n < 1 || n > MAX_NIGHTS) return `Nights must be 1 to ${MAX_NIGHTS}.`;
+      return null;
+    });
+    if (perCity.some(Boolean)) errors.legs = perCity;
+    const names = form.legs.map((l) => l.city?.title?.toLowerCase());
+    if (names.some((n, i) => n && n === names[i + 1])) {
+      errors.cities = "Two neighbouring cities are the same.";
+    }
+    if (!errors.dates && totalNights(form.legs) + 1 > MAX_DAYS) {
+      errors.dates = `Trips are limited to ${MAX_DAYS} days; these nights make ${totalNights(form.legs) + 1}.`;
+    }
+  } else {
+    if (!form.city) errors.city = "Pick a destination from the list.";
+    if (!form.start || !form.end) {
+      errors.dates = "Choose both a start and an end date.";
+    } else if (form.start < todayIso()) {
+      errors.dates = "The trip cannot start in the past.";
+    } else if (form.end < form.start) {
+      errors.dates = "The end date must not be before the start date.";
+    } else if (daysBetween(form.start, form.end) > MAX_DAYS) {
+      errors.dates = `Trips are limited to ${MAX_DAYS} days.`;
+    }
   }
   const travellers = Number(form.travellers);
   if (!Number.isInteger(travellers) || travellers < 1 || travellers > 20) {
@@ -120,6 +143,8 @@ export default function NewTrip() {
     interests: ["history", "food"],
     pace: "balanced",
     mustDos: [],
+    multi: false,
+    legs: [newLeg(), newLeg()],
   });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -149,16 +174,26 @@ export default function NewTrip() {
       if (backend.status !== "ready" && !(await waitForBackend({ timeoutMs: 90000 }))) {
         throw new ApiError("The planner is not answering right now. Try again in a minute.", 0);
       }
-      const { id } = await createTrip({
-        destination: destinationName(form.city),
+      const common = {
         start_date: form.start,
-        end_date: form.end,
         travellers: Number(form.travellers),
         budget: form.budget === "" ? null : Number(form.budget),
         interests: form.interests,
         pace: form.pace,
-        must_do: form.mustDos.map((m) => m.title),
-      });
+      };
+      const { id } = await createTrip(
+        form.multi
+          ? {
+              ...common,
+              legs: form.legs.map((l) => ({ city: destinationName(l.city), nights: Number(l.nights) })),
+            }
+          : {
+              ...common,
+              destination: destinationName(form.city),
+              end_date: form.end,
+              must_do: form.mustDos.map((m) => m.title),
+            },
+      );
       navigate(`/trips/${id}/generating`);
     } catch (err) {
       setServerError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
@@ -185,54 +220,115 @@ export default function NewTrip() {
 
         <Card>
           <div className="space-y-5">
-            <div>
-              <Autocomplete
-                label="Destination"
-                placeholder="Start typing a city"
-                search={searchCities}
-                selected={form.city}
-                onSelect={(city) => set({ city, mustDos: [] })}
+            <label className="flex items-center gap-2 text-sm text-slate-700">
+              <input
+                type="checkbox"
+                checked={form.multi}
+                onChange={(e) =>
+                  set({
+                    multi: e.target.checked,
+                    legs: e.target.checked && form.city ? [newLeg(form.city), newLeg()] : form.legs,
+                  })
+                }
+                className="size-4 rounded border-slate-300"
               />
-              {errors.city && (
-                <p role="alert" className="mt-1 text-sm text-red-700">
-                  {errors.city}
-                </p>
-              )}
-            </div>
+              Visit more than one city
+            </label>
 
-            <fieldset>
-              <legend className="block text-sm font-medium text-slate-700">Dates</legend>
-              <div className="mt-1 grid grid-cols-2 gap-3">
-                <input
-                  type="date"
-                  aria-label="Start date"
-                  min={todayIso()}
-                  value={form.start}
-                  onChange={(e) =>
-                    set({ start: e.target.value, end: form.end < e.target.value ? "" : form.end })
-                  }
-                  className={input}
+            {form.multi ? (
+              <>
+                <fieldset>
+                  <legend className="block text-sm font-medium text-slate-700">Cities, in order</legend>
+                  <div className="mt-1">
+                    <CityList
+                      legs={form.legs}
+                      onChange={(legs) => set({ legs })}
+                      errors={errors.legs ?? []}
+                    />
+                  </div>
+                  {errors.cities && (
+                    <p role="alert" className="mt-1 text-sm text-red-700">
+                      {errors.cities}
+                    </p>
+                  )}
+                </fieldset>
+                <div>
+                  <label htmlFor="multi-start" className="block text-sm font-medium text-slate-700">
+                    Start date
+                  </label>
+                  <input
+                    id="multi-start"
+                    type="date"
+                    min={todayIso()}
+                    value={form.start}
+                    onChange={(e) => set({ start: e.target.value })}
+                    className={`mt-1 ${input}`}
+                  />
+                  {form.start && !errors.dates && (
+                    <p className="mt-1 text-xs text-slate-500">
+                      Ends {formatDay(addDaysIso(form.start, totalNights(form.legs)))} ·{" "}
+                      {totalNights(form.legs) + 1} days. Each move between cities takes part of a day.
+                    </p>
+                  )}
+                  {errors.dates && (
+                    <p role="alert" className="mt-1 text-sm text-red-700">
+                      {errors.dates}
+                    </p>
+                  )}
+                </div>
+              </>
+            ) : (
+              <>
+            <div>
+                <Autocomplete
+                  label="Destination"
+                  placeholder="Start typing a city"
+                  search={searchCities}
+                  selected={form.city}
+                  onSelect={(city) => set({ city, mustDos: [] })}
                 />
-                <input
-                  type="date"
-                  aria-label="End date"
-                  min={form.start || todayIso()}
-                  value={form.end}
-                  onChange={(e) => set({ end: e.target.value })}
-                  className={input}
-                />
+                {errors.city && (
+                  <p role="alert" className="mt-1 text-sm text-red-700">
+                    {errors.city}
+                  </p>
+                )}
               </div>
-              {form.start && form.end && !errors.dates && form.end >= form.start && (
-                <p className="mt-1 text-xs text-slate-500">
-                  {daysBetween(form.start, form.end)} day(s)
-                </p>
-              )}
-              {errors.dates && (
-                <p role="alert" className="mt-1 text-sm text-red-700">
-                  {errors.dates}
-                </p>
-              )}
-            </fieldset>
+  
+              <fieldset>
+                <legend className="block text-sm font-medium text-slate-700">Dates</legend>
+                <div className="mt-1 grid grid-cols-2 gap-3">
+                  <input
+                    type="date"
+                    aria-label="Start date"
+                    min={todayIso()}
+                    value={form.start}
+                    onChange={(e) =>
+                      set({ start: e.target.value, end: form.end < e.target.value ? "" : form.end })
+                    }
+                    className={input}
+                  />
+                  <input
+                    type="date"
+                    aria-label="End date"
+                    min={form.start || todayIso()}
+                    value={form.end}
+                    onChange={(e) => set({ end: e.target.value })}
+                    className={input}
+                  />
+                </div>
+                {form.start && form.end && !errors.dates && form.end >= form.start && (
+                  <p className="mt-1 text-xs text-slate-500">
+                    {daysBetween(form.start, form.end)} day(s)
+                  </p>
+                )}
+                {errors.dates && (
+                  <p role="alert" className="mt-1 text-sm text-red-700">
+                    {errors.dates}
+                  </p>
+                )}
+              </fieldset>
+              </>
+            )}
 
             <div className="grid grid-cols-2 gap-3">
               <Field label="Travellers" htmlFor="travellers" error={errors.travellers}>
@@ -319,6 +415,7 @@ export default function NewTrip() {
           </div>
         </Card>
 
+        {!form.multi && (
         <Card title="Must-dos (optional)">
           <Autocomplete
             label="Search places in the city"
@@ -359,6 +456,7 @@ export default function NewTrip() {
             </ul>
           )}
         </Card>
+        )}
 
         <div className="flex items-center justify-end gap-3">
           {submitting && <Spinner />}

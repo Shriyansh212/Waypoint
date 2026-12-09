@@ -9,6 +9,11 @@ const RULES = [
   { code: "CLOSED", label: "Every stop is open when you arrive" },
   { code: "TRANSFER", label: "There is enough time to get between stops" },
   { code: "DAY_TOO_LONG", label: "No day runs longer than your pace allows" },
+  {
+    code: "TRANSFER_DAY",
+    label: "Nothing is planned while you travel between cities",
+    when: (r, found) => r.legs?.length > 1 || found,
+  },
   { code: "BUDGET", label: "Estimated costs are within your budget", when: (r) => r.budget },
   { code: "MUST_DO_MISSING", label: "Your must-dos are all included", when: (r) => r.must_do?.length },
   { code: "UNKNOWN_PLACE", label: "Every stop is a known place", when: (r, found) => found },

@@ -6,6 +6,7 @@ import { useTripEvents } from "../hooks/useTripEvents";
 // The graph's steps in the order they usually run. Events carry the node name; this adds a
 // human label and lets us show steps that have not started yet as "waiting".
 const STEPS = [
+  { node: "transfers", label: "Planning travel between cities", optional: true },
   { node: "parse_request", label: "Understanding your request" },
   { node: "research", label: "Reading local guides" },
   { node: "find_places", label: "Finding places" },
@@ -23,14 +24,18 @@ const STEPS = [
 const RANK = { done: 0, warning: 1, error: 2 };
 
 // Fold the event log into one row per step: the latest run decides the state, its messages
-// are kept so warnings stay visible.
+// are kept so warnings stay visible. A multi-city trip's events are named "step@City"; they are
+// grouped by city so cities planned side by side keep separate lists. Returns
+// { group: { step: row } } where group "" holds the steps that belong to the whole trip.
 function foldEvents(events) {
-  const rows = {};
+  const groups = {};
   for (const e of events) {
     if (e.node === "trip") continue;
-    let row = rows[e.node];
+    const [node, leg = ""] = e.node.split("@");
+    const rows = (groups[leg] ??= {});
+    let row = rows[node];
     if (e.phase === "start") {
-      row = rows[e.node] = {
+      row = rows[node] = {
         state: "running",
         message: e.message,
         notes: [],
@@ -38,13 +43,13 @@ function foldEvents(events) {
       };
       continue;
     }
-    row ??= rows[e.node] = { state: "running", message: e.message, notes: [], runs: 1 };
+    row ??= rows[node] = { state: "running", message: e.message, notes: [], runs: 1 };
     const worst = row.state === "running" ? "done" : row.state;
     row.state = RANK[e.phase] > RANK[worst] ? e.phase : worst;
     row.message = e.message;
     if (e.phase !== "done") row.notes.push({ phase: e.phase, message: e.message });
   }
-  return rows;
+  return groups;
 }
 
 function StatusIcon({ state }) {
@@ -74,11 +79,56 @@ const STATE_LABEL = {
   waiting: "Waiting",
 };
 
+function StepList({ rows, steps, finalStatus }) {
+  return (
+    <ol aria-label="Planning steps" className="divide-y divide-slate-100">
+      {steps.map((step) => {
+        const row = rows[step.node];
+        // A step still "running" when the trip has ended will never finish.
+        const state = finalStatus && row?.state === "running" ? "error" : (row?.state ?? "waiting");
+        return (
+          <li key={step.node} className="flex gap-3 py-3">
+            <StatusIcon state={state} />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className={`text-sm font-medium ${state === "waiting" ? "text-slate-400" : "text-slate-900"}`}>
+                  {step.label}
+                  {row?.runs > 1 && (
+                    <span className="ml-2 text-xs font-normal text-slate-500">(run {row.runs})</span>
+                  )}
+                </span>
+                <span className="sr-only">{STATE_LABEL[state]}</span>
+              </div>
+              {row && (
+                <p
+                  className={`mt-0.5 text-sm ${
+                    state === "error" ? "text-red-700" : state === "warning" ? "text-amber-800" : "text-slate-600"
+                  }`}
+                >
+                  {row.message}
+                </p>
+              )}
+              {row?.notes.length > 1 &&
+                row.notes.slice(0, -1).map((n, i) => (
+                  <p key={i} className="mt-0.5 text-xs text-amber-800">
+                    {n.message}
+                  </p>
+                ))}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export default function Generating() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { events, connection, finalStatus } = useTripEvents(id);
-  const rows = useMemo(() => foldEvents(events), [events]);
+  const groups = useMemo(() => foldEvents(events), [events]);
+  const top = groups[""] ?? {};
+  const cities = Object.keys(groups).filter((g) => g);
 
   // The plan is ready (or needs attention): the itinerary page shows both.
   useEffect(() => {
@@ -89,7 +139,6 @@ export default function Generating() {
   }, [finalStatus, id, navigate]);
 
   const failedEvent = [...events].reverse().find((e) => e.phase === "error");
-  const steps = STEPS.filter((s) => !s.optional || rows[s.node]);
 
   return (
     <Page>
@@ -113,48 +162,36 @@ export default function Generating() {
         </div>
       )}
 
-      <Card className="mt-6">
-        <ol aria-label="Planning steps" className="divide-y divide-slate-100">
-          {steps.map((step) => {
-            const row = rows[step.node];
-            // A step still "running" when the trip has ended will never finish.
-            const state = finalStatus && row?.state === "running" ? "error" : (row?.state ?? "waiting");
-            return (
-              <li key={step.node} className="flex gap-3 py-3">
-                <StatusIcon state={state} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className={`text-sm font-medium ${state === "waiting" ? "text-slate-400" : "text-slate-900"}`}>
-                      {step.label}
-                      {row?.runs > 1 && (
-                        <span className="ml-2 text-xs font-normal text-slate-500">
-                          (run {row.runs})
-                        </span>
-                      )}
-                    </span>
-                    <span className="sr-only">{STATE_LABEL[state]}</span>
-                  </div>
-                  {row && (
-                    <p
-                      className={`mt-0.5 text-sm ${
-                        state === "error" ? "text-red-700" : state === "warning" ? "text-amber-800" : "text-slate-600"
-                      }`}
-                    >
-                      {row.message}
-                    </p>
-                  )}
-                  {row?.notes.length > 1 &&
-                    row.notes.slice(0, -1).map((n, i) => (
-                      <p key={i} className="mt-0.5 text-xs text-amber-800">
-                        {n.message}
-                      </p>
-                    ))}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </Card>
+      {cities.length === 0 ? (
+        <Card className="mt-6">
+          <StepList
+            rows={top}
+            steps={STEPS.filter((s) => !s.optional || top[s.node])}
+            finalStatus={finalStatus}
+          />
+        </Card>
+      ) : (
+        <>
+          <Card title="Travel between cities" className="mt-6">
+            <StepList
+              rows={top}
+              steps={STEPS.filter((s) => ["transfers", "photos"].includes(s.node) && (s.node === "transfers" || top[s.node]))}
+              finalStatus={finalStatus}
+            />
+          </Card>
+          {cities.map((city) => (
+            <Card key={city} title={city} className="mt-4">
+              <StepList
+                rows={groups[city]}
+                steps={STEPS.filter(
+                  (s) => !["transfers", "photos"].includes(s.node) && (!s.optional || groups[city][s.node]),
+                )}
+                finalStatus={finalStatus}
+              />
+            </Card>
+          ))}
+        </>
+      )}
 
       {finalStatus === "failed" && (
         <ErrorState

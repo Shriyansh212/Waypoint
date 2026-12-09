@@ -40,3 +40,11 @@ export function todayIso() {
 export function daysBetween(startIso, endIso) {
   return Math.round((parseDay(endIso) - parseDay(startIso)) / 86400000) + 1;
 }
+
+// "2026-12-07" + 3 -> "2026-12-10"
+export function addDaysIso(iso, n) {
+  const d = parseDay(iso);
+  d.setDate(d.getDate() + n);
+  const pad = (x) => String(x).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}

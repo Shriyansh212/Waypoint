@@ -1,0 +1,279 @@
+id: 1
+event: progress
+data: {"seq": 1, "node": "transfers", "phase": "start", "message": "Working out travel between cities", "at": "2026-12-09T21:09:45.097846+00:00"}
+
+id: 2
+event: progress
+data: {"seq": 2, "node": "transfers", "phase": "done", "message": "Jaipur to Agra about 2 h 49 min by road; Agra to New Delhi about 2 h 31 min by road", "at": "2026-12-09T21:09:50.284755+00:00"}
+
+id: 3
+event: progress
+data: {"seq": 3, "node": "parse_request@Jaipur", "phase": "start", "message": "Reading your request", "at": "2026-12-09T21:09:50.439543+00:00"}
+
+id: 4
+event: progress
+data: {"seq": 4, "node": "parse_request@Agra", "phase": "start", "message": "Reading your request", "at": "2026-12-09T21:09:50.597208+00:00"}
+
+id: 5
+event: progress
+data: {"seq": 5, "node": "parse_request@New Delhi", "phase": "start", "message": "Reading your request", "at": "2026-12-09T21:09:50.669372+00:00"}
+
+id: 6
+event: progress
+data: {"seq": 6, "node": "parse_request@Jaipur", "phase": "done", "message": "Planning 3 days in Jaipur, RJ, India.", "at": "2026-12-09T21:09:50.797649+00:00"}
+
+id: 7
+event: progress
+data: {"seq": 7, "node": "parse_request@Agra", "phase": "done", "message": "Planning 3 days in Agra, UP, India.", "at": "2026-12-09T21:09:50.897085+00:00"}
+
+id: 8
+event: progress
+data: {"seq": 8, "node": "parse_request@New Delhi", "phase": "done", "message": "Planning 3 days in New Delhi, DL, India.", "at": "2026-12-09T21:09:50.955493+00:00"}
+
+id: 9
+event: progress
+data: {"seq": 9, "node": "climate@Jaipur", "phase": "start", "message": "Checking typical weather", "at": "2026-12-09T21:09:51.094885+00:00"}
+
+id: 10
+event: progress
+data: {"seq": 10, "node": "find_places@Jaipur", "phase": "start", "message": "Searching for places", "at": "2026-12-09T21:09:51.226250+00:00"}
+
+id: 11
+event: progress
+data: {"seq": 11, "node": "research@Jaipur", "phase": "start", "message": "Reading Wikivoyage", "at": "2026-12-09T21:09:51.302596+00:00"}
+
+id: 12
+event: progress
+data: {"seq": 12, "node": "climate@Agra", "phase": "start", "message": "Checking typical weather", "at": "2026-12-09T21:09:51.381895+00:00"}
+
+id: 13
+event: progress
+data: {"seq": 13, "node": "find_places@Agra", "phase": "start", "message": "Searching for places", "at": "2026-12-09T21:09:51.695518+00:00"}
+
+id: 14
+event: progress
+data: {"seq": 14, "node": "research@Agra", "phase": "start", "message": "Reading Wikivoyage", "at": "2026-12-09T21:09:51.792272+00:00"}
+
+id: 15
+event: progress
+data: {"seq": 15, "node": "climate@New Delhi", "phase": "start", "message": "Checking typical weather", "at": "2026-12-09T21:09:51.950935+00:00"}
+
+id: 16
+event: progress
+data: {"seq": 16, "node": "find_places@New Delhi", "phase": "start", "message": "Searching for places", "at": "2026-12-09T21:09:52.054885+00:00"}
+
+id: 17
+event: progress
+data: {"seq": 17, "node": "research@New Delhi", "phase": "start", "message": "Reading Wikivoyage", "at": "2026-12-09T21:09:52.141672+00:00"}
+
+id: 18
+event: progress
+data: {"seq": 18, "node": "find_places@Jaipur", "phase": "done", "message": "Found 90 places", "at": "2026-12-09T21:09:52.199688+00:00"}
+
+id: 19
+event: progress
+data: {"seq": 19, "node": "climate@Jaipur", "phase": "done", "message": "Fetched typical weather.", "at": "2026-12-09T21:09:52.748223+00:00"}
+
+id: 20
+event: progress
+data: {"seq": 20, "node": "climate@New Delhi", "phase": "done", "message": "Fetched typical weather.", "at": "2026-12-09T21:09:53.049219+00:00"}
+
+id: 21
+event: progress
+data: {"seq": 21, "node": "climate@Agra", "phase": "done", "message": "Fetched typical weather.", "at": "2026-12-09T21:09:53.596749+00:00"}
+
+id: 22
+event: progress
+data: {"seq": 22, "node": "find_places@Agra", "phase": "done", "message": "Found 103 places", "at": "2026-12-09T21:09:56.913500+00:00"}
+
+id: 23
+event: progress
+data: {"seq": 23, "node": "find_places@New Delhi", "phase": "done", "message": "Found 130 places", "at": "2026-12-09T21:09:57.900735+00:00"}
+
+id: 24
+event: progress
+data: {"seq": 24, "node": "research@Agra", "phase": "done", "message": "Wrote a brief from 6 Wikivoyage sections.", "at": "2026-12-09T21:10:09.609771+00:00"}
+
+id: 25
+event: progress
+data: {"seq": 25, "node": "pick_places@Agra", "phase": "start", "message": "Choosing places", "at": "2026-12-09T21:10:09.683812+00:00"}
+
+id: 26
+event: progress
+data: {"seq": 26, "node": "research@Jaipur", "phase": "done", "message": "Wrote a brief from 6 Wikivoyage sections.", "at": "2026-12-09T21:10:10.794234+00:00"}
+
+id: 27
+event: progress
+data: {"seq": 27, "node": "pick_places@Jaipur", "phase": "start", "message": "Choosing places", "at": "2026-12-09T21:10:10.845740+00:00"}
+
+id: 28
+event: progress
+data: {"seq": 28, "node": "research@New Delhi", "phase": "done", "message": "Wrote a brief from 4 Wikivoyage sections.", "at": "2026-12-09T21:10:13.729928+00:00"}
+
+id: 29
+event: progress
+data: {"seq": 29, "node": "pick_places@New Delhi", "phase": "start", "message": "Choosing places", "at": "2026-12-09T21:10:13.776860+00:00"}
+
+id: 30
+event: progress
+data: {"seq": 30, "node": "pick_places@Agra", "phase": "done", "message": "Attempt 1: picked 15 places.", "at": "2026-12-09T21:10:19.296622+00:00"}
+
+id: 31
+event: progress
+data: {"seq": 31, "node": "choose_stay@Agra", "phase": "start", "message": "Choosing where to stay", "at": "2026-12-09T21:10:19.375511+00:00"}
+
+id: 32
+event: progress
+data: {"seq": 32, "node": "choose_stay@Agra", "phase": "done", "message": "Stay area: Akbar Hotel.", "at": "2026-12-09T21:10:20.350486+00:00"}
+
+id: 33
+event: progress
+data: {"seq": 33, "node": "pick_places@Jaipur", "phase": "done", "message": "Attempt 1: picked 15 places.", "at": "2026-12-09T21:10:20.402902+00:00"}
+
+id: 34
+event: progress
+data: {"seq": 34, "node": "schedule@Agra", "phase": "start", "message": "Scheduling the days", "at": "2026-12-09T21:10:20.482030+00:00"}
+
+id: 35
+event: progress
+data: {"seq": 35, "node": "choose_stay@Jaipur", "phase": "start", "message": "Choosing where to stay", "at": "2026-12-09T21:10:20.561156+00:00"}
+
+id: 36
+event: progress
+data: {"seq": 36, "node": "choose_stay@Jaipur", "phase": "done", "message": "Stay area: Jaipur Haveli.", "at": "2026-12-09T21:10:22.099508+00:00"}
+
+id: 37
+event: progress
+data: {"seq": 37, "node": "schedule@Jaipur", "phase": "start", "message": "Scheduling the days", "at": "2026-12-09T21:10:22.404494+00:00"}
+
+id: 38
+event: progress
+data: {"seq": 38, "node": "schedule@Agra", "phase": "done", "message": "Scheduled 2 days (10 of 15 places)", "at": "2026-12-09T21:10:26.363774+00:00"}
+
+id: 39
+event: progress
+data: {"seq": 39, "node": "validate@Agra", "phase": "start", "message": "Checking the plan", "at": "2026-12-09T21:10:26.570139+00:00"}
+
+id: 40
+event: progress
+data: {"seq": 40, "node": "validate@Agra", "phase": "done", "message": "25 checks passed, 8 warnings", "at": "2026-12-09T21:10:26.669472+00:00"}
+
+id: 41
+event: progress
+data: {"seq": 41, "node": "add_routes@Agra", "phase": "start", "message": "Fetching road routes", "at": "2026-12-09T21:10:26.847701+00:00"}
+
+id: 42
+event: progress
+data: {"seq": 42, "node": "pick_places@New Delhi", "phase": "done", "message": "Attempt 1: picked 14 places.", "at": "2026-12-09T21:10:28.325602+00:00"}
+
+id: 43
+event: progress
+data: {"seq": 43, "node": "add_routes@Agra", "phase": "done", "message": "Routes for 2 of 2 days.", "at": "2026-12-09T21:10:28.507684+00:00"}
+
+id: 44
+event: progress
+data: {"seq": 44, "node": "choose_stay@New Delhi", "phase": "start", "message": "Choosing where to stay", "at": "2026-12-09T21:10:28.681977+00:00"}
+
+id: 45
+event: progress
+data: {"seq": 45, "node": "schedule@Jaipur", "phase": "done", "message": "Scheduled 2 days (10 of 15 places)", "at": "2026-12-09T21:10:28.810527+00:00"}
+
+id: 46
+event: progress
+data: {"seq": 46, "node": "write@Agra", "phase": "start", "message": "Writing the trip copy", "at": "2026-12-09T21:10:28.949822+00:00"}
+
+id: 47
+event: progress
+data: {"seq": 47, "node": "validate@Jaipur", "phase": "start", "message": "Checking the plan", "at": "2026-12-09T21:10:29.050325+00:00"}
+
+id: 48
+event: progress
+data: {"seq": 48, "node": "validate@Jaipur", "phase": "done", "message": "25 checks passed, 8 warnings", "at": "2026-12-09T21:10:29.160487+00:00"}
+
+id: 49
+event: progress
+data: {"seq": 49, "node": "add_routes@Jaipur", "phase": "start", "message": "Fetching road routes", "at": "2026-12-09T21:10:29.224667+00:00"}
+
+id: 50
+event: progress
+data: {"seq": 50, "node": "choose_stay@New Delhi", "phase": "done", "message": "Stay area: Le M\u00e9ridien.", "at": "2026-12-09T21:10:29.850646+00:00"}
+
+id: 51
+event: progress
+data: {"seq": 51, "node": "schedule@New Delhi", "phase": "start", "message": "Scheduling the days", "at": "2026-12-09T21:10:29.913143+00:00"}
+
+id: 52
+event: progress
+data: {"seq": 52, "node": "add_routes@Jaipur", "phase": "done", "message": "Routes for 2 of 2 days.", "at": "2026-12-09T21:10:30.325493+00:00"}
+
+id: 53
+event: progress
+data: {"seq": 53, "node": "write@Jaipur", "phase": "start", "message": "Writing the trip copy", "at": "2026-12-09T21:10:30.378715+00:00"}
+
+id: 54
+event: progress
+data: {"seq": 54, "node": "schedule@New Delhi", "phase": "done", "message": "Scheduled 3 days (14 of 14 places)", "at": "2026-12-09T21:10:35.626360+00:00"}
+
+id: 55
+event: progress
+data: {"seq": 55, "node": "validate@New Delhi", "phase": "start", "message": "Checking the plan", "at": "2026-12-09T21:10:35.747634+00:00"}
+
+id: 56
+event: progress
+data: {"seq": 56, "node": "validate@New Delhi", "phase": "done", "message": "34 checks passed, 10 warnings", "at": "2026-12-09T21:10:35.804713+00:00"}
+
+id: 57
+event: progress
+data: {"seq": 57, "node": "add_routes@New Delhi", "phase": "start", "message": "Fetching road routes", "at": "2026-12-09T21:10:35.886141+00:00"}
+
+id: 58
+event: progress
+data: {"seq": 58, "node": "add_routes@New Delhi", "phase": "done", "message": "Routes for 3 of 3 days.", "at": "2026-12-09T21:10:36.836825+00:00"}
+
+id: 59
+event: progress
+data: {"seq": 59, "node": "write@New Delhi", "phase": "start", "message": "Writing the trip copy", "at": "2026-12-09T21:10:36.934888+00:00"}
+
+id: 60
+event: progress
+data: {"seq": 60, "node": "write@Agra", "phase": "done", "message": "Wrote the trip copy.", "at": "2026-12-09T21:10:41.400983+00:00"}
+
+id: 61
+event: progress
+data: {"seq": 61, "node": "write@Jaipur", "phase": "done", "message": "Wrote the trip copy.", "at": "2026-12-09T21:10:41.524540+00:00"}
+
+id: 62
+event: progress
+data: {"seq": 62, "node": "write@New Delhi", "phase": "done", "message": "Wrote the trip copy.", "at": "2026-12-09T21:10:49.057885+00:00"}
+
+id: 63
+event: progress
+data: {"seq": 63, "node": "photos", "phase": "start", "message": "Finding photos", "at": "2026-12-09T21:10:49.266081+00:00"}
+
+id: 64
+event: progress
+data: {"seq": 64, "node": "photos", "phase": "done", "message": "Found photos for 3 of 10 places", "at": "2026-12-09T21:10:49.985278+00:00"}
+
+id: 65
+event: progress
+data: {"seq": 65, "node": "photos", "phase": "start", "message": "Finding photos", "at": "2026-12-09T21:10:50.290223+00:00"}
+
+id: 66
+event: progress
+data: {"seq": 66, "node": "photos", "phase": "done", "message": "Found photos for 2 of 10 places", "at": "2026-12-09T21:10:52.961066+00:00"}
+
+id: 67
+event: progress
+data: {"seq": 67, "node": "photos", "phase": "start", "message": "Finding photos", "at": "2026-12-09T21:10:53.114167+00:00"}
+
+id: 68
+event: progress
+data: {"seq": 68, "node": "photos", "phase": "done", "message": "Found photos for 0 of 14 places", "at": "2026-12-09T21:10:57.875722+00:00"}
+
+id: 69
+event: progress
+data: {"seq": 69, "node": "trip", "phase": "done", "message": "Your trip is ready (15 Claude calls, 46,908 tokens, about $0.72)", "at": "2026-12-09T21:10:57.982415+00:00"}
+
+event: end
+data: {"status": "complete"}
+

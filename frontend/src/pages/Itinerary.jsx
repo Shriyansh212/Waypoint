@@ -13,6 +13,7 @@ import {
 } from "../components/ui";
 import ChatPanel from "../components/ChatPanel";
 import DayTimeline from "../components/itinerary/DayTimeline";
+import TransferCard from "../components/itinerary/TransferCard";
 import ShareControls from "../components/itinerary/ShareControls";
 import {
   ChecksPanel,
@@ -23,7 +24,7 @@ import {
   StayCard,
 } from "../components/itinerary/SidePanels";
 import TripMap from "../components/itinerary/TripMap";
-import { formatDay } from "../lib/format";
+import { daysBetween, formatDay } from "../lib/format";
 
 const index = (list, key) => Object.fromEntries(list.map((x) => [x[key], x]));
 
@@ -123,7 +124,13 @@ function LoadFailed({ error, retry, what }) {
 }
 
 function TripView({ trip, tripId, readOnly = false, banner }) {
-  const { result, request } = trip;
+  const { result: whole, request } = trip;
+  // A multi-city trip carries one complete result per city; the top level is the merged view.
+  // Everything per-city (days, map, stay, weather, tips) reads the selected city's result,
+  // everything about the whole trip (checks, cost, sources) reads the merged one.
+  const multi = (whole.legs?.length ?? 0) > 1;
+  const [legIndex, setLegIndex] = useState(0);
+  const result = multi ? whole.legs[legIndex] : whole;
   const days = result.days;
   const [dayIndex, setDayIndex] = useState(() => Math.max(0, days.findIndex((d) => d.stops.length)));
   const [selectedId, setSelectedId] = useState(null);
@@ -132,11 +139,11 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
 
   useEffect(() => {
     const previous = document.title;
-    document.title = `${result.city ?? request.destination ?? "Trip"} · Waypoint`;
+    document.title = `${whole.city ?? request.destination ?? "Trip"} · Waypoint`;
     return () => {
       document.title = previous;
     };
-  }, [result.city, request.destination]);
+  }, [whole.city, request.destination]);
 
   const placesById = useMemo(() => index(result.places, "id"), [result.places]);
   const entriesById = useMemo(() => index(result.shortlist, "place_id"), [result.shortlist]);
@@ -147,7 +154,22 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
 
   const day = days[dayIndex];
   const hasStops = days.some((d) => d.stops.length > 0);
-  const errors = result.checks.items.filter((i) => i.severity === "error");
+  const errors = whole.checks.items.filter((i) => i.severity === "error");
+  const transferIn = multi && legIndex > 0 && dayIndex === 0 ? whole.transfers[legIndex - 1] : null;
+  const transferOut =
+    multi && legIndex < whole.legs.length - 1 && dayIndex === days.length - 1
+      ? whole.transfers[legIndex]
+      : null;
+  const scheduledAll = useMemo(() => {
+    const ids = new Set(whole.days.flatMap((d) => d.stops.map((s) => s.place_id)));
+    return Object.fromEntries(whole.shortlist.filter((e) => ids.has(e.place_id)).map((e) => [e.place_id, e]));
+  }, [whole.days, whole.shortlist]);
+  const chooseLeg = (i) => {
+    setLegIndex(i);
+    setDayIndex(Math.max(0, whole.legs[i].days.findIndex((d) => d.stops.length)));
+    setSelectedId(null);
+  };
+  const tripDays = new Set(whole.days.map((d) => d.date)).size;
 
   const mapStops = (day?.stops ?? [])
     .map((s, i) => ({ number: i + 1, id: s.place_id, ...placesById[s.place_id] }))
@@ -186,12 +208,12 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="break-words text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-            {result.city ?? request.destination ?? "Your trip"}
+            {whole.city ?? request.destination ?? "Your trip"}
           </h1>
           <p className="mt-1 text-slate-600">
             {formatDay(request.start_date, { month: "short", day: "numeric" })} –{" "}
             {formatDay(request.end_date, { month: "short", day: "numeric", year: "numeric" })} ·{" "}
-            {days.length} day{days.length === 1 ? "" : "s"} · {request.travellers} traveller
+            {tripDays} day{tripDays === 1 ? "" : "s"} · {request.travellers} traveller
             {request.travellers === 1 ? "" : "s"}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -223,13 +245,33 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
         />
       )}
 
-      {result.unmatched_must_dos.length > 0 && (
+      {whole.unmatched_must_dos.length > 0 && (
         <div role="status" className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          We could not find: {result.unmatched_must_dos.join(", ")}. They are not in the plan.
+          We could not find: {whole.unmatched_must_dos.join(", ")}. They are not in the plan.
         </div>
       )}
 
-      {!hasStops ? (
+      {multi && (
+        <div role="tablist" aria-label="Cities" className="mb-3 flex gap-2 overflow-x-auto pb-1">
+          {whole.legs.map((leg, i) => (
+            <button
+              key={leg.city}
+              role="tab"
+              aria-selected={i === legIndex}
+              onClick={() => chooseLeg(i)}
+              className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                i === legIndex
+                  ? "border-indigo-600 bg-indigo-600 text-white"
+                  : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              {leg.city.split(",")[0]}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {!hasStops && !transferIn && !transferOut ? (
         <EmptyState
           title="No stops could be scheduled"
           message="Nothing fit within the dates and pace. Try more days, a different pace or other interests."
@@ -253,7 +295,9 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
                     : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <div className="font-medium">Day {i + 1}</div>
+                <div className="font-medium">
+                  Day {multi ? daysBetween(request.start_date, d.date) : i + 1}
+                </div>
                 <div className={`whitespace-nowrap text-xs ${i === dayIndex ? "text-sky-100" : "text-slate-500"}`}>
                   {formatDay(d.date)}
                 </div>
@@ -277,11 +321,15 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
             </div>
 
             <div role="tabpanel" className="min-w-0">
+              {transferIn && <TransferCard transfer={transferIn} />}
               {day.stops.length === 0 ? (
-                <EmptyState
-                  title="A free day"
-                  message="Nothing is planned for this day. Places that were open elsewhere in the trip are on the other days."
-                />
+                !transferIn &&
+                !transferOut && (
+                  <EmptyState
+                    title="A free day"
+                    message="Nothing is planned for this day. Places that were open elsewhere in the trip are on the other days."
+                  />
+                )
               ) : (
                 <DayTimeline
                   day={day}
@@ -293,6 +341,7 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
                   onSelect={select}
                 />
               )}
+              {transferOut && <TransferCard transfer={transferOut} />}
             </div>
           </div>
         </>
@@ -313,14 +362,14 @@ function TripView({ trip, tripId, readOnly = false, banner }) {
       )}
 
       <div className="mt-8 grid items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
-        <ChecksPanel checks={result.checks} request={request} />
+        <ChecksPanel checks={whole.checks} request={request} />
         <StayCard stay={result.stay} />
         <ClimateCard climate={result.climate} />
-        <CostCard result={result} request={request} stopsById={scheduledEntries} />
+        <CostCard result={whole} request={request} stopsById={multi ? scheduledAll : scheduledEntries} />
         <LocalNotes brief={result.brief} />
       </div>
 
-      <Sources sources={result.sources} />
+      <Sources sources={whole.sources} />
 
       <div className="mt-6">
         <Link to="/" className="text-sm text-sky-700 hover:underline">

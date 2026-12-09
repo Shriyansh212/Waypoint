@@ -10,6 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => readFileSync(join(here, "fixtures", name), "utf8");
 
 export const TRIP_ID = JSON.parse(fixture("trip.json")).id;
+export const MULTI_TRIP_ID = JSON.parse(fixture("multi-trip.json")).id;
 export const SHARE_ID = "e2eShareId01";
 export const trip = () => JSON.parse(fixture("trip.json"));
 
@@ -53,7 +54,10 @@ export async function stubImages(page) {
  * A complete fake backend. Anything under /api or /health that is not mocked here fails the
  * test, so an unexpected call can never reach a real server.
  */
-export async function mockBackend(page, { calls = [] } = {}) {
+export async function mockBackend(page, { calls = [], bodies = [], multi = false } = {}) {
+  const id = multi ? MULTI_TRIP_ID : TRIP_ID;
+  const tripFile = multi ? "multi-trip.json" : "trip.json";
+  const eventsFile = multi ? "multi-events.sse" : "events.sse";
   await stubImages(page);
   await page.route(/\/(health|api\/)/, async (route) => {
     const req = route.request();
@@ -62,14 +66,19 @@ export async function mockBackend(page, { calls = [] } = {}) {
     calls.push(`${method} ${pathname}`);
 
     if (pathname === "/health") return route.fulfill(json({ status: "ok", db: "connected" }));
-    if (pathname === "/api/places/cities")
-      return route.fulfill({ status: 200, contentType: "application/json", body: fixture("cities.json") });
+    if (pathname === "/api/places/cities") {
+      const q = (new URL(req.url()).searchParams.get("q") ?? "").toLowerCase();
+      const file = q.includes("agra") ? "cities-agra.json" : q.includes("delhi") ? "cities-delhi.json" : "cities.json";
+      return route.fulfill({ status: 200, contentType: "application/json", body: fixture(file) });
+    }
     if (pathname === "/api/places/search") return route.fulfill(json([]));
-    if (pathname === "/api/trips" && method === "POST")
-      return route.fulfill(json({ id: TRIP_ID }, 202));
-    if (pathname === `/api/trips/${TRIP_ID}/events`)
-      return route.fulfill(sse(fixture("events.sse")));
-    if (pathname === `/api/trips/${TRIP_ID}` && method === "GET") return route.fulfill(json(trip()));
+    if (pathname === "/api/trips" && method === "POST") {
+      bodies.push(req.postDataJSON());
+      return route.fulfill(json({ id }, 202));
+    }
+    if (pathname === `/api/trips/${id}/events`) return route.fulfill(sse(fixture(eventsFile)));
+    if (pathname === `/api/trips/${id}` && method === "GET")
+      return route.fulfill({ status: 200, contentType: "application/json", body: fixture(tripFile) });
     if (pathname === `/api/trips/${TRIP_ID}/share` && method === "POST")
       return route.fulfill(json({ share_id: SHARE_ID }));
     if (pathname === `/api/trips/${TRIP_ID}/chat` && method === "POST")
