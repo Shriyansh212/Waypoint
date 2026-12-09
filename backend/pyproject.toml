@@ -9,6 +9,7 @@ dependencies = [
     "pymongo>=4.13",  # ships the async client (AsyncMongoClient); no motor needed
     "httpx>=0.29.0",
     "anthropic>=2.18.0",
+    "ortools>=9.15.6755",
 ]
 
 [dependency-groups]
