@@ -1,0 +1,503 @@
+[
+  {
+    "id": "jaipur-1",
+    "destination": "Jaipur",
+    "start_date": "2027-03-01",
+    "end_date": "2027-03-03",
+    "interests": [
+      "history",
+      "museums"
+    ],
+    "pace": "balanced",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "City Palace",
+      "Hawa Mahal"
+    ]
+  },
+  {
+    "id": "jaipur-2",
+    "destination": "Jaipur",
+    "start_date": "2027-03-07",
+    "end_date": "2027-03-08",
+    "interests": [
+      "food",
+      "markets"
+    ],
+    "pace": "relaxed",
+    "budget": 150,
+    "travellers": 1,
+    "must_do": [
+      "Amber Fort",
+      "Jantar Mantar"
+    ]
+  },
+  {
+    "id": "jaipur-3",
+    "destination": "Jaipur",
+    "start_date": "2027-04-13",
+    "end_date": "2027-04-16",
+    "interests": [
+      "art",
+      "viewpoints"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Nahargarh Fort",
+      "Albert Hall Museum"
+    ]
+  },
+  {
+    "id": "jaipur-4",
+    "destination": "Jaipur",
+    "start_date": "2027-05-02",
+    "end_date": "2027-05-04",
+    "interests": [
+      "history",
+      "religion",
+      "food"
+    ],
+    "pace": "balanced",
+    "budget": 250,
+    "travellers": 3,
+    "must_do": [
+      "City Palace"
+    ]
+  },
+  {
+    "id": "jaipur-5",
+    "destination": "Jaipur",
+    "start_date": "2027-05-18",
+    "end_date": "2027-05-19",
+    "interests": [
+      "nature",
+      "viewpoints",
+      "food"
+    ],
+    "pace": "relaxed",
+    "budget": 90,
+    "travellers": 1,
+    "must_do": [
+      "Hawa Mahal",
+      "Amber Fort"
+    ]
+  },
+  {
+    "id": "jaipur-6",
+    "destination": "Jaipur",
+    "start_date": "2027-06-05",
+    "end_date": "2027-06-08",
+    "interests": [
+      "shopping",
+      "markets",
+      "nightlife"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": []
+  },
+  {
+    "id": "lisbon-1",
+    "destination": "Lisbon",
+    "start_date": "2027-03-08",
+    "end_date": "2027-03-10",
+    "interests": [
+      "food",
+      "markets"
+    ],
+    "pace": "balanced",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Belém Tower",
+      "Jerónimos Monastery"
+    ]
+  },
+  {
+    "id": "lisbon-2",
+    "destination": "Lisbon",
+    "start_date": "2027-04-14",
+    "end_date": "2027-04-15",
+    "interests": [
+      "art",
+      "viewpoints"
+    ],
+    "pace": "relaxed",
+    "budget": 150,
+    "travellers": 1,
+    "must_do": [
+      "São Jorge Castle"
+    ]
+  },
+  {
+    "id": "lisbon-3",
+    "destination": "Lisbon",
+    "start_date": "2027-05-03",
+    "end_date": "2027-05-06",
+    "interests": [
+      "history",
+      "religion",
+      "food"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Oceanário de Lisboa",
+      "Calouste Gulbenkian Museum"
+    ]
+  },
+  {
+    "id": "lisbon-4",
+    "destination": "Lisbon",
+    "start_date": "2027-05-19",
+    "end_date": "2027-05-21",
+    "interests": [
+      "nature",
+      "viewpoints",
+      "food"
+    ],
+    "pace": "balanced",
+    "budget": 250,
+    "travellers": 3,
+    "must_do": [
+      "Belém Tower"
+    ]
+  },
+  {
+    "id": "lisbon-5",
+    "destination": "Lisbon",
+    "start_date": "2027-06-06",
+    "end_date": "2027-06-07",
+    "interests": [
+      "shopping",
+      "markets",
+      "nightlife"
+    ],
+    "pace": "relaxed",
+    "budget": 90,
+    "travellers": 1,
+    "must_do": [
+      "Jerónimos Monastery",
+      "São Jorge Castle"
+    ]
+  },
+  {
+    "id": "lisbon-6",
+    "destination": "Lisbon",
+    "start_date": "2027-03-02",
+    "end_date": "2027-03-05",
+    "interests": [
+      "history",
+      "museums"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": []
+  },
+  {
+    "id": "kyoto-1",
+    "destination": "Kyoto",
+    "start_date": "2027-04-15",
+    "end_date": "2027-04-17",
+    "interests": [
+      "art",
+      "viewpoints"
+    ],
+    "pace": "balanced",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Fushimi Inari Taisha",
+      "Kiyomizu-dera"
+    ]
+  },
+  {
+    "id": "kyoto-2",
+    "destination": "Kyoto",
+    "start_date": "2027-05-04",
+    "end_date": "2027-05-05",
+    "interests": [
+      "history",
+      "religion",
+      "food"
+    ],
+    "pace": "relaxed",
+    "budget": 150,
+    "travellers": 1,
+    "must_do": [
+      "Kinkaku-ji"
+    ]
+  },
+  {
+    "id": "kyoto-3",
+    "destination": "Kyoto",
+    "start_date": "2027-05-20",
+    "end_date": "2027-05-23",
+    "interests": [
+      "nature",
+      "viewpoints",
+      "food"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Nijo Castle",
+      "Ginkaku-ji"
+    ]
+  },
+  {
+    "id": "kyoto-4",
+    "destination": "Kyoto",
+    "start_date": "2027-06-07",
+    "end_date": "2027-06-09",
+    "interests": [
+      "shopping",
+      "markets",
+      "nightlife"
+    ],
+    "pace": "balanced",
+    "budget": 250,
+    "travellers": 3,
+    "must_do": [
+      "Fushimi Inari Taisha"
+    ]
+  },
+  {
+    "id": "kyoto-5",
+    "destination": "Kyoto",
+    "start_date": "2027-03-03",
+    "end_date": "2027-03-04",
+    "interests": [
+      "history",
+      "museums"
+    ],
+    "pace": "relaxed",
+    "budget": 90,
+    "travellers": 1,
+    "must_do": [
+      "Kiyomizu-dera",
+      "Tofuku-ji"
+    ]
+  },
+  {
+    "id": "kyoto-6",
+    "destination": "Kyoto",
+    "start_date": "2027-03-09",
+    "end_date": "2027-03-12",
+    "interests": [
+      "food",
+      "markets"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": []
+  },
+  {
+    "id": "istanbul-1",
+    "destination": "Istanbul",
+    "start_date": "2027-05-05",
+    "end_date": "2027-05-07",
+    "interests": [
+      "history",
+      "religion",
+      "food"
+    ],
+    "pace": "balanced",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Hagia Sophia",
+      "Topkapi Palace"
+    ]
+  },
+  {
+    "id": "istanbul-2",
+    "destination": "Istanbul",
+    "start_date": "2027-05-21",
+    "end_date": "2027-05-22",
+    "interests": [
+      "nature",
+      "viewpoints",
+      "food"
+    ],
+    "pace": "relaxed",
+    "budget": 150,
+    "travellers": 1,
+    "must_do": [
+      "Basilica Cistern",
+      "Galata Tower"
+    ]
+  },
+  {
+    "id": "istanbul-3",
+    "destination": "Istanbul",
+    "start_date": "2027-06-08",
+    "end_date": "2027-06-11",
+    "interests": [
+      "shopping",
+      "markets",
+      "nightlife"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Grand Bazaar"
+    ]
+  },
+  {
+    "id": "istanbul-4",
+    "destination": "Istanbul",
+    "start_date": "2027-03-04",
+    "end_date": "2027-03-06",
+    "interests": [
+      "history",
+      "museums"
+    ],
+    "pace": "balanced",
+    "budget": 250,
+    "travellers": 3,
+    "must_do": [
+      "Hagia Sophia"
+    ]
+  },
+  {
+    "id": "istanbul-5",
+    "destination": "Istanbul",
+    "start_date": "2027-03-10",
+    "end_date": "2027-03-11",
+    "interests": [
+      "food",
+      "markets"
+    ],
+    "pace": "relaxed",
+    "budget": 90,
+    "travellers": 1,
+    "must_do": [
+      "Topkapi Palace",
+      "Dolmabahçe Palace"
+    ]
+  },
+  {
+    "id": "istanbul-6",
+    "destination": "Istanbul",
+    "start_date": "2027-04-16",
+    "end_date": "2027-04-19",
+    "interests": [
+      "art",
+      "viewpoints"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": []
+  },
+  {
+    "id": "marrakesh-1",
+    "destination": "Marrakesh",
+    "start_date": "2027-05-22",
+    "end_date": "2027-05-24",
+    "interests": [
+      "nature",
+      "viewpoints",
+      "food"
+    ],
+    "pace": "balanced",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Bahia Palace",
+      "Jardin Majorelle"
+    ]
+  },
+  {
+    "id": "marrakesh-2",
+    "destination": "Marrakesh",
+    "start_date": "2027-06-09",
+    "end_date": "2027-06-10",
+    "interests": [
+      "shopping",
+      "markets",
+      "nightlife"
+    ],
+    "pace": "relaxed",
+    "budget": 150,
+    "travellers": 1,
+    "must_do": [
+      "El Badi Palace",
+      "Saadian Tombs"
+    ]
+  },
+  {
+    "id": "marrakesh-3",
+    "destination": "Marrakesh",
+    "start_date": "2027-03-05",
+    "end_date": "2027-03-08",
+    "interests": [
+      "history",
+      "museums"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": [
+      "Koutoubia Mosque"
+    ]
+  },
+  {
+    "id": "marrakesh-4",
+    "destination": "Marrakesh",
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-13",
+    "interests": [
+      "food",
+      "markets"
+    ],
+    "pace": "balanced",
+    "budget": 250,
+    "travellers": 3,
+    "must_do": [
+      "Bahia Palace"
+    ]
+  },
+  {
+    "id": "marrakesh-5",
+    "destination": "Marrakesh",
+    "start_date": "2027-04-17",
+    "end_date": "2027-04-18",
+    "interests": [
+      "art",
+      "viewpoints"
+    ],
+    "pace": "relaxed",
+    "budget": 90,
+    "travellers": 1,
+    "must_do": [
+      "Ben Youssef Madrasa",
+      "Jardin Majorelle"
+    ]
+  },
+  {
+    "id": "marrakesh-6",
+    "destination": "Marrakesh",
+    "start_date": "2027-05-06",
+    "end_date": "2027-05-09",
+    "interests": [
+      "history",
+      "religion",
+      "food"
+    ],
+    "pace": "packed",
+    "budget": null,
+    "travellers": 2,
+    "must_do": []
+  }
+]

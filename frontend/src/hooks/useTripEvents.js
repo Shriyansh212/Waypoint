@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getTrip } from "../api";
+import { apiUrl, getTrip } from "../api";
 
 const TERMINAL = ["complete", "needs_user_input", "failed"];
 const POLL_MS = 3000;
@@ -24,7 +24,7 @@ export function useTripEvents(tripId) {
   useEffect(() => {
     let closed = false;
     let pollTimer = null;
-    const source = new EventSource(`/api/trips/${encodeURIComponent(tripId)}/events`);
+    const source = new EventSource(apiUrl(`/api/trips/${encodeURIComponent(tripId)}/events`));
 
     const finish = (status) => {
       if (closed) return;

@@ -1,0 +1,70 @@
+"""CORS lockdown, /health, and the demo export. In memory, no network."""
+
+import httpx
+import pytest
+from fastapi import FastAPI
+
+from app.config import Settings
+from app.main import install_cors
+from app.services.demo import export_trip, make_card
+
+
+def test_origin_list_parsing():
+    s = Settings(cors_origins=" https://a.vercel.app/ ,https://b.dev,, ")
+    assert s.cors_origin_list == ["https://a.vercel.app", "https://b.dev"]
+    assert Settings(cors_origins="").cors_origin_list == []
+
+
+def test_wildcard_origin_is_refused():
+    with pytest.raises(ValueError):
+        install_cors(FastAPI(), ["*"])
+
+
+async def _preflight(origin: str):
+    api = FastAPI()
+    install_cors(api, ["https://waypoint.vercel.app"])
+
+    @api.get("/x")
+    async def x():
+        return {}
+
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=api), base_url="http://test"
+    ) as c:
+        return await c.options(
+            "/x",
+            headers={"Origin": origin, "Access-Control-Request-Method": "GET"},
+        )
+
+
+def test_only_the_frontend_origin_gets_cors_headers(run_async):
+    ok = run_async(_preflight("https://waypoint.vercel.app"))
+    assert ok.headers["access-control-allow-origin"] == "https://waypoint.vercel.app"
+    bad = run_async(_preflight("https://evil.example"))
+    assert "access-control-allow-origin" not in bad.headers
+
+
+def test_no_cors_when_unset(run_async):
+    api = FastAPI()
+    install_cors(api, [])
+
+    async def go():
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=api), base_url="http://test"
+        ) as c:
+            return await c.options(
+                "/x", headers={"Origin": "https://a.b", "Access-Control-Request-Method": "GET"}
+            )
+
+    assert "access-control-allow-origin" not in run_async(go()).headers
+
+
+def test_demo_export_is_public_and_card_matches(trip):
+    request, result = trip
+    data = export_trip(request, result)
+    assert "attempts" not in data["result"] and "geoapify_credits" not in data["result"]
+    assert "free_text" not in data["request"]
+    card = make_card("jaipur", "Jaipur in 3 days", request, result)
+    assert card.days == len(result["days"])
+    assert card.stops == sum(len(d["stops"]) for d in result["days"])
+    assert card.slug == "jaipur"

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { getSharedTrip, getTrip } from "../api";
+import { getDemoTrip, getSharedTrip, getTrip } from "../api";
 import {
   Badge,
   EmptyState,
@@ -80,6 +80,22 @@ export function SharedItinerary() {
   return <TripView trip={trip} readOnly />;
 }
 
+/** A saved example trip: /demo/:slug. A static file, so it opens even if the API is asleep. */
+export function DemoItinerary() {
+  const { slug } = useParams();
+  const { phase, data: trip, error, retry } = useLoad(getDemoTrip, slug);
+
+  if (phase === "loading") return <Loading />;
+  if (phase === "error") return <LoadFailed error={error} retry={retry} what="example trip" />;
+  return (
+    <TripView
+      trip={trip}
+      readOnly
+      banner="This is a saved example trip. Plan your own and it is checked the same way."
+    />
+  );
+}
+
 function Loading() {
   return (
     <Page wide>
@@ -106,7 +122,7 @@ function LoadFailed({ error, retry, what }) {
   );
 }
 
-function TripView({ trip, tripId, readOnly = false }) {
+function TripView({ trip, tripId, readOnly = false, banner }) {
   const { result, request } = trip;
   const days = result.days;
   const [dayIndex, setDayIndex] = useState(() => Math.max(0, days.findIndex((d) => d.stops.length)));
@@ -160,7 +176,7 @@ function TripView({ trip, tripId, readOnly = false }) {
           role="status"
           className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900"
         >
-          <span>This is a shared itinerary. You can look around but not change it.</span>
+          <span>{banner ?? "This is a shared itinerary. You can look around but not change it."}</span>
           <Link to="/" className="font-medium underline">
             Plan your own trip
           </Link>

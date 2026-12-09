@@ -1,0 +1,28 @@
+# Render Blueprint: New > Blueprint, point it at this repo. Secrets are entered in the dashboard
+# (sync: false) and never committed.
+services:
+  - type: web
+    name: waypoint-api
+    runtime: docker
+    plan: free
+    dockerContext: backend
+    dockerfilePath: backend/Dockerfile
+    healthCheckPath: /health # pings Mongo; 503 while the database is unreachable
+    autoDeploy: true
+    envVars:
+      - key: LLM_PROVIDER
+        value: anthropic # the `claude` CLI does not exist on Render
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEOAPIFY_KEY
+        sync: false
+      - key: ORS_KEY
+        sync: false
+      - key: MONGO_URL # Atlas connection string (mongodb+srv://...)
+        sync: false
+      - key: MONGO_DB
+        value: waypoint
+      - key: CORS_ORIGINS # exact frontend origin, e.g. https://waypoint.vercel.app
+        sync: false
+      - key: HTTP_USER_AGENT # identify yourself to Wikimedia, e.g. "Waypoint/0.1 (you@example.com)"
+        sync: false

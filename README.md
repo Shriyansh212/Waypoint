@@ -15,6 +15,55 @@ scripts\test.ps1       # backend tests (network access is blocked)
 scripts\lint.ps1       # ruff check + format check
 ```
 
+## Deploy
+
+Three pieces: MongoDB Atlas (data), Render (API, Docker), Vercel (web). Do them in this order,
+because each needs the address of the one before.
+
+**1. MongoDB Atlas.** Create a free M0 cluster and a database user. Network Access: allow
+`0.0.0.0/0` (Render's free tier has no fixed outbound address, so an allow-list cannot be
+narrower; the database user's password is the protection). Copy the `mongodb+srv://...` string.
+
+**2. Render (backend).** New > Blueprint, pick this repo; [render.yaml](render.yaml) builds
+[backend/Dockerfile](backend/Dockerfile) (python:3.12-slim, `uv sync --locked`, OR-Tools from its
+manylinux wheel). Health check: `GET /health` pings Mongo and returns 503 while it is
+unreachable. Environment variables:
+
+| Variable | Value |
+|---|---|
+| `LLM_PROVIDER` | `anthropic` (set in the blueprint; the `claude` CLI does not exist on Render) |
+| `ANTHROPIC_API_KEY` | Anthropic API key |
+| `GEOAPIFY_KEY` | Geoapify key |
+| `ORS_KEY` | OpenRouteService key |
+| `MONGO_URL` | the Atlas connection string |
+| `MONGO_DB` | `waypoint` |
+| `CORS_ORIGINS` | the exact Vercel address, e.g. `https://waypoint.vercel.app` (comma-separate more; no trailing slash, never `*`; the app refuses to start with `*`) |
+| `HTTP_USER_AGENT` | optional, e.g. `Waypoint/0.1 (you@example.com)`, so Wikimedia can contact you |
+
+`VOYAGE_API_KEY` is not used.
+
+**3. Vercel (frontend).** Import the repo with Root Directory `frontend` (Vite is detected;
+[frontend/vercel.json](frontend/vercel.json) sends every path to the single-page app). One
+variable, needed at build time:
+
+| Variable | Value |
+|---|---|
+| `VITE_API_BASE_URL` | the Render address, e.g. `https://waypoint-api.onrender.com` (no trailing slash) |
+
+Then put the Vercel address into `CORS_ORIGINS` on Render and redeploy it.
+
+**Demo trips.** The landing page lists three finished trips (Jaipur 3 days, Goa 2, Varanasi 2)
+read from static files in `frontend/public/demo-data/`, served by Vercel, so they open even
+while Render is asleep. Regenerate them (live: Claude, Geoapify, ORS and Mongo from
+`backend/.env`; a few dollars) and commit the result:
+
+```powershell
+cd backend
+uv run python -m scripts.seed_demo              # plans what is missing, then exports
+uv run python -m scripts.seed_demo --force      # plan all three again
+uv run python -m scripts.seed_demo --export-only
+```
+
 ## Data tools and test fixtures
 
 `backend/app/tools/` holds the async data tools (geocode, search_places, place_details,

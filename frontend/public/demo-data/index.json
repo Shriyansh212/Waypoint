@@ -1,0 +1,80 @@
+[
+ {
+  "slug": "jaipur",
+  "title": "Jaipur in 3 days",
+  "destination": "Jaipur",
+  "start_date": "2027-02-09",
+  "end_date": "2027-02-11",
+  "days": 3,
+  "stops": 15,
+  "travellers": 2,
+  "interests": [
+   "history",
+   "food",
+   "markets"
+  ],
+  "estimated_cost_usd": 97.0,
+  "cover": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/20111024_-_051_-_Royal_Gaitor.jpg/960px-20111024_-_051_-_Royal_Gaitor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/20111024_-_051_-_Royal_Gaitor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "author": "Politvs",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:20111024_-_051_-_Royal_Gaitor.jpg",
+   "source": "wikimedia_commons",
+   "fetched_at": "2026-12-09T13:10:53.153058Z"
+  }
+ },
+ {
+  "slug": "goa",
+  "title": "Goa in 2 days",
+  "destination": "Panaji, Goa, India",
+  "start_date": "2027-02-13",
+  "end_date": "2027-02-14",
+  "days": 2,
+  "stops": 6,
+  "travellers": 2,
+  "interests": [
+   "history",
+   "religion",
+   "food"
+  ],
+  "estimated_cost_usd": 28.0,
+  "cover": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Reis_Magos_Fort_-_View_from_Mandovi_River.JPG/960px-Reis_Magos_Fort_-_View_from_Mandovi_River.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Reis_Magos_Fort_-_View_from_Mandovi_River.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "author": "Rajib Ghosh",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Reis_Magos_Fort_-_View_from_Mandovi_River.JPG",
+   "source": "wikimedia_commons",
+   "fetched_at": "2026-12-09T18:20:51.138438Z"
+  }
+ },
+ {
+  "slug": "varanasi",
+  "title": "Varanasi in 2 days",
+  "destination": "Varanasi",
+  "start_date": "2027-02-16",
+  "end_date": "2027-02-17",
+  "days": 2,
+  "stops": 10,
+  "travellers": 1,
+  "interests": [
+   "religion",
+   "history",
+   "food"
+  ],
+  "estimated_cost_usd": 30.0,
+  "cover": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Gyanvapi_Mosque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Gyanvapi_Mosque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "author": "https://www.flickr.com/photos/u-suke/3155945975/sizes/o/in/photostream/",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gyanvapi_Mosque.jpg",
+   "source": "wikimedia_commons",
+   "fetched_at": "2026-12-09T18:19:19.710511Z"
+  }
+ }
+]

@@ -38,6 +38,16 @@ class Settings(BaseSettings):
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "waypoint"
 
+    # Browser origins allowed to call the API, comma-separated (CORS_ORIGINS), e.g. the Vercel
+    # address "https://waypoint.vercel.app". Empty means no CORS headers at all, which is right
+    # for local development because the Vite dev server proxies /api on the same origin.
+    cors_origins: str = ""
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        # Exact origins only: scheme + host, no path and no trailing slash, never "*".
+        return [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
+
 
 @lru_cache
 def get_settings() -> Settings:

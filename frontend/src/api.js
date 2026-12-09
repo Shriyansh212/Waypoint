@@ -1,5 +1,10 @@
 // Thin client for our backend. The browser never talks to Geoapify or any provider directly.
 
+// Where the backend lives. Empty in development (same origin, through the Vite proxy); in
+// production it is the Render address, baked in at build time from VITE_API_BASE_URL.
+const BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+export const apiUrl = (path) => `${BASE}${path}`;
+
 export class ApiError extends Error {
   constructor(message, status) {
     super(message);
@@ -22,16 +27,42 @@ function describe(detail) {
   return null;
 }
 
-async function request(path, { signal, ...options } = {}) {
-  let res;
-  try {
-    res = await fetch(path, {
-      signal,
-      headers: { "Content-Type": "application/json" },
-      ...options,
+// A free Render instance sleeps and takes up to a minute to wake. While it does, requests fail
+// at the network level (its wake-up page carries no CORS headers) or return 502/503/504. Reads
+// are safe to repeat, so they wait it out; writes are never repeated.
+const WAKE_DELAYS_MS = [1500, 3000, 5000, 5000, 8000, 8000, 10000, 10000];
+const wakingStatus = (status) => status === 502 || status === 503 || status === 504;
+const sleep = (ms, signal) =>
+  new Promise((resolve, reject) => {
+    const timer = setTimeout(resolve, ms);
+    signal?.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
     });
-  } catch (err) {
-    if (err.name === "AbortError") throw err;
+  });
+
+async function fetchWithWake(url, { signal, patient, ...options }) {
+  for (let attempt = 0; ; attempt++) {
+    let res = null;
+    try {
+      res = await fetch(url, { signal, ...options });
+    } catch (err) {
+      if (err.name === "AbortError") throw err;
+    }
+    const waking = res === null || wakingStatus(res.status);
+    if (!waking || !patient || attempt >= WAKE_DELAYS_MS.length) return res;
+    await sleep(WAKE_DELAYS_MS[attempt], signal);
+  }
+}
+
+async function request(path, { signal, patient = false, ...options } = {}) {
+  const res = await fetchWithWake(apiUrl(path), {
+    signal,
+    patient: patient && (options.method ?? "GET") === "GET",
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  if (res === null) {
     throw new ApiError("Cannot reach the server. Check your connection and try again.", 0);
   }
   let body = null;
@@ -58,20 +89,21 @@ export const searchPlaces = (q, lat, lon, signal) =>
 export const createTrip = (body) =>
   request("/api/trips", { method: "POST", body: JSON.stringify(body) });
 
-export const getTrip = (id, signal) => request(`/api/trips/${encodeURIComponent(id)}`, { signal });
+export const getTrip = (id, signal) =>
+  request(`/api/trips/${encodeURIComponent(id)}`, { signal, patient: true });
 
 export const shareTrip = (id) =>
   request(`/api/trips/${encodeURIComponent(id)}/share`, { method: "POST" });
 
 export const unshareTrip = async (id) => {
-  const res = await fetch(`/api/trips/${encodeURIComponent(id)}/share`, { method: "DELETE" }).catch(
-    () => null,
-  );
+  const res = await fetch(apiUrl(`/api/trips/${encodeURIComponent(id)}/share`), {
+    method: "DELETE",
+  }).catch(() => null);
   if (!res || !res.ok) throw new ApiError("Could not turn the link off. Try again.", res?.status ?? 0);
 };
 
 export const getSharedTrip = (shareId, signal) =>
-  request(`/api/shared/${encodeURIComponent(shareId)}`, { signal });
+  request(`/api/shared/${encodeURIComponent(shareId)}`, { signal, patient: true });
 
 /**
  * Ask the trip assistant. The answer arrives as Server-Sent Events over a POST, so this reads
@@ -81,7 +113,7 @@ export const getSharedTrip = (shareId, signal) =>
 export async function streamChat(tripId, message, history, onEvent, signal) {
   let res;
   try {
-    res = await fetch(`/api/trips/${encodeURIComponent(tripId)}/chat`, {
+    res = await fetch(apiUrl(`/api/trips/${encodeURIComponent(tripId)}/chat`), {
       method: "POST",
       signal,
       headers: { "Content-Type": "application/json" },
@@ -121,4 +153,62 @@ export async function streamChat(tripId, message, history, onEvent, signal) {
       if (data) onEvent(name, JSON.parse(data));
     }
   }
+}
+
+/**
+ * Is the backend awake? One cheap GET /health. Resolves true when the API and its database
+ * answer, false otherwise. Calling it on the landing page also starts waking a sleeping host.
+ */
+export async function pingBackend(signal) {
+  try {
+    const res = await fetch(apiUrl("/health"), { signal });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Static demo trips are files on the frontend host, so they never wait for the backend. */
+const staticJson = async (path, signal) => {
+  let res;
+  try {
+    res = await fetch(path, { signal });
+  } catch (err) {
+    if (err.name === "AbortError") throw err;
+    throw new ApiError("Could not load it. Check your connection.", 0);
+  }
+  // A missing file is answered with index.html (the single-page-app fallback), not a 404, so
+  // anything that does not parse as JSON means "not there".
+  try {
+    if (res.ok) return await res.json();
+  } catch {
+    // fall through
+  }
+  throw new ApiError("Not found.", 404);
+};
+export const getDemoIndex = (signal) => staticJson("/demo-data/index.json", signal);
+export const getDemoTrip = (slug, signal) =>
+  staticJson(`/demo-data/${encodeURIComponent(slug)}.json`, signal);
+
+/**
+ * Poll /health until the backend answers, up to `timeoutMs` (a cold free instance needs up to
+ * about a minute). Resolves true when it is up, false on timeout or abort.
+ */
+export async function waitForBackend({ signal, timeoutMs = 120000, onFirstFailure } = {}) {
+  const deadline = Date.now() + timeoutMs;
+  let failed = false;
+  while (!signal?.aborted) {
+    if (await pingBackend(signal)) return true;
+    if (!failed) {
+      failed = true;
+      onFirstFailure?.();
+    }
+    if (Date.now() >= deadline) return false;
+    try {
+      await sleep(3000, signal);
+    } catch {
+      return false;
+    }
+  }
+  return false;
 }

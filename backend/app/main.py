@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pymongo.errors import PyMongoError
 
 from app.api import chat, health, places, shared, trips
@@ -49,6 +50,24 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="Waypoint", lifespan=lifespan)
+
+
+def install_cors(application: FastAPI, origins: list[str]) -> None:
+    """Allow exactly the listed origins (the deployed frontend); nothing else gets CORS."""
+    if "*" in origins:
+        raise ValueError("CORS_ORIGINS must list exact origins, not '*'")
+    if origins:
+        application.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_methods=["GET", "POST", "DELETE"],
+            allow_headers=["Content-Type", "Last-Event-ID"],
+            allow_credentials=False,  # no cookies or auth headers are used
+            max_age=600,
+        )
+
+
+install_cors(app, get_settings().cors_origin_list)
 app.include_router(health.router)
 app.include_router(places.router)
 app.include_router(shared.router)

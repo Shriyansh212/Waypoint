@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ApiError, createTrip, searchCities, searchPlaces } from "../api";
+import { ApiError, createTrip, searchCities, searchPlaces, waitForBackend } from "../api";
 import Autocomplete from "../components/Autocomplete";
+import DemoTrips from "../components/DemoTrips";
 import { Card, ErrorState, Page, PrimaryButton, Spinner } from "../components/ui";
+import { useBackendStatus } from "../hooks/useBackendStatus";
 import { daysBetween, todayIso } from "../lib/format";
 
 const MAX_DAYS = 14;
@@ -78,6 +80,35 @@ function Field({ label, htmlFor, error, hint, children }) {
 const input =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200";
 
+function BackendBanner({ status, retry }) {
+  if (status === "ready" || status === "checking") return null;
+  if (status === "waking") {
+    return (
+      <div
+        role="status"
+        className="mt-6 flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+      >
+        <Spinner />
+        <span>
+          The planner is waking up, which can take up to a minute. You can fill in the form
+          meanwhile, and the example trips above work right now.
+        </span>
+      </div>
+    );
+  }
+  return (
+    <div
+      role="alert"
+      className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
+    >
+      <span>The planner is not answering. The example trips above still work.</span>
+      <button type="button" onClick={retry} className="font-medium underline">
+        Check again
+      </button>
+    </div>
+  );
+}
+
 export default function NewTrip() {
   const navigate = useNavigate();
   const [form, setForm] = useState({
@@ -93,6 +124,7 @@ export default function NewTrip() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState(null);
+  const backend = useBackendStatus();
 
   // Derived, so a message disappears as soon as the field is fixed.
   const errors = submitted ? validate(form) : {};
@@ -112,6 +144,11 @@ export default function NewTrip() {
 
     setSubmitting(true);
     try {
+      // A sleeping host answers the POST only after it wakes, and a long hang looks like a
+      // freeze. Wait for /health first so the button can say what is happening.
+      if (backend.status !== "ready" && !(await waitForBackend({ timeoutMs: 90000 }))) {
+        throw new ApiError("The planner is not answering right now. Try again in a minute.", 0);
+      }
       const { id } = await createTrip({
         destination: destinationName(form.city),
         start_date: form.start,
@@ -136,6 +173,10 @@ export default function NewTrip() {
         Tell us where and when. We build a day-by-day plan and check it against opening hours and
         travel times.
       </p>
+
+      <DemoTrips />
+
+      <BackendBanner status={backend.status} retry={backend.retry} />
 
       <form onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
         {serverError && (
@@ -322,7 +363,11 @@ export default function NewTrip() {
         <div className="flex items-center justify-end gap-3">
           {submitting && <Spinner />}
           <PrimaryButton type="submit" disabled={submitting} className="px-6 py-2.5">
-            {submitting ? "Starting…" : "Plan my trip"}
+            {submitting
+              ? backend.status === "ready"
+                ? "Starting…"
+                : "Waking the planner…"
+              : "Plan my trip"}
           </PrimaryButton>
         </div>
       </form>
