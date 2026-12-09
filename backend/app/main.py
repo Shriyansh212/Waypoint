@@ -6,7 +6,8 @@ from datetime import UTC, datetime
 from fastapi import FastAPI
 from pymongo.errors import PyMongoError
 
-from app.api import health, places, shared, trips
+from app.api import chat, health, places, shared, trips
+from app.chat.services import default_services
 from app.config import get_settings
 from app.services.trip_runner import TripRunner
 from app.store import trips as trip_store
@@ -31,6 +32,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.settings = settings
     app.state.tasks = set()  # running trip tasks, kept so they are not garbage collected
     app.state.trip_runner = TripRunner(app.state.db, settings)
+    app.state.chat = default_services(settings)
     try:
         await trip_store.ensure_indexes(app.state.db)
         failed = await trip_store.mark_interrupted(app.state.db, datetime.now(UTC))
@@ -51,3 +53,4 @@ app.include_router(health.router)
 app.include_router(places.router)
 app.include_router(shared.router)
 app.include_router(trips.router)
+app.include_router(chat.router)

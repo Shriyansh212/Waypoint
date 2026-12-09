@@ -151,3 +151,29 @@ def make_client():
         return httpx.AsyncClient(transport=httpx.MockTransport(handler))
 
     return _make
+
+
+_TRIP: dict = {}
+
+
+@pytest.fixture
+def trip(run_async):
+    """(request, result) documents of a real planned trip, as stored: built once by the real
+    graph with fake tools, then reused by the chat tests."""
+    if not _TRIP:
+        from app.services.trip_result import build_result  # noqa: PLC0415
+        from tests.support.graph_fakes import (  # noqa: PLC0415
+            EIGHT,
+            FakeLLM,
+            brief,
+            pick,
+            request,
+            run,
+            writer,
+        )
+
+        llm = FakeLLM(BriefDraft=brief, PickDraft=pick(*EIGHT), WriterDraft=writer)
+        req = request()
+        state = run(run_async, llm, req)
+        _TRIP["doc"] = (req.model_dump(mode="json"), build_result(state).model_dump(mode="json"))
+    return _TRIP["doc"]

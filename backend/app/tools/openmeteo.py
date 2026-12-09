@@ -1,10 +1,10 @@
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 import httpx
 
 from app.config import Settings
-from app.models.climate import ClimateSummary, MonthStats
+from app.models.climate import ClimateSummary, DayForecast, Forecast, MonthStats
 from app.tools._http import client_scope, now, request_json, resolve_settings
 
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
@@ -122,3 +122,66 @@ def best_months(monthly: list[MonthStats]) -> list[int]:
 
 def _mean(values: list[float]) -> float:
     return sum(values) / len(values)
+
+
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+FORECAST_HORIZON_DAYS = 16  # Open-Meteo's forecast covers today plus the next 15 days
+
+
+async def forecast(
+    lat: float,
+    lon: float,
+    start: date,
+    end: date,
+    *,
+    today: date | None = None,
+    client: httpx.AsyncClient | None = None,
+    settings: Settings | None = None,
+) -> Forecast:
+    """Daily forecast for start..end, clipped to what Open-Meteo can forecast.
+
+    Raises ValueError when none of the dates fall inside the horizon; callers should use the
+    climate summary then.
+    """
+    today = today or date.today()
+    last_forecastable = today + timedelta(days=FORECAST_HORIZON_DAYS - 1)
+    start, end = max(start, today), min(end, last_forecastable)
+    if start > end:
+        raise ValueError("no requested date is inside the forecast horizon")
+    settings = resolve_settings(settings)
+    async with client_scope(client, settings) as http:
+        data = await request_json(
+            http,
+            "GET",
+            FORECAST_URL,
+            label="open-meteo forecast",
+            params={
+                "latitude": lat,
+                "longitude": lon,
+                "start_date": start.isoformat(),
+                "end_date": end.isoformat(),
+                "daily": (
+                    "temperature_2m_max,temperature_2m_min,precipitation_sum,"
+                    "precipitation_probability_max"
+                ),
+                "timezone": "auto",
+            },
+        )
+    daily = data["daily"]
+    chance = daily.get("precipitation_probability_max") or [None] * len(daily["time"])
+    return Forecast(
+        lat=lat,
+        lon=lon,
+        days=[
+            DayForecast(date=d, max_c=hi, min_c=lo, rain_mm=rain, rain_chance_pct=pct)
+            for d, hi, lo, rain, pct in zip(
+                daily["time"],
+                daily["temperature_2m_max"],
+                daily["temperature_2m_min"],
+                daily["precipitation_sum"],
+                chance,
+                strict=True,
+            )
+        ],
+        fetched_at=now(),
+    )

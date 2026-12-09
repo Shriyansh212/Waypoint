@@ -134,3 +134,38 @@ def test_best_months_penalises_heat_cold_and_rain_and_breaks_ties_by_month():
         *(make_month(m, 35) for m in range(7, 13)),  # hot: 10
     ]
     assert best_months(monthly) == [2, 3, 6]  # three zero-penalty months, ascending
+
+
+def test_forecast_asks_only_for_dates_inside_the_horizon(run_async, make_client, settings):
+    from app.tools import forecast
+
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "daily": {
+                    "time": ["2026-12-09", "2026-12-10"],
+                    "temperature_2m_max": [24.0, 25.5],
+                    "temperature_2m_min": [10.0, None],
+                    "precipitation_sum": [0.0, 1.2],
+                    "precipitation_probability_max": [3, 40],
+                }
+            },
+        )
+
+    async def go(start, end):
+        async with make_client(handler) as client:
+            return await forecast(
+                26.9, 75.8, start, end, today=TODAY, client=client, settings=settings
+            )
+
+    result = run_async(go(date(2026, 12, 9), date(2026, 12, 30)))  # far end is out of range
+
+    params = seen[0].url.params
+    assert (params["start_date"], params["end_date"]) == ("2026-12-09", "2026-12-24")
+    assert [d.rain_chance_pct for d in result.days] == [3, 40] and result.days[1].min_c is None
+    with pytest.raises(ValueError):
+        run_async(go(date(2027, 3, 1), date(2027, 3, 3)))

@@ -72,3 +72,53 @@ export const unshareTrip = async (id) => {
 
 export const getSharedTrip = (shareId, signal) =>
   request(`/api/shared/${encodeURIComponent(shareId)}`, { signal });
+
+/**
+ * Ask the trip assistant. The answer arrives as Server-Sent Events over a POST, so this reads
+ * the response stream itself (EventSource can only GET). `onEvent(name, data)` is called for
+ * "tool", "delta", "sources", "done" and "error".
+ */
+export async function streamChat(tripId, message, history, onEvent, signal) {
+  let res;
+  try {
+    res = await fetch(`/api/trips/${encodeURIComponent(tripId)}/chat`, {
+      method: "POST",
+      signal,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, history }),
+    });
+  } catch (err) {
+    if (err.name === "AbortError") throw err;
+    throw new ApiError("Cannot reach the server. Check your connection and try again.", 0);
+  }
+  if (!res.ok) {
+    let detail = null;
+    try {
+      detail = describe((await res.json()).detail);
+    } catch {
+      // not JSON
+    }
+    throw new ApiError(detail ?? `The server returned an error (${res.status}).`, res.status);
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let end;
+    while ((end = buffer.indexOf("\n\n")) !== -1) {
+      const block = buffer.slice(0, end);
+      buffer = buffer.slice(end + 2);
+      let name = "message";
+      let data = "";
+      for (const line of block.split("\n")) {
+        if (line.startsWith("event: ")) name = line.slice(7);
+        else if (line.startsWith("data: ")) data += line.slice(6);
+      }
+      if (data) onEvent(name, JSON.parse(data));
+    }
+  }
+}

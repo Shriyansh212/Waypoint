@@ -11,6 +11,7 @@ import {
   SecondaryButton,
   SecondaryLink,
 } from "../components/ui";
+import ChatPanel from "../components/ChatPanel";
 import DayTimeline from "../components/itinerary/DayTimeline";
 import ShareControls from "../components/itinerary/ShareControls";
 import {
@@ -110,6 +111,8 @@ function TripView({ trip, tripId, readOnly = false }) {
   const days = result.days;
   const [dayIndex, setDayIndex] = useState(() => Math.max(0, days.findIndex((d) => d.stops.length)));
   const [selectedId, setSelectedId] = useState(null);
+  const [chatOpen, setChatOpen] = useState(false);
+  const closeChat = useCallback(() => setChatOpen(false), []);
 
   useEffect(() => {
     const previous = document.title;
@@ -181,6 +184,9 @@ function TripView({ trip, tripId, readOnly = false }) {
           </div>
         </div>
         <div className="flex gap-2">
+          {!readOnly && (
+            <PrimaryButton onClick={() => setChatOpen(true)}>Ask about this trip</PrimaryButton>
+          )}
           {!readOnly && <ShareControls tripId={tripId} initialShareId={trip.share_id} />}
           <SecondaryButton onClick={() => window.print()} className="max-sm:hidden">
             Print
@@ -305,6 +311,7 @@ function TripView({ trip, tripId, readOnly = false }) {
           {readOnly ? "Plan your own trip" : "Plan another trip"}
         </Link>
       </div>
+      {chatOpen && !readOnly && <ChatPanel tripId={tripId} onClose={closeChat} />}
     </Page>
   );
 }

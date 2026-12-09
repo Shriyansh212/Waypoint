@@ -25,3 +25,19 @@ class ClimateSummary(BaseModel):
     years: tuple[int, int]  # first and last year averaged
     source: Literal["open-meteo-archive"] = "open-meteo-archive"
     fetched_at: datetime
+
+
+class DayForecast(BaseModel):
+    date: str  # YYYY-MM-DD, local to the place
+    max_c: float | None
+    min_c: float | None
+    rain_mm: float | None
+    rain_chance_pct: int | None
+
+
+class Forecast(BaseModel):
+    lat: float
+    lon: float
+    days: list[DayForecast]
+    source: Literal["open-meteo-forecast"] = "open-meteo-forecast"
+    fetched_at: datetime
