@@ -330,7 +330,7 @@ OPENAI_COMPAT_BASE_URLS = {
     "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
 }
 OPENAI_COMPAT_DEFAULT_MODELS = {
-    "groq": "llama-3.3-70b-versatile",
+    "groq": "openai/gpt-oss-120b",
     "gemini": "gemini-2.5-flash",
 }
 OPENAI_COMPAT_TIMEOUT_SECONDS = 120.0
