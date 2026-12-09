@@ -2,13 +2,14 @@
 
 from app.graph.nodes import trip_request_for
 from app.graph.state import TripState
+from app.models.geo import Photo
 from app.models.trip import ChecksSummary, PlaceSummary, Source, TripResult
 from app.planning.validator import count_checks
 
 _WIKIVOYAGE = Source(name="Wikivoyage", url="https://en.wikivoyage.org", license="CC BY-SA 4.0")
 
 
-def build_result(state: TripState) -> TripResult:
+def build_result(state: TripState, photos: dict[str, Photo] | None = None) -> TripResult:
     candidates = state.candidates
     by_id = {p.id: p for p in candidates.places} if candidates else {}
 
@@ -22,6 +23,7 @@ def build_result(state: TripState) -> TripResult:
             categories=p.categories,
             website=p.website,
             hours_confidence=p.hours_confidence,
+            photo=(photos or {}).get(p.id),
         )
         for e in state.shortlist
         if (p := by_id.get(e.place_id))
@@ -56,6 +58,10 @@ def build_result(state: TripState) -> TripResult:
             Source(
                 name="Travel times and routes: OpenRouteService", url="https://openrouteservice.org"
             )
+        )
+    if photos:
+        sources.append(
+            Source(name="Photos: Wikimedia Commons", url="https://commons.wikimedia.org")
         )
     if state.climate:
         sources.append(

@@ -5,7 +5,7 @@ from typing import Any
 import httpx
 
 from app.config import Settings
-from app.models.geo import GeocodeResult
+from app.models.geo import GeocodeResult, Suggestion
 from app.models.place import HoursConfidence, HoursFields, HoursParseStatus, Place, PlaceDetails
 from app.tools._http import (
     NotFoundError,
@@ -25,6 +25,7 @@ from app.tools.opening_hours import parse_opening_hours
 from app.tools.wikimedia import parse_commons_file, parse_wikipedia_tag
 
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
+AUTOCOMPLETE_URL = "https://api.geoapify.com/v1/geocode/autocomplete"
 PLACES_URL = "https://api.geoapify.com/v2/places"
 DETAILS_URL = "https://api.geoapify.com/v2/place-details"
 
@@ -65,6 +66,55 @@ async def geocode(
         timezone=timezone.get("name") if isinstance(timezone, dict) else None,
         fetched_at=now(),
     )
+
+
+async def autocomplete(
+    text: str,
+    *,
+    cities_only: bool = False,
+    near: tuple[float, float] | None = None,
+    radius_m: int = 30_000,
+    limit: int = 6,
+    client: httpx.AsyncClient | None = None,
+    settings: Settings | None = None,
+    ledger: CreditLedger | None = None,
+) -> list[Suggestion]:
+    """Type-ahead suggestions. With `cities_only` they are cities (destinations); with `near`
+    (lat, lon) they are restricted to a circle around it (a must-do inside the chosen city)."""
+    if not 1 <= limit <= 20:
+        raise ValueError("limit must be between 1 and 20")
+    settings = resolve_settings(settings)
+    key = require_key(settings.geoapify_key, "GEOAPIFY_KEY")
+    params: dict[str, Any] = {"text": text, "limit": limit, "format": "json", "apiKey": key}
+    if cities_only:
+        params["type"] = "city"
+    if near is not None:
+        lat, lon = near
+        params["filter"] = f"circle:{lon},{lat},{radius_m}"
+        params["bias"] = f"proximity:{lon},{lat}"
+    async with client_scope(client, settings) as http:
+        data = await request_json(
+            http, "GET", AUTOCOMPLETE_URL, label="geoapify autocomplete", params=params
+        )
+    if ledger:
+        ledger.record("geoapify.autocomplete", GEOCODE_CREDITS, text=text)
+    suggestions: list[Suggestion] = []
+    for r in data.get("results") or []:
+        if r.get("lat") is None or r.get("lon") is None:
+            continue
+        title = r.get("name") or r.get("address_line1") or r.get("city") or r.get("formatted")
+        if not title:
+            continue
+        subtitle = r.get("address_line2") or r.get("formatted")
+        suggestions.append(
+            Suggestion(
+                title=title,
+                subtitle=None if subtitle == title else subtitle,
+                lat=r["lat"],
+                lon=r["lon"],
+            )
+        )
+    return suggestions
 
 
 async def search_places(

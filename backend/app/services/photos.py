@@ -1,4 +1,6 @@
-from collections.abc import Awaitable, Callable
+import asyncio
+import logging
+from collections.abc import Awaitable, Callable, Iterable
 from datetime import UTC, datetime
 
 import httpx
@@ -6,7 +8,7 @@ from pymongo.asynchronous.database import AsyncDatabase
 
 from app.config import Settings
 from app.models.geo import Photo
-from app.models.place import MediaRefs
+from app.models.place import MediaRefs, Place
 from app.store import cache
 from app.tools.wikimedia import photo_for, photo_for_commons_file, photo_for_wikipedia
 
@@ -80,3 +82,43 @@ async def cached_place_photo(
         if photo:
             return photo
     return None
+
+
+PHOTO_CONCURRENCY = 6
+PHOTO_TIMEOUT_SECONDS = 25.0
+
+logger = logging.getLogger("waypoint.photos")
+
+
+async def photos_for_places(
+    places: Iterable[Place],
+    *,
+    db: AsyncDatabase,
+    settings: Settings | None = None,
+) -> dict[str, Photo]:
+    """Licensed photos for the places that have one, keyed by place id.
+
+    Best effort: a place whose lookup fails or times out simply has no photo. Only photos with
+    a known author and licence come back (see wikimedia.py), so each can be credited.
+    """
+    wanted = [p for p in places if has_photo_reference(p)]
+    found: dict[str, Photo] = {}
+    gate = asyncio.Semaphore(PHOTO_CONCURRENCY)
+
+    async def one(place: Place) -> None:
+        async with gate:
+            try:
+                photo = await cached_place_photo(place, db=db, settings=settings)
+            except Exception as exc:  # noqa: BLE001 - a photo must never fail a trip
+                logger.warning("photo lookup failed for %s: %s", place.id, exc)
+                return
+        if photo:
+            found[place.id] = photo
+
+    try:
+        await asyncio.wait_for(
+            asyncio.gather(*(one(p) for p in wanted)), timeout=PHOTO_TIMEOUT_SECONDS
+        )
+    except TimeoutError:
+        logger.warning("photo lookups timed out; keeping the %d found", len(found))
+    return found

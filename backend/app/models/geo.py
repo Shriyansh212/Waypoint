@@ -50,3 +50,12 @@ class RouteGeometry(BaseModel):
     duration_min: float
     source: Literal["openrouteservice"] = "openrouteservice"
     fetched_at: datetime
+
+
+class Suggestion(BaseModel):
+    """One autocomplete hit: something the traveller can pick as a destination or a must-do."""
+
+    title: str  # "Jaipur" or "City Palace"
+    subtitle: str | None = None  # "Rajasthan, India"
+    lat: float
+    lon: float

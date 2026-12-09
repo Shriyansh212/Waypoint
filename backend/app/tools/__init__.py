@@ -1,5 +1,5 @@
 from app.tools._http import MissingApiKeyError, NotFoundError, ProviderError, ToolError
-from app.tools.geoapify import geocode, place_details, search_places
+from app.tools.geoapify import autocomplete, geocode, place_details, search_places
 from app.tools.opening_hours import parse_opening_hours
 from app.tools.openmeteo import climate
 from app.tools.ors import route_geometry, travel_matrix
@@ -10,6 +10,7 @@ __all__ = [
     "NotFoundError",
     "ProviderError",
     "ToolError",
+    "autocomplete",
     "climate",
     "geocode",
     "parse_opening_hours",

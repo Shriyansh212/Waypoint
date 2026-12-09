@@ -1,0 +1,61 @@
+// Thin client for our backend. The browser never talks to Geoapify or any provider directly.
+
+export class ApiError extends Error {
+  constructor(message, status) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function describe(detail) {
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    // FastAPI validation errors: [{ loc: [...], msg: "..." }]
+    return detail
+      .map((d) => {
+        const field = Array.isArray(d.loc) ? d.loc.filter((p) => p !== "body").join(".") : "";
+        const msg = String(d.msg ?? "").replace(/^Value error, /, "");
+        return field && !msg.toLowerCase().includes(field) ? `${field}: ${msg}` : msg;
+      })
+      .join("; ");
+  }
+  return null;
+}
+
+async function request(path, { signal, ...options } = {}) {
+  let res;
+  try {
+    res = await fetch(path, {
+      signal,
+      headers: { "Content-Type": "application/json" },
+      ...options,
+    });
+  } catch (err) {
+    if (err.name === "AbortError") throw err;
+    throw new ApiError("Cannot reach the server. Check your connection and try again.", 0);
+  }
+  let body = null;
+  try {
+    body = await res.json();
+  } catch {
+    // not JSON (e.g. a proxy error page): fall through to the generic message
+  }
+  if (!res.ok) {
+    const fallback =
+      res.status === 404 ? "Not found." : `The server returned an error (${res.status}).`;
+    throw new ApiError(describe(body?.detail) ?? fallback, res.status);
+  }
+  return body;
+}
+
+const qs = (params) => new URLSearchParams(params).toString();
+
+export const searchCities = (q, signal) => request(`/api/places/cities?${qs({ q })}`, { signal });
+
+export const searchPlaces = (q, lat, lon, signal) =>
+  request(`/api/places/search?${qs({ q, lat, lon })}`, { signal });
+
+export const createTrip = (body) =>
+  request("/api/trips", { method: "POST", body: JSON.stringify(body) });
+
+export const getTrip = (id, signal) => request(`/api/trips/${encodeURIComponent(id)}`, { signal });

@@ -1,0 +1,331 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ApiError, createTrip, searchCities, searchPlaces } from "../api";
+import Autocomplete from "../components/Autocomplete";
+import { Card, ErrorState, Page, PrimaryButton, Spinner } from "../components/ui";
+import { daysBetween, todayIso } from "../lib/format";
+
+const MAX_DAYS = 14;
+const MAX_MUST_DOS = 10;
+
+const INTERESTS = [
+  ["history", "History"],
+  ["museums", "Museums"],
+  ["art", "Art"],
+  ["food", "Food"],
+  ["markets", "Markets"],
+  ["shopping", "Shopping"],
+  ["nature", "Nature"],
+  ["religion", "Religion"],
+  ["nightlife", "Nightlife"],
+  ["viewpoints", "Viewpoints"],
+];
+
+const PACES = [
+  ["relaxed", "Relaxed", "About 3 stops a day"],
+  ["balanced", "Balanced", "4 to 5 stops a day"],
+  ["packed", "Packed", "6 stops a day"],
+];
+
+// "Jaipur" + "Jaipur, RJ, India" -> "Jaipur, RJ, India"; "Paris" + "France" -> "Paris, France"
+function destinationName(city) {
+  if (!city.subtitle) return city.title;
+  return city.subtitle.toLowerCase().startsWith(city.title.toLowerCase())
+    ? city.subtitle
+    : `${city.title}, ${city.subtitle}`;
+}
+
+function validate(form) {
+  const errors = {};
+  if (!form.city) errors.city = "Pick a destination from the list.";
+  if (!form.start || !form.end) {
+    errors.dates = "Choose both a start and an end date.";
+  } else if (form.start < todayIso()) {
+    errors.dates = "The trip cannot start in the past.";
+  } else if (form.end < form.start) {
+    errors.dates = "The end date must not be before the start date.";
+  } else if (daysBetween(form.start, form.end) > MAX_DAYS) {
+    errors.dates = `Trips are limited to ${MAX_DAYS} days.`;
+  }
+  const travellers = Number(form.travellers);
+  if (!Number.isInteger(travellers) || travellers < 1 || travellers > 20) {
+    errors.travellers = "Enter a whole number from 1 to 20.";
+  }
+  if (form.budget !== "" && !(Number(form.budget) > 0)) {
+    errors.budget = "Enter an amount above zero, or leave it empty.";
+  }
+  if (form.interests.length === 0) errors.interests = "Choose at least one interest.";
+  return errors;
+}
+
+function Field({ label, htmlFor, error, hint, children }) {
+  return (
+    <div>
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-700">
+        {label}
+      </label>
+      <div className="mt-1">{children}</div>
+      {hint && !error && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+      {error && (
+        <p role="alert" className="mt-1 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+const input =
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200";
+
+export default function NewTrip() {
+  const navigate = useNavigate();
+  const [form, setForm] = useState({
+    city: null,
+    start: "",
+    end: "",
+    travellers: "1",
+    budget: "",
+    interests: ["history", "food"],
+    pace: "balanced",
+    mustDos: [],
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState(null);
+
+  // Derived, so a message disappears as soon as the field is fixed.
+  const errors = submitted ? validate(form) : {};
+  const set = (patch) => setForm((f) => ({ ...f, ...patch }));
+  const toggleInterest = (key) =>
+    set({
+      interests: form.interests.includes(key)
+        ? form.interests.filter((k) => k !== key)
+        : [...form.interests, key],
+    });
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setServerError(null);
+    if (Object.keys(validate(form)).length) return;
+
+    setSubmitting(true);
+    try {
+      const { id } = await createTrip({
+        destination: destinationName(form.city),
+        start_date: form.start,
+        end_date: form.end,
+        travellers: Number(form.travellers),
+        budget: form.budget === "" ? null : Number(form.budget),
+        interests: form.interests,
+        pace: form.pace,
+        must_do: form.mustDos.map((m) => m.title),
+      });
+      navigate(`/trips/${id}/generating`);
+    } catch (err) {
+      setServerError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Page>
+      <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Plan a trip</h1>
+      <p className="mt-2 text-slate-600">
+        Tell us where and when. We build a day-by-day plan and check it against opening hours and
+        travel times.
+      </p>
+
+      <form onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
+        {serverError && (
+          <ErrorState title="We could not start your trip" message={serverError} />
+        )}
+
+        <Card>
+          <div className="space-y-5">
+            <div>
+              <Autocomplete
+                label="Destination"
+                placeholder="Start typing a city"
+                search={searchCities}
+                selected={form.city}
+                onSelect={(city) => set({ city, mustDos: [] })}
+              />
+              {errors.city && (
+                <p role="alert" className="mt-1 text-sm text-red-700">
+                  {errors.city}
+                </p>
+              )}
+            </div>
+
+            <fieldset>
+              <legend className="block text-sm font-medium text-slate-700">Dates</legend>
+              <div className="mt-1 grid grid-cols-2 gap-3">
+                <input
+                  type="date"
+                  aria-label="Start date"
+                  min={todayIso()}
+                  value={form.start}
+                  onChange={(e) =>
+                    set({ start: e.target.value, end: form.end < e.target.value ? "" : form.end })
+                  }
+                  className={input}
+                />
+                <input
+                  type="date"
+                  aria-label="End date"
+                  min={form.start || todayIso()}
+                  value={form.end}
+                  onChange={(e) => set({ end: e.target.value })}
+                  className={input}
+                />
+              </div>
+              {form.start && form.end && !errors.dates && form.end >= form.start && (
+                <p className="mt-1 text-xs text-slate-500">
+                  {daysBetween(form.start, form.end)} day(s)
+                </p>
+              )}
+              {errors.dates && (
+                <p role="alert" className="mt-1 text-sm text-red-700">
+                  {errors.dates}
+                </p>
+              )}
+            </fieldset>
+
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Travellers" htmlFor="travellers" error={errors.travellers}>
+                <input
+                  id="travellers"
+                  type="number"
+                  min="1"
+                  max="20"
+                  inputMode="numeric"
+                  value={form.travellers}
+                  onChange={(e) => set({ travellers: e.target.value })}
+                  className={input}
+                />
+              </Field>
+              <Field
+                label="Budget (USD, optional)"
+                htmlFor="budget"
+                error={errors.budget}
+                hint="Whole trip. Costs in the plan are estimates."
+              >
+                <input
+                  id="budget"
+                  type="number"
+                  min="1"
+                  inputMode="decimal"
+                  placeholder="No limit"
+                  value={form.budget}
+                  onChange={(e) => set({ budget: e.target.value })}
+                  className={input}
+                />
+              </Field>
+            </div>
+          </div>
+        </Card>
+
+        <Card title="Interests">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Interests">
+            {INTERESTS.map(([key, label]) => {
+              const on = form.interests.includes(key);
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggleInterest(key)}
+                  className={`rounded-full border px-3 py-1.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                    on
+                      ? "border-sky-600 bg-sky-600 text-white"
+                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          {errors.interests && (
+            <p role="alert" className="mt-2 text-sm text-red-700">
+              {errors.interests}
+            </p>
+          )}
+        </Card>
+
+        <Card title="Pace">
+          <div role="radiogroup" aria-label="Pace" className="grid gap-3 sm:grid-cols-3">
+            {PACES.map(([key, label, detail]) => {
+              const on = form.pace === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => set({ pace: key })}
+                  className={`rounded-xl border p-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
+                    on ? "border-sky-600 bg-sky-50 ring-1 ring-sky-600" : "border-slate-300 bg-white hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="text-sm font-medium text-slate-900">{label}</div>
+                  <div className="text-xs text-slate-500">{detail}</div>
+                </button>
+              );
+            })}
+          </div>
+        </Card>
+
+        <Card title="Must-dos (optional)">
+          <Autocomplete
+            label="Search places in the city"
+            placeholder={form.city ? `Search in ${form.city.title}` : "Choose a destination first"}
+            disabled={!form.city || form.mustDos.length >= MAX_MUST_DOS}
+            searchKey={form.city ? `${form.city.lat},${form.city.lon}` : ""}
+            search={(q, signal) => searchPlaces(q, form.city.lat, form.city.lon, signal)}
+            clearOnSelect
+            onSelect={(place) => {
+              if (!place) return;
+              if (form.mustDos.some((m) => m.title === place.title)) return;
+              set({ mustDos: [...form.mustDos, place] });
+            }}
+            hint={
+              form.mustDos.length >= MAX_MUST_DOS
+                ? `You can add up to ${MAX_MUST_DOS}.`
+                : "We always try to fit these in, and tell you if one is closed on your dates."
+            }
+          />
+          {form.mustDos.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {form.mustDos.map((place) => (
+                <li
+                  key={place.title}
+                  className="flex items-center gap-1 rounded-full bg-slate-100 py-1 pl-3 pr-1 text-sm text-slate-800"
+                >
+                  {place.title}
+                  <button
+                    type="button"
+                    aria-label={`Remove ${place.title}`}
+                    onClick={() => set({ mustDos: form.mustDos.filter((m) => m !== place) })}
+                    className="grid size-6 place-items-center rounded-full text-slate-500 hover:bg-slate-200"
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
+        <div className="flex items-center justify-end gap-3">
+          {submitting && <Spinner />}
+          <PrimaryButton type="submit" disabled={submitting} className="px-6 py-2.5">
+            {submitting ? "Starting…" : "Plan my trip"}
+          </PrimaryButton>
+        </div>
+      </form>
+    </Page>
+  );
+}

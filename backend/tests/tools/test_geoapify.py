@@ -4,7 +4,7 @@ import httpx
 import pytest
 
 from app.models.place import HoursConfidence, HoursParseStatus
-from app.tools import geocode, place_details, search_places
+from app.tools import autocomplete, geocode, place_details, search_places
 
 
 def test_geocode_maps_the_top_result(run_async, make_client, settings, load_fixture):
@@ -234,3 +234,49 @@ def test_live_place_details_adds_nothing_the_search_did_not_have(
     restaurant = run_async(go("live_place_details_ganesh_restaurant.1.json", "geoapify:def"))
     assert restaurant.hours_parse_status is HoursParseStatus.MISSING
     assert restaurant.wikidata_id is restaurant.wikipedia is restaurant.commons_file is None
+
+
+def test_autocomplete_cities_and_places_near_a_point(run_async, make_client, settings):
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "results": [
+                    {
+                        "city": "Jaipur",
+                        "address_line1": "Jaipur",
+                        "address_line2": "Rajasthan, India",
+                        "formatted": "Jaipur, Rajasthan, India",
+                        "lat": 26.9,
+                        "lon": 75.8,
+                    },
+                    {
+                        "name": "City Palace",
+                        "address_line2": "Jaipur, India",
+                        "lat": 26.92,
+                        "lon": 75.82,
+                    },
+                    {"name": "No coordinates"},
+                    {"lat": 1, "lon": 2},  # nothing to show as a title
+                ]
+            },
+        )
+
+    async def go(**kw):
+        async with make_client(handler) as client:
+            return await autocomplete("jai", client=client, settings=settings, **kw)
+
+    cities = run_async(go(cities_only=True))
+    run_async(go(near=(26.9, 75.8)))  # second request: restricted to a circle
+
+    assert [(c.title, c.subtitle) for c in cities] == [
+        ("Jaipur", "Rajasthan, India"),
+        ("City Palace", "Jaipur, India"),
+    ]
+    assert seen[0].url.params["type"] == "city" and "filter" not in seen[0].url.params
+    assert seen[1].url.params["filter"] == "circle:75.8,26.9,30000"
+    assert seen[1].url.params["bias"] == "proximity:75.8,26.9"
+    assert "type" not in seen[1].url.params

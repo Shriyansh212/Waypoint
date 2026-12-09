@@ -2,7 +2,7 @@
 
 import asyncio
 import logging
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 
 from pymongo.asynchronous.database import AsyncDatabase
@@ -10,8 +10,10 @@ from pymongo.asynchronous.database import AsyncDatabase
 from app.config import Settings
 from app.graph import GraphDeps, UserRequest, build_graph, default_tools, run_trip
 from app.graph.deps import Emit
+from app.models.geo import Photo
 from app.models.trip import TripEvent
 from app.planner.llm import LLMUsage, UsageSink, create_llm_client
+from app.services.photos import photos_for_places
 from app.services.trip_result import build_result
 from app.services.usage import summarize_usage
 from app.store import trips
@@ -19,6 +21,7 @@ from app.store import trips
 logger = logging.getLogger("waypoint.trips")
 
 DepsFactory = Callable[[str, Emit, UsageSink], GraphDeps]
+PhotoFetcher = Callable[..., Awaitable[dict[str, Photo]]]
 
 
 def default_deps_factory(db: AsyncDatabase, settings: Settings) -> DepsFactory:
@@ -34,9 +37,15 @@ def default_deps_factory(db: AsyncDatabase, settings: Settings) -> DepsFactory:
 
 class TripRunner:
     def __init__(
-        self, db: AsyncDatabase, settings: Settings, deps_factory: DepsFactory | None = None
+        self,
+        db: AsyncDatabase,
+        settings: Settings,
+        deps_factory: DepsFactory | None = None,
+        photo_fetcher: PhotoFetcher = photos_for_places,
     ) -> None:
         self._db = db
+        self._settings = settings
+        self._photo_fetcher = photo_fetcher
         self._make_deps = deps_factory or default_deps_factory(db, settings)
 
     async def run(self, trip_id: str, request: UserRequest) -> None:
@@ -83,7 +92,8 @@ class TripRunner:
         try:
             deps = self._make_deps(trip_id, emit, on_usage)
             state = await run_trip(build_graph(deps), request)
-            result = build_result(state).model_dump(mode="json")
+            photos = await self._photos(state, emit)
+            result = build_result(state, photos).model_dump(mode="json")
             status = state.status
             final = {
                 "complete": "Your trip is ready",
@@ -108,6 +118,22 @@ class TripRunner:
             final,
             "done" if status == "complete" else "error" if status == "failed" else "warning",
         )
+
+    async def _photos(self, state, emit) -> dict[str, Photo]:
+        """Pictures for the scheduled places, after the plan is done. Never fails the trip."""
+        if not (state.candidates and state.plan):
+            return {}
+        scheduled = {s.place_id for d in state.plan for s in d.stops}
+        places = [p for p in state.candidates.places if p.id in scheduled]
+        try:
+            await emit("photos", "start", "Finding photos")
+            photos = await self._photo_fetcher(places, db=self._db, settings=self._settings)
+        except Exception:
+            logger.exception("photo step failed")
+            await emit("photos", "warning", "Photos are unavailable")
+            return {}
+        await emit("photos", "done", f"Found photos for {len(photos)} of {len(places)} places")
+        return photos
 
     async def _finish(self, trip_id, emit, usage_calls, status, result, error, final, phase):
         summary = summarize_usage(usage_calls)

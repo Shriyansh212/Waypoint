@@ -318,3 +318,42 @@ def test_interrupted_trips_are_failed_on_startup(run_async, fake_db):
 
     assert n == 1 and a["status"] == "failed" and "restarted" in a["error"]
     assert b["status"] == "complete"
+
+
+def test_scheduled_places_get_licensed_photos_and_a_failure_does_not_fail_the_trip(
+    run_async, api, fake_db
+):
+    from app.models.geo import Photo
+
+    async def fetcher(places, *, db, settings):
+        return {
+            p.id: Photo(
+                url="https://upload.wikimedia.org/x.jpg",
+                original_url="https://upload.wikimedia.org/o.jpg",
+                author="A. Photographer",
+                license="CC BY-SA 4.0",
+                source_url="https://commons.wikimedia.org/wiki/File:x.jpg",
+                fetched_at=datetime(2026, 12, 1, tzinfo=UTC),
+            )
+            for p in places[:2]
+        }
+
+    async def broken(places, *, db, settings):
+        raise RuntimeError("commons is down")
+
+    async def go(photo_fetcher):
+        api.state.trip_runner = TripRunner(
+            fake_db, api.state.settings, deps_factory(), photo_fetcher
+        )
+        trip_id = await create_and_finish()
+        async with client() as http:
+            return (await http.get(f"/api/trips/{trip_id}")).json()
+
+    with_photos = run_async(go(fetcher))
+    without = run_async(go(broken))
+
+    photos = [p["photo"] for p in with_photos["result"]["places"] if p["photo"]]
+    assert len(photos) == 2 and photos[0]["author"] == "A. Photographer"
+    assert any(s["name"].startswith("Photos") for s in with_photos["result"]["sources"])
+    assert without["status"] == "complete"
+    assert all(p["photo"] is None for p in without["result"]["places"])

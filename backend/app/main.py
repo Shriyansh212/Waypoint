@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from fastapi import FastAPI
 from pymongo.errors import PyMongoError
 
-from app.api import health, trips
+from app.api import health, places, trips
 from app.config import get_settings
 from app.services.trip_runner import TripRunner
 from app.store import trips as trip_store
@@ -47,4 +47,5 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="Waypoint", lifespan=lifespan)
 app.include_router(health.router)
+app.include_router(places.router)
 app.include_router(trips.router)

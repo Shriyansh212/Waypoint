@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 from app.graph.state import AttemptRecord, Brief, ShortlistEntry, Stay, TripCopy, UserRequest
 from app.models.climate import ClimateSummary
+from app.models.geo import Photo
 from app.models.place import HoursConfidence
 from app.planner.llm import LLMUsage
 from app.planning.models import DayPlan, Dropped, Violation
@@ -54,6 +55,7 @@ class PlaceSummary(BaseModel):
     categories: list[str] = Field(default_factory=list)
     website: str | None = None
     hours_confidence: HoursConfidence
+    photo: Photo | None = None  # licensed Wikimedia Commons image, always with its credit
 
 
 class ChecksSummary(BaseModel):
