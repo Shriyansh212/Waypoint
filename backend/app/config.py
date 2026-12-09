@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     # address "https://waypoint.vercel.app". Empty means no CORS headers at all, which is right
     # for local development because the Vite dev server proxies /api on the same origin.
     cors_origins: str = ""
+    # Vercel gives every deployment its own URL (waypoint-<hash>-<account>.vercel.app), so one
+    # exact origin goes stale. This optional full-match regex also allows those; keep it tight.
+    cors_origin_regex: str = ""
 
     @property
     def cors_origin_list(self) -> list[str]:

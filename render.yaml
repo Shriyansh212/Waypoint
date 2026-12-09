@@ -26,5 +26,7 @@ services:
         value: waypoint
       - key: CORS_ORIGINS # exact frontend origin, e.g. https://waypoint.vercel.app
         sync: false
+      - key: CORS_ORIGIN_REGEX # also allow every Vercel deployment URL of this project
+        value: ^https://waypoint(-[a-z0-9]+)*-shriyansh212\.vercel\.app$
       - key: HTTP_USER_AGENT # identify yourself to Wikimedia, e.g. "Waypoint/0.1 (you@example.com)"
         sync: false

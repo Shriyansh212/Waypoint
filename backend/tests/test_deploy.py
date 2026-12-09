@@ -73,3 +73,32 @@ def test_demo_export_is_public_and_card_matches(trip):
     assert card.days == len(result["days"])
     assert card.stops == sum(len(d["stops"]) for d in result["days"])
     assert card.slug == "jaipur"
+
+
+def test_vercel_deployment_urls_match_the_regex(run_async):
+    pattern = r"^https://waypoint(-[a-z0-9]+)*-shriyansh212\.vercel\.app$"
+
+    async def go(origin: str):
+        api = FastAPI()
+        install_cors(api, [], pattern)
+
+        @api.get("/x")
+        async def x():
+            return {}
+
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=api), base_url="http://test"
+        ) as c:
+            return await c.options(
+                "/x", headers={"Origin": origin, "Access-Control-Request-Method": "GET"}
+            )
+
+    good = "https://waypoint-kll64nerg-shriyansh212.vercel.app"
+    assert run_async(go(good)).headers["access-control-allow-origin"] == good
+    for bad in ("https://waypoint-x-other.vercel.app", "https://evil.example"):
+        assert "access-control-allow-origin" not in run_async(go(bad)).headers
+
+
+def test_match_everything_regex_is_refused():
+    with pytest.raises(ValueError):
+        install_cors(FastAPI(), [], ".*")

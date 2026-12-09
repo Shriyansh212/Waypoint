@@ -52,14 +52,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="Waypoint", lifespan=lifespan)
 
 
-def install_cors(application: FastAPI, origins: list[str]) -> None:
-    """Allow exactly the listed origins (the deployed frontend); nothing else gets CORS."""
+def install_cors(application: FastAPI, origins: list[str], origin_regex: str = "") -> None:
+    """Allow exactly the listed origins (plus any matching the optional regex); nothing else
+    gets CORS."""
     if "*" in origins:
         raise ValueError("CORS_ORIGINS must list exact origins, not '*'")
-    if origins:
+    if origin_regex in (".*", ".+"):
+        raise ValueError("CORS_ORIGIN_REGEX must be specific, not match-everything")
+    if origins or origin_regex:
         application.add_middleware(
             CORSMiddleware,
             allow_origins=origins,
+            allow_origin_regex=origin_regex or None,
             allow_methods=["GET", "POST", "DELETE"],
             allow_headers=["Content-Type", "Last-Event-ID"],
             allow_credentials=False,  # no cookies or auth headers are used
@@ -67,7 +71,7 @@ def install_cors(application: FastAPI, origins: list[str]) -> None:
         )
 
 
-install_cors(app, get_settings().cors_origin_list)
+install_cors(app, get_settings().cors_origin_list, get_settings().cors_origin_regex)
 app.include_router(health.router)
 app.include_router(places.router)
 app.include_router(shared.router)
