@@ -1,4 +1,3 @@
-import asyncio
 import json
 from types import SimpleNamespace
 
@@ -22,13 +21,13 @@ def make_request(error: Exception | None = None):
     return SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(mongo=mongo)))
 
 
-def test_health_ok_when_mongo_pings():
-    response = asyncio.run(health(make_request()))
+def test_health_ok_when_mongo_pings(run_async):
+    response = run_async(health(make_request()))
     assert response.status_code == 200
     assert json.loads(response.body) == {"status": "ok", "db": "connected"}
 
 
-def test_health_503_when_mongo_down():
-    response = asyncio.run(health(make_request(ServerSelectionTimeoutError("down"))))
+def test_health_503_when_mongo_down(run_async):
+    response = run_async(health(make_request(ServerSelectionTimeoutError("down"))))
     assert response.status_code == 503
     assert json.loads(response.body) == {"status": "ok", "db": "unavailable"}
