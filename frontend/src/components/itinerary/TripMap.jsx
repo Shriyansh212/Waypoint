@@ -1,6 +1,6 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
 
 const OSM_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -19,12 +19,18 @@ function badge(label, { active = false, hotel = false } = {}) {
   });
 }
 
-function FitBounds({ points }) {
+// Fits the view to the day, but only when the day's content changes (fitKey). Re-fitting on
+// every render would undo the visitor's zoom and pan each time they select a stop.
+function FitBounds({ points, fitKey }) {
   const map = useMap();
+  const latest = useRef(points);
   useEffect(() => {
-    if (points.length === 0) return;
-    map.fitBounds(L.latLngBounds(points), { padding: [32, 32], maxZoom: 15 });
-  }, [map, points]);
+    latest.current = points; // effects run in order, so the fit below sees the current points
+  });
+  useEffect(() => {
+    if (latest.current.length === 0) return;
+    map.fitBounds(L.latLngBounds(latest.current), { padding: [32, 32], maxZoom: 15 });
+  }, [map, fitKey]);
   return null;
 }
 
@@ -36,10 +42,11 @@ function FitBounds({ points }) {
 export default function TripMap({ hotel, stops, route, selectedId, onSelect }) {
   const stopPoints = stops.map((s) => [s.lat, s.lon]);
   const hotelPoint = hotel ? [hotel.lat, hotel.lon] : null;
-  const fit = route?.coordinates?.length
-    ? route.coordinates
-    : [...stopPoints, ...(hotelPoint ? [hotelPoint] : [])];
+  // Fit to the stops and the stay, not the whole road line: a road that detours would otherwise
+  // zoom the map out until the numbered stops are small and bunched together.
+  const fit = [...stopPoints, ...(hotelPoint ? [hotelPoint] : [])];
   const centre = fit[0] ?? [0, 0];
+  const fitKey = `${stops.map((s) => s.id).join("|")}`;
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
@@ -47,10 +54,10 @@ export default function TripMap({ hotel, stops, route, selectedId, onSelect }) {
         center={centre}
         zoom={13}
         scrollWheelZoom={false}
-        className="h-[360px] w-full lg:h-[calc(100vh-14rem)] lg:min-h-[420px]"
+        className="h-[260px] w-full sm:h-[340px] lg:h-[calc(100vh-14rem)] lg:min-h-[420px]"
       >
         <TileLayer url={OSM_TILES} attribution={OSM_ATTRIBUTION} maxZoom={19} />
-        <FitBounds points={fit} />
+        <FitBounds points={fit} fitKey={fitKey} />
         {route?.coordinates?.length ? (
           <Polyline positions={route.coordinates} pathOptions={{ color: "#0284c7", weight: 4, opacity: 0.8 }} />
         ) : (

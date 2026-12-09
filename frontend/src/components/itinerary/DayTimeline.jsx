@@ -21,49 +21,60 @@ function LunchRow({ lunch }) {
 
 function StopCard({ stop, number, info, entry, photo, tip, selected, onSelect, hoursNote }) {
   const waits = stop.start !== stop.arrive;
+  const name = info?.name ?? entry?.name;
   return (
     <li
       id={`stop-${stop.place_id}`}
-      className={`overflow-hidden rounded-xl border bg-white shadow-sm transition ${
+      onClick={() => onSelect(stop.place_id)}
+      className={`cursor-pointer overflow-hidden rounded-xl border bg-white shadow-sm transition ${
         selected ? "border-amber-400 ring-2 ring-amber-200" : "border-slate-200"
       }`}
     >
-      <button
-        type="button"
-        onClick={() => onSelect(stop.place_id)}
-        aria-pressed={selected}
-        className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-      >
-        <StopPhoto photo={photo} name={info?.name ?? entry?.name} />
-        <div className="p-4">
-          <div className="flex items-start gap-3">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sky-600 text-sm font-bold text-white">
-              {number}
-            </span>
-            <div className="min-w-0 flex-1">
-              <h3 className="text-base font-semibold text-slate-900">{info?.name ?? entry?.name}</h3>
-              <p className="text-sm text-slate-700">
-                {formatTime(stop.start)} – {formatTime(stop.depart)}
-                <span className="text-slate-500"> · {formatMinutes(entry?.duration_min ?? 0)}</span>
+      <StopPhoto photo={photo} name={name} />
+      <div className="p-4">
+        <div className="flex items-start gap-3">
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sky-600 text-sm font-bold text-white">
+            {number}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="break-words text-base font-semibold text-slate-900">
+              {/* A real button so the card can be selected from the keyboard. The whole card also
+                  reacts to clicks, and the photo credit stays a normal link (not inside a button). */}
+              <button
+                type="button"
+                aria-pressed={selected}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(stop.place_id);
+                }}
+                className="text-left focus:outline-none focus-visible:underline"
+              >
+                {name}
+              </button>
+            </h3>
+            <p className="text-sm text-slate-700">
+              {formatTime(stop.start)} – {formatTime(stop.depart)}
+              <span className="text-slate-500"> · {formatMinutes(entry?.duration_min ?? 0)}</span>
+            </p>
+            {waits && (
+              <p className="text-xs text-slate-500">
+                Arrive {formatTime(stop.arrive)}, visit starts {formatTime(stop.start)}
               </p>
-              {waits && (
-                <p className="text-xs text-slate-500">
-                  Arrive {formatTime(stop.arrive)}, visit starts {formatTime(stop.start)}
-                </p>
-              )}
-            </div>
-          </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {entry && (
-              <span className="text-sm text-slate-700">
-                {formatEstimate(entry.est_cost)} <EstimateTag />
-              </span>
             )}
-            {hoursNote && <Badge tone="amber">{hoursNote}</Badge>}
           </div>
-          {tip && <p className="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{tip}</p>}
         </div>
-      </button>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {entry && (
+            <span className="text-sm text-slate-700">
+              {formatEstimate(entry.est_cost)} <EstimateTag />
+            </span>
+          )}
+          {hoursNote && <Badge tone="amber">{hoursNote}</Badge>}
+        </div>
+        {tip && (
+          <p className="mt-3 break-words rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{tip}</p>
+        )}
+      </div>
     </li>
   );
 }
@@ -104,7 +115,7 @@ export default function DayTimeline({ day, intro, placesById, entriesById, tips,
 
   return (
     <div>
-      {intro && <p className="mb-4 text-slate-700">{intro}</p>}
+      {intro && <p className="mb-4 break-words text-slate-700">{intro}</p>}
       <ol className="space-y-0">{items}</ol>
       {day.stops.length > 0 && (
         <p className="mt-2 pl-5 text-xs text-slate-500">

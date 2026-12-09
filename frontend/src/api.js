@@ -59,3 +59,16 @@ export const createTrip = (body) =>
   request("/api/trips", { method: "POST", body: JSON.stringify(body) });
 
 export const getTrip = (id, signal) => request(`/api/trips/${encodeURIComponent(id)}`, { signal });
+
+export const shareTrip = (id) =>
+  request(`/api/trips/${encodeURIComponent(id)}/share`, { method: "POST" });
+
+export const unshareTrip = async (id) => {
+  const res = await fetch(`/api/trips/${encodeURIComponent(id)}/share`, { method: "DELETE" }).catch(
+    () => null,
+  );
+  if (!res || !res.ok) throw new ApiError("Could not turn the link off. Try again.", res?.status ?? 0);
+};
+
+export const getSharedTrip = (shareId, signal) =>
+  request(`/api/shared/${encodeURIComponent(shareId)}`, { signal });

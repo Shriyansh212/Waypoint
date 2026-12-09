@@ -1,7 +1,8 @@
 """Trip documents in Mongo: the request, a replayable event log, usage and the final result.
 
 Collection `trips`, one document per trip:
-  _id, status, request, created_at, updated_at, events[], usage[], result, error
+  _id, status, request, created_at, updated_at, events[], usage[], result, error,
+  share_id (only while a read-only link exists; unique)
 Events are appended with $push, so a page refresh (or a new process) can replay them.
 """
 
@@ -80,3 +81,29 @@ async def mark_interrupted(db: AsyncDatabase, now: datetime) -> int:
         },
     )
     return outcome.modified_count
+
+
+async def ensure_indexes(db: AsyncDatabase) -> None:
+    # Sparse: trips that were never shared have no share_id, and must not collide on null.
+    await db[TRIPS].create_index("share_id", unique=True, sparse=True)
+
+
+async def share_trip(db: AsyncDatabase, trip_id: str, new_share_id: str) -> str | None:
+    """The trip's share id, creating it if there is none. None if the trip does not exist.
+
+    The write only happens while no share_id exists, so two simultaneous requests end up
+    with the same link instead of the second one silently breaking the first.
+    """
+    await db[TRIPS].update_one(
+        {"_id": trip_id, "share_id": {"$exists": False}}, {"$set": {"share_id": new_share_id}}
+    )
+    doc = await get_trip(db, trip_id)
+    return doc.get("share_id") if doc else None
+
+
+async def unshare_trip(db: AsyncDatabase, trip_id: str) -> None:
+    await db[TRIPS].update_one({"_id": trip_id}, {"$unset": {"share_id": ""}})
+
+
+async def get_trip_by_share_id(db: AsyncDatabase, share_id: str) -> dict[str, Any] | None:
+    return await db[TRIPS].find_one({"share_id": share_id})

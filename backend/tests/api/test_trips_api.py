@@ -357,3 +357,57 @@ def test_scheduled_places_get_licensed_photos_and_a_failure_does_not_fail_the_tr
     assert any(s["name"].startswith("Photos") for s in with_photos["result"]["sources"])
     assert without["status"] == "complete"
     assert all(p["photo"] is None for p in without["result"]["places"])
+
+
+# ---- share links ----------------------------------------------------------------
+
+
+def test_share_link_gives_a_read_only_view_without_private_data(run_async, api):
+    async def go():
+        trip_id = await create_and_finish(budget=500)
+        # free text is private; store it directly (sending it would need a parsing LLM call)
+        api.state.db["trips"].docs[trip_id]["request"]["free_text"] = "honeymoon, we hate crowds"
+        async with client() as http:
+            first = await http.post(f"/api/trips/{trip_id}/share")
+            again = await http.post(f"/api/trips/{trip_id}/share")
+            shared = await http.get(f"/api/shared/{first.json()['share_id']}")
+            own = await http.get(f"/api/trips/{trip_id}")
+        return trip_id, first, again, shared, own
+
+    trip_id, first, again, shared, own = run_async(go())
+
+    share_id = first.json()["share_id"]
+    assert first.status_code == 200 and len(share_id) == 12
+    assert again.json()["share_id"] == share_id  # sharing twice does not change the link
+    assert own.json()["share_id"] == share_id
+    body = shared.json()
+    assert shared.status_code == 200 and body["status"] == "complete"
+    assert len(body["result"]["days"]) == 2 and body["request"]["budget"] == 500
+    # the plan is public; usage, debug data, the trip id and free text are not
+    for key in ("usage", "usage_calls", "id", "error", "event_count"):
+        assert key not in body
+    assert "attempts" not in body["result"] and "geoapify_credits" not in body["result"]
+    assert "free_text" not in body["request"]
+    assert trip_id not in shared.text and "honeymoon" not in shared.text
+
+
+def test_unknown_or_revoked_links_are_404_and_unfinished_trips_cannot_be_shared(run_async, api):
+    async def go():
+        trip_id = await create_and_finish()
+        async with client() as http:
+            share_id = (await http.post(f"/api/trips/{trip_id}/share")).json()["share_id"]
+            revoked = await http.delete(f"/api/trips/{trip_id}/share")
+            after = await http.get(f"/api/shared/{share_id}")
+            fresh = await http.post(f"/api/trips/{trip_id}/share")
+            unknown = await http.get("/api/shared/nope")
+            missing = await http.post("/api/trips/0000000000000000/share")
+            await trips.create_trip(api.state.db, "running1", BODY, datetime.now(UTC))
+            running = await http.post("/api/trips/running1/share")
+        return share_id, revoked, after, fresh, unknown, missing, running
+
+    share_id, revoked, after, fresh, unknown, missing, running = run_async(go())
+
+    assert revoked.status_code == 204 and after.status_code == 404
+    assert fresh.status_code == 200 and fresh.json()["share_id"] != share_id  # a new link
+    assert unknown.status_code == 404 and missing.status_code == 404
+    assert running.status_code == 409

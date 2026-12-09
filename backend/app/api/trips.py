@@ -4,7 +4,7 @@ import secrets
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import model_validator
 
@@ -12,6 +12,7 @@ from app.graph.state import UserRequest
 from app.models.trip import (
     TERMINAL_STATUSES,
     CreateTripResponse,
+    ShareResponse,
     TripEvent,
     TripResponse,
 )
@@ -67,7 +68,32 @@ async def get_trip(trip_id: str, request: Request) -> TripResponse:
         usage_calls=calls,
         error=doc.get("error"),
         event_count=len(doc.get("events", [])),
+        share_id=doc.get("share_id"),
     )
+
+
+@router.post("/{trip_id}/share")
+async def share_trip(trip_id: str, request: Request) -> ShareResponse:
+    """Create (or return) the read-only link for a finished trip."""
+    db = request.app.state.db
+    doc = await trips.get_trip(db, trip_id)
+    if doc is None:
+        raise HTTPException(404, "trip not found")
+    if doc["status"] not in ("complete", "needs_user_input") or not doc.get("result"):
+        raise HTTPException(409, "Only a finished plan can be shared.")
+    # 72 random bits: not guessable, and short enough to read out or paste.
+    share_id = await trips.share_trip(db, trip_id, secrets.token_urlsafe(9))
+    return ShareResponse(share_id=share_id)
+
+
+@router.delete("/{trip_id}/share", status_code=204)
+async def unshare_trip(trip_id: str, request: Request) -> Response:
+    """Turn the link off. Anyone who has it gets a 404 from then on."""
+    db = request.app.state.db
+    if await trips.get_trip(db, trip_id) is None:
+        raise HTTPException(404, "trip not found")
+    await trips.unshare_trip(db, trip_id)
+    return Response(status_code=204)
 
 
 def _sse(event: str, data: dict, event_id: int | None = None) -> str:

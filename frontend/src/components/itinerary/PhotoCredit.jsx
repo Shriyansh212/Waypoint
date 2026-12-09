@@ -1,22 +1,21 @@
+import { useState } from "react";
 import { safeUrl } from "../../lib/safe";
 
+/** A photo with its credit, or nothing: a card without a picture is better than a grey box. */
 export function StopPhoto({ photo, name }) {
-  if (!photo) {
-    return (
-      <div className="grid h-24 w-full place-items-center rounded-t-xl bg-gradient-to-br from-slate-100 to-slate-200 text-sm text-slate-400">
-        No photo available
-      </div>
-    );
-  }
+  const [failed, setFailed] = useState(false);
+  const src = photo && safeUrl(photo.url);
+  if (!src || failed) return null;
   const source = safeUrl(photo.source_url);
   const licence = safeUrl(photo.license_url);
   return (
     <figure className="relative">
       <img
-        src={safeUrl(photo.url) ?? undefined}
+        src={src}
         alt={name}
         loading="lazy"
-        className="h-44 w-full rounded-t-xl bg-slate-100 object-cover"
+        onError={() => setFailed(true)}
+        className="h-44 w-full bg-slate-100 object-cover sm:h-48"
       />
       <figcaption className="absolute inset-x-0 bottom-0 truncate bg-black/60 px-2 py-1 text-[11px] text-white">
         Photo: {photo.author} ·{" "}

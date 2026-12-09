@@ -61,8 +61,18 @@ class FakeCollection:
         self.docs: dict = {}
         self._auto = 0
 
+    @staticmethod
+    def _matches(doc, flt):
+        for key, want in flt.items():
+            if isinstance(want, dict) and set(want) == {"$exists"}:
+                if (key in doc) != want["$exists"]:
+                    return False
+            elif doc.get(key) != want:
+                return False
+        return True
+
     async def find_one(self, flt):
-        doc = self.docs.get(flt["_id"])
+        doc = next((d for d in self.docs.values() if self._matches(d, flt)), None)
         return _bson_roundtrip(doc) if doc is not None else None
 
     async def replace_one(self, flt, doc, upsert=False):
@@ -77,12 +87,16 @@ class FakeCollection:
     def _apply(doc, update):
         for key, value in update.get("$set", {}).items():
             doc[key] = value
+        for key in update.get("$unset", {}):
+            doc.pop(key, None)
         for key, value in update.get("$push", {}).items():
             doc.setdefault(key, []).append(value)
 
     async def update_one(self, flt, update, upsert=False):
-        assert set(flt) == {"_id"}, "fake only supports _id filters"
-        doc = self.docs[flt["_id"]]  # the real driver would no-op on a missing doc
+        assert "_id" in flt, "fake needs an _id in the filter"
+        doc = self.docs.get(flt["_id"])
+        if doc is None or not self._matches(doc, flt):
+            return  # the real driver no-ops when nothing matches
         self._apply(doc, update)
         self.docs[flt["_id"]] = _bson_roundtrip(doc)  # reject non-BSON values, like the driver
 

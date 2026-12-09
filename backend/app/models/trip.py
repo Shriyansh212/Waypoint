@@ -1,6 +1,6 @@
 """What the trip API stores and returns."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -101,7 +101,33 @@ class TripResponse(BaseModel):
     usage_calls: list[LLMUsage] = Field(default_factory=list)
     error: str | None = None
     event_count: int = 0
+    share_id: str | None = None  # set while a read-only link exists
 
 
 class CreateTripResponse(BaseModel):
     id: str
+
+
+class ShareResponse(BaseModel):
+    share_id: str
+
+
+class SharedRequest(BaseModel):
+    """What a visitor of a shared link may see of the request. No free text, no trip id."""
+
+    destination: str | None
+    start_date: date
+    end_date: date
+    interests: list[str]
+    pace: str | None
+    budget: float | None
+    must_do: list[str]
+    travellers: int
+
+
+class SharedTripResponse(BaseModel):
+    """The read-only view behind a share link: the plan, never usage, cost or debug data."""
+
+    status: TripStatus
+    request: SharedRequest
+    result: TripResult

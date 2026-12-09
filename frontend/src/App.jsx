@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import { EmptyState, Page, SecondaryLink } from "./components/ui";
 import Generating from "./pages/Generating";
-import Itinerary from "./pages/Itinerary";
+import Itinerary, { SharedItinerary } from "./pages/Itinerary";
 import NewTrip from "./pages/NewTrip";
 
 function NotFound() {
@@ -22,6 +22,7 @@ export default function App() {
       <Route path="/" element={<NewTrip />} />
       <Route path="/trips/:id/generating" element={<Generating />} />
       <Route path="/trips/:id" element={<Itinerary />} />
+      <Route path="/s/:shareId" element={<SharedItinerary />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
