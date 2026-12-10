@@ -104,3 +104,16 @@ test("the chat panel answers with a guide link and the Wikivoyage attribution", 
   await expect(guide).toHaveAttribute("href", /en\.wikivoyage\.org\/wiki\/Jaipur#By_taxi/);
   await expect(log.getByRole("link", { name: /Wikivoyage, CC BY-SA/ })).toBeVisible();
 });
+
+test("Download PDF points at the PDF of this trip, and of a share link", async ({ page }) => {
+  await mockBackend(page);
+  await page.goto(`/trips/${TRIP_ID}`);
+  const own = page.getByRole("link", { name: "Download PDF" });
+  await expect(own).toHaveAttribute("href", new RegExp(`/api/trips/${TRIP_ID}/pdf$`));
+
+  await page.goto(`/s/${SHARE_ID}`);
+  await expect(page.getByRole("link", { name: "Download PDF" })).toHaveAttribute(
+    "href",
+    new RegExp(`/api/shared/${SHARE_ID}/pdf$`),
+  );
+});

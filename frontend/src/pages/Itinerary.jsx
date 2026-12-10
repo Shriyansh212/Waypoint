@@ -18,6 +18,7 @@ import {
   getDemoTrip,
   getSharedTrip,
   getTrip,
+  apiUrl,
 } from "../api";
 import { useAuth } from "../hooks/useAuth";
 import {
@@ -27,6 +28,7 @@ import {
   LoadingPage,
   Page,
   PrimaryButton,
+  SecondaryAnchor,
   SecondaryButton,
   SecondaryLink,
 } from "../components/ui";
@@ -116,7 +118,7 @@ export default function Itinerary() {
       </Page>
     );
   }
-  return <TripView trip={trip} tripId={id} />;
+  return <TripView trip={trip} tripId={id} pdfPath={`/api/trips/${encodeURIComponent(id)}/pdf`} />;
 }
 
 /** A share link: /s/:shareId. Read-only, so no sharing controls and no "change my trip". */
@@ -126,7 +128,13 @@ export function SharedItinerary() {
 
   if (phase === "loading") return <Loading />;
   if (phase === "error") return <LoadFailed error={error} retry={retry} what="itinerary" />;
-  return <TripView trip={trip} readOnly />;
+  return (
+    <TripView
+      trip={trip}
+      readOnly
+      pdfPath={`/api/shared/${encodeURIComponent(shareId)}/pdf`}
+    />
+  );
 }
 
 /** A saved example trip: /demo/:slug. A static file, so it opens even if the API is asleep. */
@@ -211,7 +219,7 @@ function ViewerNotice({ trip, onClaimed }) {
   );
 }
 
-function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
+function TripView({ trip: loaded, tripId, readOnly = false, banner, pdfPath }) {
   // The page owns the trip so an edit can replace it with the re-checked plan.
   const [trip, setTrip] = useState(loaded);
   const { result: whole, request } = trip;
@@ -361,7 +369,12 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
             <Badge tone="sky">costs are estimates</Badge>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {pdfPath && (
+            <SecondaryAnchor href={apiUrl(pdfPath)} download>
+              Download PDF
+            </SecondaryAnchor>
+          )}
           {!readOnly && (
             <PrimaryButton onClick={() => setChatOpen(true)}>Ask about this trip</PrimaryButton>
           )}

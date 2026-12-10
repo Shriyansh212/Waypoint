@@ -103,6 +103,16 @@ export function SecondaryLink({ to, children }) {
   );
 }
 
+/** A plain link to a file (e.g. a PDF) styled like SecondaryButton. */
+export function SecondaryAnchor({ className = "", ...props }) {
+  return (
+    <a
+      className={`${button} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 ${className}`}
+      {...props}
+    />
+  );
+}
+
 export function SecondaryButton({ className = "", ...props }) {
   return (
     <button
