@@ -1,7 +1,9 @@
+import asyncio
 from datetime import UTC, datetime, timedelta
 
 import httpx
 
+from app.models.place import Place
 from app.services.photos import cached_photo
 
 T0 = datetime(2026, 12, 9, tzinfo=UTC)
@@ -166,3 +168,44 @@ def test_a_place_with_no_references_makes_no_requests(
     handler = wikimedia_router(load_fixture)
     assert place_photo(run_async, make_client, settings, fake_db, handler, MediaRefs()) is None
     assert handler.seen == []
+
+
+def test_simultaneous_trips_share_one_limit_on_photo_lookups(
+    run_async, settings, fake_db, monkeypatch
+):
+    """Five trips each wanting ten photos must not put fifty requests to Wikimedia in flight."""
+    from app.services import photos
+
+    busy, peak = 0, 0
+
+    async def slow_lookup(place, *, db, settings):
+        nonlocal busy, peak
+        busy += 1
+        peak = max(peak, busy)
+        await asyncio.sleep(0.01)
+        busy -= 1
+        return None
+
+    monkeypatch.setattr(photos, "cached_place_photo", slow_lookup)
+    monkeypatch.setattr(photos, "has_photo_reference", lambda p: True)
+
+    def trip(n):
+        return [
+            Place(
+                id=f"geoapify:{n}-{i}",
+                name="x",
+                lat=0,
+                lon=0,
+                fetched_at=datetime(2026, 12, 1, tzinfo=UTC),
+                hours_confidence="unknown",
+            )
+            for i in range(10)
+        ]
+
+    async def go():
+        await asyncio.gather(
+            *(photos.photos_for_places(trip(n), db=fake_db, settings=settings) for n in range(5))
+        )
+
+    run_async(go())
+    assert 1 < peak <= photos.PHOTO_CONCURRENCY

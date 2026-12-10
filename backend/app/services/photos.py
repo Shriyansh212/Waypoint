@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import weakref
 from collections.abc import Awaitable, Callable, Iterable
 from datetime import UTC, datetime
 
@@ -84,7 +85,22 @@ async def cached_place_photo(
     return None
 
 
-PHOTO_CONCURRENCY = 6
+# Wikimedia rate-limits by caller, not by trip: with several trips being planned at once, a gate
+# per call would let the lookups add up (live test: five simultaneous trips drew HTTP 429 and
+# most places lost their photo). One gate per event loop is shared by every trip.
+PHOTO_CONCURRENCY = 4
+_gates: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = (
+    weakref.WeakKeyDictionary()
+)
+
+
+def _gate() -> asyncio.Semaphore:
+    loop = asyncio.get_running_loop()
+    if loop not in _gates:
+        _gates[loop] = asyncio.Semaphore(PHOTO_CONCURRENCY)
+    return _gates[loop]
+
+
 PHOTO_TIMEOUT_SECONDS = 25.0
 
 logger = logging.getLogger("waypoint.photos")
@@ -103,7 +119,7 @@ async def photos_for_places(
     """
     wanted = [p for p in places if has_photo_reference(p)]
     found: dict[str, Photo] = {}
-    gate = asyncio.Semaphore(PHOTO_CONCURRENCY)
+    gate = _gate()
 
     async def one(place: Place) -> None:
         async with gate:
