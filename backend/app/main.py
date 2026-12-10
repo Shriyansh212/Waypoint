@@ -35,7 +35,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.tasks = set()  # running trip tasks, kept so they are not garbage collected
     app.state.trip_runner = TripRunner(app.state.db, settings)
     app.state.trip_editor = default_editor(app.state.db, settings)
-    app.state.chat = default_services(settings)
+    app.state.chat = default_services(settings, app.state.db)
     try:
         await trip_store.ensure_indexes(app.state.db)
         failed = await trip_store.mark_interrupted(app.state.db, datetime.now(UTC))

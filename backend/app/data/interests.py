@@ -22,4 +22,7 @@ INTEREST_CATEGORIES: dict[str, list[str]] = {
     "religion": ["religion.place_of_worship"],
     "nightlife": ["catering.bar", "adult.nightclub"],
     "viewpoints": ["tourism.attraction.viewpoint"],
+    # Added for the chat assistant ("a beach afternoon"): Geoapify's `beach` category. Not yet
+    # probed against the live API like the others; check with scripts.fetch_city first.
+    "beaches": ["beach"],
 }

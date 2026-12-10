@@ -15,7 +15,8 @@ router = APIRouter(prefix="/api/trips")
 
 @router.post("/{trip_id}/chat")
 async def chat(trip_id: str, body: ChatRequest, request: Request) -> StreamingResponse:
-    """Server-Sent Events: `tool` (progress), `delta` (answer text), `sources`, then `done`.
+    """Server-Sent Events: `tool` (progress), `delta` (answer text), `proposal` (only when a
+    change was checked and works: its operations, for the Apply button), `sources`, `done`.
     The browser sends the last few turns in `history`; nothing about the chat is stored."""
     app = request.app
     doc = await trips.get_trip(app.state.db, trip_id)
@@ -33,6 +34,10 @@ async def chat(trip_id: str, body: ChatRequest, request: Request) -> StreamingRe
         sections=services.sections,
         forecast=services.forecast,
         today=services.today(),
+        # Both only look: nothing is applied from chat. Applying is a button that calls
+        # PATCH /items with the operations of the proposal.
+        preview=lambda ops: app.state.trip_editor.preview(trip_id, ops),
+        find_places=services.find_places,
     )
 
     async def stream() -> AsyncIterator[str]:

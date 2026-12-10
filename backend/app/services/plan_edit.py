@@ -43,6 +43,7 @@ MAX_MOVE_PROBES = 3
 class PlaceSnap(BaseModel):
     lat: float
     lon: float
+    matrix_index: int | None = None  # row in the matrix; needed to add a place later
     opening_hours: OpeningHours | None = None
     hours_confidence: HoursConfidence = HoursConfidence.UNKNOWN
 
@@ -68,7 +69,7 @@ class EditError(ValueError):
 class LegOp(BaseModel):
     """One operation, resolved to calendar dates."""
 
-    kind: Literal["move", "remove", "pin", "unpin"]
+    kind: Literal["move", "remove", "pin", "unpin", "add"]
     place_id: str
     day: date | None = None
     position: int | None = None
@@ -209,6 +210,14 @@ def edit_leg(
     by_id = {e.place_id: e for e in shortlist}
 
     pins = dict(pins)
+    # A place being added has no day yet; it is "placed" on the day the edit asks for.
+    for op in ops:
+        if op.kind == "add":
+            if op.place_id in day_of:
+                raise EditError(f"{by_id[op.place_id].name} is already in the plan")
+            if op.place_id not in by_id or op.day not in dates:
+                raise EditError("that place cannot be added on that day")
+            day_of[op.place_id] = op.day
     removed: set[str] = set()
     changes: dict[str, ItemConstraint] = {}
     edited: set[str] = set()
@@ -223,7 +232,7 @@ def edit_leg(
         if op.day is not None and op.day not in dates:
             raise EditError(f"{_nice(op.day)} is not one of this city's days")
         limit = changes.setdefault(op.place_id, ItemConstraint())
-        if op.kind == "move":
+        if op.kind in ("move", "add"):
             # A position past the end of the day means "last".
             others = sum(1 for p, d in day_of.items() if d == op.day and p != op.place_id)
             limit.day = op.day
@@ -253,13 +262,14 @@ def edit_leg(
             out[pid] = ItemConstraint(day=target, start=None, required=True)
         return out
 
-    old_entries = shortlist
+    added = {op.place_id for op in ops if op.kind == "add"}
+    old_entries = [e for e in shortlist if e.place_id not in added]
     baseline = {
         _key(v) for v in validate_plan(snapshot, old_entries, days) if v.severity == Severity.ERROR
     }
     constraints = build()
     attempt = _attempt(snapshot, kept, placed, dates, constraints, time_limit_s)
-    new_dropped = [d for d in dropped if d.place_id not in removed] + [
+    new_dropped = [d for d in dropped if d.place_id not in removed | added] + [
         Dropped(place_id=pid, must_do=by_id[pid].must_do, reason=DropReason.REMOVED)
         for pid in sorted(removed)
     ]

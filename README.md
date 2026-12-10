@@ -93,6 +93,16 @@ Only the scheduler and the validator run again; there are no LLM calls ([backend
 
 In the page, drag a stop's handle onto another day's tab or onto another card to reorder, or use **Edit** on a card (move to day, pin a start time, remove) for keyboard and touch use. The page shows "Re-checking your plan…", then the new times and the updated constraints panel, or the refusal with its fix buttons. **Undo last change** appears once there is something to undo. Share links and the demo trips stay read-only.
 
+### Editing from the chat
+
+The assistant has two more tools ([backend/app/chat/](backend/app/chat/)). `modify_plan(operations)` takes the same operations as `PATCH /items` plus `add` (`{"op": "add", "place_id": "...", "day": 2, "duration_min": 90}`, for a place we already hold), but it only checks them: it runs the editor's dry run (`TripEditor.preview`: the same scheduler and validator, nothing saved) and remembers the last check that worked as a proposal. `find_places(category, city)` fetches candidates for a category the plan lacks (the interest categories, plus `beaches`), which the assistant can then propose to add.
+
+- **Nothing changes without a click.** There is no apply path in the chat. A good check ends the answer with a `proposal` event (the operations, a sentence per operation written by code, the days as they would be, the checks after). The page shows it with **Apply this change** and **No thanks**; Apply calls `PATCH /items` with exactly those operations, so there is one code path for every edit, and the result is undoable.
+- **The model never types an id.** It names places by short refs from `get_trip` (`p3` a stop, `x1` a left-out place) or `find_places` (`c2`); code maps them back, and an unknown ref is an error.
+- **After applying**, the panel says what changed and how many checks pass now. If the plan no longer fits, it explains why and offers the checked alternatives as buttons.
+- **A check that fails** gives the assistant the reasons and the alternatives that were tried; it explains them, may check an alternative, and no proposal (no button) exists unless the last check worked.
+- The `beaches` category (Geoapify `beach`) has not been probed against the live API like the other categories.
+
 ## Data tools and test fixtures
 
 `backend/app/tools/` holds the async data tools (geocode, search_places, place_details,

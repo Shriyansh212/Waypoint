@@ -9,16 +9,21 @@ result and store it together with the state it replaced (versions[]).
 
 import asyncio
 import logging
+import math
 from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
 
+from pydantic import BaseModel
 from pymongo.asynchronous.database import AsyncDatabase
 
 from app.config import Settings
 from app.graph import default_tools
 from app.graph.nodes import PROFILE
+from app.graph.state import ShortlistEntry
 from app.models.edit import (
+    AddOp,
     EditOp,
     EditProblem,
     EditRejection,
@@ -28,19 +33,21 @@ from app.models.edit import (
     SuggestedFix,
     VersionInfo,
 )
-from app.models.geo import LatLon, RouteGeometry
-from app.models.trip import ChecksSummary, TripResult
+from app.models.geo import LatLon, RouteGeometry, TravelMatrix
+from app.models.place import Place
+from app.models.trip import ChecksSummary, PlaceSummary, TripResult
 from app.planning.models import DayPlan, Severity, Violation
 from app.planning.validator import count_checks
 from app.services import plan_edit
-from app.services.plan_edit import LegEdit, LegOp, PlanSnapshot
+from app.services.plan_edit import LegEdit, LegOp, PlaceSnap, PlanSnapshot
 from app.services.trip_result import merge_legs
-from app.store import trips
+from app.store import cache, trips
 from app.tools._http import ToolError
 
 logger = logging.getLogger("waypoint.edit")
 
 RouteFn = Callable[[list[LatLon]], Awaitable[RouteGeometry]]
+MatrixFn = Callable[[list[LatLon]], Awaitable[TravelMatrix]]
 
 
 class EditUnavailable(Exception):
@@ -67,6 +74,28 @@ def _hhmm(t: time) -> str:
     return f"{t.hour:02d}:{t.minute:02d}"
 
 
+@dataclass
+class Prepared:
+    """An edit worked out but not yet saved."""
+
+    doc: dict[str, Any]
+    before: TripResult
+    merged: TripResult
+    fields: dict[str, Any]
+    label: str
+    start: date
+
+
+class Preview(BaseModel):
+    """What an edit would change, in the planner's own numbers."""
+
+    changes: list[str]  # the days whose stops or times differ, as they would be
+    checks_passed: int
+    checks_total: int
+    errors: list[str]
+    warnings: list[str]
+
+
 class TripEditor:
     def __init__(
         self,
@@ -74,9 +103,11 @@ class TripEditor:
         route_fn: RouteFn | None = None,
         time_limit_s: int = plan_edit.EDIT_TIME_LIMIT_S,
         probe_limit_s: int = plan_edit.PROBE_TIME_LIMIT_S,
+        matrix_fn: MatrixFn | None = None,
     ) -> None:
         self._db = db
         self._route = route_fn
+        self._matrix = matrix_fn
         self._time_limit = time_limit_s
         self._probe_limit = probe_limit_s
 
@@ -108,8 +139,20 @@ class TripEditor:
 
     async def edit(self, trip_id: str, ops: list[EditOp]) -> None:
         """Apply `ops`. Raises EditRefused / EditInvalid / EditUnavailable / EditConflict."""
+        prepared = await self._prepare(trip_id, ops)
+        await self._store(prepared.doc, prepared.fields, prepared.label)
+
+    async def preview(self, trip_id: str, ops: list[EditOp]) -> Preview:
+        """What `edit` would do, without saving anything. Raises what `edit` would raise, so a
+        preview that succeeds is a promise the same operations can be applied (unless the plan
+        changes in between, which `edit` then reports as a conflict)."""
+        prepared = await self._prepare(trip_id, ops)
+        return self._describe(prepared)
+
+    async def _prepare(self, trip_id: str, ops: list[EditOp]) -> Prepared:
         doc = await self._load(trip_id)
-        result, legs, snaps = self._legs(doc)
+        result, loaded_legs, loaded_snaps = self._legs(doc)
+        legs, snaps = list(loaded_legs), list(loaded_snaps)
         start = date.fromisoformat(str(doc["request"]["start_date"]))
         pins = {k: time.fromisoformat(v) for k, v in (doc.get("pins") or {}).items()}
 
@@ -118,14 +161,17 @@ class TripEditor:
 
         per_leg: dict[int, list[LegOp]] = {}
         for op in ops:
-            index = next(
-                (
-                    i
-                    for i, leg in enumerate(legs)
-                    if any(s.place_id == op.place_id for d in leg.days for s in d.stops)
-                ),
-                None,
-            )
+            if isinstance(op, AddOp):
+                index = await self._add(op, legs, snaps, start)
+            else:
+                index = next(
+                    (
+                        i
+                        for i, leg in enumerate(legs)
+                        if any(s.place_id == op.place_id for d in leg.days for s in d.stops)
+                    ),
+                    None,
+                )
             if index is None:
                 raise EditInvalid(f"{op.place_id} is not a scheduled stop in this trip")
             per_leg.setdefault(index, []).append(self._resolve(op, start))
@@ -175,14 +221,162 @@ class TripEditor:
         status = doc["status"]
         if status == "needs_user_input" and merged.checks.failed == 0:
             status = "complete"
-        await self._store(
-            doc,
-            fields={
-                "result": merged.model_dump(mode="json"),
-                "pins": {k: _hhmm(v) for k, v in new_pins.items()},
-                "status": status,
-            },
+        fields: dict[str, Any] = {
+            "result": merged.model_dump(mode="json"),
+            "pins": {k: _hhmm(v) for k, v in new_pins.items()},
+            "status": status,
+        }
+        if snaps != loaded_snaps:  # a place was added: the matrix and places grew
+            fields["plan_data"] = {
+                **doc["plan_data"],
+                "legs": [sn.model_dump(mode="json") for sn in snaps],
+            }
+        return Prepared(
+            doc=doc,
+            before=result,
+            merged=merged,
+            fields=fields,
             label=self._label(ops, legs, day_number),
+            start=start,
+        )
+
+    # ---- adding a place -------------------------------------------------------------------
+
+    async def _add(
+        self, op: AddOp, legs: list[TripResult], snaps: list[PlanSnapshot], start: date
+    ) -> int:
+        """Bring a place we hold into the city it belongs to (nearest hotel among the cities
+        that have that day), extending its travel matrix. Updates `legs` and `snaps`."""
+        if any(s.place_id == op.place_id for leg in legs for d in leg.days for s in d.stops):
+            raise EditInvalid("That place is already in the plan.")
+        target = start + timedelta(days=op.day - 1)
+        candidates = [i for i, leg in enumerate(legs) if any(d.date == target for d in leg.days)]
+        if not candidates:
+            raise EditInvalid(f"Day {op.day} is not one of this trip's days.")
+        found = await cache.get_places(self._db, [op.place_id])
+        if not found:
+            raise EditInvalid("That place is unknown. Find it through the assistant first.")
+        place = found[0]
+
+        def gap(i: int) -> float:
+            sn = snaps[i]
+            return math.hypot(sn.hotel_lat - place.lat, sn.hotel_lon - place.lon)
+
+        index = min(candidates, key=gap)
+        leg, snap = legs[index], snaps[index]
+        if place.id not in snap.places:
+            snap = await self._extend(snap, place)
+            snaps[index] = snap
+        entries = leg.shortlist
+        if not any(e.place_id == place.id for e in entries):
+            entries = [
+                *entries,
+                ShortlistEntry(
+                    place_id=place.id,
+                    name=place.name,
+                    duration_min=op.duration_min,
+                    priority=3,
+                    est_cost=0.0,
+                    cost_source="category_default",
+                    reason="Added by you",
+                    must_do=False,
+                    matrix_index=snap.places[place.id].matrix_index,
+                ),
+            ]
+        summaries = leg.places
+        if not any(p.id == place.id for p in summaries):
+            summaries = [
+                *summaries,
+                PlaceSummary(
+                    id=place.id,
+                    name=place.name,
+                    lat=place.lat,
+                    lon=place.lon,
+                    address=place.address,
+                    categories=place.categories,
+                    website=place.website,
+                    hours_confidence=place.hours_confidence,
+                ),
+            ]
+        legs[index] = leg.model_copy(update={"shortlist": entries, "places": summaries})
+        return index
+
+    async def _extend(self, snap: PlanSnapshot, place: Place) -> PlanSnapshot:
+        """One more row and column in the travel matrix, for `place`. Only the new place's
+        times are fetched; the old rows are kept as they were (rows of places that are no
+        longer known stay empty for the new place, and nothing in the plan uses them)."""
+        if self._matrix is None:
+            raise EditUnavailable("Adding places is not available right now.")
+        old = snap.matrix
+        size = len(old.minutes)
+        known = sorted(
+            (p.matrix_index, pid) for pid, p in snap.places.items() if p.matrix_index is not None
+        )
+        rows = [0, *(i for i, _ in known)]
+        points = [
+            LatLon(lat=snap.hotel_lat, lon=snap.hotel_lon),
+            *(LatLon(lat=snap.places[pid].lat, lon=snap.places[pid].lon) for _, pid in known),
+            LatLon(lat=place.lat, lon=place.lon),
+        ]
+        try:
+            fresh = await self._matrix(points)
+        except ToolError as exc:
+            raise EditUnavailable(f"Travel times are unavailable right now: {exc}") from exc
+
+        def grow(grid: list[list[float | None]], new: list[list[float | None]]):
+            out = [[*row, None] for row in grid] + [[None] * (size + 1)]
+            last = len(points) - 1
+            for pos, i in enumerate(rows):
+                out[i][size] = new[pos][last]
+                out[size][i] = new[last][pos]
+            out[size][size] = 0.0
+            return out
+
+        matrix = old.model_copy(
+            update={
+                "minutes": grow(old.minutes, fresh.minutes),
+                "distance_m": grow(old.distance_m, fresh.distance_m),
+            }
+        )
+        places = {
+            **snap.places,
+            place.id: PlaceSnap(
+                lat=place.lat,
+                lon=place.lon,
+                matrix_index=size,
+                opening_hours=place.opening_hours,
+                hours_confidence=place.hours_confidence,
+            ),
+        }
+        return snap.model_copy(update={"matrix": matrix, "places": places})
+
+    def _describe(self, p: Prepared) -> Preview:
+        names = {
+            e.place_id: e.name
+            for result in (p.before, p.merged)
+            for leg in (result.legs or [result])
+            for e in leg.shortlist
+        }
+
+        def sig(day) -> list[tuple[str, str]]:
+            return [(s.place_id, str(s.start)) for s in day.stops]
+
+        changes = []
+        for before, after in zip(p.before.days, p.merged.days, strict=True):
+            if sig(before) == sig(after):
+                continue
+            n = (after.date - p.start).days + 1
+            stops = ", ".join(
+                f"{str(s.start)[:5]} {names.get(s.place_id, s.place_id)}" for s in after.stops
+            )
+            changes.append(f"Day {n} ({after.date:%a %d %b}): {stops or 'no stops'}")
+        checks = p.merged.checks
+        return Preview(
+            changes=changes,
+            checks_passed=checks.passed,
+            checks_total=checks.total,
+            errors=[v.message for v in checks.items if v.severity == Severity.ERROR],
+            warnings=[v.message for v in checks.items if v.severity != Severity.ERROR],
         )
 
     @staticmethod
@@ -193,6 +387,10 @@ class TripEditor:
         if isinstance(op, MoveOp):
             return LegOp(
                 kind="move", place_id=op.place_id, day=date_of(op.day), position=op.position
+            )
+        if isinstance(op, AddOp):
+            return LegOp(
+                kind="add", place_id=op.place_id, day=date_of(op.day), position=op.position
             )
         if isinstance(op, RemoveOp):
             return LegOp(kind="remove", place_id=op.place_id)
@@ -214,6 +412,8 @@ class TripEditor:
             name = names.get(op.place_id, op.place_id)
             if isinstance(op, MoveOp):
                 parts.append(f"Moved {name} to day {op.day}")
+            elif isinstance(op, AddOp):
+                parts.append(f"Added {name} to day {op.day}")
             elif isinstance(op, RemoveOp):
                 parts.append(f"Removed {name}")
             elif op.time is None:
@@ -360,4 +560,7 @@ def default_editor(db: AsyncDatabase, settings: Settings) -> TripEditor:
     async def route(points: list[LatLon]) -> RouteGeometry:
         return await tools.route_geometry(points, PROFILE)
 
-    return TripEditor(db, route)
+    async def matrix(points: list[LatLon]) -> TravelMatrix:
+        return await tools.travel_matrix(points, PROFILE)
+
+    return TripEditor(db, route, matrix_fn=matrix)

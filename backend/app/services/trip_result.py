@@ -28,6 +28,7 @@ def build_snapshot(state: TripState) -> PlanSnapshot | None:
             e.place_id: PlaceSnap(
                 lat=by_id[e.place_id].lat,
                 lon=by_id[e.place_id].lon,
+                matrix_index=e.matrix_index,
                 opening_hours=by_id[e.place_id].opening_hours,
                 hours_confidence=by_id[e.place_id].hours_confidence,
             )

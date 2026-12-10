@@ -32,7 +32,19 @@ class PinOp(BaseModel):
     day: int | None = Field(default=None, ge=1)
 
 
-EditOp = Annotated[MoveOp | RemoveOp | PinOp, Field(discriminator="op")]
+class AddOp(BaseModel):
+    """Put a place that is not in the plan (one the traveller or the chat assistant found) on
+    trip day `day`. `place_id` is a place we already hold ("geoapify:..."); the visit lasts
+    `duration_min` minutes. Its cost is unknown, so it adds nothing to the estimate."""
+
+    op: Literal["add"]
+    place_id: str
+    day: int = Field(ge=1)
+    position: int | None = Field(default=None, ge=1)
+    duration_min: int = Field(default=60, ge=15, le=300)
+
+
+EditOp = Annotated[MoveOp | RemoveOp | PinOp | AddOp, Field(discriminator="op")]
 
 
 class EditRequest(BaseModel):

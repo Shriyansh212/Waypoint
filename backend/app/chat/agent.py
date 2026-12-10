@@ -26,15 +26,22 @@ from typing import Any
 
 from app.chat import tools as chat_tools
 from app.chat.schemas import AgentStep, ChatTurn, ToolCall
+from app.data.interests import INTEREST_CATEGORIES
 from app.models.wiki import WikiSection
 from app.planner.llm import LLMClient
+from app.services.trip_editor import (
+    EditConflict,
+    EditInvalid,
+    EditRefused,
+    EditUnavailable,
+)
 from app.tools._http import ToolError
 
 logger = logging.getLogger("waypoint.chat")
 
 CHAT_MODEL = "claude-haiku-5-5"
-MAX_STEPS = 4
-MAX_TOOL_CALLS = 6
+MAX_STEPS = 6
+MAX_TOOL_CALLS = 10
 MAX_ANSWER_CHARS = 1800
 ATTRIBUTION = "From Wikivoyage, CC BY-SA 4.0"
 ATTRIBUTION_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -46,6 +53,8 @@ LABELS = {
     "get_trip": "Reading your plan",
     "search_guide": "Searching the Wikivoyage guide",
     "get_weather": "Checking the weather",
+    "modify_plan": "Checking the change against your plan",
+    "find_places": "Looking for places",
 }
 
 SYSTEM_RULES = """You are the assistant inside a trip-planning app. You answer questions about ONE
@@ -57,6 +66,17 @@ TOOLS (ask for them in "calls"; you may ask for up to 3 at once):
 - search_guide(question): the 5 best-matching sections of the city's Wikivoyage guide. Put what
   you want to know in "question".
 - get_weather: the forecast if the trip starts within 16 days, otherwise typical climate.
+- modify_plan(operations): CHECKS a change to the plan and does NOT apply it. Operations, in the
+  same format the app uses:
+    {{"op": "move", "place_id": "p3", "day": 2, "position": 1}}   (position optional)
+    {{"op": "remove", "place_id": "p3"}}
+    {{"op": "pin", "place_id": "p3", "time": "11:30"}}   (time null removes the pin)
+    {{"op": "add", "place_id": "c2", "day": 2, "duration_min": 90}}
+  "place_id" is a ref: "p.." (a stop) or "x.." (a left-out place) from get_trip, "c.." from
+  find_places. "day" is the trip day number. Several operations are checked together.
+- find_places(category, city): candidate places for a category the plan does not have yet. Use it
+  only when a request needs a place that is not in the plan, then propose adding one.
+  Categories: {categories}.
 
 RULES
 1. Answer ONLY from tool results. Do not use your own knowledge of the city, its prices or
@@ -79,6 +99,20 @@ RULES
    stay.booking_links exactly, with the site name. Links to guide sections are added for you.
 5. Be brief and concrete: usually 2 to 5 sentences, plain text, no markdown. Quote times and
    durations exactly as the plan states them.
+6. CHANGING THE PLAN. Nothing changes until the traveller presses the Apply button that appears
+   under your answer; you cannot apply anything, so never say a change was made. Read get_trip
+   first, then call modify_plan with the fewest operations that do what was asked.
+   - Vague asks ("make day 2 lighter"): pick a concrete change yourself from the plan (drop or
+     move the lowest-priority stops that are not must-dos) and say what you chose and why.
+   - If modify_plan says OK: describe the change in plain words, say how the day(s) would look
+     and what the checks say (it gives the numbers), and ask the traveller to press Apply to
+     confirm. If it lists warnings, mention them.
+   - If it says REJECTED or NOT POSSIBLE: explain why in plain words, then offer the
+     alternatives it lists. You may check an alternative with modify_plan before offering it.
+     If nothing works, say so; do not promise something you have not checked.
+   - If the request cannot be done with these operations or needs a place the plan lacks, call
+     find_places, then propose adding one of the results with modify_plan. If there are no
+     results, say that. Hotels, prices and bookings cannot be changed here.
 
 OUTPUT: return JSON for the schema. Either {{"action": "use_tools", "calls": [...]}} or
 {{"action": "answer", "answer": "...", "used_chunks": [...]}}."""
@@ -145,7 +179,9 @@ def build_prompt(
         "contain what you need."
     )
     return (
-        SYSTEM_RULES.format(today=today.isoformat())
+        SYSTEM_RULES.format(
+            today=today.isoformat(), categories=", ".join(sorted(INTEREST_CATEGORIES))
+        )
         + f"\n\n<conversation>\n{convo}\n</conversation>\n\n"
         + f"TRAVELLER'S QUESTION: {fence(message)}\n\n"
         + f"TOOL RESULTS SO FAR:\n{results}\n\n{nudge}"
@@ -161,10 +197,73 @@ def _guide_body(chunks: list[tuple[str, WikiSection]]) -> str:
     )
 
 
+def _name(ctx: chat_tools.ToolContext, place_id: str) -> str:
+    return fence(ctx.names.get(place_id, place_id))
+
+
+async def _modify_plan(ctx: chat_tools.ToolContext, call: ToolCall) -> Observation:
+    """Check an edit and, if it works, keep it as the proposal. Nothing is saved here."""
+    ctx.proposal = None  # only the last check counts: a later failure withdraws the proposal
+    if ctx.preview is None:
+        return Observation("modify_plan", None, "NOT POSSIBLE: editing is not available.")
+    if not call.operations:
+        return Observation("modify_plan", None, "Error: modify_plan needs operations.")
+    try:
+        ops = ctx.resolve(call.operations)
+        preview = await ctx.preview(ops)
+    except ValueError as exc:
+        return Observation("modify_plan", None, f"Error: {fence(str(exc))[:300]}")
+    except EditRefused as refused:
+        r = refused.rejection
+        lines = ["REJECTED: the plan cannot hold this change, so nothing would be saved."]
+        lines += [f"- {fence(p.message)}" for p in r.problems] or [f"- {fence(r.detail)}"]
+        lines += [f"- {fence(v.message)}" for v in r.violations]
+        if r.suggestions:
+            lines.append("Alternatives that were checked and work (combine with the original):")
+            for s in r.suggestions:
+                op = s.operation.model_dump(mode="json", exclude_none=True)
+                op["place_id"] = ctx.ref_of(op["place_id"])
+                lines.append(f"- {fence(s.message)} operation: {json.dumps(op)}")
+        else:
+            lines.append("No simple alternative was found.")
+        return Observation("modify_plan", None, "\n".join(lines))
+    except (EditInvalid, EditUnavailable, EditConflict) as exc:
+        return Observation("modify_plan", None, f"NOT POSSIBLE: {fence(str(exc))}")
+
+    ctx.proposal = {
+        "operations": [op.model_dump(mode="json", exclude_none=True) for op in ops],
+        "lines": [ctx.describe(op) for op in ops],
+        "preview": preview.model_dump(mode="json"),
+    }
+    lines = ["OK, not applied yet. The traveller must press Apply."]
+    lines += [f"Would change: {fence(c)}" for c in preview.changes] or ["No stop times change."]
+    lines.append(f"Checks after: {preview.checks_passed} of {preview.checks_total} passed.")
+    lines += [f"Problem: {fence(e)}" for e in preview.errors]
+    lines += [f"Warning: {fence(w)}" for w in preview.warnings]
+    return Observation("modify_plan", None, "\n".join(lines))
+
+
+async def _find_places(ctx: chat_tools.ToolContext, call: ToolCall) -> Observation:
+    category = (call.category or "").strip().lower()
+    try:
+        rows = await ctx.search_places(category, call.city)
+    except (ValueError, ToolError) as exc:
+        return Observation("find_places", category, f"Error: {fence(str(exc))[:300]}")
+    if not rows:
+        return Observation(
+            "find_places", category, "No new places found for this category near the trip."
+        )
+    return Observation("find_places", category, fence(json.dumps(rows, ensure_ascii=False)))
+
+
 async def _run_tool(
     ctx: chat_tools.ToolContext, call: ToolCall, retrieved: Retrieved
 ) -> Observation:
     try:
+        if call.tool == "modify_plan":
+            return await _modify_plan(ctx, call)
+        if call.tool == "find_places":
+            return await _find_places(ctx, call)
         if call.tool == "get_trip":
             return Observation("get_trip", None, fence(ctx.get_trip()))
         if call.tool == "get_weather":
@@ -241,6 +340,9 @@ async def run_chat(
             text, sources, attribution = finalize(step, retrieved, trip_urls)
             async for event in _stream_text(text):
                 yield event
+            if ctx.proposal:
+                # Chosen by code from the last successful check, not by the model's words.
+                yield {"event": "proposal", "data": ctx.proposal}
             yield {
                 "event": "sources",
                 "data": {
@@ -254,7 +356,7 @@ async def run_chat(
 
         fresh = []
         for call in step.calls:
-            key = (call.tool, (call.question or "").strip().lower())
+            key = (call.tool, call.model_dump_json(exclude={"tool"}).lower())
             if key not in done_calls:
                 done_calls.add(key)
                 fresh.append(call)
