@@ -139,3 +139,72 @@
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
 }
+
+/* Motion, kept to what answers the visitor or shows progress. All of it is switched off by the
+   reduced-motion rule above. */
+
+/* A page settles into place once when it opens. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.page-enter {
+  /* backwards, not both: a held transform would make fixed children (the chat panel) position against the page instead of the window */
+  animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Stops of a day arrive one after another when the day is opened. */
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+.stagger > * {
+  animation: stagger-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > :nth-child(2) { animation-delay: 60ms; }
+.stagger > :nth-child(3) { animation-delay: 120ms; }
+.stagger > :nth-child(4) { animation-delay: 180ms; }
+.stagger > :nth-child(5) { animation-delay: 240ms; }
+.stagger > :nth-child(n + 6) { animation-delay: 300ms; }
+
+/* A step that finishes pops its tick. */
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop {
+  animation: pop 0.35s ease-out both;
+}
+
+/* The dot that travels the route on the "planning" panel. */
+@keyframes travel {
+  to {
+    offset-distance: 100%;
+  }
+}
+.route-dot {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 0 5px rgb(255 255 255 / 0.25);
+  offset-path: path("M12 100C60 100 60 30 110 30s50 60 100 60 50-70 78-70");
+  offset-rotate: 0deg;
+  animation: travel 4.5s ease-in-out infinite;
+}

@@ -63,8 +63,9 @@ function StatusIcon({ state }) {
   const glyph = { done: "✓", warning: "!", error: "×", waiting: "" }[state];
   return (
     <span
+      key={state}
       aria-hidden="true"
-      className={`grid size-5 shrink-0 place-items-center rounded-full text-xs font-bold ${styles[state]}`}
+      className={`${state === "waiting" ? "" : "pop "}grid size-5 shrink-0 place-items-center rounded-full text-xs font-bold ${styles[state]}`}
     >
       {glyph}
     </span>
@@ -122,6 +123,45 @@ function StepList({ rows, steps, finalStatus }) {
   );
 }
 
+/** The side panel: how far along the plan is, and a route being drawn while you wait. */
+function Progress({ done, total, finished }) {
+  const pct = finished ? 100 : total ? Math.round((done / total) * 100) : 0;
+  return (
+    <aside className="hero-card relative overflow-hidden rounded-3xl p-6 text-white lg:sticky lg:top-20">
+      <svg viewBox="0 0 300 120" className="w-full" fill="none" aria-hidden="true">
+        <path
+          id="wait-route"
+          d="M12 100C60 100 60 30 110 30s50 60 100 60 50-70 78-70"
+          stroke="rgb(255 255 255 / 0.35)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray="2 9"
+        />
+        <circle cx="12" cy="100" r="6" fill="white" />
+        <circle cx="288" cy="20" r="7" fill="rgb(253 186 116)" />
+      </svg>
+      <span className="route-dot" aria-hidden="true" />
+      <p className="mt-3 font-display text-3xl font-semibold">{pct}%</p>
+      <p className="text-sm text-sky-50">
+        {finished ? "All steps finished" : `${done} of ${total} steps finished`}
+      </p>
+      <div
+        role="progressbar"
+        aria-label="Planning progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+        className="mt-4 h-2 overflow-hidden rounded-full bg-white/20"
+      >
+        <div className="h-full rounded-full bg-white transition-[width] duration-700 ease-out" style={{ width: `${pct}%` }} />
+      </div>
+      <p className="mt-4 text-sm text-sky-50">
+        Each place is checked against its opening hours and the drive between stops.
+      </p>
+    </aside>
+  );
+}
+
 export default function Generating() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -137,6 +177,9 @@ export default function Generating() {
       return () => clearTimeout(timer);
     }
   }, [finalStatus, id, navigate]);
+
+  const wanted = STEPS.filter((st) => !st.optional || top[st.node]);
+  const stepsDone = wanted.filter((st) => ["done", "warning"].includes(top[st.node]?.state)).length;
 
   const failedEvent = [...events].reverse().find((e) => e.phase === "error");
 
@@ -176,8 +219,10 @@ export default function Generating() {
         </div>
       )}
 
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <div>
       {cities.length === 0 ? (
-        <Card className="mt-6">
+        <Card>
           <StepList
             rows={top}
             steps={STEPS.filter((s) => !s.optional || top[s.node])}
@@ -206,6 +251,12 @@ export default function Generating() {
           ))}
         </>
       )}
+
+      </div>
+      {cities.length === 0 && finalStatus !== "failed" && (
+        <Progress done={stepsDone} total={wanted.length} finished={Boolean(finalStatus)} />
+      )}
+      </div>
 
       {finalStatus === "failed" && (
         <ErrorState

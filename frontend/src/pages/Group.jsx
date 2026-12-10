@@ -209,7 +209,8 @@ export default function Group() {
         </p>
       )}
 
-      <div className="mt-6 space-y-6">
+      <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div className="space-y-6">
         <Card
           title="Who is in"
           aside={
@@ -240,7 +241,9 @@ export default function Group() {
         </Card>
 
         {organiser && group.invite_token && <Invite token={group.invite_token} onNew={onNewInvite} />}
+        </div>
 
+        <div className="space-y-6">
         <ProfileForm
           key={group.your_profile ? "saved" : "new"}
           initial={group.your_profile}
@@ -249,9 +252,10 @@ export default function Group() {
         />
 
         <Merged merged={group.merged} />
+        </div>
 
         {organiser && (
-          <Card title="Plan the trip">
+          <Card title="Plan the trip" className="lg:col-span-2">
             <p className="text-sm text-slate-600">
               {submitted} of {group.members.length} have sent their preferences. Planning uses
               whatever is in; anyone still missing is left out of this plan.
@@ -269,13 +273,13 @@ export default function Group() {
         )}
 
         {group.status === "planning" && (
-          <p role="status" className="flex items-center gap-2 text-sm text-slate-600">
+          <p role="status" className="flex items-center gap-2 text-sm text-slate-600 lg:col-span-2">
             <Spinner /> Planning the trip for the group…
           </p>
         )}
 
         {group.trip_id && group.status === "planned" && (
-          <>
+          <div className="space-y-6 lg:col-span-2">
             <Card title="The plan">
               <Link
                 to={`/trips/${group.trip_id}`}
@@ -295,7 +299,7 @@ export default function Group() {
               onClose={onClose}
               closing={busy === "close"}
             />
-          </>
+          </div>
         )}
       </div>
     </Page>

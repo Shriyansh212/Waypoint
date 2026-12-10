@@ -198,7 +198,7 @@ export default function NewTrip() {
   };
 
   return (
-    <Page roomy>
+    <Page>
       <section className="hero-card relative overflow-hidden rounded-3xl px-6 py-8 sm:px-10 sm:py-12">
         <svg
           aria-hidden="true"

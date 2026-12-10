@@ -144,8 +144,8 @@ function Mark() {
   );
 }
 
-export function Page({ children, wide = false, roomy = false }) {
-  const width = wide ? "max-w-7xl" : roomy ? "max-w-5xl" : "max-w-3xl";
+export function Page({ children, wide = false }) {
+  const width = wide ? "max-w-7xl" : "max-w-5xl";
   return (
     <div className="app-bg min-h-screen">
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
@@ -178,7 +178,7 @@ export function Page({ children, wide = false, roomy = false }) {
           </nav>
         </div>
       </header>
-      <main className={`mx-auto px-4 py-8 sm:py-10 ${width}`}>{children}</main>
+      <main className={`page-enter mx-auto px-4 py-8 sm:py-10 ${width}`}>{children}</main>
     </div>
   );
 }

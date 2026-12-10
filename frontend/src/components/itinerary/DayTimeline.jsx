@@ -257,7 +257,7 @@ export default function DayTimeline({ day, intro, placesById, entriesById, tips,
   });
   if (!lunchPlaced) items.push(<LunchRow key="lunch" lunch={day.lunch} />);
 
-  const list = <ol className="space-y-0">{items}</ol>;
+  const list = <ol key={day.date} className="stagger space-y-0">{items}</ol>;
   return (
     <div aria-busy={edit?.disabled || undefined}>
       {intro && <p className="mb-4 break-words text-slate-700">{intro}</p>}
