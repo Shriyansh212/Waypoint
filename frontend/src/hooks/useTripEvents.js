@@ -3,6 +3,9 @@ import { apiUrl, getTrip } from "../api";
 
 const TERMINAL = ["complete", "needs_user_input", "failed"];
 const POLL_MS = 3000;
+// After this many failed polls in a row (about 15 s of silence on top of a dead stream) the page
+// stops saying "reconnecting" and tells the traveller what they can do.
+const OFFLINE_AFTER = 5;
 
 /**
  * Subscribes to a trip's progress events.
@@ -13,7 +16,7 @@ const POLL_MS = 3000;
  * poll the trip document, so a proxy that kills long requests cannot leave us waiting forever.
  *
  * Returns { events, connection, finalStatus }:
- *   connection:  "connecting" | "live" | "reconnecting"
+ *   connection:  "connecting" | "live" | "reconnecting" | "offline" (stream and polling both fail)
  *   finalStatus: null until the trip ends, then "complete" | "needs_user_input" | "failed"
  */
 export function useTripEvents(tripId) {
@@ -34,13 +37,18 @@ export function useTripEvents(tripId) {
       setFinalStatus(status);
     };
 
+    let failures = 0;
     const poll = async () => {
       if (closed) return;
       try {
         const trip = await getTrip(tripId);
+        failures = 0;
+        setConnection((c) => (c === "offline" ? "reconnecting" : c));
         if (TERMINAL.includes(trip.status)) return finish(trip.status);
       } catch (err) {
         if (err.status === 404) return finish("failed");
+        failures += 1;
+        if (failures >= OFFLINE_AFTER && !closed) setConnection("offline");
       }
       pollTimer = setTimeout(poll, POLL_MS);
     };
@@ -48,6 +56,7 @@ export function useTripEvents(tripId) {
     source.onopen = () => {
       clearTimeout(pollTimer);
       pollTimer = null;
+      failures = 0;
       setConnection("live");
     };
     source.addEventListener("progress", (message) => {
@@ -61,7 +70,7 @@ export function useTripEvents(tripId) {
     source.addEventListener("end", (message) => finish(JSON.parse(message.data).status));
     source.onerror = () => {
       if (closed) return;
-      setConnection("reconnecting");
+      setConnection((c) => (c === "offline" ? c : "reconnecting"));
       if (!pollTimer) pollTimer = setTimeout(poll, POLL_MS);
     };
 

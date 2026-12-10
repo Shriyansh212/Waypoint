@@ -153,6 +153,20 @@ export default function Generating() {
           : "This usually takes a minute or two. You can leave this page open or come back later."}
       </p>
 
+      {connection === "offline" && !finalStatus && (
+        <div
+          role="alert"
+          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900"
+        >
+          We cannot reach the server right now. Your trip may still be planning, and it will be
+          under My trips when it is done. Check your connection, then{" "}
+          <button type="button" onClick={() => window.location.reload()} className="font-medium underline">
+            Reload
+          </button>
+          .
+        </div>
+      )}
+
       {connection === "reconnecting" && !finalStatus && (
         <div
           role="status"
