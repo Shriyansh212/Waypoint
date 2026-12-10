@@ -311,3 +311,108 @@ test("a proposal that no longer fits when applied is explained, with a fix to tr
   await expect(panel.getByText(/^Done: Remove X and everything else fits\./)).toBeVisible();
   expect(state.patches.at(-1).operations).toEqual([fix, ...operations]);
 });
+
+// ---- weather-aware swaps ----------------------------------------------------------------------
+
+/** A trip whose latest rain check holds a swap proposal, as GET/POST weather/check returns it. */
+function withProposal(t, operations) {
+  const wet = FIRST(t);
+  return {
+    ...t,
+    weather: {
+      checked_at: "2026-12-01T08:00:00Z",
+      status: "proposal",
+      message: "Rain is likely during 1 outdoor stop.",
+      threshold: 60,
+      wet: [
+        { place_id: wet.place_id, name: nameOf(t, wet.place_id), date: "2026-12-14", day: 1, start: "09:05", rain_pct: 80 },
+      ],
+      tags: { [wet.place_id]: { tag: "outdoor", source: "inferred" } },
+      dismissed: null,
+      proposal: {
+        rev: 0,
+        signature: "abc",
+        operations,
+        lines: ["Move the park to day 2", "Move a museum to day 1"],
+        wet: [],
+        still_wet: 0,
+        checks_passed: 20,
+        checks_total: 20,
+      },
+    },
+  };
+}
+
+test("a rain proposal shows in a banner and Accept applies it through the normal edit", async ({
+  page,
+}) => {
+  const original = ORIGINAL();
+  const stop = FIRST(original);
+  const operations = [
+    { op: "move", place_id: stop.place_id, day: 2 },
+    { op: "move", place_id: original.result.days[1].stops[0].place_id, day: 1 },
+  ];
+  const state = await mockEditing(page, () => ({ status: 200, body: afterMove(original) }));
+  state.current = withProposal(original, operations);
+  const checks = [];
+  await page.route(`**/api/trips/${TRIP_ID}/weather/check*`, (route) => {
+    checks.push(new URL(route.request().url()).searchParams.get("force"));
+    return route.fulfill(json(state.current));
+  });
+
+  await page.goto(`/trips/${TRIP_ID}`);
+  const banner = page.getByRole("region", { name: "Weather swap" });
+  await expect(banner).toContainText("Rain is likely during 1 outdoor stop.");
+  await expect(banner).toContainText("80% chance of rain");
+  await expect(banner).toContainText("we guessed this is an outdoor place"); // inferred tags are labelled
+  await expect(banner).toContainText("Checks after the swap: 20 of 20 pass.");
+  expect(state.patches).toEqual([]); // showing it changed nothing
+  expect(checks).toEqual(["false"]); // opening the trip ran one check
+
+  await banner.getByRole("button", { name: "Accept swap" }).click();
+  await expect(page.getByText("Plan updated.")).toBeVisible();
+  expect(state.patches).toEqual([{ operations }]); // the proposal's operations, through PATCH /items
+  await expect(banner).toHaveCount(0); // re-checked: no longer a problem
+  expect(checks).toEqual(["false", "true"]);
+  await expect(dayTab(page, 2)).toContainText("6 stops");
+});
+
+test("rejecting a rain proposal leaves the plan alone and remembers the answer", async ({ page }) => {
+  const original = ORIGINAL();
+  const operations = [{ op: "move", place_id: FIRST(original).place_id, day: 2 }];
+  const state = await mockEditing(page, () => ({ status: 200, body: afterMove(original) }));
+  state.current = withProposal(original, operations);
+  await page.route(`**/api/trips/${TRIP_ID}/weather/check*`, (route) => route.fulfill(json(state.current)));
+  let dismissed = 0;
+  await page.route(`**/api/trips/${TRIP_ID}/weather/dismiss`, (route) => {
+    dismissed += 1;
+    state.current = { ...original, weather: { ...state.current.weather, status: "dismissed", proposal: null } };
+    return route.fulfill(json(state.current));
+  });
+
+  await page.goto(`/trips/${TRIP_ID}`);
+  const banner = page.getByRole("region", { name: "Weather swap" });
+  await banner.getByRole("button", { name: "No thanks" }).click();
+  await expect(banner).toHaveCount(0);
+  expect(dismissed).toBe(1);
+  expect(state.patches).toEqual([]);
+  await expect(dayTab(page, 1)).toContainText("5 stops");
+});
+
+test("when no swap fits, the banner says rain is likely and offers nothing to apply", async ({ page }) => {
+  const original = ORIGINAL();
+  const stop = FIRST(original);
+  await mockEditing(page, () => ({ status: 200, body: original }));
+  const base = withProposal(original, []).weather;
+  const state = { ...original, weather: { ...base, status: "no_fix", proposal: null, message: "Rain is likely during 1 outdoor stop, and no swap that keeps the plan valid was found." } };
+  await page.route(`**/api/trips/${TRIP_ID}`, (route) =>
+    route.request().method() === "GET" ? route.fulfill(json(state)) : route.fallback(),
+  );
+  await page.route(`**/api/trips/${TRIP_ID}/weather/check*`, (route) => route.fulfill(json(state)));
+
+  await page.goto(`/trips/${TRIP_ID}`);
+  const banner = page.getByRole("region", { name: "Weather" });
+  await expect(banner).toContainText("no swap that keeps the plan valid");
+  await expect(banner).toContainText(nameOf(original, stop.place_id));
+  await expect(banner.getByRole("button")).toHaveCount(0);
+});

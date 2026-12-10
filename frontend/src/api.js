@@ -119,6 +119,15 @@ export const editTrip = (id, operations) =>
 export const undoTrip = (id) =>
   request(`/api/trips/${encodeURIComponent(id)}/undo`, { method: "POST" });
 
+/** Look at the forecast for this trip (the server reuses a check from the last few hours unless
+ *  `force`). Resolves to the trip with `weather`, possibly holding a swap proposal. */
+export const checkWeather = (id, force = false) =>
+  request(`/api/trips/${encodeURIComponent(id)}/weather/check?force=${force}`, { method: "POST" });
+
+/** Reject the current swap proposal. Resolves to the trip. */
+export const dismissWeather = (id) =>
+  request(`/api/trips/${encodeURIComponent(id)}/weather/dismiss`, { method: "POST" });
+
 export const shareTrip = (id) =>
   request(`/api/trips/${encodeURIComponent(id)}/share`, { method: "POST" });
 

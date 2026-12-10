@@ -11,7 +11,7 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { getDemoTrip, getSharedTrip, getTrip } from "../api";
+import { checkWeather, dismissWeather, getDemoTrip, getSharedTrip, getTrip } from "../api";
 import {
   Badge,
   EmptyState,
@@ -27,6 +27,7 @@ import DayTimeline from "../components/itinerary/DayTimeline";
 import TransferCard from "../components/itinerary/TransferCard";
 import ShareControls from "../components/itinerary/ShareControls";
 import EditStatus from "../components/itinerary/EditStatus";
+import WeatherBanner from "../components/itinerary/WeatherBanner";
 import {
   ChecksPanel,
   ClimateCard,
@@ -184,6 +185,19 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
   const [chatOpen, setChatOpen] = useState(false);
   const closeChat = useCallback(() => setChatOpen(false), []);
 
+  // Opening the trip checks the forecast (the server only looks it up when the trip is within 16
+  // days, and reuses a recent check). A failure here is silent: the plan is fine without it.
+  useEffect(() => {
+    if (!editable) return undefined;
+    let live = true;
+    checkWeather(tripId)
+      .then((next) => live && setTrip(next))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [editable, tripId]);
+
   useEffect(() => {
     const previous = document.title;
     document.title = `${whole.city ?? request.destination ?? "Trip"} · Waypoint`;
@@ -312,6 +326,15 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
 
       {editable && (
         <>
+          <WeatherBanner
+            weather={trip.weather}
+            edits={edits}
+            onAccept={async (operations) => {
+              const outcome = await edits.run(operations);
+              if (outcome.ok) setTrip(await checkWeather(tripId, true).catch(() => outcome.trip));
+            }}
+            onDismiss={async () => setTrip(await dismissWeather(tripId))}
+          />
           <EditStatus edits={edits} />
           {edits.phase === "idle" && hasStops && (
             <p className="mb-4 text-sm text-slate-600">
