@@ -193,3 +193,121 @@ test("a read-only view and a trip that cannot be edited show no edit controls", 
   await expect(page.locator("li[id^='stop-']").first()).toBeVisible();
   await expect(page.getByRole("button", { name: /^Edit / })).toHaveCount(0);
 });
+
+// ---- the chat assistant proposes, the traveller applies ----------------------------------------
+
+const sseEvent = (event, data) => `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+
+/** A chat answer that carries a proposal, as POST /chat streams it. */
+function proposalAnswer(operations, lines) {
+  return (
+    sseEvent("tool", { name: "modify_plan", label: "Checking the change against your plan" }) +
+    sseEvent("delta", { text: "I can do that. Press Apply to confirm." }) +
+    sseEvent("proposal", {
+      operations,
+      lines,
+      preview: {
+        changes: ["Day 2 (Tue 15 Dec): 09:03 first stop, 10:10 second stop"],
+        checks_passed: 20,
+        checks_total: 20,
+        errors: [],
+        warnings: [],
+      },
+    }) +
+    sseEvent("sources", { sources: [], attribution: null, attribution_url: null }) +
+    sseEvent("done", {})
+  );
+}
+
+async function openChat(page, answer, question) {
+  await page.route(`**/api/trips/${TRIP_ID}/chat`, (route) =>
+    route.fulfill({
+      status: 200,
+      headers: { "cache-control": "no-cache" },
+      contentType: "text/event-stream",
+      body: answer,
+    }),
+  );
+  await page.goto(`/trips/${TRIP_ID}`);
+  await page.getByRole("button", { name: "Ask about this trip" }).click();
+  const panel = page.getByRole("dialog", { name: "Ask about this trip" });
+  await panel.getByLabel("Your question").fill(question);
+  await panel.getByRole("button", { name: "Send" }).click();
+  return panel;
+}
+
+test("a proposal from the assistant changes nothing until Apply, then reports the checks", async ({
+  page,
+}) => {
+  const original = ORIGINAL();
+  const stop = FIRST(original);
+  const name = nameOf(original, stop.place_id);
+  const operations = [{ op: "move", place_id: stop.place_id, day: 2 }];
+  const state = await mockEditing(page, () => ({ status: 200, body: afterMove(original) }));
+
+  const panel = await openChat(
+    page,
+    proposalAnswer(operations, [`Move ${name} to day 2`]),
+    "Move the first stop to day 2",
+  );
+  const card = panel.getByLabel("Proposed change");
+  await expect(card).toContainText(`Move ${name} to day 2`);
+  await expect(card).toContainText("Checks after the change: 20 of 20 pass.");
+  expect(state.patches).toEqual([]); // asking changed nothing
+  await expect(dayTab(page, 1)).toContainText("5 stops");
+
+  await card.getByRole("button", { name: "Apply this change" }).click();
+  await expect(panel.getByText(/^Done: Move .* to day 2\./)).toBeVisible();
+  await expect(panel.getByText(/checks pass/)).toBeVisible();
+  expect(state.patches).toEqual([{ operations }]); // the same operations, through the same PATCH
+  await expect(card).toContainText("Applied.");
+  await expect(dayTab(page, 2)).toContainText("6 stops");
+});
+
+test("declining a proposal leaves the plan alone", async ({ page }) => {
+  const original = ORIGINAL();
+  const stop = FIRST(original);
+  const state = await mockEditing(page, () => ({ status: 200, body: afterMove(original) }));
+  const panel = await openChat(
+    page,
+    proposalAnswer([{ op: "remove", place_id: stop.place_id }], ["Remove a stop from the plan"]),
+    "drop it",
+  );
+  await panel.getByRole("button", { name: "No thanks" }).click();
+  await expect(panel.getByText("Okay, I left your plan as it was.")).toBeVisible();
+  await expect(panel.getByLabel("Proposed change")).toContainText("Not applied.");
+  expect(state.patches).toEqual([]);
+  await expect(dayTab(page, 1)).toContainText("5 stops");
+});
+
+test("a proposal that no longer fits when applied is explained, with a fix to try", async ({
+  page,
+}) => {
+  const original = ORIGINAL();
+  const stop = FIRST(original);
+  const victim = original.result.days[1].stops[0];
+  const operations = [{ op: "move", place_id: stop.place_id, day: 2 }];
+  const fix = { op: "remove", place_id: victim.place_id };
+  const state = await mockEditing(page, (body) =>
+    body.operations.length === 1
+      ? {
+          status: 409,
+          body: {
+            rejected: true,
+            detail: "no room",
+            problems: [{ place_id: victim.place_id, name: "X", day: 2, message: "There is no room on Tue 15 Dec." }],
+            violations: [],
+            suggestions: [{ message: "Remove X and everything else fits.", operation: fix }],
+          },
+        }
+      : { status: 200, body: afterMove(original) },
+  );
+  const panel = await openChat(page, proposalAnswer(operations, ["Move a stop to day 2"]), "move it");
+  await panel.getByRole("button", { name: "Apply this change" }).click();
+  await expect(panel.getByText(/That no longer fits, so nothing was changed\. There is no room/)).toBeVisible();
+  await expect(panel.getByLabel("Proposed change")).toContainText("Could not be applied.");
+
+  await panel.getByRole("button", { name: "Apply this fix and my change" }).click();
+  await expect(panel.getByText(/^Done: Remove X and everything else fits\./)).toBeVisible();
+  expect(state.patches.at(-1).operations).toEqual([fix, ...operations]);
+});

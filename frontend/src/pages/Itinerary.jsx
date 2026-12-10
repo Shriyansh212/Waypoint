@@ -461,7 +461,7 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
           {readOnly ? "Plan your own trip" : "Plan another trip"}
         </Link>
       </div>
-      {chatOpen && !readOnly && <ChatPanel tripId={tripId} onClose={closeChat} />}
+      {chatOpen && !readOnly && <ChatPanel tripId={tripId} onClose={closeChat} onApply={editable ? edits.run : null} />}
     </Page>
     </DndContext>
   );

@@ -9,6 +9,7 @@ const SUGGESTIONS = [
   "How do I get around the city?",
   "What will the weather be like?",
 ];
+const EDIT_SUGGESTIONS = ["Make day 2 lighter", "Add a beach afternoon"];
 const HISTORY_TURNS = 6; // how much of the conversation is sent back with each question
 
 let nextId = 1;
@@ -50,7 +51,53 @@ function Sources({ sources, attribution, attributionUrl }) {
   );
 }
 
-function Message({ m, onRetry }) {
+/** A change the assistant checked and proposes. It is only a proposal: nothing happens until the
+ *  traveller presses Apply, which sends these same operations to PATCH /items. */
+function Proposal({ m, onApply, onDecline }) {
+  const { proposal, proposalState: state } = m;
+  const { preview } = proposal;
+  return (
+    <div className="mt-3 rounded-lg border border-sky-200 bg-sky-50 p-3" aria-label="Proposed change">
+      <p className="text-xs font-semibold uppercase tracking-wide text-sky-800">Proposed change</p>
+      <ul className="mt-1 list-disc break-words pl-5 text-slate-800">
+        {proposal.lines.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+      {preview.changes.length > 0 && (
+        <ul className="mt-2 space-y-1 break-words text-xs text-slate-600">
+          {preview.changes.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-2 text-xs text-slate-600">
+        Checks after the change: {preview.checks_passed} of {preview.checks_total} pass.
+      </p>
+      {preview.warnings.map((w) => (
+        <p key={w} className="text-xs text-amber-800">
+          {w}
+        </p>
+      ))}
+      {state === "pending" || state === "applying" ? (
+        <div className="mt-3 flex gap-2">
+          <PrimaryButton className="!py-1.5" disabled={state === "applying"} onClick={onApply}>
+            {state === "applying" ? "Applying…" : "Apply this change"}
+          </PrimaryButton>
+          <SecondaryButton className="!py-1.5" disabled={state === "applying"} onClick={onDecline}>
+            No thanks
+          </SecondaryButton>
+        </div>
+      ) : (
+        <p className="mt-3 text-xs font-medium text-slate-600">
+          {{ applied: "Applied.", declined: "Not applied.", failed: "Could not be applied." }[state]}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Message({ m, onRetry, onApply, onDecline, onAlternative }) {
   if (m.role === "user") {
     return (
       <div className="ml-8 self-end rounded-2xl rounded-br-sm bg-sky-600 px-3 py-2 text-sm text-white">
@@ -78,6 +125,19 @@ function Message({ m, onRetry }) {
           </button>
         </div>
       )}
+      {m.status === "done" && m.proposal && <Proposal m={m} onApply={onApply} onDecline={onDecline} />}
+      {m.alternatives?.length > 0 && (
+        <div className="mt-2 space-y-2">
+          {m.alternatives.map((a) => (
+            <div key={a.message} className="flex flex-wrap items-center gap-2">
+              <span className="min-w-0 break-words">{a.message}</span>
+              <SecondaryButton className="!py-1" onClick={() => onAlternative(a)}>
+                Apply this fix and my change
+              </SecondaryButton>
+            </div>
+          ))}
+        </div>
+      )}
       {m.status === "done" && (
         <Sources sources={m.sources} attribution={m.attribution} attributionUrl={m.attributionUrl} />
       )}
@@ -86,7 +146,7 @@ function Message({ m, onRetry }) {
 }
 
 /** Side panel to ask about the plan, the city and the weather. Answers stream in. */
-export default function ChatPanel({ tripId, onClose }) {
+export default function ChatPanel({ tripId, onClose, onApply }) {
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -110,6 +170,39 @@ export default function ChatPanel({ tripId, onClose }) {
 
   const patch = (id, change) =>
     setMessages((all) => all.map((m) => (m.id === id ? { ...m, ...(typeof change === "function" ? change(m) : change) } : m)));
+
+  const say = (text, extra = {}) =>
+    setMessages((all) => [...all, { id: newId(), role: "assistant", text, status: "done", ...extra }]);
+
+  /** Send a proposal's operations (or an alternative's) through the same PATCH as any edit, then
+   *  say what changed and what the checks now say. */
+  const applyOps = async (m, operations, lines = m.proposal.lines) => {
+    patch(m.id, { proposalState: "applying" });
+    const outcome = await onApply(operations);
+    if (outcome.ok) {
+      patch(m.id, { proposalState: "applied" });
+      const { checks } = outcome.trip.result;
+      const problems = checks.items.filter((c) => c.severity === "error").map((c) => c.message);
+      say(
+        `Done: ${lines.join("; ")}. I re-checked the plan: ${checks.passed} of ${checks.total} checks pass` +
+          (problems.length ? `, but there are problems: ${problems.join(" ")}` : ".") +
+          " You can undo this with “Undo last change”.",
+      );
+    } else if (outcome.rejection) {
+      patch(m.id, { proposalState: "failed" });
+      const why = outcome.rejection.problems.map((p) => p.message).join(" ") || outcome.rejection.detail;
+      say(`That no longer fits, so nothing was changed. ${why}`, {
+        alternatives: outcome.rejection.suggestions.map((s) => ({
+          message: s.message,
+          operations: [s.operation, ...operations],
+          source: m,
+        })),
+      });
+    } else {
+      patch(m.id, { proposalState: "pending" });
+      say(`I could not apply that: ${outcome.error}`);
+    }
+  };
 
   const ask = async (text, base = messages) => {
     const question = text.trim();
@@ -142,6 +235,7 @@ export default function ChatPanel({ tripId, onClose }) {
               attribution: data.attribution,
               attributionUrl: data.attribution_url,
             });
+          else if (name === "proposal") patch(answerId, { proposal: data, proposalState: "pending" });
           else if (name === "done") patch(answerId, { status: "done" });
           else if (name === "error") patch(answerId, { status: "error", error: data.message });
         },
@@ -175,7 +269,10 @@ export default function ChatPanel({ tripId, onClose }) {
       <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
         <div>
           <h2 className="text-base font-semibold text-slate-900">Ask about this trip</h2>
-          <p className="text-xs text-slate-500">Answers come from your plan, Wikivoyage and the weather.</p>
+          <p className="text-xs text-slate-500">
+            Answers come from your plan, Wikivoyage and the weather. I can suggest changes, but
+            nothing changes until you press Apply.
+          </p>
         </div>
         <button
           type="button"
@@ -192,7 +289,7 @@ export default function ChatPanel({ tripId, onClose }) {
           <div>
             <p className="text-sm text-slate-600">Try asking:</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {SUGGESTIONS.map((s) => (
+              {[...SUGGESTIONS, ...(onApply ? EDIT_SUGGESTIONS : [])].map((s) => (
                 <button
                   key={s}
                   type="button"
@@ -208,7 +305,19 @@ export default function ChatPanel({ tripId, onClose }) {
             </p>
           </div>
         ) : (
-          messages.map((m) => <Message key={m.id} m={m} onRetry={() => retry(m)} />)
+          messages.map((m) => (
+            <Message
+              key={m.id}
+              m={m}
+              onRetry={() => retry(m)}
+              onApply={() => applyOps(m, m.proposal.operations)}
+              onDecline={() => {
+                patch(m.id, { proposalState: "declined" });
+                say("Okay, I left your plan as it was.");
+              }}
+              onAlternative={(a) => applyOps(a.source, a.operations, [a.message, ...a.source.proposal.lines])}
+            />
+          ))
         )}
       </div>
 
