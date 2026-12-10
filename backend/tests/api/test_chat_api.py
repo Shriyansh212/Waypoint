@@ -9,7 +9,7 @@ import pytest
 from app.chat.services import RATE_LIMIT_REQUESTS, ChatServices
 from app.main import app
 from app.store import trips
-from tests.support.chat_fakes import TODAY, Scripted, guide, say, use
+from tests.support.chat_fakes import TODAY, Scripted, guide, say
 
 REQUEST_DOC = {
     "destination": "Jaipur",
@@ -74,8 +74,6 @@ def test_streams_tool_progress_then_answer_then_sources(chat_api, run_async, fak
     seed(run_async, fake_db, result=trip[1])
 
     def script(prompt, n):
-        if n == 1:
-            return use(("get_trip", None), ("search_guide", "get around by taxi"))
         return say("Taxis and autorickshaws are the usual choices in the city.", ["g1"])
 
     scripts["llm"] = Scripted(script)
@@ -114,7 +112,7 @@ def test_model_failure_becomes_an_error_event_not_a_crash(chat_api, run_async, f
     response = post(run_async, "/api/trips/t1/chat", {"message": "hi"})
 
     events = parse(response.text)
-    assert response.status_code == 200 and [k for k, _ in events] == ["error"]
+    assert response.status_code == 200 and [k for k, _ in events] == ["tool", "tool", "error"]
     assert "secret-detail" not in response.text  # the provider's message stays in the log
 
 

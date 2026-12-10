@@ -31,6 +31,23 @@ logger = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
 
 CLI_TIMEOUT_SECONDS = 120.0
+# Every prompt we send is self-contained, so the CLI does not need its own coding-assistant
+# setup: its default system prompt, tool definitions, skills, MCP servers and settings add about
+# 80,000 tokens and 3 to 4 seconds to each call. Measured on one short call: 6.9 s and 84k tokens
+# before, 2.9 s and 1.4k tokens after.
+CLI_LEAN_FLAGS = (
+    "--system-prompt",
+    "Follow the instructions in the user's message and reply in the requested format.",
+    "--tools",
+    "",
+    "--disable-slash-commands",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "",
+)
+# A request for this model means "the quick tier": on a reasoning model (Groq's gpt-oss) that is
+# low reasoning effort, which turns a multi-second think into a short one.
+FAST_MODEL = "claude-haiku-5-5"
 DEFAULT_API_MODEL = "claude-sonnet-5-5"
 API_MAX_TOKENS = 16000
 
@@ -139,6 +156,7 @@ class ClaudeCliClient:
             "json",
             "--json-schema",
             json.dumps(schema.model_json_schema()),
+            *CLI_LEAN_FLAGS,
         ]
         if model:
             args += ["--model", model]
@@ -401,6 +419,8 @@ class OpenAICompatClient:
             "messages": [{"role": "user", "content": instruction}],
             "response_format": {"type": "json_object"},
         }
+        if model == FAST_MODEL and self._provider == "groq":
+            body["reasoning_effort"] = "low"
         response = await self._post(body)
 
         if response.status_code >= 400:

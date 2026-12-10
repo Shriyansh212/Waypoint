@@ -440,3 +440,13 @@ def test_non_transient_errors_are_not_retried(run_async):
         run_async(client.generate_structured("p", Answer))
 
     assert flaky.calls == 1 and delays == []
+
+
+def test_cli_calls_skip_the_assistant_setup_they_do_not_use(cli, run_async):
+    cli.proc = FakeProc(stdout=envelope(structured_output=GOOD))
+    run_async(ClaudeCliClient().generate_structured("p", Answer))
+    args = cli.calls[0][0]
+    assert args[args.index("--tools") + 1] == ""  # no built-in tool definitions
+    for flag in ("--system-prompt", "--disable-slash-commands", "--strict-mcp-config"):
+        assert flag in args
+    assert args[args.index("--setting-sources") + 1] == ""

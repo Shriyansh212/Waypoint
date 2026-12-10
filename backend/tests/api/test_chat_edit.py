@@ -137,10 +137,8 @@ def untouched(before: dict, after: dict) -> bool:
 
 def test_a_clear_move_is_proposed_not_applied_then_applies_through_patch(chat, run_async):
     def script(prompt, n):
-        if n == 1:
-            return get_trip()
         view = view_of(prompt)
-        if n == 2:
+        if n == 1:
             ref = view["days"][0]["stops"][0]["ref"]
             return modify({"op": "move", "place_id": ref, "day": 2})
         assert "OK, not applied yet" in result_of(prompt, "modify_plan")
@@ -175,8 +173,6 @@ def test_a_clear_move_is_proposed_not_applied_then_applies_through_patch(chat, r
 def test_a_pin_request_becomes_a_pin_proposal(chat, run_async):
     def script(prompt, n):
         if n == 1:
-            return get_trip()
-        if n == 2:
             ref = view_of(prompt)["days"][0]["stops"][1]["ref"]
             return modify({"op": "pin", "place_id": ref, "time": "11:30"})
         return answer("I can start it at 11:30. Press Apply to confirm.")
@@ -206,8 +202,6 @@ def test_a_pin_request_becomes_a_pin_proposal(chat, run_async):
 def test_a_removal_is_proposed_with_its_effect_on_the_checks(chat, run_async):
     def script(prompt, n):
         if n == 1:
-            return get_trip()
-        if n == 2:
             ref = view_of(prompt)["days"][1]["stops"][-1]["ref"]
             return modify({"op": "remove", "place_id": ref})
         result = result_of(prompt, "modify_plan")
@@ -237,8 +231,6 @@ def test_a_vague_request_is_turned_into_a_concrete_change_from_the_plan(chat, ru
 
     def script(prompt, n):
         if n == 1:
-            return get_trip()
-        if n == 2:
             day = view_of(prompt)["days"][1]
             optional = [s for s in day["stops"] if not s["must_do"]]
             lowest = min(optional, key=lambda s: (s["priority"], -s["n"]))
@@ -282,12 +274,10 @@ def full_trip(chat, fake_db, settings):
 def test_an_overfull_day_is_explained_and_an_alternative_is_proposed(full_trip, run_async):
     def script(prompt, n):
         if n == 1:
-            return get_trip()
-        if n == 2:
             ref = view_of(prompt)["days"][1]["stops"][0]["ref"]
             return modify({"op": "move", "place_id": ref, "day": 1})
         rejected = result_of(prompt, "modify_plan")
-        if n == 3:
+        if n == 2:
             assert rejected.startswith("REJECTED") and "no room" in rejected.lower()
             alt = json.loads(re.search(r"operation: (\{.*\})", rejected).group(1))
             ref = view_of(prompt)["days"][1]["stops"][0]["ref"]
@@ -317,8 +307,6 @@ def test_an_overfull_day_is_explained_and_an_alternative_is_proposed(full_trip, 
 def test_an_impossible_request_with_no_way_out_gets_an_explanation_and_no_proposal(chat, run_async):
     def script(prompt, n):
         if n == 1:
-            return get_trip()
-        if n == 2:
             ref = view_of(prompt)["days"][0]["stops"][0]["ref"]
             return modify({"op": "pin", "place_id": ref, "time": "03:00"})
         assert result_of(prompt, "modify_plan").startswith("REJECTED")
@@ -346,10 +334,8 @@ def test_a_beach_afternoon_goes_through_find_places_then_add(chat, run_async, fa
 
     def script(prompt, n):
         if n == 1:
-            return get_trip()
-        if n == 2:
             return step({"tool": "find_places", "category": "beaches"})
-        if n == 3:
+        if n == 2:
             found = json.loads(result_of(prompt, "find_places"))
             assert found[0]["ref"] == "c1" and found[0]["name"] == "Sunset Beach"
             return modify({"op": "add", "place_id": "c1", "day": 2, "duration_min": 120})
@@ -429,13 +415,11 @@ def test_the_model_cannot_name_a_place_it_was_not_shown(chat, run_async):
 
 def test_a_later_failed_check_withdraws_an_earlier_good_proposal(chat, run_async):
     def script(prompt, n):
-        if n == 1:
-            return get_trip()
         view = view_of(prompt)
         stop = view["days"][0]["stops"][0]["ref"]
-        if n == 2:
+        if n == 1:
             return modify({"op": "move", "place_id": stop, "day": 2})
-        if n == 3:
+        if n == 2:
             return modify({"op": "move", "place_id": stop, "day": 9})  # not a day of this trip
         return answer("Day 9 is not part of your trip.")
 
@@ -451,8 +435,6 @@ def test_a_later_failed_check_withdraws_an_earlier_good_proposal(chat, run_async
 def test_without_editing_support_the_assistant_says_so(chat, run_async):
     def script(prompt, n):
         if n == 1:
-            return get_trip()
-        if n == 2:
             ref = view_of(prompt)["days"][0]["stops"][0]["ref"]
             return modify({"op": "remove", "place_id": ref})
         assert "NOT POSSIBLE" in result_of(prompt, "modify_plan")

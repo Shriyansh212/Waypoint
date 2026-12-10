@@ -40,3 +40,21 @@ def test_all_keys_rate_limited_is_transient(run_async):
     client = make([429, 429, 429], [])
     with pytest.raises(LLMTransientError):
         run_async(client.generate_structured("p", Answer))
+
+
+def test_the_quick_tier_asks_groq_for_low_reasoning_effort(run_async):
+    import json
+
+    bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"x": 1}'}}]})
+
+    http = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    client = OpenAICompatClient("groq", "k1", http=http)
+    run_async(client.generate_structured("p", Answer))
+    run_async(client.generate_structured("p", Answer, model="claude-haiku-5-5"))
+
+    assert "reasoning_effort" not in bodies[0]  # planning keeps the model's default effort
+    assert bodies[1]["reasoning_effort"] == "low"  # chat does not need a long think

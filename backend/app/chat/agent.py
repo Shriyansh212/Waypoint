@@ -46,8 +46,13 @@ MAX_ANSWER_CHARS = 1800
 ATTRIBUTION = "From Wikivoyage, CC BY-SA 4.0"
 ATTRIBUTION_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 FALLBACK_ANSWER = "I could not put together an answer from the information I have for this trip."
-STREAM_WORDS_PER_CHUNK = 3
-STREAM_DELAY_S = 0.02
+STREAM_WORDS_PER_CHUNK = 5
+STREAM_DELAY_S = 0.01
+# Questions that need the forecast get it up front instead of costing a model round trip.
+_WEATHER_WORDS = re.compile(
+    r"weather|rain|forecast|temperature|\bhot\b|\bcold\b|warm|umbrella|sunny|climate|snow|humid",
+    re.IGNORECASE,
+)
 
 LABELS = {
     "get_trip": "Reading your plan",
@@ -59,6 +64,11 @@ LABELS = {
 
 SYSTEM_RULES = """You are the assistant inside a trip-planning app. You answer questions about ONE
 itinerary and the city it is in. Today is {today}.
+
+The plan (get_trip) and the guide sections that best match the question (search_guide) are
+already in TOOL RESULTS below, and so is the forecast if the question mentions weather. Call a
+tool only for what is still missing: another search_guide, get_weather, modify_plan or
+find_places. If the results already answer the question, answer at once.
 
 TOOLS (ask for them in "calls"; you may ask for up to 3 at once):
 - get_trip: the current plan as JSON (days, stops, times, drive times, estimated costs, stay,
@@ -322,6 +332,17 @@ async def run_chat(
     tool_runs = 0
     trip_urls = chat_tools.trip_links(ctx.view)
 
+    # Nearly every question needs the plan and the guide, so fetch them now, side by side,
+    # instead of spending a model round trip (the slowest step) asking for them.
+    first = [ToolCall(tool="get_trip"), ToolCall(tool="search_guide", question=message[:300])]
+    if _WEATHER_WORDS.search(message):
+        first.append(ToolCall(tool="get_weather"))
+    for call in first:
+        done_calls.add((call.tool, call.model_dump_json(exclude={"tool"}).lower()))
+        yield {"event": "tool", "data": {"name": call.tool, "label": LABELS[call.tool]}}
+    tool_runs += len(first)
+    observations += await asyncio.gather(*(_run_tool(ctx, c, retrieved) for c in first))
+
     for step_no in range(MAX_STEPS):
         must_answer = step_no == MAX_STEPS - 1 or tool_runs >= MAX_TOOL_CALLS
         prompt = build_prompt(ctx.today, history, message, observations, must_answer=must_answer)
@@ -366,8 +387,12 @@ async def run_chat(
             continue
         for call in fresh:
             yield {"event": "tool", "data": {"name": call.tool, "label": LABELS[call.tool]}}
-            tool_runs += 1
-            observations.append(await _run_tool(ctx, call, retrieved))
+        tool_runs += len(fresh)
+        if any(c.tool == "modify_plan" for c in fresh):
+            for call in fresh:  # an edit check builds on the ones before it: keep the order
+                observations.append(await _run_tool(ctx, call, retrieved))
+        else:
+            observations += await asyncio.gather(*(_run_tool(ctx, c, retrieved) for c in fresh))
 
     yield {"event": "error", "data": {"message": "The assistant could not finish. Try again."}}
 
