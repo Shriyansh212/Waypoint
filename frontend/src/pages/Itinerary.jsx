@@ -33,6 +33,7 @@ import {
 import ChatPanel from "../components/ChatPanel";
 import DayTimeline from "../components/itinerary/DayTimeline";
 import TransferCard from "../components/itinerary/TransferCard";
+import { explainEmptyDay } from "../lib/emptyDay";
 import ShareControls from "../components/itinerary/ShareControls";
 import EditStatus from "../components/itinerary/EditStatus";
 import WeatherBanner from "../components/itinerary/WeatherBanner";
@@ -467,13 +468,10 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner, pdfPath }) {
             <div role="tabpanel" className="min-w-0">
               {transferIn && <TransferCard transfer={transferIn} />}
               {day.stops.length === 0 ? (
-                !transferIn &&
-                !transferOut && (
-                  <EmptyState
-                    title="A free day"
-                    message="Nothing is planned for this day. Places that were open elsewhere in the trip are on the other days."
-                  />
-                )
+                <EmptyState
+                  title={transferIn || transferOut ? "No sightseeing on this travel day" : "A free day"}
+                  message={explainEmptyDay({ transferIn, transferOut, anyLeftOut: left.length > 0 }).join(" ")}
+                />
               ) : (
                 <DayTimeline
                   day={day}

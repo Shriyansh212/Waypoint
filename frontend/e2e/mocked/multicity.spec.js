@@ -113,3 +113,15 @@ test("the itinerary has a tab per city and a travel day with options and estimat
   await expect(page.getByText("Nothing is planned while you travel between cities")).toBeVisible();
   await expect(page.getByText("Constraints checked")).toBeVisible();
 });
+
+test("a travel day with no stops says why there is no sightseeing", async ({ page }) => {
+  await mockBackend(page, { multi: true });
+  await page.goto(`/trips/${MULTI_TRIP_ID}`);
+
+  // Jaipur's last day starts the journey to Agra at 9:00, so the morning is taken by getting there
+  const days = page.getByRole("tablist", { name: "Days" }).getByRole("tab");
+  await days.last().click();
+  await expect(page.getByRole("heading", { name: "No sightseeing on this travel day" })).toBeVisible();
+  await expect(page.getByText(/You leave Jaipur around 9:00 AM/)).toBeVisible();
+  await expect(page.getByText(/so none is planned/)).toBeVisible();
+});
