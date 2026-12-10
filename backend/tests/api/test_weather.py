@@ -415,3 +415,14 @@ def test_opening_a_trip_runs_a_check_through_the_api(rig, run_async):
     proposal = first.json()["weather"]["proposal"]
     assert [o["op"] for o in proposal["operations"]] == ["move", "move"]
     assert proposal["wet"][0]["rain_pct"] == 80 and missing.status_code == 404
+
+
+def test_the_staging_fixture_makes_every_day_wet_in_the_visit_hours():
+    from datetime import date
+
+    from app.tools.forecast_fixture import rain_forecast
+
+    fc = rain_forecast(26.9, 75.8, date(2026, 12, 20), date(2026, 12, 22))
+
+    assert [d.date for d in fc.days] == ["2026-12-20", "2026-12-21", "2026-12-22"]
+    assert all(d.hourly_rain_pct[10] >= 60 > d.hourly_rain_pct[3] for d in fc.days)

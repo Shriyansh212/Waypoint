@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     # and how often the in-process job re-checks trips that start soon (0 turns the job off).
     rain_threshold_pct: int = 60
     weather_job_interval_hours: float = 24
+    # Staging only: "rain" replaces the live forecast with a canned wet one (see
+    # app/tools/forecast_fixture.py). Empty (the default) uses Open-Meteo.
+    forecast_fixture: str = ""
 
     # Group trips: the secret that signs invite and member links. Set GROUP_SECRET in deployment
     # (any long random string); without it a new one is made at every start, which only means

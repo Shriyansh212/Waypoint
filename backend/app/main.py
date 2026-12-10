@@ -68,6 +68,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     )
     app.state.chat = default_services(settings, app.state.db)
     app.state.pdf = PdfService(app.state.db, http_fetcher(settings.http_user_agent))
+    if settings.forecast_fixture:
+        logging.getLogger("waypoint").warning(
+            "FORECAST_FIXTURE=%s: weather is canned, not real. Staging only.",
+            settings.forecast_fixture,
+        )
     app.state.weather = build_watcher(app.state.db, settings, app.state.trip_editor, app.state.chat)
     if (
         settings.weather_job_interval_hours > 0

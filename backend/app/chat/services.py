@@ -16,6 +16,7 @@ from app.models.wiki import WikiSection
 from app.planner.llm import LLMClient, LLMUsage, create_llm_client
 from app.services.candidates import find_candidates
 from app.tools import forecast
+from app.tools.forecast_fixture import rain_forecast
 from app.tools.wikivoyage import wikivoyage_sections
 
 logger = logging.getLogger("waypoint.chat")
@@ -58,6 +59,8 @@ def default_services(settings: Settings, db: AsyncDatabase | None = None) -> Cha
         return found
 
     async def fc(lat: float, lon: float, start: date, end: date):
+        if settings.forecast_fixture == "rain":
+            return rain_forecast(lat, lon, start, end)
         return await forecast(lat, lon, start, end, settings=settings)
 
     async def find_places(city: str, category: str) -> list[Place]:
