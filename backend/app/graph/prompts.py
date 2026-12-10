@@ -123,6 +123,38 @@ def retry_block(
     )
 
 
+def _group_notes(
+    request: UserRequest, short_of: dict[str, str], must_do_matches: dict[str, str]
+) -> list[str]:
+    group = request.group
+    assert group
+    people = "; ".join(
+        f"{m.id} ({m.name}): "
+        + (", ".join(f"{i} {w}" for i, w in m.interests.items()) or "no stated interests")
+        for m in group.members
+    )
+    notes = [
+        f"GROUP TRIP for {len(group.members)} people, interests weighted 1-5 per person: {people}.",
+        "Spread the picks so that EVERY member gets places they care about; do not serve only "
+        "the person with the strongest weights. For each pick, put in `serves` the ids of the "
+        "members (m1, m2, ...) the place is chosen for, only those it really suits.",
+    ]
+    if group.must_dos:
+        asked = [
+            f"{m.name} ({', '.join(m.members)})"
+            + (f" = {short_of[must_do_matches[m.name]]}" if m.name in must_do_matches else "")
+            for m in group.must_dos
+        ]
+        notes.append("Who asked for each must-do: " + "; ".join(asked) + ".")
+    if group.dealbreakers:
+        notes.append(
+            "Dealbreakers (already removed from the candidates; never work around them): "
+            + ", ".join(group.dealbreakers)
+            + "."
+        )
+    return notes
+
+
 def pick_prompt(
     request: UserRequest,
     destination: str,
@@ -158,6 +190,8 @@ def pick_prompt(
         notes.append(
             f"Must-dos with no matching candidate (ignore): {', '.join(unmatched_must_dos)}."
         )
+    if request.group:
+        notes.extend(_group_notes(request, short_of, must_do_matches))
     if brief:
         notes.append("Local brief: " + brief.summary)
 

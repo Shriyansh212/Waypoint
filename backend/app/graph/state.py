@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from app.models.climate import ClimateSummary
 from app.models.geo import GeocodeResult, TravelMatrix
+from app.models.group import GroupContext
 from app.models.place import Place
 from app.planning.models import DayPlan, Dropped, Hotel, Pace, Violation
 from app.services.candidates import CandidateSet
@@ -48,6 +49,9 @@ class UserRequest(BaseModel):
     # Multi-city: the cities in order. The trip runs from start_date for sum(nights) nights,
     # so end_date is derived (and, if given, must agree). Empty means a single-city trip.
     legs: list[Leg] = Field(default_factory=list, max_length=MAX_LEGS)
+    # Group trips (Phase 10.5): the members' merged profile. `interests`, `budget`, `must_do` and
+    # `travellers` above are then filled from it; this adds who wants what, and the dealbreakers.
+    group: GroupContext | None = None
 
     @model_validator(mode="after")
     def _dates_make_sense(self) -> "UserRequest":
@@ -104,6 +108,7 @@ class ShortlistEntry(BaseModel):
     cost_source: CostSource
     reason: str
     must_do: bool = False
+    serves: list[str] = Field(default_factory=list)  # group trips: ids of the members it is for
     matrix_index: int | None = None  # set by schedule; row of this place in the travel matrix
 
 

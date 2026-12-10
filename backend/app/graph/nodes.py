@@ -37,6 +37,7 @@ from app.planning.models import (
     day_window_for,
 )
 from app.planning.validator import count_checks, has_errors, validate
+from app.services.group_filter import filter_candidates
 from app.tools._http import NotFoundError, ToolError
 from app.tools.wikivoyage import MAX_SECTION_CHARS, rank_sections
 
@@ -288,8 +289,20 @@ class Nodes:
         assert cands and req.pace
         attempt = state.attempts + 1
 
-        matches, unmatched = guards.resolve_must_dos(req.must_do, cands.places)
-        view = guards.candidate_view(cands.places, cands.by_interest, first=matches.values())
+        group = req.group
+        places, by_interest, removed = cands.places, cands.by_interest, []
+        if group and group.dealbreakers:
+            # Hard filter: a place any member refuses never reaches the picker. A must-do that
+            # someone else refused ends up unmatched, and says so below.
+            places, by_interest, removed = filter_candidates(
+                places, by_interest, group.dealbreakers
+            )
+        matches, unmatched = guards.resolve_must_dos(req.must_do, places)
+        owners: dict[str, list[str]] = {}
+        for item in group.must_dos if group else []:
+            if item.name in matches:
+                owners.setdefault(matches[item.name], []).extend(item.members)
+        view = guards.candidate_view(places, by_interest, first=matches.values())
         stops_range = STOPS_PER_DAY[req.pace]
         max_total = min(stops_range[1] * req.n_days, guards.MAX_SHORTLIST)
         errors = [v for v in state.violations if v.severity == "error"]
@@ -309,7 +322,13 @@ class Nodes:
         )
         draft = await self.llm.generate_structured(prompt, PickDraft, model=SONNET)
         result = guards.accept_picks(
-            draft, view, matches.values(), max_total, travellers=req.travellers
+            draft,
+            view,
+            matches.values(),
+            max_total,
+            travellers=req.travellers,
+            members=group.members if group else (),
+            must_do_owners=owners,
         )
 
         events = [_ev("pick_places", f"Attempt {attempt}: picked {len(result.entries)} places.")]
@@ -318,6 +337,18 @@ class Nodes:
                 _ev(
                     "pick_places",
                     f"Rejected unknown ids: {', '.join(result.rejected_ids)}.",
+                    "warning",
+                )
+            )
+        if removed:
+            events.append(
+                _ev("pick_places", f"Left out {len(removed)} places that break a dealbreaker.")
+            )
+        if result.serves_filled:
+            events.append(
+                _ev(
+                    "pick_places",
+                    f"Chose the members for {len(result.serves_filled)} stops by interest.",
                     "warning",
                 )
             )

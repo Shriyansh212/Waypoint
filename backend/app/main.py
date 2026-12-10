@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import secrets
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -8,9 +9,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pymongo.errors import PyMongoError
 
-from app.api import chat, health, places, shared, trips
+from app.api import chat, groups, health, places, shared, trips
 from app.chat.services import default_services
 from app.config import get_settings
+from app.services.groups import GroupService
 from app.services.trip_editor import default_editor
 from app.services.trip_runner import TripRunner
 from app.services.weather import build_watcher
@@ -37,6 +39,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.tasks = set()  # running trip tasks, kept so they are not garbage collected
     app.state.trip_runner = TripRunner(app.state.db, settings)
     app.state.trip_editor = default_editor(app.state.db, settings)
+    secret = settings.group_secret.get_secret_value()
+    if not secret:
+        logger.warning("GROUP_SECRET is not set: group links will stop working at every restart")
+        secret = secrets.token_hex(32)
+    app.state.groups = GroupService(
+        app.state.db,
+        secret,
+        app.state.trip_runner,
+        app.state.trip_editor,
+        app.state.tasks,
+        invite_days=settings.group_invite_days,
+    )
     app.state.chat = default_services(settings, app.state.db)
     app.state.weather = build_watcher(app.state.db, settings, app.state.trip_editor, app.state.chat)
     if (
@@ -78,7 +92,7 @@ def install_cors(application: FastAPI, origins: list[str], origin_regex: str = "
             CORSMiddleware,
             allow_origins=origins,
             allow_origin_regex=origin_regex or None,
-            allow_methods=["GET", "POST", "DELETE"],
+            allow_methods=["GET", "POST", "PATCH", "DELETE"],
             allow_headers=["Content-Type", "Last-Event-ID"],
             allow_credentials=False,  # no cookies or auth headers are used
             max_age=600,
@@ -88,6 +102,7 @@ def install_cors(application: FastAPI, origins: list[str], origin_regex: str = "
 install_cors(app, get_settings().cors_origin_list, get_settings().cors_origin_regex)
 app.include_router(health.router)
 app.include_router(places.router)
+app.include_router(groups.router)
 app.include_router(shared.router)
 app.include_router(trips.router)
 app.include_router(chat.router)

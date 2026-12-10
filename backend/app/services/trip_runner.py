@@ -12,8 +12,11 @@ from app.graph import GraphDeps, UserRequest, build_graph, default_tools, run_tr
 from app.graph.deps import Emit
 from app.graph.multicity import plan_multi_city
 from app.models.geo import Photo
+from app.models.group import Ballot
 from app.models.trip import TripEvent
 from app.planner.llm import LLMUsage, UsageSink, create_llm_client
+from app.services.group_filter import filter_candidates
+from app.services.group_merge import build_ballots
 from app.services.photos import photos_for_places
 from app.services.trip_result import build_result, build_snapshot, merge_legs
 from app.services.usage import summarize_usage
@@ -23,6 +26,7 @@ logger = logging.getLogger("waypoint.trips")
 
 DepsFactory = Callable[[str, Emit, UsageSink], GraphDeps]
 PhotoFetcher = Callable[..., Awaitable[dict[str, Photo]]]
+GroupDone = Callable[[str, str, str, list[Ballot]], Awaitable[None]]
 
 
 def default_deps_factory(db: AsyncDatabase, settings: Settings) -> DepsFactory:
@@ -57,12 +61,14 @@ class TripRunner:
         deps_factory: DepsFactory | None = None,
         photo_fetcher: PhotoFetcher = photos_for_places,
     ) -> None:
+        # Group trips: called with (group_id, trip_id, status, ballots) once the trip is stored.
+        self.on_group_done: GroupDone | None = None
         self._db = db
         self._settings = settings
         self._photo_fetcher = photo_fetcher
         self._make_deps = deps_factory or default_deps_factory(db, settings)
 
-    async def run(self, trip_id: str, request: UserRequest) -> None:
+    async def run(self, trip_id: str, request: UserRequest, group_id: str | None = None) -> None:
         usage_calls: list[LLMUsage] = []
         seq = 0
         # Parallel nodes emit concurrently. The lock makes "take the next seq" and "store it"
@@ -102,10 +108,10 @@ class TripRunner:
             )
             await trips.append_usage(self._db, trip_id, usage)
 
-        status, result, error, plan_data = "failed", None, None, None
+        status, result, error, plan_data, ballots = "failed", None, None, None, []
         try:
             deps = self._make_deps(trip_id, emit, on_usage)
-            status, result_model, error, plan_data = await self._plan(deps, request, emit)
+            status, result_model, error, plan_data, ballots = await self._plan(deps, request, emit)
             result = result_model.model_dump(mode="json") if result_model else None
             final = {
                 "complete": "Your trip is ready",
@@ -133,23 +139,46 @@ class TripRunner:
             "done" if status == "complete" else "error" if status == "failed" else "warning",
             plan_data,
         )
+        if group_id and self.on_group_done:
+            try:
+                await self.on_group_done(group_id, trip_id, status, ballots)
+            except Exception:
+                logger.exception("could not tell group %s that trip %s finished", group_id, trip_id)
 
     async def _plan(self, deps, request: UserRequest, emit):
-        """(status, TripResult | None, error, plan_data) for a single-city or multi-city request.
+        """(status, TripResult | None, error, plan_data, ballots) for a single-city or multi-city
+        request. `ballots` is only filled for a group trip (single city).
 
         `plan_data` is what the editor needs later (see services/trip_editor.py)."""
         if not request.legs:
             state = await run_trip(build_graph(deps), request)
             photos = await self._photos(state, emit)
-            return state.status, build_result(state, photos), None, _plan_data([state])
+            return (
+                state.status,
+                build_result(state, photos),
+                None,
+                _plan_data([state]),
+                self._ballots(state, request),
+            )
 
         outcome = await plan_multi_city(deps, request)
         if not outcome.legs:
-            return outcome.status, None, outcome.error, None
+            return outcome.status, None, outcome.error, None, []
         results = [build_result(s, await self._photos(s, emit)) for s in outcome.legs]
         merged = merge_legs(results, outcome.transfers, outcome.violations, outcome.transfer_checks)
         data = _plan_data(outcome.legs, outcome.violations, outcome.transfer_checks)
-        return outcome.status, merged, None, data
+        return outcome.status, merged, None, data, []
+
+    @staticmethod
+    def _ballots(state, request: UserRequest) -> list[Ballot]:
+        """The contested slots of a group plan, from the candidates the picker had."""
+        group = request.group
+        if not (group and state.candidates and state.plan):
+            return []
+        pool, _, _ = filter_candidates(
+            state.candidates.places, state.candidates.by_interest, group.dealbreakers
+        )
+        return build_ballots(state.plan, state.shortlist, pool, group)
 
     async def _photos(self, state, emit) -> dict[str, Photo]:
         """Pictures for the scheduled places, after the plan is done. Never fails the trip."""

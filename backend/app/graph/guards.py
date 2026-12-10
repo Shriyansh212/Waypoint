@@ -7,7 +7,7 @@ model's output plus the trusted data and returns only what survived.
 
 import difflib
 import math
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 
 from app.data.costs import default_cost, default_duration
@@ -19,6 +19,7 @@ from app.graph.state import (
     TripCopy,
     WikiLink,
 )
+from app.models.group import MemberRef
 from app.models.place import HoursConfidence, Place
 from app.models.wiki import WikiSection
 from app.planning.models import DayPlan, Dropped, DropReason, Violation, ViolationCode
@@ -123,6 +124,7 @@ class PickResult:
     rejected_ids: list[str] = field(default_factory=list)  # ids the model made up
     forced_must_dos: list[str] = field(default_factory=list)  # added by code
     trimmed: list[str] = field(default_factory=list)  # removed to respect the pace maximum
+    serves_filled: list[str] = field(default_factory=list)  # group: stops whose members code chose
 
 
 def _clean_cost(value: float | None, place: Place) -> tuple[float, str]:
@@ -137,6 +139,8 @@ def accept_picks(
     must_do_ids: Iterable[str],
     max_total: int,
     travellers: int = 1,
+    members: Sequence[MemberRef] = (),
+    must_do_owners: dict[str, list[str]] | None = None,
 ) -> PickResult:
     """Turn the model's picks into shortlist entries, keeping only what we can vouch for.
 
@@ -148,6 +152,24 @@ def accept_picks(
     must_ids = set(must_do_ids)
     result = PickResult(entries=[])
     seen: set[str] = set()
+    interests_of_place = {place.id: found for _, place, found in view}
+    owners = must_do_owners or {}
+
+    def serves_for(place: Place, claimed: Sequence[str]) -> tuple[list[str], bool]:
+        """Group trips: the members a stop is for. Only known ids survive; whoever asked for a
+        must-do is always included; when the model named nobody, members whose interests
+        match are used instead (and the caller is told)."""
+        if not members:
+            return [], False
+        known = {m.id for m in members}
+        chosen = [m for m in dict.fromkeys(claimed) if m in known]
+        chosen += [m for m in owners.get(place.id, []) if m in known and m not in chosen]
+        derived = False
+        if not chosen:
+            found = set(interests_of_place.get(place.id, []))
+            chosen = [m.id for m in members if found & set(m.interests)]
+            derived = True
+        return chosen, derived
 
     for pick in draft.picks:
         place = by_short.get(pick.id.strip().lower())
@@ -161,6 +183,9 @@ def accept_picks(
             cost, source = default_cost(place) * travellers, "category_default"
         else:
             cost, source = _clean_cost(pick.est_cost, place)
+        serves, derived = serves_for(place, pick.serves)
+        if derived:
+            result.serves_filled.append(place.id)
         result.entries.append(
             ShortlistEntry(
                 place_id=place.id,
@@ -171,6 +196,7 @@ def accept_picks(
                 cost_source=source,  # type: ignore[arg-type]
                 reason=" ".join(pick.reason.split())[:MAX_REASON_CHARS],
                 must_do=place.id in must_ids,
+                serves=serves,
             )
         )
 
@@ -191,6 +217,7 @@ def accept_picks(
                 cost_source="category_default",
                 reason="Requested by the traveller.",
                 must_do=True,
+                serves=serves_for(place, [])[0],
             )
         )
 

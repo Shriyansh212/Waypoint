@@ -102,3 +102,26 @@ def test_vercel_deployment_urls_match_the_regex(run_async):
 def test_match_everything_regex_is_refused():
     with pytest.raises(ValueError):
         install_cors(FastAPI(), [], ".*")
+
+
+def test_the_browser_may_patch_edits_from_the_frontend_origin(run_async):
+    """Editing a plan is a PATCH; without it in the allowed methods the browser blocks the call
+    from the Vercel site to the API (a same-origin dev proxy never shows the problem)."""
+
+    async def go():
+        api = FastAPI()
+        install_cors(api, ["https://waypoint.vercel.app"])
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=api), base_url="http://test"
+        ) as c:
+            return await c.options(
+                "/api/trips/t/items",
+                headers={
+                    "Origin": "https://waypoint.vercel.app",
+                    "Access-Control-Request-Method": "PATCH",
+                },
+            )
+
+    response = run_async(go())
+    assert response.status_code == 200
+    assert "PATCH" in response.headers["access-control-allow-methods"]

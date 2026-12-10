@@ -26,11 +26,16 @@ HEAVY = {"plan_data": 0, "versions": 0}
 
 
 async def create_trip(
-    db: AsyncDatabase, trip_id: str, request: dict[str, Any], now: datetime
+    db: AsyncDatabase,
+    trip_id: str,
+    request: dict[str, Any],
+    now: datetime,
+    group_id: str | None = None,
 ) -> None:
     await db[TRIPS].replace_one(
         {"_id": trip_id},
         {
+            **({"group_id": group_id} if group_id else {}),  # set for a group trip (Phase 10.5)
             "_id": trip_id,
             "status": "running",
             "request": request,

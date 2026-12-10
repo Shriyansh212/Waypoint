@@ -33,6 +33,7 @@ class PickItem(BaseModel):
     priority: int  # 1 (nice to have) .. 5 (essential)
     est_cost: float | None = None  # USD for the whole party; null if unsure
     reason: str  # one line
+    serves: list[str] = Field(default_factory=list)  # group trips: member ids ("m1") it is for
 
 
 class PickDraft(BaseModel):

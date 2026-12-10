@@ -46,6 +46,12 @@ class Settings(BaseSettings):
     rain_threshold_pct: int = 60
     weather_job_interval_hours: float = 24
 
+    # Group trips: the secret that signs invite and member links. Set GROUP_SECRET in deployment
+    # (any long random string); without it a new one is made at every start, which only means
+    # links issued before a restart stop working.
+    group_secret: SecretStr = SecretStr("")
+    group_invite_days: int = 30
+
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "waypoint"
 

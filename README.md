@@ -38,6 +38,7 @@ unreachable. Environment variables:
 | `ORS_KEY` | OpenRouteService key |
 | `MONGO_URL` | the Atlas connection string |
 | `MONGO_DB` | `waypoint` |
+| `GROUP_SECRET` | any long random string; signs group invite and member links (see Group trips) |
 | `CORS_ORIGINS` | the exact Vercel address, e.g. `https://waypoint.vercel.app` (comma-separate more; no trailing slash, never `*`; the app refuses to start with `*`) |
 | `HTTP_USER_AGENT` | optional, e.g. `Waypoint/0.1 (you@example.com)`, so Wikimedia can contact you |
 
@@ -113,6 +114,19 @@ For a trip starting within 16 days (or under way), the Open-Meteo forecast gives
 - **Nothing is applied by the check.** The trip's `weather` field holds `status` (`proposal`, `no_fix`, `clear`, `dismissed`, `stale`, `not_in_range`, `unavailable`), the stops at risk and the proposal. The banner's **Accept swap** sends the proposal's operations to `PATCH /items` (re-checked, undoable) and then checks again; **No thanks** (`POST .../weather/dismiss`) remembers that proposal so the daily job does not offer the same swap for the same forecast again. A proposal made before a later edit is reported as `stale`.
 - Tests use a fixture forecast and a scripted model, never real weather.
 - Limits: forecasts change, so a proposal reflects the forecast at check time; swaps stay inside one city; a replacement place has no cost estimate; the indoor search relies on the `museums` and `art` categories.
+
+## Group trips
+
+The organiser creates a group (`/groups/new`), becomes member `m1` and shares an **invite link** (`/join/<token>`). Each person joins with a name (no account), then submits a **budget range** (per person), **weighted interests** (1-5), **must-dos** and **dealbreakers**. The organiser plans when enough people have submitted.
+
+- **Tokens, not accounts.** Links carry an HMAC-signed token ([backend/app/services/group_token.py](backend/app/services/group_token.py)) under `GROUP_SECRET` (set it on Render; without it a random secret is made at each start, so old links stop working after a restart). Three kinds: *invite* (can only join; expires after `GROUP_INVITE_DAYS`, 30 by default, and the organiser can replace it: `POST /api/groups/{id}/invite/rotate`), *member* and *organiser*. Every call takes `?token=`. Treat the links like passwords.
+- **Merging** ([backend/app/services/group_merge.py](backend/app/services/group_merge.py)): budget = the lowest member maximum, times the number of people; interests = weights added up across members (top five, so the Geoapify searches stay few); dealbreakers = everyone's, as **hard filters** applied to the candidates before the picker sees them (a term can be an interest, a category word such as `zoo`, or a word in a name; a dealbreaker also beats someone else's must-do, which is then reported as unmatched); every member's must-dos are must-dos (the planner never drops those), remembering who asked.
+- **pick_places** gets the merged profile (each member's weights, who asked for which must-do, the dealbreakers) and must return, per stop, the member ids it `serves`. Code keeps only known ids, always adds whoever asked for a must-do, and fills in members by interest when the model named nobody (with a warning event).
+- **Fairness panel:** for each member, the weighted share of their interests that have at least one scheduled stop, the share of their must-dos in the plan, how many stops were chosen for them, and what is missing.
+- **Voting.** After planning, up to three *contested* stops (not must-dos; they leave some member out) get a ballot with the stop in the plan plus one or two alternatives that suit someone it leaves out. Each member votes once (changeable; votes are hidden until the ballot closes). When everyone who submitted has voted, or the organiser closes the vote, the plurality winner (a tie keeps the stop already in the plan) goes through the trip editor: a new stop replaces the old on the same day and position, a stop that keeps its place is pinned at its time, and the scheduler and validator re-run (no LLM). If all winners do not fit together each is tried alone; one that cannot be scheduled is marked failed with the reason and the plan keeps the old stop.
+- **Live updates:** `GET /api/groups/{id}/events?token=` is a Server-Sent Events stream (joins, submissions, planning, votes, applied votes), replayed from `Last-Event-ID`. Each event only says that something changed; the page re-reads the group. A stream ends after five minutes and the browser reconnects by itself.
+- Group trips are single-city, and a group is planned again from scratch (new trip, votes reset) when the organiser presses *Plan again*.
+- Limits: the alternatives come from the candidates found for the plan, so a very small city may have none (then there is no ballot); a voted-in stop has no cost estimate; a member who has not submitted is left out of that plan; real-model behaviour of the `serves` field is untested (the backend tests use a scripted model).
 
 ## Data tools and test fixtures
 
