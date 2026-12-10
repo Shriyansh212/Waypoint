@@ -249,3 +249,38 @@ export async function waitForBackend({ signal, timeoutMs = 120000, onFirstFailur
   }
   return false;
 }
+
+// ---- Group trips (Phase 10.5) ---------------------------------------------------------------
+// Members have no accounts: every call carries a signed token (`?token=`) that came from an
+// invite link or from creating/joining the group.
+const groupPath = (id, rest = "", token) =>
+  `/api/groups/${encodeURIComponent(id)}${rest}?${qs({ token })}`;
+
+export const createGroup = (body) =>
+  request("/api/groups", { method: "POST", body: JSON.stringify(body) });
+
+export const joinGroup = (token, name) =>
+  request("/api/groups/join", { method: "POST", body: JSON.stringify({ token, name }) });
+
+export const getGroup = (id, token, signal) =>
+  request(groupPath(id, "", token), { signal, patient: true });
+
+export const saveProfile = (id, token, profile) =>
+  request(groupPath(id, "/profile", token), { method: "POST", body: JSON.stringify(profile) });
+
+export const planGroup = (id, token) =>
+  request(groupPath(id, "/plan", token), { method: "POST" });
+
+export const voteOnBallot = (id, token, ballotId, placeId) =>
+  request(groupPath(id, `/ballots/${encodeURIComponent(ballotId)}/vote`, token), {
+    method: "POST",
+    body: JSON.stringify({ place_id: placeId }),
+  });
+
+export const closeVotes = (id, token) =>
+  request(groupPath(id, "/votes/close", token), { method: "POST" });
+
+export const rotateInvite = (id, token) =>
+  request(groupPath(id, "/invite/rotate", token), { method: "POST" });
+
+export const groupEventsUrl = (id, token) => apiUrl(groupPath(id, "/events", token));

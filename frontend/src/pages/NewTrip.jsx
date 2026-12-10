@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ApiError, createTrip, searchCities, searchPlaces, waitForBackend } from "../api";
 import Autocomplete from "../components/Autocomplete";
 import CityList, { MAX_NIGHTS, newLeg } from "../components/CityList";
@@ -7,22 +7,12 @@ import DemoTrips from "../components/DemoTrips";
 import { Card, ErrorState, Page, PrimaryButton, Spinner } from "../components/ui";
 import { useBackendStatus } from "../hooks/useBackendStatus";
 import { addDaysIso, daysBetween, formatDay, todayIso } from "../lib/format";
+import { INTERESTS } from "../lib/interests";
 
 const MAX_DAYS = 14;
 const MAX_MUST_DOS = 10;
 
-const INTERESTS = [
-  ["history", "History"],
-  ["museums", "Museums"],
-  ["art", "Art"],
-  ["food", "Food"],
-  ["markets", "Markets"],
-  ["shopping", "Shopping"],
-  ["nature", "Nature"],
-  ["religion", "Religion"],
-  ["nightlife", "Nightlife"],
-  ["viewpoints", "Viewpoints"],
-];
+
 
 const PACES = [
   ["relaxed", "Relaxed", "About 3 stops a day"],
@@ -207,6 +197,13 @@ export default function NewTrip() {
       <p className="mt-2 text-slate-600">
         Tell us where and when. We build a day-by-day plan and check it against opening hours and
         travel times.
+      </p>
+      <p className="mt-2 text-sm text-slate-600">
+        Going with friends?{" "}
+        <Link to="/groups/new" className="font-medium text-sky-700 hover:underline">
+          Plan it as a group
+        </Link>
+        : everyone adds their own wishes through one invite link.
       </p>
 
       <DemoTrips />
