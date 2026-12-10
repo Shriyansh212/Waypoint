@@ -215,10 +215,10 @@ def test_simultaneous_trips_share_one_limit_on_photo_lookups(
 # ---- Wikimedia failures and identification ---------------------------------------------------
 
 
-def _place(n: int, **refs) -> Place:
+def _place(n: int, name: str | None = None, **refs) -> Place:
     return Place(
         id=f"geoapify:p{n}",
-        name=f"Place {n}",
+        name=name or f"Place {n}",
         lat=0,
         lon=0,
         fetched_at=datetime(2026, 12, 1, tzinfo=UTC),
@@ -308,3 +308,64 @@ def test_the_batch_deadline_keeps_the_photos_already_found(
         )
     )
     assert list(found) == ["geoapify:p1"]
+
+
+# ---- places with no Wikimedia tag: a name-checked photo from a nearby article -----------------
+
+
+def test_names_match_needs_the_same_place_not_just_the_same_kind_of_place():
+    from app.tools.wikimedia import names_match
+
+    assert names_match("Pink Square Mall", "Pink Square")
+    assert names_match("Nahargarh Fort", "Nahargarh Fort, Jaipur")
+    assert not names_match("City Palace", "Hawa Mahal")
+    assert not names_match("Fort", "Amer Fort")  # "fort" alone names no particular place
+    assert not names_match("Gandhi Park", "Gandhi Circle Hotel")
+    assert not names_match("", "Anything")
+
+
+def _nearby_router(load_fixture, pages):
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        if request.url.host == "en.wikipedia.org":
+            return httpx.Response(200, json={"query": {"pages": pages}})
+        return httpx.Response(200, json=load_fixture("photo_taj_mahal.2.json"))
+
+    handler.seen = seen
+    return handler
+
+
+def _lookup_near(run_async, make_client, settings, fake_db, handler, place):
+    from app.services.photos import cached_place_photo
+
+    async def go():
+        async with make_client(handler) as client:
+            return await cached_place_photo(place, db=fake_db, client=client, settings=settings)
+
+    return run_async(go())
+
+
+def test_a_place_with_no_tags_gets_the_photo_of_its_matching_nearby_article(
+    run_async, make_client, settings, fake_db, load_fixture
+):
+    pages = [
+        {"title": "Some Hotel", "pageimage": "Hotel.jpg"},
+        {"title": "Pink Square", "pageimage": "Pink_Square.jpg"},
+    ]
+    handler = _nearby_router(load_fixture, pages)
+    place = _place(1, name="Pink Square Mall")
+    photo = _lookup_near(run_async, make_client, settings, fake_db, handler, place)
+    assert photo is not None and photo.license
+    commons = [r for r in handler.seen if r.url.host == "commons.wikimedia.org"]
+    assert "Pink_Square.jpg" in str(commons[0].url)  # the matching article's image, not the hotel's
+
+
+def test_a_nearby_article_about_something_else_gives_no_photo(
+    run_async, make_client, settings, fake_db, load_fixture
+):
+    handler = _nearby_router(load_fixture, [{"title": "Hawa Mahal", "pageimage": "HM.jpg"}])
+    place = _place(1, name="Pink Square Mall")
+    assert _lookup_near(run_async, make_client, settings, fake_db, handler, place) is None
+    assert all(r.url.host != "commons.wikimedia.org" for r in handler.seen)

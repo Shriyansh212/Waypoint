@@ -198,3 +198,71 @@ def _meta(meta: dict, field: str) -> str | None:
         return None
     text = re.sub(r"\s+", " ", html.unescape(_TAGS.sub("", value))).strip()
     return text or None
+
+
+# ---- a photo for a place with no Wikidata / Commons tag ----------------------------------------
+
+WIKIPEDIA_URL = "https://en.wikipedia.org/w/api.php"
+NEARBY_RADIUS_M = 300
+# Words that name a kind of place, not the place: "Fort" must not match every fort.
+_GENERIC = frozenset(
+    "the of and de la le el al fort temple mall museum park market palace gate garden gardens "
+    "lake beach church mosque square road street city old new national memorial tomb hotel "
+    "restaurant cafe bazaar bazar".split()
+)
+_WORD = re.compile(r"[a-z0-9]+")
+
+
+def _tokens(name: str) -> set[str]:
+    return set(_WORD.findall(name.casefold()))
+
+
+def names_match(place_name: str, article_title: str) -> bool:
+    """Do these two names refer to the same place? One name's words must all appear in the
+    other, and at least one of them must be a distinctive word (not "fort", "mall", ...), so an
+    article about something merely nearby is never taken for the place."""
+    a, b = _tokens(place_name), _tokens(article_title)
+    if not a or not b:
+        return False
+    smaller, larger = (a, b) if len(a) <= len(b) else (b, a)
+    return smaller <= larger and bool(smaller - _GENERIC)
+
+
+async def photo_for_name_near(
+    name: str,
+    lat: float,
+    lon: float,
+    *,
+    client: httpx.AsyncClient | None = None,
+    settings: Settings | None = None,
+) -> Photo | None:
+    """The lead image of the Wikipedia article about `name`, found by position.
+
+    Looks only at articles within a few hundred metres and takes one whose title matches the
+    place's name, so the picture is of that place. The file's author and licence come from
+    Commons as for every other photo, and without them nothing is returned.
+    """
+    settings = resolve_settings(settings)
+    async with client_scope(client, settings) as http:
+        data = await request_json(
+            http,
+            "GET",
+            WIKIPEDIA_URL,
+            label="wikipedia nearby",
+            params={
+                "action": "query",
+                "generator": "geosearch",
+                "ggscoord": f"{lat}|{lon}",
+                "ggsradius": NEARBY_RADIUS_M,
+                "ggslimit": 10,
+                "prop": "pageimages",
+                "piprop": "name",
+                "format": "json",
+                "formatversion": 2,
+            },
+        )
+        for page in (data.get("query") or {}).get("pages") or []:
+            image = page.get("pageimage")
+            if isinstance(image, str) and names_match(name, str(page.get("title", ""))):
+                return await _commons_photo(http, image)
+    return None

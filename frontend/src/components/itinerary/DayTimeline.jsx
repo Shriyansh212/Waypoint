@@ -4,6 +4,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Badge, EstimateTag } from "../ui";
 import { formatEstimate, formatMinutes, formatTime } from "../../lib/format";
 import { StopPhoto } from "./PhotoCredit";
+import { hoursFor, mapsSearchUrl } from "../../lib/hours";
 
 function TravelRow({ minutes, fromHotel }) {
   return (
@@ -87,11 +88,12 @@ function StopEditor({ stop, name, pin, edit }) {
   );
 }
 
-function StopCard({ stop, number, info, entry, photo, tip, selected, onSelect, hoursNote, edit, drag }) {
+function StopCard({ stop, number, date, info, entry, photo, tip, selected, onSelect, hoursNote, edit, drag }) {
   const [open, setOpen] = useState(false);
   const waits = stop.start !== stop.arrive;
   const name = info?.name ?? entry?.name;
   const pin = edit?.pins?.[stop.place_id];
+  const hours = hoursFor(info, date);
   return (
     <li
       id={`stop-${stop.place_id}`}
@@ -131,6 +133,27 @@ function StopCard({ stop, number, info, entry, photo, tip, selected, onSelect, h
             {waits && (
               <p className="text-xs text-slate-500">
                 Arrive {formatTime(stop.arrive)}, visit starts {formatTime(stop.start)}
+              </p>
+            )}
+            {hours && (
+              <p data-testid="opening-hours" className="mt-0.5 text-xs text-slate-600">
+                {hours.kind === "open" && <>Open {hours.text}</>}
+                {hours.kind === "closed" && <>{hours.text}</>}
+                {hours.kind === "listed" && <>Hours as listed: {hours.text}</>}
+                {hours.kind === "unknown" && (
+                  <>
+                    {hours.text} ·{" "}
+                    <a
+                      href={mapsSearchUrl(info)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="font-medium text-sky-700 underline"
+                    >
+                      Check on Google Maps
+                    </a>
+                  </>
+                )}
               </p>
             )}
           </div>
@@ -214,6 +237,7 @@ export default function DayTimeline({ day, intro, placesById, entriesById, tips,
         key={stop.place_id}
         stop={stop}
         number={i + 1}
+        date={day.date}
         info={info}
         entry={entriesById[stop.place_id]}
         photo={info?.photo}

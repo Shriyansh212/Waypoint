@@ -12,7 +12,12 @@ from app.models.geo import Photo
 from app.models.place import MediaRefs, Place
 from app.store import cache
 from app.tools._http import client_scope, resolve_settings
-from app.tools.wikimedia import photo_for, photo_for_commons_file, photo_for_wikipedia
+from app.tools.wikimedia import (
+    photo_for,
+    photo_for_commons_file,
+    photo_for_name_near,
+    photo_for_wikipedia,
+)
 
 
 async def _cached(
@@ -62,7 +67,8 @@ async def cached_place_photo(
 
     Order: Wikidata image, then a Commons file named in the `image` tag, then (only when
     there is no Wikidata id, since the article would resolve to the same item) the
-    Wikipedia article's Wikidata image.
+    Wikipedia article's Wikidata image. Last, for a place that has a name and position (a
+    `Place`), the lead image of the nearby Wikipedia article whose title matches its name.
     """
     now = now or datetime.now(UTC)
     attempts: list[tuple[str, Callable[[], Awaitable[Photo | None]]]] = []
@@ -78,6 +84,16 @@ async def cached_place_photo(
         tag = refs.wikipedia
         attempts.append(
             (f"wp:{tag}", lambda: photo_for_wikipedia(tag, client=client, settings=settings))
+        )
+    place_name = getattr(refs, "name", None)
+    place_id = getattr(refs, "id", None)
+    lat, lon = getattr(refs, "lat", None), getattr(refs, "lon", None)
+    if place_name and place_id and lat is not None and lon is not None:
+        attempts.append(
+            (
+                f"near:{place_id}",
+                lambda: photo_for_name_near(place_name, lat, lon, client=client, settings=settings),
+            )
         )
     for key, fetch in attempts:
         photo = await _cached(db, key, now, fetch)
@@ -124,7 +140,9 @@ async def photos_for_places(
     descriptive User-Agent from `HTTP_USER_AGENT`, which Wikimedia asks of automated callers.
     """
     settings = resolve_settings(settings)
-    wanted = [p for p in places if has_photo_reference(p)]
+    # Every named place is tried: the ones OSM tagged with Wikimedia references directly, the
+    # rest by a name-checked look at nearby Wikipedia articles.
+    wanted = [p for p in places if has_photo_reference(p) or getattr(p, "name", None)]
     found: dict[str, Photo] = {}
     if not wanted:
         return found

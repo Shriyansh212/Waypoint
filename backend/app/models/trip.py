@@ -16,7 +16,7 @@ from app.graph.state import (
 )
 from app.models.climate import ClimateSummary
 from app.models.geo import Photo
-from app.models.place import HoursConfidence
+from app.models.place import HoursConfidence, OpeningHours
 from app.models.quota import Quota
 from app.models.weather import WeatherState
 from app.planner.llm import LLMUsage
@@ -65,6 +65,10 @@ class PlaceSummary(BaseModel):
     categories: list[str] = Field(default_factory=list)
     website: str | None = None
     hours_confidence: HoursConfidence
+    # The weekly opening windows when they could be read, else the raw OSM text (which may use
+    # syntax we do not model) so the page can still show what is known.
+    opening_hours: OpeningHours | None = None
+    opening_hours_raw: str | None = None
     photo: Photo | None = None  # licensed Wikimedia Commons image, always with its credit
 
 

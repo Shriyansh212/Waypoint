@@ -309,6 +309,8 @@ class TripEditor:
                     categories=place.categories,
                     website=place.website,
                     hours_confidence=place.hours_confidence,
+                    opening_hours=place.opening_hours,
+                    opening_hours_raw=place.opening_hours_raw,
                 ),
             ]
         legs[index] = leg.model_copy(update={"shortlist": entries, "places": summaries})

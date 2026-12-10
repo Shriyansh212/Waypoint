@@ -249,3 +249,18 @@ def trip(run_async):
         state = run(run_async, llm, req)
         _TRIP["doc"] = (req.model_dump(mode="json"), build_result(state).model_dump(mode="json"))
     return _TRIP["doc"]
+
+
+@pytest.fixture(autouse=True)
+def no_nearby_photo_lookups(request, monkeypatch):
+    """Trips planned in tests have named places but no Wikimedia stubs: without this the
+    name-and-position photo lookup would try the real network (blocked, and swallowed as "no
+    photo"). The photo tests exercise it themselves."""
+    if request.module.__name__.endswith("test_photos"):
+        return
+    from app.services import photos
+
+    async def none(*args, **kwargs):
+        return None
+
+    monkeypatch.setattr(photos, "photo_for_name_near", none)

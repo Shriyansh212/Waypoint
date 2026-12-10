@@ -53,6 +53,8 @@ def build_result(state: TripState, photos: dict[str, Photo] | None = None) -> Tr
             categories=p.categories,
             website=p.website,
             hours_confidence=p.hours_confidence,
+            opening_hours=p.opening_hours,
+            opening_hours_raw=p.opening_hours_raw,
             photo=(photos or {}).get(p.id),
         )
         for e in state.shortlist
