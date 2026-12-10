@@ -3,6 +3,10 @@ import { apiUrl, getTrip } from "../api";
 
 const TERMINAL = ["complete", "needs_user_input", "failed"];
 const POLL_MS = 3000;
+// While the stream says it is live we still look at the trip now and then. A proxy can hold a
+// stream open and deliver nothing (no error, so no reconnect): seen live, where a trip finished
+// in 25 s and the page stayed on "Planning your trip" for ten minutes.
+const LIVE_POLL_MS = 7000;
 // After this many failed polls in a row (about 15 s of silence on top of a dead stream) the page
 // stops saying "reconnecting" and tells the traveller what they can do.
 const OFFLINE_AFTER = 5;
@@ -38,6 +42,7 @@ export function useTripEvents(tripId) {
     };
 
     let failures = 0;
+    let live = false;
     const poll = async () => {
       if (closed) return;
       try {
@@ -48,15 +53,16 @@ export function useTripEvents(tripId) {
       } catch (err) {
         if (err.status === 404) return finish("failed");
         failures += 1;
-        if (failures >= OFFLINE_AFTER && !closed) setConnection("offline");
+        if (failures >= OFFLINE_AFTER && !live && !closed) setConnection("offline");
       }
-      pollTimer = setTimeout(poll, POLL_MS);
+      pollTimer = setTimeout(poll, live ? LIVE_POLL_MS : POLL_MS);
     };
 
     source.onopen = () => {
       clearTimeout(pollTimer);
-      pollTimer = null;
+      live = true;
       failures = 0;
+      pollTimer = setTimeout(poll, LIVE_POLL_MS); // the watchdog, see LIVE_POLL_MS
       setConnection("live");
     };
     source.addEventListener("progress", (message) => {
@@ -70,8 +76,10 @@ export function useTripEvents(tripId) {
     source.addEventListener("end", (message) => finish(JSON.parse(message.data).status));
     source.onerror = () => {
       if (closed) return;
+      live = false;
       setConnection((c) => (c === "offline" ? c : "reconnecting"));
-      if (!pollTimer) pollTimer = setTimeout(poll, POLL_MS);
+      clearTimeout(pollTimer);
+      pollTimer = setTimeout(poll, POLL_MS);
     };
 
     return () => {

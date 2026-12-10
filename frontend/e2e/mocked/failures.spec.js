@@ -174,6 +174,27 @@ test("a stream that drops while the plan finishes still ends on the itinerary", 
   await expect(page).toHaveURL(new RegExp(`/trips/${TRIP_ID}$`));
 });
 
+test("a stream that stays open but silent cannot strand the page once the plan is done", async ({
+  page,
+}) => {
+  await mockBackend(page);
+  // seen live: a proxy held the event stream open and delivered nothing, with no error to react to
+  await page.addInitScript(() => {
+    window.EventSource = class {
+      constructor() {
+        setTimeout(() => this.onopen?.(), 0);
+      }
+      addEventListener() {}
+      close() {}
+    };
+  });
+  await page.clock.install();
+  await page.goto(`/trips/${TRIP_ID}/generating`);
+  await advance(page, 20_000);
+
+  await expect(page).toHaveURL(new RegExp(`/trips/${TRIP_ID}$`));
+});
+
 // ---- opening a trip ---------------------------------------------------------------------------
 
 test("a trip that cannot be loaded offers Try again, and recovers when the server does", async ({
