@@ -1,4 +1,0 @@
-no candidates: 1 validation error for Place
-name
-  Input should be a valid string [type=string_type, input_value=113, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type

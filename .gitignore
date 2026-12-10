@@ -23,3 +23,10 @@ Thumbs.db
 .idea/
 playwright-report/
 test-results/
+
+# Local run output and personal documents
+/eval/runs/
+/*.log
+/AI_TRANSCRIPT.*
+/*.docx
+/~$*
