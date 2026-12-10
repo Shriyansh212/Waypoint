@@ -38,22 +38,25 @@ unreachable. Environment variables:
 | `ORS_KEY` | OpenRouteService key |
 | `MONGO_URL` | the Atlas connection string |
 | `MONGO_DB` | `waypoint` |
-| `GOOGLE_CLIENT_ID` | the Google OAuth web client id (see Accounts); empty turns sign-in off |
 | `GROUP_SECRET` | any long random string; signs group invite and member links (see Group trips) |
 | `CORS_ORIGINS` | the exact Vercel address, e.g. `https://waypoint.vercel.app` (comma-separate more; no trailing slash, never `*`; the app refuses to start with `*`) |
 | `HTTP_USER_AGENT` | optional, e.g. `Waypoint/0.1 (you@example.com)`, so Wikimedia can contact you |
 
 `VOYAGE_API_KEY` is not used.
 
-**3. Vercel (frontend).** Import the repo with Root Directory `frontend` (Vite is detected;
-[frontend/vercel.json](frontend/vercel.json) sends every path to the single-page app). One
-variable, needed at build time:
+**3. Vercel (frontend).** Import the repo with Root Directory `frontend` (Vite is detected).
+[frontend/vercel.json](frontend/vercel.json) has two rewrites: `/api/:path*` is proxied to the
+Render service (`https://waypoint-api-8kcy.onrender.com/api/:path*`; change the host if your
+service has another name), and every other path goes to the single-page app. The file must be
+plain UTF-8 **without a byte-order mark**, or Vercel rejects it.
 
-| Variable | Value |
-|---|---|
-| `VITE_API_BASE_URL` | the Render address, e.g. `https://waypoint-api.onrender.com` (no trailing slash) |
+`VITE_API_BASE_URL` is read at **build time** and baked into the bundle, so changing it needs a
+redeploy. There are two ways to run:
 
-Then put the Vercel address into `CORS_ORIGINS` on Render and redeploy it.
+| Setup | `VITE_API_BASE_URL` on Vercel | What happens |
+|---|---|---|
+| **Same origin (recommended)** | leave it **empty** | The page calls `/api/*` on its own address and Vercel's rewrite forwards it to Render. The browser sees one site, so the browser cookie stays first-party (`SameSite=Lax`) and works in Safari and Firefox too. No CORS is involved. |
+| Cross-site | the Render address, e.g. `https://waypoint-api.onrender.com` (no trailing slash) | The page calls Render directly and the rewrite is unused. This needs `CORS_ORIGINS` (and/or `CORS_ORIGIN_REGEX`) on Render, and the cookie becomes `SameSite=None; Secure` (`SESSION_COOKIE_SAMESITE=auto` with `SESSION_COOKIE_SECURE=true`). Safari and Firefox block such third-party cookies, so a trip you just planned may look read-only there. |
 
 **Demo trips.** The landing page lists three finished trips (Jaipur 3 days, Goa 2, Varanasi 2)
 read from static files in `frontend/public/demo-data/`, served by Vercel, so they open even
@@ -130,18 +133,17 @@ The organiser creates a group (`/groups/new`), becomes member `m1` and shares an
 - Group trips are single-city, and a group is planned again from scratch (new trip, votes reset) when the organiser presses *Plan again*.
 - Limits: the alternatives come from the candidates found for the plan, so a very small city may have none (then there is no ballot); a voted-in stop has no cost estimate; a member who has not submitted is left out of that plan; real-model behaviour of the `serves` field is untested (the backend tests use a scripted model).
 
-## Accounts
+## Browsers, ownership and the daily allowance
 
-**Sign-in is Google's** (the "Sign in with Google" button), not an emailed magic link. A magic link needs a mail provider and a verified sending domain: a sandbox sender only delivers to its owner and a new domain lands in spam, which a free-tier deployment cannot fix. Google's button needs one public client id; the page gets a signed ID token and [backend/app/services/accounts.py](backend/app/services/accounts.py) verifies it (signature, issuer, audience, expiry, verified email) before anything else happens. The cost: users need a Google account.
+There are **no accounts, sign-in or sign-up**. The first time a browser plans a trip the server gives it a random id in an `httpOnly` cookie (`wp_anon`, Secure). That cookie is the only identity.
 
-- **Session:** a random token in an `httpOnly` cookie (`wp_session`, Secure, SameSite=Lax by default). Only its SHA-256 hash is stored, so a copy of the database cannot be replayed, and signing out deletes the row. Sessions last `SESSION_DAYS` (30).
-- **CSRF:** a write that carries a Waypoint cookie must also carry the header `X-Waypoint` (the pages add it); a form on another site cannot, and a script from another origin is refused by CORS (exact origins, credentials allowed).
-- **Ownership:** a trip has an `owner_id`. A trip planned before signing in belongs to the browser's `wp_anon` cookie until that browser signs in, and then it is claimed (listed under **My trips**). A trip from before accounts has no owner: anyone can read it, nobody can change it until a signed-in user claims it (`POST /api/trips/{id}/claim`, only while nobody owns it).
-- **Who may write:** `PATCH /items`, `/undo` and the weather check and dismiss need the owner, or a member of the group the trip was planned for (the group's token as `?group_token=`); sharing and unsharing need the owner. A caller who is not signed in gets 401 when an account owns the trip (so the page can offer sign-in), otherwise 403. Reading a trip stays open to whoever has its id; **share links** stay read-only (`/api/shared/{id}`, never a write) and the owner can revoke them.
-- **Allowance:** planning a trip or a group costs one generation. Signed-in users get `GENERATIONS_PER_DAY` (5) per UTC day, anonymous visitors `ANON_GENERATIONS_PER_DAY` (2) per browser cookie and `IP_LIMIT_PER_DAY` (10) per address, so clearing cookies does not reset it (behind Render the address is the last `X-Forwarded-For` entry, the one its proxy added). The counts are one Mongo document per key per day, taken with a conditional `$inc`, so simultaneous requests cannot overspend. A refused request is a 429 with `Retry-After`; `GET /api/me` and every create response carry `quota` (limit, used, remaining, resets_at) and the header shows what is left. A request refused as invalid, or a group plan that could not start, costs nothing; a plan that starts and then fails still counts.
-- **Setup:** create an OAuth client id (Web application) in Google Cloud Console, add your site as an authorised JavaScript origin, and set `GOOGLE_CLIENT_ID` on Render. Empty means sign-in is off and everyone is anonymous.
-- **Cookies across sites:** a page on `vercel.app` calling an API on `onrender.com` is cross-site, and a Lax cookie is not sent on such a request: the trip you just planned then looks like someone else's and cannot be edited, shared or chat-edited (found by the live acceptance run). `SESSION_COOKIE_SAMESITE` is therefore `auto` by default: `none` (with Secure) when the page's host differs from the API's, `lax` otherwise; set `lax` or `none` to force one. That works in Chrome and Edge; Safari and Firefox block third-party cookies whatever the attribute says, so the robust setup is one site: the Vercel rewrite of `/api/*` in [frontend/vercel.json](frontend/vercel.json) with `VITE_API_BASE_URL` left **empty** in the Vercel project settings (while it is set, the page calls Render directly and the rewrite is unused).
-- Limits: the chat assistant is not rate-limited by this allowance; a signed-in user's other devices need Google sign-in again; there is no account deletion or email change yet.
+- **Ownership:** a trip remembers the browser that planned it. Only that browser may change it, and only it may share it. A trip with no recorded browser (for example one planned while accounts existed) can still be read by anyone with its id, but nobody can change it.
+- **Who may write:** `PATCH /items`, `/undo` and the weather check and dismiss need the planning browser, or a member of the group the trip was planned for (the group's token as `?group_token=`); sharing and unsharing need the planning browser. Anyone else gets 403. Reading a trip stays open to whoever has its id; **share links** stay read-only (`/api/shared/{id}`, never a write) and can be revoked.
+- **CSRF:** a write that carries the cookie must also carry the header `X-Waypoint` (the pages add it); a form on another site cannot, and a script from another origin is refused by CORS (exact origins, credentials allowed).
+- **Group trips** use signed tokens in links, not cookies (see Group trips); `GROUP_SECRET` signs them.
+- **Allowance:** planning a trip or a group costs one generation. Each browser gets `ANON_GENERATIONS_PER_DAY` (2) per UTC day, and each address `IP_LIMIT_PER_DAY` (10), so clearing cookies does not reset it (behind Render the address is the last `X-Forwarded-For` entry, the one its proxy added). The counts are one Mongo document per key per day, taken with a conditional `$inc`, so simultaneous requests cannot overspend. A refused request is a 429 with `Retry-After`; `GET /api/quota` and every create response carry the quota (limit, used, remaining, resets_at), and the new-trip page shows what is left. A request refused as invalid, or a group plan that could not start, costs nothing; a plan that starts and then fails still counts.
+- **Cookies across sites:** a Lax cookie is not sent on a cross-site fetch, so a page on `vercel.app` calling an API on `onrender.com` would see its own trip as someone else's. `SESSION_COOKIE_SAMESITE` is `auto` by default: `none` (needs Secure) when the page's host differs from the API's, `lax` otherwise; set `lax` or `none` to force one. `SESSION_COOKIE_SECURE` defaults to true; turn it off only for plain-http local development. The robust setup is the same-origin one above (empty `VITE_API_BASE_URL`).
+- Limits: the chat assistant is not rate-limited by this allowance; trips are tied to one browser, so another device (or cleared cookies) can read a trip by its link but not change it.
 
 ## PDF export
 
