@@ -11,6 +11,7 @@ from app.config import Settings
 from app.models.geo import Photo
 from app.models.place import MediaRefs, Place
 from app.store import cache
+from app.tools._http import client_scope, resolve_settings
 from app.tools.wikimedia import photo_for, photo_for_commons_file, photo_for_wikipedia
 
 
@@ -111,30 +112,39 @@ async def photos_for_places(
     *,
     db: AsyncDatabase,
     settings: Settings | None = None,
+    client: httpx.AsyncClient | None = None,
 ) -> dict[str, Photo]:
     """Licensed photos for the places that have one, keyed by place id.
 
-    Best effort: a place whose lookup fails or times out simply has no photo. Only photos with
-    a known author and licence come back (see wikimedia.py), so each can be credited.
+    Best effort: a place whose lookup fails (HTTP 429 included) or times out simply has no photo,
+    and a failed lookup is not cached, so the next trip tries again. Only photos with a known
+    author and licence come back (see wikimedia.py), so each can be credited.
+
+    One HTTP client serves the whole batch: connections are reused, and every request carries the
+    descriptive User-Agent from `HTTP_USER_AGENT`, which Wikimedia asks of automated callers.
     """
+    settings = resolve_settings(settings)
     wanted = [p for p in places if has_photo_reference(p)]
     found: dict[str, Photo] = {}
+    if not wanted:
+        return found
     gate = _gate()
 
-    async def one(place: Place) -> None:
+    async def one(place: Place, http: httpx.AsyncClient) -> None:
         async with gate:
             try:
-                photo = await cached_place_photo(place, db=db, settings=settings)
+                photo = await cached_place_photo(place, db=db, client=http, settings=settings)
             except Exception as exc:  # noqa: BLE001 - a photo must never fail a trip
                 logger.warning("photo lookup failed for %s: %s", place.id, exc)
                 return
         if photo:
             found[place.id] = photo
 
-    try:
-        await asyncio.wait_for(
-            asyncio.gather(*(one(p) for p in wanted)), timeout=PHOTO_TIMEOUT_SECONDS
-        )
-    except TimeoutError:
-        logger.warning("photo lookups timed out; keeping the %d found", len(found))
+    async with client_scope(client, settings) as http:
+        try:
+            await asyncio.wait_for(
+                asyncio.gather(*(one(p, http) for p in wanted)), timeout=PHOTO_TIMEOUT_SECONDS
+            )
+        except TimeoutError:
+            logger.warning("photo lookups timed out; keeping the %d found", len(found))
     return found

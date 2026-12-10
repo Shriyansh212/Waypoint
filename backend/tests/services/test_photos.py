@@ -5,6 +5,7 @@ import httpx
 
 from app.models.place import Place
 from app.services.photos import cached_photo
+from app.store.cache import PHOTOS
 
 T0 = datetime(2026, 12, 9, tzinfo=UTC)
 
@@ -178,7 +179,7 @@ def test_simultaneous_trips_share_one_limit_on_photo_lookups(
 
     busy, peak = 0, 0
 
-    async def slow_lookup(place, *, db, settings):
+    async def slow_lookup(place, *, db, settings, client=None):
         nonlocal busy, peak
         busy += 1
         peak = max(peak, busy)
@@ -209,3 +210,101 @@ def test_simultaneous_trips_share_one_limit_on_photo_lookups(
 
     run_async(go())
     assert 1 < peak <= photos.PHOTO_CONCURRENCY
+
+
+# ---- Wikimedia failures and identification ---------------------------------------------------
+
+
+def _place(n: int, **refs) -> Place:
+    return Place(
+        id=f"geoapify:p{n}",
+        name=f"Place {n}",
+        lat=0,
+        lon=0,
+        fetched_at=datetime(2026, 12, 1, tzinfo=UTC),
+        hours_confidence="unknown",
+        **refs,
+    )
+
+
+def _route_clients_through(monkeypatch, handler):
+    """Make every httpx client the data tools create use `handler` instead of the network, so
+    what `photos_for_places` builds for itself (headers and all) can be inspected."""
+    from app.tools import _http
+
+    real = httpx.AsyncClient
+    monkeypatch.setattr(
+        _http.httpx,
+        "AsyncClient",
+        lambda **kwargs: real(transport=httpx.MockTransport(handler), **kwargs),
+    )
+
+
+def test_rate_limited_lookups_cost_the_photo_not_the_trip_and_are_not_cached(
+    run_async, settings, fake_db, monkeypatch
+):
+    from app.services.photos import photos_for_places
+
+    agent = "Waypoint-test/1.0 (https://example.test/contact)"
+    settings = settings.model_copy(update={"http_user_agent": agent})
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(429, text="Too many requests")
+
+    _route_clients_through(monkeypatch, handler)
+    places = [_place(1, wikidata_id="Q9141"), _place(2, wikidata_id="Q1")]
+
+    found = run_async(photos_for_places(places, db=fake_db, settings=settings))
+
+    assert found == {}  # no exception: a photo must never fail a trip
+    assert seen and all(r.headers["user-agent"] == agent for r in seen)
+    assert fake_db[PHOTOS].docs == {}  # a failed lookup is not remembered as "no photo"
+
+
+def test_a_wikimedia_timeout_leaves_the_place_without_a_photo(
+    run_async, settings, fake_db, monkeypatch
+):
+    from app.services.photos import photos_for_places
+
+    def handler(request):
+        raise httpx.ReadTimeout("slow", request=request)
+
+    _route_clients_through(monkeypatch, handler)
+    found = run_async(
+        photos_for_places([_place(1, wikidata_id="Q9141")], db=fake_db, settings=settings)
+    )
+    assert found == {}
+
+
+def test_the_batch_deadline_keeps_the_photos_already_found(
+    run_async, settings, fake_db, monkeypatch
+):
+    from app.models.geo import Photo
+    from app.services import photos
+
+    photo = Photo(
+        url="https://upload.example/a.jpg",
+        original_url="https://upload.example/a-full.jpg",
+        author="A",
+        license="CC BY-SA 4.0",
+        source_url="https://commons.example/a",
+        fetched_at=datetime(2026, 12, 1, tzinfo=UTC),
+    )
+
+    async def lookup(place, *, db, settings, client=None):
+        if place.id == "geoapify:p1":
+            return photo
+        await asyncio.sleep(3600)  # Wikimedia never answers for the second place
+
+    monkeypatch.setattr(photos, "cached_place_photo", lookup)
+    monkeypatch.setattr(photos, "PHOTO_TIMEOUT_SECONDS", 0.05)
+    found = run_async(
+        photos.photos_for_places(
+            [_place(1, wikidata_id="Q1"), _place(2, wikidata_id="Q2")],
+            db=fake_db,
+            settings=settings,
+        )
+    )
+    assert list(found) == ["geoapify:p1"]
