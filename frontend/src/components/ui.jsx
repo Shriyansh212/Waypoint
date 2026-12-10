@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export function Spinner({ className = "size-5" }) {
   return (
@@ -17,7 +17,7 @@ export function Spinner({ className = "size-5" }) {
 
 export function Card({ title, children, className = "", aside }) {
   return (
-    <section className={`rounded-xl border border-slate-200 bg-white p-5 shadow-sm ${className}`}>
+    <section className={`rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 ${className}`}>
       {title && (
         <header className="mb-3 flex items-baseline justify-between gap-3">
           <h2 className="text-base font-semibold tracking-tight text-slate-900">{title}</h2>
@@ -73,22 +73,27 @@ export function EmptyState({ title, message, action }) {
 
 export function LoadingPage({ label = "Loading…" }) {
   return (
-    <div className="grid min-h-[50vh] place-items-center">
-      <div className="flex items-center gap-3 text-slate-600">
-        <Spinner />
-        <span>{label}</span>
+    <div className="grid min-h-[50vh] place-items-center" aria-busy="true">
+      <div className="w-full max-w-md space-y-4">
+        <div className="flex items-center justify-center gap-3 text-slate-600">
+          <Spinner />
+          <span>{label}</span>
+        </div>
+        <div className="skeleton h-5 w-2/3 rounded-md" aria-hidden="true" />
+        <div className="skeleton h-4 w-full rounded-md" aria-hidden="true" />
+        <div className="skeleton h-28 w-full rounded-2xl" aria-hidden="true" />
       </div>
     </div>
   );
 }
 
 const button =
-  "inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 active:translate-y-px";
+  "inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-2 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 active:translate-y-px";
 
 export function PrimaryButton({ className = "", ...props }) {
   return (
     <button
-      className={`${button} bg-sky-600 text-white shadow-sm hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none ${className}`}
+      className={`${button} bg-sky-600 text-white shadow-sm shadow-sky-900/20 hover:-translate-y-px hover:bg-sky-700 hover:shadow-md disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none ${className}`}
       {...props}
     />
   );
@@ -142,7 +147,7 @@ function Mark() {
 export function Page({ children, wide = false }) {
   const width = wide ? "max-w-7xl" : "max-w-3xl";
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="app-bg min-h-screen">
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
         <div className={`mx-auto flex items-center justify-between gap-3 px-4 py-2.5 ${width}`}>
           <Link
@@ -152,19 +157,24 @@ export function Page({ children, wide = false }) {
             <Mark />
             Waypoint
           </Link>
-          <nav aria-label="Main" className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="rounded-md px-1 text-sm font-medium text-sky-700 hover:text-sky-900 hover:underline"
-            >
-              Plan a trip
-            </Link>
-            <Link
-              to="/groups/new"
-              className="rounded-md px-1 text-sm font-medium text-sky-700 hover:text-sky-900 hover:underline"
-            >
-              Plan a group trip
-            </Link>
+          <nav aria-label="Main" className="flex items-center gap-1">
+            {[
+              ["/", "Plan a trip"],
+              ["/groups/new", "Plan a group trip"],
+            ].map(([to, label]) => (
+              <NavLink
+                key={to}
+                to={to}
+                end
+                className={({ isActive }) =>
+                  `inline-flex min-h-11 items-center rounded-lg px-2.5 text-sm font-medium transition-colors sm:px-3 ${
+                    isActive ? "bg-sky-50 text-sky-800" : "text-slate-600 hover:bg-slate-100 hover:text-sky-800"
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
           </nav>
         </div>
       </header>

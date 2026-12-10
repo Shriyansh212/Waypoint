@@ -28,10 +28,11 @@ from app.models.edit import EditOp
 from app.models.edit import describe as describe_op
 from app.models.place import Place
 from app.models.wiki import WikiSection
-from app.tools.wikivoyage import MAX_SECTION_CHARS, rank_sections
+from app.tools.wikivoyage import rank_sections
 
 GUIDE_RESULTS = 5
-MAX_TRIP_JSON_CHARS = 14_000
+MAX_TRIP_JSON_CHARS = 8_000  # keeps a chat prompt under the free Groq 8k tokens-per-minute cap
+CHAT_SECTION_CHARS = 1_200
 MONTHS = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
@@ -194,7 +195,7 @@ def guide_chunks(
     """The best GUIDE_RESULTS sections for `question`, numbered g<first_id>, g<first_id+1>..."""
     ranked = rank_sections(sections, question, GUIDE_RESULTS)
     return [
-        (f"g{first_id + i}", s.model_copy(update={"text": s.text[:MAX_SECTION_CHARS]}))
+        (f"g{first_id + i}", s.model_copy(update={"text": s.text[:CHAT_SECTION_CHARS]}))
         for i, s in enumerate(ranked)
     ]
 

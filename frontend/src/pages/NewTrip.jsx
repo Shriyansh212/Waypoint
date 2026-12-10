@@ -199,27 +199,38 @@ export default function NewTrip() {
 
   return (
     <Page>
-      <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">Plan a trip</h1>
-      <p className="mt-3 max-w-xl text-lg leading-relaxed text-slate-600">
-        Tell us where and when. We build a day-by-day plan and check it against opening hours and
-        travel times.
-      </p>
-      <Link
-        to="/groups/new"
-        className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-teal-200 bg-teal-50/60 px-4 py-3 transition hover:border-teal-400 hover:bg-teal-50"
-      >
-        <span>
-          <span className="block font-medium text-slate-900">Plan a group trip</span>
-          <span className="block text-sm text-slate-600">
-            Going with friends? Everyone adds their own wishes through one invite link.
-          </span>
-        </span>
-        <span aria-hidden="true" className="text-lg text-teal-700">
-          →
-        </span>
-      </Link>
-
-      <DemoTrips />
+      <section className="hero-card relative overflow-hidden rounded-3xl px-6 py-8 sm:px-10 sm:py-12">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 200"
+          className="pointer-events-none absolute -right-8 -top-4 hidden h-48 w-96 text-white/25 sm:block"
+          fill="none"
+        >
+          <path
+            d="M10 170c60-10 40-90 110-90s50 70 120 60 40-100 150-110"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeDasharray="2 9"
+            strokeLinecap="round"
+          />
+          <circle cx="10" cy="170" r="7" fill="currentColor" />
+          <circle cx="390" cy="30" r="9" fill="currentColor" />
+        </svg>
+        <h1 className="relative text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          Plan a trip
+        </h1>
+        <p className="relative mt-3 max-w-xl text-lg leading-relaxed text-sky-50">
+          Tell us where and when. We build a day-by-day plan and check it against opening hours and
+          travel times.
+        </p>
+        <ul className="relative mt-6 flex flex-wrap gap-2 text-sm font-medium text-white">
+          {["1. Pick a city and dates", "2. Get a checked plan", "3. Tweak it by chat"].map((s) => (
+            <li key={s} className="rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/25">
+              {s}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <BackendBanner status={backend.status} retry={backend.retry} />
 
@@ -488,6 +499,32 @@ export default function NewTrip() {
           </PrimaryButton>
         </div>
       </form>
+
+      <Link
+        to="/groups/new"
+        className="group mt-10 flex items-center gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md"
+      >
+        <span
+          aria-hidden="true"
+          className="grid size-11 shrink-0 place-items-center rounded-xl bg-amber-500 text-xl text-white"
+        >
+          ⚑
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-slate-900">Plan a group trip</span>
+          <span className="block text-sm text-slate-600">
+            Going with friends? Everyone adds their own wishes through one invite link.
+          </span>
+        </span>
+        <span
+          aria-hidden="true"
+          className="text-lg text-amber-700 transition-transform group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </Link>
+
+      <DemoTrips />
     </Page>
   );
 }

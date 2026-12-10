@@ -111,3 +111,31 @@
   stroke-dasharray: 100;
   animation: route-draw 1.4s ease-out 0.15s both;
 }
+
+/* Page backdrop: chart paper with a faint warm glow at the top, so cards read as lifted. */
+.app-bg {
+  background:
+    radial-gradient(60rem 28rem at 85% -8rem, rgb(251 191 36 / 0.12), transparent 70%),
+    radial-gradient(50rem 24rem at -10% -6rem, rgb(44 127 108 / 0.1), transparent 70%),
+    var(--color-slate-50);
+}
+
+/* Home hero: deep route-teal with a soft sunrise on the far corner. */
+.hero-card {
+  background:
+    radial-gradient(28rem 16rem at 100% 0%, rgb(251 146 60 / 0.55), transparent 70%),
+    linear-gradient(135deg, var(--color-sky-800), var(--color-sky-600));
+  box-shadow: 0 18px 40px -22px rgb(20 58 50 / 0.7);
+}
+
+/* Shimmering placeholder while content loads (stills under reduced motion). */
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-slate-100) 25%, var(--color-slate-50) 50%, var(--color-slate-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
