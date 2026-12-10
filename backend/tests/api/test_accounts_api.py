@@ -644,3 +644,38 @@ def test_me_reports_the_allowance_without_using_it(world, run_async):
     one, two = run_async(go())
     assert one == two and one["user"] is None and one["quota"]["remaining"] == 1
     assert one["quota"]["used"] == 0
+
+
+# ---- cookies across sites -----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("setting", "secure", "origin", "expected"),
+    [
+        ("auto", True, "https://waypoint-gold-three.vercel.app", "samesite=none"),
+        ("auto", True, None, "samesite=lax"),  # a direct call, or a form on this host
+        ("auto", False, "https://elsewhere.example", "samesite=lax"),  # None needs Secure
+        ("lax", True, "https://elsewhere.example", "samesite=lax"),
+        ("none", True, None, "samesite=none"),
+    ],
+)
+def test_the_browser_cookie_is_none_only_when_the_page_is_on_another_site(
+    world, run_async, setting, secure, origin, expected
+):
+    """Found live: a Vercel page calling the Render API never got its own trips back as editable,
+    because a Lax cookie is not sent on a cross-site fetch."""
+    app.state.settings = app.state.settings.model_copy(
+        update={"session_cookie_samesite": setting, "session_cookie_secure": secure}
+    )
+
+    async def go():
+        async with browser(fresh=True) as http:
+            headers = {"Origin": origin} if origin else {}
+            return await http.post("/api/trips", json=BODY, headers=headers)
+
+    response = run_async(go())
+    assert response.status_code == 202, response.text
+    cookie = response.headers["set-cookie"].lower()
+    assert "wp_anon=" in cookie and "httponly" in cookie
+    assert expected in cookie
+    assert ("secure" in cookie.replace("samesite", "")) == secure

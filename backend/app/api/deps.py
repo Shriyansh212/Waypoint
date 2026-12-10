@@ -2,6 +2,7 @@
 
 import secrets
 from dataclasses import replace
+from urllib.parse import urlparse
 
 from fastapi import HTTPException, Request, Response
 
@@ -37,6 +38,18 @@ def with_anon_id(who: Principal) -> Principal:
     return replace(who, anon_id=secrets.token_hex(16))
 
 
+def cookie_samesite(request: Request) -> str:
+    settings = request.app.state.settings
+    if settings.session_cookie_samesite != "auto":
+        return settings.session_cookie_samesite
+    if not settings.session_cookie_secure:
+        return "lax"  # None is only accepted with Secure
+    origin = urlparse(request.headers.get("origin") or "").hostname
+    # A page on another host than this API is cross-site (Lax would never be sent back). A page
+    # reaching us through its own proxy has our host or its own: None is harmless there too.
+    return "none" if origin and origin != request.url.hostname else "lax"
+
+
 def set_cookie(response: Response, request: Request, name: str, value: str, days: float) -> None:
     settings = request.app.state.settings
     response.set_cookie(
@@ -45,8 +58,20 @@ def set_cookie(response: Response, request: Request, name: str, value: str, days
         max_age=int(days * 86400),
         httponly=True,  # not readable by page scripts, so XSS cannot steal it
         secure=settings.session_cookie_secure,
-        samesite=settings.session_cookie_samesite,
+        samesite=cookie_samesite(request),
         path="/",
+    )
+
+
+def clear_cookie(response: Response, request: Request, name: str) -> None:
+    """Delete a cookie with the attributes it was set with: a browser ignores a deletion that
+    does not match (a cross-site SameSite=None cookie needs Secure to be touched at all)."""
+    response.delete_cookie(
+        name,
+        path="/",
+        httponly=True,
+        secure=request.app.state.settings.session_cookie_secure,
+        samesite=cookie_samesite(request),
     )
 
 

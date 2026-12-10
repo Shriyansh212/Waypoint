@@ -63,7 +63,11 @@ class Settings(BaseSettings):
     # share a site (the Vercel rewrite of /api, or local dev); a page on vercel.app calling an API
     # on onrender.com is cross-site, needs "none", and is blocked by Safari and others anyway.
     session_cookie_secure: bool = True
-    session_cookie_samesite: Literal["lax", "none"] = "lax"
+    # "auto": None for a page on another site than the API (a Vercel page calling Render), Lax
+    # otherwise. "none" and "lax" force one. SameSite=None needs Secure, so it only applies when
+    # session_cookie_secure is on; browsers that block third-party cookies still need the
+    # same-site setup (a Vercel rewrite of /api/*), see the README.
+    session_cookie_samesite: Literal["auto", "lax", "none"] = "auto"
 
     # Claude spend guard: trip generations (and group plans) per UTC day. Signed-in users get more
     # than anonymous visitors (counted per browser cookie); `ip_limit_per_day` caps anonymous

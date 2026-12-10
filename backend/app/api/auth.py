@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from app.api.deps import (
     ANON_COOKIE,
     SESSION_COOKIE,
+    clear_cookie,
     principal,
     set_cookie,
 )
@@ -45,7 +46,7 @@ async def google_sign_in(body: GoogleLogin, request: Request, response: Response
     anon = request.cookies.get(ANON_COOKIE)
     if anon:
         await accounts.claim_anonymous_trips(user.id, anon)
-        response.delete_cookie(ANON_COOKIE, path="/")
+        clear_cookie(response, request, ANON_COOKIE)
     return await _me(request, user_override=user)
 
 
@@ -55,7 +56,7 @@ async def sign_out(request: Request, response: Response) -> Response:
     if accounts:
         await accounts.sign_out(request.cookies.get(SESSION_COOKIE))
     out = Response(status_code=204)
-    out.delete_cookie(SESSION_COOKIE, path="/")
+    clear_cookie(out, request, SESSION_COOKIE)
     return out
 
 
