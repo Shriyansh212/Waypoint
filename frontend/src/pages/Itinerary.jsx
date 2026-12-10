@@ -13,14 +13,12 @@ import {
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import {
   checkWeather,
-  claimTrip,
   dismissWeather,
   getDemoTrip,
   getSharedTrip,
   getTrip,
   apiUrl,
 } from "../api";
-import { useAuth } from "../hooks/useAuth";
 import {
   Badge,
   EmptyState,
@@ -179,42 +177,15 @@ function LoadFailed({ error, retry, what }) {
   );
 }
 
-/** Shown to someone looking at a trip they may not change: why, and what they can do. */
-function ViewerNotice({ trip, onClaimed }) {
-  const { me, refresh } = useAuth();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-  // A trip from before accounts has no owner: a signed-in visitor can take it.
-  const claimable = !trip.owned && me?.user;
-  const claim = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      onClaimed(await claimTrip(trip.id));
-      refresh();
-    } catch (err) {
-      setError(err.message);
-      setBusy(false);
-    }
-  };
+/** Shown to someone looking at a trip they may not change: why. */
+function ViewerNotice() {
   return (
     <div
       role="status"
-      className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900"
+      className="mb-6 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900"
     >
-      <span>
-        {trip.owned
-          ? me?.user
-            ? "You are viewing this trip. Only its owner can change it."
-            : "You are viewing this trip. Sign in as its owner to change it."
-          : "This trip has no owner yet, so it cannot be changed."}
-        {error && <span className="ml-2 text-red-700">{error}</span>}
-      </span>
-      {claimable && (
-        <SecondaryButton onClick={claim} disabled={busy}>
-          {busy ? "Claiming…" : "Claim this trip"}
-        </SecondaryButton>
-      )}
+      You are viewing this trip. Only the browser that planned it, or a member of its group, can
+      change it.
     </div>
   );
 }
@@ -339,7 +310,7 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner, pdfPath }) {
     <DndContext sensors={sensors} collisionDetection={collide} onDragEnd={onDragEnd}>
     <Page wide>
       {!readOnly && !trip.can_edit && (
-        <ViewerNotice trip={trip} onClaimed={setTrip} />
+        <ViewerNotice />
       )}
       {readOnly && (
         <div

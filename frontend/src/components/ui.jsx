@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import AccountMenu from "./AccountMenu";
 
 export function Spinner({ className = "size-5" }) {
   return (
@@ -160,7 +159,6 @@ export function Page({ children, wide = false }) {
             >
               Plan a trip
             </Link>
-            <AccountMenu />
           </div>
         </div>
       </header>

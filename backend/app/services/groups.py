@@ -35,9 +35,9 @@ from app.models.group import (
 )
 from app.models.trip import TERMINAL_STATUSES, TripResult
 from app.services import group_token
-from app.services.accounts import Principal
 from app.services.group_merge import fairness, merge_profiles, winner_of
 from app.services.group_token import Claims
+from app.services.principal import Principal
 from app.services.trip_editor import (
     EditConflict,
     EditInvalid,
@@ -271,7 +271,6 @@ class GroupService:
             request.model_dump(mode="json"),
             self._now(),
             group_id=group_id,
-            owner_id=owner.user_id if owner else None,
             anon_id=owner.anon_id if owner else None,
         )
 

@@ -13,7 +13,7 @@ from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 SAFE = {"GET", "HEAD", "OPTIONS"}
-COOKIES = (b"wp_session=", b"wp_anon=")
+COOKIES = (b"wp_anon=",)
 
 
 class RequireCustomHeader:

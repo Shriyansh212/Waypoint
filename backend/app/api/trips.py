@@ -62,7 +62,7 @@ async def create_trip(body: CreateTripRequest, request: Request) -> JSONResponse
     who = with_anon_id(await principal(request))
     limiter = getattr(app.state, "limiter", None)
     quota = None
-    if limiter:  # planning costs Claude calls: a daily allowance per user (or browser)
+    if limiter:  # planning costs Claude calls: a daily allowance per browser
         try:
             quota = await limiter.reserve(who)
         except QuotaExceeded as exc:
@@ -75,7 +75,6 @@ async def create_trip(body: CreateTripRequest, request: Request) -> JSONResponse
             trip_id,
             plain.model_dump(mode="json"),
             datetime.now(UTC),
-            owner_id=who.user_id,
             anon_id=who.anon_id,
         )
     except Exception:
@@ -133,7 +132,6 @@ def trip_response(doc: dict, can_edit: bool = False, can_share: bool = False) ->
         weather=_weather(doc),
         can_edit=can_edit,
         can_share=can_share,
-        owned=bool(doc.get("owner_id")),
         group_id=doc.get("group_id"),
     )
 
@@ -214,22 +212,6 @@ async def dismiss_weather(
     await edit_access(request, trip_id, group_token)
     await app.state.weather.dismiss(trip_id)
     return await _reply(request, trip_id, group_token)
-
-
-@router.post("/{trip_id}/claim")
-async def claim_trip(trip_id: str, request: Request) -> TripResponse:
-    """Take a trip that nobody owns (planned before accounts existed). Needs sign-in. Trips made
-    in this browser before signing in are claimed automatically at sign-in instead."""
-    app = request.app
-    who = await principal(request)
-    if not who.user:
-        raise HTTPException(401, "Sign in to claim this trip.")
-    doc = await trips.get_trip(app.state.db, trip_id)
-    if doc is None:
-        raise HTTPException(404, "trip not found")
-    if not await app.state.accounts.claim_trip(trip_id, who.user.id):
-        raise HTTPException(409, "This trip already has an owner.")
-    return await _reply(request, trip_id, None)
 
 
 @router.get("/{trip_id}/versions")

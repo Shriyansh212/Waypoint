@@ -101,11 +101,11 @@ test("the city search failing leaves the form usable and says what happened", as
   await expect(page.getByLabel("Start date")).toBeEnabled(); // the rest of the form still works
 });
 
-test("the account lookup failing does not stop the page: the visitor is simply anonymous", async ({
+test("the allowance lookup failing does not stop the page", async ({
   page,
 }) => {
   await mockBackend(page);
-  await override(page, (u) => u.pathname === "/api/me", serverError);
+  await override(page, (u) => u.pathname === "/api/quota", serverError);
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: "Plan a trip" })).toBeVisible();
@@ -265,7 +265,7 @@ test("an edit that the server errors on is reported and the plan stays usable", 
   await mockBackend(page);
   // a trip the caller may edit (the recorded fixture predates editing)
   await override(page, (u) => u.pathname === `/api/trips/${TRIP_ID}`, () =>
-    json({ ...trip(), editable: true, can_edit: true, can_share: true, owned: true, version_count: 0, pins: {} }),
+    json({ ...trip(), editable: true, can_edit: true, can_share: true, version_count: 0, pins: {} }),
   );
   await page.route(
     (u) => u.pathname === `/api/trips/${TRIP_ID}/items`,
@@ -303,14 +303,4 @@ test("creating a share link that fails says so", async ({ page }) => {
   await page.getByRole("button", { name: /Share/ }).first().click();
 
   await expect(page.getByRole("alert").filter({ hasText: /error \(500\)/ })).toBeVisible();
-});
-
-test("My trips failing offers a retry", async ({ page }) => {
-  await mockBackend(page);
-  await override(page, (u) => u.pathname === "/api/me", json({ user: { id: "u1", email: "a@b.c", name: "A" }, quota: null, sign_in: true }));
-  await override(page, (u) => u.pathname === "/api/me/trips", serverError);
-  await page.goto("/my-trips");
-
-  await expect(page.getByRole("alert").or(page.getByText(/could not load/i)).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: /Try again|Retry/ })).toBeVisible();
 });

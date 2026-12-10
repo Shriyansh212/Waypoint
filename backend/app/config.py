@@ -55,13 +55,11 @@ class Settings(BaseSettings):
     group_secret: SecretStr = SecretStr("")
     group_invite_days: int = 30
 
-    # Accounts (Phase 10.6). Sign-in is Google's: the OAuth client id (public, from Google Cloud
-    # Console > Credentials > Web client). Empty means sign-in is off and the app runs anonymously.
-    google_client_id: str = ""
-    session_days: int = 30
-    # The session cookie is httpOnly and Secure. SameSite "lax" is right when the page and the API
-    # share a site (the Vercel rewrite of /api, or local dev); a page on vercel.app calling an API
-    # on onrender.com is cross-site, needs "none", and is blocked by Safari and others anyway.
+    # The browser cookie that remembers which trips a visitor planned and counts their daily
+    # generations (httpOnly; there are no accounts). It is Secure by default.
+    # SameSite "lax" is right when the page and the API share a site (the Vercel rewrite of
+    # /api, or local dev); a page on vercel.app calling an API on onrender.com is cross-site,
+    # needs "none", and is blocked by Safari and others anyway.
     session_cookie_secure: bool = True
     # "auto": None for a page on another site than the API (a Vercel page calling Render), Lax
     # otherwise. "none" and "lax" force one. SameSite=None needs Secure, so it only applies when
@@ -69,10 +67,9 @@ class Settings(BaseSettings):
     # same-site setup (a Vercel rewrite of /api/*), see the README.
     session_cookie_samesite: Literal["auto", "lax", "none"] = "auto"
 
-    # Claude spend guard: trip generations (and group plans) per UTC day. Signed-in users get more
-    # than anonymous visitors (counted per browser cookie); `ip_limit_per_day` caps anonymous
-    # visitors per address as well, so clearing cookies does not reset the allowance.
-    generations_per_day: int = 5
+    # Claude spend guard: trip generations (and group plans) per UTC day, counted per browser
+    # cookie. `ip_limit_per_day` caps each address as well, so clearing cookies does not reset
+    # the allowance.
     anon_generations_per_day: int = 2
     ip_limit_per_day: int = 10
 

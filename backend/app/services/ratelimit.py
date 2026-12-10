@@ -2,8 +2,8 @@
 
 One generation = planning a trip, or planning a group's trip. Counts live in Mongo, one small
 document per key per UTC day, taken with a single conditional `$inc` so two simultaneous
-requests cannot both take the last one. Signed-in users are counted by account; anonymous
-visitors by their browser cookie and also by address (so clearing cookies does not help).
+requests cannot both take the last one. Visitors are counted by their browser cookie and also by
+address (so clearing cookies does not help).
 Documents expire by themselves (TTL index).
 """
 
@@ -13,8 +13,8 @@ from datetime import UTC, datetime, time, timedelta
 from pymongo.asynchronous.database import AsyncDatabase
 from pymongo.errors import DuplicateKeyError
 
-from app.models.account import Quota
-from app.services.accounts import Principal
+from app.models.quota import Quota
+from app.services.principal import Principal
 
 QUOTAS = "quotas"
 
@@ -30,13 +30,12 @@ class GenerationLimiter:
     def __init__(
         self,
         db: AsyncDatabase,
-        per_user: int,
         per_anon: int,
         per_ip: int,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self._db = db
-        self._per_user, self._per_anon, self._per_ip = per_user, per_anon, per_ip
+        self._per_anon, self._per_ip = per_anon, per_ip
         self._now = now
 
     async def ensure_indexes(self) -> None:
@@ -50,8 +49,6 @@ class GenerationLimiter:
 
     def _keys(self, who: Principal, peeking: bool = False) -> list[tuple[str, int]]:
         """(key, limit) pairs that all have to have room; the first is the one shown."""
-        if who.user_id:
-            return [(f"u:{who.user_id}", self._per_user)]
         keys = []
         if who.anon_id:
             keys.append((f"a:{who.anon_id}", self._per_anon))

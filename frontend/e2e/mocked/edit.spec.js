@@ -19,7 +19,6 @@ const ORIGINAL = () => ({
   editable: true,
   can_edit: true,
   can_share: true,
-  owned: true,
   version_count: 0,
   pins: {},
 });

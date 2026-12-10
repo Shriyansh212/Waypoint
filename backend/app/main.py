@@ -9,11 +9,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pymongo.errors import PyMongoError
 
-from app.api import auth, chat, groups, health, places, shared, trips
+from app.api import chat, groups, health, places, quota, shared, trips
 from app.api.csrf import RequireCustomHeader
 from app.chat.services import default_services
 from app.config import get_settings
-from app.services.accounts import Accounts, google_verifier
 from app.services.groups import GroupService
 from app.services.pdf import PdfService, http_fetcher
 from app.services.ratelimit import GenerationLimiter
@@ -43,14 +42,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.tasks = set()  # running trip tasks, kept so they are not garbage collected
     app.state.trip_runner = TripRunner(app.state.db, settings)
     app.state.trip_editor = default_editor(app.state.db, settings)
-    app.state.accounts = Accounts(
-        app.state.db,
-        google_verifier(settings.google_client_id) if settings.google_client_id else None,
-        settings.session_days,
-    )
     app.state.limiter = GenerationLimiter(
         app.state.db,
-        settings.generations_per_day,
         settings.anon_generations_per_day,
         settings.ip_limit_per_day,
     )
@@ -85,7 +78,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         )
     try:
         await trip_store.ensure_indexes(app.state.db)
-        await app.state.accounts.ensure_indexes()
         await app.state.limiter.ensure_indexes()
         failed = await trip_store.mark_interrupted(app.state.db, datetime.now(UTC))
         if failed:
@@ -127,7 +119,7 @@ app.add_middleware(RequireCustomHeader)
 install_cors(app, get_settings().cors_origin_list, get_settings().cors_origin_regex)
 app.include_router(health.router)
 app.include_router(places.router)
-app.include_router(auth.router)
+app.include_router(quota.router)
 app.include_router(groups.router)
 app.include_router(shared.router)
 app.include_router(trips.router)

@@ -1,4 +1,9 @@
-"""Who is calling, and whether they may change a trip. Used by every endpoint that writes."""
+"""Who is calling, and whether they may change a trip. Used by every endpoint that writes.
+
+There are no accounts. A browser is identified by an httpOnly cookie, set when it plans its first
+trip; that browser may change the trips it planned. Members of a group trip may change that trip
+too, with their group token.
+"""
 
 import secrets
 from dataclasses import replace
@@ -6,11 +11,10 @@ from urllib.parse import urlparse
 
 from fastapi import HTTPException, Request, Response
 
-from app.services.accounts import Principal
 from app.services.groups import GroupError
+from app.services.principal import Principal
 from app.store import trips
 
-SESSION_COOKIE = "wp_session"
 ANON_COOKIE = "wp_anon"
 ANON_DAYS = 365
 CSRF_HEADER = "x-waypoint"
@@ -26,14 +30,12 @@ def client_ip(request: Request) -> str:
 
 
 async def principal(request: Request) -> Principal:
-    accounts = getattr(request.app.state, "accounts", None)
-    user = await accounts.user_for(request.cookies.get(SESSION_COOKIE)) if accounts else None
-    return Principal(user=user, anon_id=request.cookies.get(ANON_COOKIE), ip=client_ip(request))
+    return Principal(anon_id=request.cookies.get(ANON_COOKIE), ip=client_ip(request))
 
 
 def with_anon_id(who: Principal) -> Principal:
-    """An anonymous caller without a cookie yet gets an id (the caller sets the cookie)."""
-    if who.user or who.anon_id:
+    """A caller without a cookie yet gets an id (the caller sets the cookie)."""
+    if who.anon_id:
         return who
     return replace(who, anon_id=secrets.token_hex(16))
 
@@ -63,31 +65,16 @@ def set_cookie(response: Response, request: Request, name: str, value: str, days
     )
 
 
-def clear_cookie(response: Response, request: Request, name: str) -> None:
-    """Delete a cookie with the attributes it was set with: a browser ignores a deletion that
-    does not match (a cross-site SameSite=None cookie needs Secure to be touched at all)."""
-    response.delete_cookie(
-        name,
-        path="/",
-        httponly=True,
-        secure=request.app.state.settings.session_cookie_secure,
-        samesite=cookie_samesite(request),
-    )
-
-
 def remember_anon(response: Response, request: Request, who: Principal) -> None:
     if who.anon_id and request.cookies.get(ANON_COOKIE) != who.anon_id:
         set_cookie(response, request, ANON_COOKIE, who.anon_id, ANON_DAYS)
 
 
 def may_edit(doc: dict, who: Principal, member: bool = False) -> bool:
-    """The owner may; so may a member of the group the trip was planned for. A trip made before
-    sign-in belongs to the browser that made it until that browser signs in (then to the user).
-    A trip nobody owns (from before accounts) can only be read until someone claims it."""
+    """The browser that planned the trip may; so may a member of the group it was planned for.
+    A trip with no recorded browser can only be read."""
     if member:
         return True
-    if doc.get("owner_id"):
-        return who.user_id == doc["owner_id"]
     return bool(doc.get("anon_id")) and who.anon_id == doc["anon_id"]
 
 
@@ -112,26 +99,23 @@ async def can_edit(request: Request, doc: dict, group_token: str | None = None) 
 async def access_flags(
     request: Request, doc: dict, group_token: str | None = None
 ) -> dict[str, bool]:
-    """What the page may offer: `can_edit` (owner, or group member) and `can_share` (owner)."""
+    """What the page may offer: `can_edit` (planner, or group member) and `can_share` (planner)."""
     who = await principal(request)
     member = await is_member(request, doc, group_token)
     return {"can_edit": may_edit(doc, who, member), "can_share": may_edit(doc, who, False)}
 
 
 async def edit_access(request: Request, trip_id: str, group_token: str | None = None) -> dict:
-    """The trip, if the caller may change it. 404 for a trip that does not exist; 401 when the
-    trip has an owner and the caller is not signed in (so the page can offer sign-in); else 403."""
+    """The trip, if the caller may change it. 404 for a trip that does not exist, else 403."""
     doc = await trips.get_trip(request.app.state.db, trip_id)
     if doc is None:
         raise HTTPException(404, "trip not found")
     who = await principal(request)
     if may_edit(doc, who, await is_member(request, doc, group_token)):
         return doc
-    if doc.get("owner_id") and not who.user:
-        raise HTTPException(401, "Sign in to change this trip.")
-    raise HTTPException(403, "Only the trip's owner can change it.")
+    raise HTTPException(403, "Only the browser that planned this trip can change it.")
 
 
 async def owner_access(request: Request, trip_id: str) -> dict:
-    """Owner-only actions (sharing): group members do not get these."""
+    """Planner-only actions (sharing): group members do not get these."""
     return await edit_access(request, trip_id, None)

@@ -14,10 +14,10 @@ from app.graph.state import (
     TripCopy,
     UserRequest,
 )
-from app.models.account import Quota
 from app.models.climate import ClimateSummary
 from app.models.geo import Photo
 from app.models.place import HoursConfidence
+from app.models.quota import Quota
 from app.models.weather import WeatherState
 from app.planner.llm import LLMUsage
 from app.planning.models import DayPlan, Dropped, TransferItem, Violation
@@ -122,11 +122,10 @@ class TripResponse(BaseModel):
     version_count: int = 0  # how many edits can be undone
     pins: dict[str, str] = Field(default_factory=dict)  # place id -> "HH:MM" pinned start
     weather: WeatherState | None = None  # the latest rain check, with any swap proposal
-    # Accounts (Phase 10.6). `can_edit` is whether the caller may change this trip; the page hides
-    # its edit controls otherwise. `owned` is False for a trip nobody has claimed yet.
+    # `can_edit` is whether the caller may change this trip (the browser that planned it, or a
+    # member of its group); the page hides its edit controls otherwise.
     can_edit: bool = False
     can_share: bool = False  # the owner only: members of a group trip may edit but not share
-    owned: bool = False
     group_id: str | None = None
 
 

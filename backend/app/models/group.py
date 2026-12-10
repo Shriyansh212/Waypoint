@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.data.interests import INTEREST_CATEGORIES
-from app.models.account import Quota
+from app.models.quota import Quota
 
 MAX_MEMBERS = 12
 MAX_TEXT = 80

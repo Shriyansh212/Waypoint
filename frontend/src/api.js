@@ -317,28 +317,7 @@ export const rotateInvite = (id, token) =>
 
 export const groupEventsUrl = (id, token) => apiUrl(groupPath(id, "/events", token));
 
-// ---- Accounts (Phase 10.6) ------------------------------------------------------------------
+// ---- Daily allowance --------------------------------------------------------------------------
 
-export const getAuthConfig = () => request("/api/auth/config");
-
-/** Who is signed in (or null) and how many trip generations are left today. */
-export const getMe = (signal) => request("/api/me", { signal });
-
-/** Trade the credential Google's button returned for a session cookie. Resolves to Me. */
-export const signInWithGoogle = (credential) =>
-  request("/api/auth/google", { method: "POST", body: JSON.stringify({ credential }) });
-
-export const signOut = async () => {
-  const res = await fetch(apiUrl("/api/auth/logout"), {
-    method: "POST",
-    credentials: "include",
-    headers: CSRF,
-  }).catch(() => null);
-  if (!res || !res.ok) throw new ApiError("Could not sign out. Try again.", res?.status ?? 0);
-};
-
-export const getMyTrips = (signal) => request("/api/me/trips", { signal });
-
-/** Take a trip nobody owns (planned before accounts existed). Resolves to the trip. */
-export const claimTrip = (id) =>
-  request(`/api/trips/${encodeURIComponent(id)}/claim`, { method: "POST" });
+/** Trip generations left today for this browser: {limit, used, remaining, resets_at}. */
+export const getQuota = (signal) => request("/api/quota", { signal });

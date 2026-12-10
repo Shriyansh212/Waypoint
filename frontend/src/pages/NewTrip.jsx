@@ -4,9 +4,8 @@ import { ApiError, createTrip, searchCities, searchPlaces, waitForBackend } from
 import Autocomplete from "../components/Autocomplete";
 import CityList, { MAX_NIGHTS, newLeg } from "../components/CityList";
 import DemoTrips from "../components/DemoTrips";
-import { quotaText } from "../components/AccountMenu";
+import { quotaText, useQuota } from "../hooks/useQuota";
 import { Card, ErrorState, Page, PrimaryButton, Spinner } from "../components/ui";
-import { useAuth } from "../hooks/useAuth";
 import { useBackendStatus } from "../hooks/useBackendStatus";
 import { addDaysIso, daysBetween, formatDay, todayIso } from "../lib/format";
 import { INTERESTS } from "../lib/interests";
@@ -142,8 +141,7 @@ export default function NewTrip() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState(null);
   const backend = useBackendStatus();
-  const { me, refresh } = useAuth();
-  const quota = me?.quota ?? null;
+  const { quota, refresh } = useQuota();
   const outOfPlans = quota !== null && quota.remaining === 0;
 
   // Derived, so a message disappears as soon as the field is fixed.

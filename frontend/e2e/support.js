@@ -43,38 +43,13 @@ const sse = (body) => ({
   body,
 });
 
-/** Anonymous by default: no user, two plans a day (like the server's defaults for visitors). */
-export const ANON_ME = () => ({
-  user: null,
-  quota: { limit: 2, used: 0, remaining: 2, resets_at: "2099-01-01T00:00:00Z" },
-  sign_in: true,
+/** The daily allowance for this browser: two plans a day by default. */
+export const QUOTA = (remaining = 2, limit = 2) => ({
+  limit,
+  used: limit - remaining,
+  remaining,
+  resets_at: "2099-01-01T00:00:00Z",
 });
-export const ALICE = { id: "u1", email: "alice@example.com", name: "Alice" };
-export const signedInMe = (remaining = 4) => ({
-  user: ALICE,
-  quota: { limit: 5, used: 5 - remaining, remaining, resets_at: "2099-01-01T00:00:00Z" },
-  sign_in: true,
-});
-
-/** Google's sign-in script, replaced by a stub that renders a button handing back a fake
- *  credential: the tests never load anything from google.com. */
-export async function stubGoogle(page) {
-  await page.route(/accounts\.google\.com\/gsi\/client/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "text/javascript",
-      body: `window.google = { accounts: { id: {
-        initialize(config) { window.__gsi = config; },
-        renderButton(el) {
-          const b = document.createElement("button");
-          b.textContent = "Sign in with Google";
-          b.onclick = () => window.__gsi.callback({ credential: "cred-1" });
-          el.appendChild(b);
-        },
-      } } };`,
-    }),
-  );
-}
 
 /** Never hit OpenStreetMap or Wikimedia from a test: tiles and photos become a 1px image. */
 export async function stubImages(page) {
@@ -92,7 +67,6 @@ export async function mockBackend(page, { calls = [], bodies = [], multi = false
   const tripFile = multi ? "multi-trip.json" : "trip.json";
   const eventsFile = multi ? "multi-events.sse" : "events.sse";
   await stubImages(page);
-  await stubGoogle(page);
   await page.route(/\/(health|api\/)/, async (route) => {
     const req = route.request();
     const { pathname } = new URL(req.url());
@@ -100,8 +74,7 @@ export async function mockBackend(page, { calls = [], bodies = [], multi = false
     calls.push(`${method} ${pathname}`);
 
     if (pathname === "/health") return route.fulfill(json({ status: "ok", db: "connected" }));
-    if (pathname === "/api/me") return route.fulfill(json(ANON_ME()));
-    if (pathname === "/api/auth/config") return route.fulfill(json({ google_client_id: "test-client" }));
+    if (pathname === "/api/quota") return route.fulfill(json(QUOTA()));
     if (pathname === "/api/places/cities") {
       const q = (new URL(req.url()).searchParams.get("q") ?? "").toLowerCase();
       const file = q.includes("agra") ? "cities-agra.json" : q.includes("delhi") ? "cities-delhi.json" : "cities.json";
@@ -114,9 +87,9 @@ export async function mockBackend(page, { calls = [], bodies = [], multi = false
     }
     if (pathname === `/api/trips/${id}/events`) return route.fulfill(sse(fixture(eventsFile)));
     if (pathname === `/api/trips/${id}` && method === "GET")
-      // the recorded response predates accounts: serve it as its owner would see it
+      // the recorded response predates the edit flags: serve it as the planning browser would see it
       return route.fulfill(
-        json({ ...JSON.parse(fixture(tripFile)), can_edit: true, can_share: true, owned: true }),
+        json({ ...JSON.parse(fixture(tripFile)), can_edit: true, can_share: true }),
       );
     if (pathname === `/api/trips/${TRIP_ID}/share` && method === "POST")
       return route.fulfill(json({ share_id: SHARE_ID }));
