@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ApiError,
   closeVotes,
+  rememberGroupForTrip,
   planGroup,
   rotateInvite,
   saveProfile,
@@ -277,6 +278,7 @@ export default function Group() {
             <Card title="The plan">
               <Link
                 to={`/trips/${group.trip_id}`}
+                onClick={() => rememberGroupForTrip(group.trip_id, token)}
                 className="inline-flex rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700"
               >
                 Open the itinerary

@@ -4,7 +4,9 @@ import { ApiError, createTrip, searchCities, searchPlaces, waitForBackend } from
 import Autocomplete from "../components/Autocomplete";
 import CityList, { MAX_NIGHTS, newLeg } from "../components/CityList";
 import DemoTrips from "../components/DemoTrips";
+import { quotaText } from "../components/AccountMenu";
 import { Card, ErrorState, Page, PrimaryButton, Spinner } from "../components/ui";
+import { useAuth } from "../hooks/useAuth";
 import { useBackendStatus } from "../hooks/useBackendStatus";
 import { addDaysIso, daysBetween, formatDay, todayIso } from "../lib/format";
 import { INTERESTS } from "../lib/interests";
@@ -140,6 +142,9 @@ export default function NewTrip() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState(null);
   const backend = useBackendStatus();
+  const { me, refresh } = useAuth();
+  const quota = me?.quota ?? null;
+  const outOfPlans = quota !== null && quota.remaining === 0;
 
   // Derived, so a message disappears as soon as the field is fixed.
   const errors = submitted ? validate(form) : {};
@@ -184,10 +189,12 @@ export default function NewTrip() {
               must_do: form.mustDos.map((m) => m.title),
             },
       );
+      refresh(); // the allowance went down by one
       navigate(`/trips/${id}/generating`);
     } catch (err) {
       setServerError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
       setSubmitting(false);
+      if (err instanceof ApiError && err.status === 429) refresh();
     }
   };
 
@@ -456,8 +463,17 @@ export default function NewTrip() {
         )}
 
         <div className="flex items-center justify-end gap-3">
+          {quota && (
+            <span
+              data-testid="plans-left"
+              className={`mr-auto text-sm ${outOfPlans ? "text-red-700" : "text-slate-600"}`}
+            >
+              {quotaText(quota)}
+              {outOfPlans && " · they reset at midnight UTC"}
+            </span>
+          )}
           {submitting && <Spinner />}
-          <PrimaryButton type="submit" disabled={submitting} className="px-6 py-2.5">
+          <PrimaryButton type="submit" disabled={submitting || outOfPlans} className="px-6 py-2.5">
             {submitting
               ? backend.status === "ready"
                 ? "Starting…"

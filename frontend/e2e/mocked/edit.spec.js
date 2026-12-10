@@ -14,7 +14,15 @@ test.afterEach(() => {
   expect(errors, "uncaught page errors").toEqual([]);
 });
 
-const ORIGINAL = () => ({ ...trip(), editable: true, version_count: 0, pins: {} });
+const ORIGINAL = () => ({
+  ...trip(),
+  editable: true,
+  can_edit: true,
+  can_share: true,
+  owned: true,
+  version_count: 0,
+  pins: {},
+});
 const FIRST = (t) => t.result.days[0].stops[0];
 const nameOf = (t, id) => t.result.shortlist.find((e) => e.place_id === id).name;
 

@@ -50,11 +50,16 @@ const sleep = (ms, signal) =>
     });
   });
 
+// The session lives in an httpOnly cookie the page cannot read; `credentials: "include"` sends it.
+// Writes also carry a custom header, which a form on another site cannot add: the server refuses
+// a cookie-authenticated write without it (cross-site request forgery protection).
+const CSRF = { "X-Waypoint": "1" };
+
 async function fetchWithWake(url, { signal, patient, ...options }) {
   for (let attempt = 0; ; attempt++) {
     let res = null;
     try {
-      res = await fetch(url, { signal, ...options });
+      res = await fetch(url, { signal, credentials: "include", ...options });
     } catch (err) {
       if (err.name === "AbortError") throw err;
     }
@@ -68,7 +73,7 @@ async function request(path, { signal, patient = false, ...options } = {}) {
   const res = await fetchWithWake(apiUrl(path), {
     signal,
     patient: patient && (options.method ?? "GET") === "GET",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...CSRF },
     ...options,
   });
   if (res === null) {
@@ -95,6 +100,30 @@ async function request(path, { signal, patient = false, ...options } = {}) {
 
 const qs = (params) => new URLSearchParams(params).toString();
 
+// A member of a group trip edits it with the group's token instead of an account. The group page
+// remembers which token belongs to which trip when it opens the itinerary.
+const tripGroupKey = (tripId) => `waypoint.tripgroup.${tripId}`;
+export function rememberGroupForTrip(tripId, token) {
+  try {
+    localStorage.setItem(tripGroupKey(tripId), token);
+  } catch {
+    // storage blocked: the member just cannot edit from the itinerary page
+  }
+}
+function groupTokenFor(tripId) {
+  try {
+    return localStorage.getItem(tripGroupKey(tripId));
+  } catch {
+    return null;
+  }
+}
+const withGroup = (path, tripId) => {
+  const token = groupTokenFor(tripId);
+  if (!token) return path;
+  return `${path}${path.includes("?") ? "&" : "?"}group_token=${encodeURIComponent(token)}`;
+};
+const tripPath = (id, rest = "") => withGroup(`/api/trips/${encodeURIComponent(id)}${rest}`, id);
+
 export const searchCities = (q, signal) => request(`/api/places/cities?${qs({ q })}`, { signal });
 
 export const searchPlaces = (q, lat, lon, signal) =>
@@ -104,36 +133,38 @@ export const createTrip = (body) =>
   request("/api/trips", { method: "POST", body: JSON.stringify(body) });
 
 export const getTrip = (id, signal) =>
-  request(`/api/trips/${encodeURIComponent(id)}`, { signal, patient: true });
+  request(tripPath(id), { signal, patient: true });
 
 /** Move, remove or pin stops. Resolves to the updated trip; a plan that cannot hold the change
  *  rejects with an ApiError (status 409) whose `body.rejected` is true and which lists
  *  `problems`, `violations` and `suggestions`. Nothing is saved in that case. */
 export const editTrip = (id, operations) =>
-  request(`/api/trips/${encodeURIComponent(id)}/items`, {
+  request(tripPath(id, "/items"), {
     method: "PATCH",
     body: JSON.stringify({ operations }),
   });
 
 /** Go back to the plan as it was before the latest edit. Resolves to the restored trip. */
 export const undoTrip = (id) =>
-  request(`/api/trips/${encodeURIComponent(id)}/undo`, { method: "POST" });
+  request(tripPath(id, "/undo"), { method: "POST" });
 
 /** Look at the forecast for this trip (the server reuses a check from the last few hours unless
  *  `force`). Resolves to the trip with `weather`, possibly holding a swap proposal. */
 export const checkWeather = (id, force = false) =>
-  request(`/api/trips/${encodeURIComponent(id)}/weather/check?force=${force}`, { method: "POST" });
+  request(tripPath(id, `/weather/check?force=${force}`), { method: "POST" });
 
 /** Reject the current swap proposal. Resolves to the trip. */
 export const dismissWeather = (id) =>
-  request(`/api/trips/${encodeURIComponent(id)}/weather/dismiss`, { method: "POST" });
+  request(tripPath(id, "/weather/dismiss"), { method: "POST" });
 
 export const shareTrip = (id) =>
   request(`/api/trips/${encodeURIComponent(id)}/share`, { method: "POST" });
 
 export const unshareTrip = async (id) => {
-  const res = await fetch(apiUrl(`/api/trips/${encodeURIComponent(id)}/share`), {
+  const res = await fetch(withGroup(apiUrl(`/api/trips/${encodeURIComponent(id)}/share`), id), {
     method: "DELETE",
+    credentials: "include",
+    headers: CSRF,
   }).catch(() => null);
   if (!res || !res.ok) throw new ApiError("Could not turn the link off. Try again.", res?.status ?? 0);
 };
@@ -152,7 +183,8 @@ export async function streamChat(tripId, message, history, onEvent, signal) {
     res = await fetch(apiUrl(`/api/trips/${encodeURIComponent(tripId)}/chat`), {
       method: "POST",
       signal,
-      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      headers: { "Content-Type": "application/json", ...CSRF },
       body: JSON.stringify({ message, history }),
     });
   } catch (err) {
@@ -284,3 +316,29 @@ export const rotateInvite = (id, token) =>
   request(groupPath(id, "/invite/rotate", token), { method: "POST" });
 
 export const groupEventsUrl = (id, token) => apiUrl(groupPath(id, "/events", token));
+
+// ---- Accounts (Phase 10.6) ------------------------------------------------------------------
+
+export const getAuthConfig = () => request("/api/auth/config");
+
+/** Who is signed in (or null) and how many trip generations are left today. */
+export const getMe = (signal) => request("/api/me", { signal });
+
+/** Trade the credential Google's button returned for a session cookie. Resolves to Me. */
+export const signInWithGoogle = (credential) =>
+  request("/api/auth/google", { method: "POST", body: JSON.stringify({ credential }) });
+
+export const signOut = async () => {
+  const res = await fetch(apiUrl("/api/auth/logout"), {
+    method: "POST",
+    credentials: "include",
+    headers: CSRF,
+  }).catch(() => null);
+  if (!res || !res.ok) throw new ApiError("Could not sign out. Try again.", res?.status ?? 0);
+};
+
+export const getMyTrips = (signal) => request("/api/me/trips", { signal });
+
+/** Take a trip nobody owns (planned before accounts existed). Resolves to the trip. */
+export const claimTrip = (id) =>
+  request(`/api/trips/${encodeURIComponent(id)}/claim`, { method: "POST" });

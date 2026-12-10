@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import AccountMenu from "./AccountMenu";
 
 export function Spinner({ className = "size-5" }) {
   return (
@@ -119,9 +120,12 @@ export function Page({ children, wide = false }) {
           <Link to="/" className="text-lg font-semibold tracking-tight text-slate-900">
             Waypoint
           </Link>
-          <Link to="/" className="text-sm text-sky-700 hover:underline">
-            Plan a trip
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link to="/" className="text-sm text-sky-700 hover:underline">
+              Plan a trip
+            </Link>
+            <AccountMenu />
+          </div>
         </div>
       </header>
       <main className={`mx-auto px-4 py-8 ${wide ? "max-w-7xl" : "max-w-3xl"}`}>{children}</main>

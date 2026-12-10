@@ -11,7 +11,15 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { checkWeather, dismissWeather, getDemoTrip, getSharedTrip, getTrip } from "../api";
+import {
+  checkWeather,
+  claimTrip,
+  dismissWeather,
+  getDemoTrip,
+  getSharedTrip,
+  getTrip,
+} from "../api";
+import { useAuth } from "../hooks/useAuth";
 import {
   Badge,
   EmptyState,
@@ -163,11 +171,53 @@ function LoadFailed({ error, retry, what }) {
   );
 }
 
+/** Shown to someone looking at a trip they may not change: why, and what they can do. */
+function ViewerNotice({ trip, onClaimed }) {
+  const { me, refresh } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  // A trip from before accounts has no owner: a signed-in visitor can take it.
+  const claimable = !trip.owned && me?.user;
+  const claim = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      onClaimed(await claimTrip(trip.id));
+      refresh();
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  };
+  return (
+    <div
+      role="status"
+      className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900"
+    >
+      <span>
+        {trip.owned
+          ? me?.user
+            ? "You are viewing this trip. Only its owner can change it."
+            : "You are viewing this trip. Sign in as its owner to change it."
+          : "This trip has no owner yet, so it cannot be changed."}
+        {error && <span className="ml-2 text-red-700">{error}</span>}
+      </span>
+      {claimable && (
+        <SecondaryButton onClick={claim} disabled={busy}>
+          {busy ? "Claiming…" : "Claim this trip"}
+        </SecondaryButton>
+      )}
+    </div>
+  );
+}
+
 function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
   // The page owns the trip so an edit can replace it with the re-checked plan.
   const [trip, setTrip] = useState(loaded);
   const { result: whole, request } = trip;
-  const editable = !readOnly && trip.editable === true;
+  // Only the owner (or a member of the group it was planned for) may change a trip.
+  const mayEdit = !readOnly && trip.can_edit === true;
+  const editable = mayEdit && trip.editable === true;
   const edits = useTripEdits(tripId, setTrip);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -280,6 +330,9 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
   return (
     <DndContext sensors={sensors} collisionDetection={collide} onDragEnd={onDragEnd}>
     <Page wide>
+      {!readOnly && !trip.can_edit && (
+        <ViewerNotice trip={trip} onClaimed={setTrip} />
+      )}
       {readOnly && (
         <div
           role="status"
@@ -312,7 +365,7 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner }) {
           {!readOnly && (
             <PrimaryButton onClick={() => setChatOpen(true)}>Ask about this trip</PrimaryButton>
           )}
-          {!readOnly && <ShareControls tripId={tripId} initialShareId={trip.share_id} />}
+          {mayEdit && trip.can_share && <ShareControls tripId={tripId} initialShareId={trip.share_id} />}
           {editable && trip.version_count > 0 && (
             <SecondaryButton onClick={edits.undo} disabled={edits.checking}>
               Undo last change
