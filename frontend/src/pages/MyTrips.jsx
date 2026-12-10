@@ -2,7 +2,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getMyTrips } from "../api";
 import GoogleButton from "../components/GoogleButton";
-import { Badge, Card, EmptyState, ErrorState, LoadingPage, Page, SecondaryLink } from "../components/ui";
+import {
+  Badge,
+  Card,
+  EmptyState,
+  ErrorState,
+  LoadingPage,
+  Page,
+  PrimaryButton,
+  SecondaryLink,
+} from "../components/ui";
 import { useAuth } from "../hooks/useAuth";
 import { formatDay } from "../lib/format";
 
@@ -15,6 +24,7 @@ const STATUS = {
 
 function Trips() {
   const [state, setState] = useState({ phase: "loading", trips: [], error: null });
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
     getMyTrips(controller.signal)
@@ -23,11 +33,22 @@ function Trips() {
         if (error.name !== "AbortError") setState({ phase: "error", trips: [], error });
       });
     return () => controller.abort();
-  }, []);
+  }, [attempt]);
+
+  const retry = () => {
+    setState({ phase: "loading", trips: [], error: null });
+    setAttempt((n) => n + 1);
+  };
 
   if (state.phase === "loading") return <LoadingPage label="Loading your trips…" />;
   if (state.phase === "error") {
-    return <ErrorState title="Could not load your trips" message={state.error.message} />;
+    return (
+      <ErrorState
+        title="Could not load your trips"
+        message={state.error.message}
+        action={<PrimaryButton onClick={retry}>Try again</PrimaryButton>}
+      />
+    );
   }
   if (!state.trips.length) {
     return (
