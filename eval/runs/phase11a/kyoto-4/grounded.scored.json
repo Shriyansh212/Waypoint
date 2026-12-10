@@ -1,0 +1,88 @@
+{
+  "seconds": 20.452999999994063,
+  "cost_usd": 0.0897781,
+  "calls": 1,
+  "tokens": 5904,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 2,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 2
+  },
+  "warnings": 6,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Fushimi Inari Taisha",
+      "message": "unmapped:Fushimi Inari Taisha is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+      "message": "Opening hours for 錦市場 could not be verified; check before you go.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51cb5a917ba0f860405979d60641e0804140f00102f9019552df1c00000000920309e4baace983bd42414c",
+      "message": "Opening hours for 京都BAL could not be verified; check before you go.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51e02d90a0b8f8604059759c91f760814140f00103f901cbdd6931010000009203055369647261",
+      "message": "Only 2 min between leaving Sidra (17:00) and ホテルグレイスリー 京都三条 (17:02), but the trip takes 2 min.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5192011e4f87f860405917f74bd244814140f00102f9015d8f4c0f00000000920303494f4e",
+      "message": "Opening hours for ION could not be verified; check before you go.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519265773745f86040594f8935a671804140f00103f901c1a889d80200000092030b5355494e41e5aea4e794ba",
+      "message": "Opening hours for SUINA室町 could not be verified; check before you go.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5120274c184df86040592aac545051814140f00103f901617c05be0000000092030fe59cb0e4b88be5ba97e88897e8a197",
+      "message": "Opening hours for 地下店舗街 could not be verified; check before you go.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:イオンモールKYOTO",
+      "message": "unmapped:イオンモールKYOTO is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515d2ff55d54f8604059d92eb120e47d4140f00102f90113814e1a00000000920315e4baace983bde382a2e38390e383b3e38386e382a3",
+      "message": "Opening hours for 京都アバンティ could not be verified; check before you go.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51af14b82baaf86040596d0a1ae9fb804140f00103f90122104917030000009203084261722054696d65",
+      "message": "Only 1 min between leaving Bar Time (21:30) and ホテルグレイスリー 京都三条 (21:31), but the trip takes 1 min.",
+      "day": "2027-06-09"
+    }
+  ]
+}

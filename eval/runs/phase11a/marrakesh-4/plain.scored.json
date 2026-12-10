@@ -1,0 +1,137 @@
+{
+  "seconds": 16.625,
+  "cost_usd": 0.07859479999999999,
+  "calls": 1,
+  "tokens": 3409,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 1,
+    "DAY_TOO_LONG": 1,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 14
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bahia Palace",
+      "message": "unmapped:Bahia Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Souk Semmarine (Marrakesh Souks)",
+      "message": "unmapped:Souk Semmarine (Marrakesh Souks) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Ben Youssef Madrasa",
+      "message": "unmapped:Ben Youssef Madrasa is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Spice Square (Rahba Kedima)",
+      "message": "unmapped:Spice Square (Rahba Kedima) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jemaa el-Fnaa Food Stalls",
+      "message": "unmapped:Jemaa el-Fnaa Food Stalls is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Mellah Market (Jewish Quarter)",
+      "message": "unmapped:Mellah Market (Jewish Quarter) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Souk Haddadine (Blacksmiths' Souk)",
+      "message": "unmapped:Souk Haddadine (Blacksmiths' Souk) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Saadian Tombs",
+      "message": "unmapped:Saadian Tombs is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:El Badi Palace",
+      "message": "unmapped:El Badi Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jemaa el-Fnaa Food Stalls",
+      "message": "unmapped:Jemaa el-Fnaa Food Stalls is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "DAY_TOO_LONG",
+      "severity": "error",
+      "item": "day:2027-03-13",
+      "message": "Saturday runs 10h47m (08:52-19:39), over the 10h limit for a balanced pace.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51e9a4e9e95c0320c059af26340337a23f40f00102f901f47a06160000000092030e4d61726368652043656e7472616c",
+      "message": "Only 8 min between leaving Hotel Mimosa (08:52) and Marche Central (09:00), but the trip takes 8 min.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e9a4e9e95c0320c059af26340337a23f40f00102f901f47a06160000000092030e4d61726368652043656e7472616c",
+      "message": "Opening hours for Marche Central could not be verified; check before you go.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Majorelle Garden",
+      "message": "unmapped:Majorelle Garden is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Souk El Kebir",
+      "message": "unmapped:Souk El Kebir is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Souk des Teinturiers (Dyers' Souk)",
+      "message": "unmapped:Souk des Teinturiers (Dyers' Souk) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jemaa el-Fnaa Food Stalls",
+      "message": "unmapped:Jemaa el-Fnaa Food Stalls is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-13"
+    }
+  ]
+}

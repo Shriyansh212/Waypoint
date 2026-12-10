@@ -1,0 +1,25 @@
+{
+  "seconds": 52.78100000000268,
+  "cost_usd": 0.15760888999999997,
+  "calls": 3,
+  "tokens": 14731,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:511a6778588df86040598c8d2f9056814140f00103f901b82da01401000000920312e5a4a7e69cace5b1b1e69cace883bde5afba",
+      "message": "Opening hours for 大本山本能寺 could not be verified; check before you go.",
+      "day": "2027-03-03"
+    }
+  ]
+}

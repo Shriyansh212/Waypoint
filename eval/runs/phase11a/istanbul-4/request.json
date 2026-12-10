@@ -1,0 +1,16 @@
+{
+  "id": "istanbul-4",
+  "destination": "Istanbul",
+  "start_date": "2027-03-04",
+  "end_date": "2027-03-06",
+  "interests": [
+    "history",
+    "museums"
+  ],
+  "pace": "balanced",
+  "budget": 250,
+  "travellers": 3,
+  "must_do": [
+    "Hagia Sophia"
+  ]
+}

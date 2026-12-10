@@ -1,0 +1,112 @@
+{
+  "prompt": "Plan a 3-day trip to Kyoto for 2 traveller(s).\nDays:\n  Day 1: Thursday 2027-04-15\n  Day 2: Friday 2027-04-16\n  Day 3: Saturday 2027-04-17\nInterests: art, viewpoints.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): 京都ホテルオークラ.\nMUST-DO places (every one must appear): Fushimi Inari Taisha, Kiyomizu-dera.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 20.64100000000326,
+  "raw_text": "Day 1 (Thu 2027-04-15)\n08:40-10:40 Fushimi Inari Taisha - est. cost $0\n11:20-12:50 Kiyomizu-dera - est. cost $6\n14:00-15:30 Kyoto National Museum - est. cost $14\n\nDay 2 (Fri 2027-04-16)\n09:00-10:30 Nijo Castle - est. cost $17\n11:00-12:00 Kinkaku-ji - est. cost $7\n12:45-13:45 Ryoan-ji - est. cost $7\n15:00-16:00 Kyoto Tower Observation Deck - est. cost $12\n\nDay 3 (Sat 2027-04-17)\n09:00-10:15 Tenryu-ji - est. cost $7\n10:20-10:50 Arashiyama Bamboo Grove - est. cost $0\n11:15-12:15 Iwatayama Monkey Park Arashiyama - est. cost $8\n14:15-15:45 Kyoto City KYOCERA Museum of Art - est. cost $14",
+  "mapper_seconds": 16.687999999994645,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Fushimi Inari Taisha",
+            "candidate_id": null,
+            "start": "08:40",
+            "end": "10:40",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Kiyomizu-dera",
+            "candidate_id": null,
+            "start": "11:20",
+            "end": "12:50",
+            "est_cost_usd": 6.0
+          },
+          {
+            "name": "Kyoto National Museum",
+            "candidate_id": null,
+            "start": "14:00",
+            "end": "15:30",
+            "est_cost_usd": 14.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Nijo Castle",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:30",
+            "est_cost_usd": 17.0
+          },
+          {
+            "name": "Kinkaku-ji",
+            "candidate_id": null,
+            "start": "11:00",
+            "end": "12:00",
+            "est_cost_usd": 7.0
+          },
+          {
+            "name": "Ryoan-ji",
+            "candidate_id": null,
+            "start": "12:45",
+            "end": "13:45",
+            "est_cost_usd": 7.0
+          },
+          {
+            "name": "Kyoto Tower Observation Deck",
+            "candidate_id": null,
+            "start": "15:00",
+            "end": "16:00",
+            "est_cost_usd": 12.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Tenryu-ji",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:15",
+            "est_cost_usd": 7.0
+          },
+          {
+            "name": "Arashiyama Bamboo Grove",
+            "candidate_id": null,
+            "start": "10:20",
+            "end": "10:50",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Iwatayama Monkey Park Arashiyama",
+            "candidate_id": null,
+            "start": "11:15",
+            "end": "12:15",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Kyoto City KYOCERA Museum of Art",
+            "candidate_id": null,
+            "start": "14:15",
+            "end": "15:45",
+            "est_cost_usd": 14.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0910272,
+    "tokens": 3855
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0567627,
+    "tokens": 3738
+  }
+}

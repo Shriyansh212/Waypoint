@@ -1,0 +1,208 @@
+{
+  "prompt": "Plan a 4-day trip to Lisbon for 2 traveller(s).\nDays:\n  Day 1: Monday 2027-05-03\n  Day 2: Tuesday 2027-05-04\n  Day 3: Wednesday 2027-05-05\n  Day 4: Thursday 2027-05-06\nInterests: history, religion, food.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): Vincci Baixa Suites Apartments.\nMUST-DO places (every one must appear): Oceanário de Lisboa, Calouste Gulbenkian Museum.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Praça do Comércio | 38.70779,-9.13655 | hours: unknown\n- Ermida de Nossa Senhora da Oliveira | 38.70924,-9.13752 | hours: unknown\n- Squisito | 38.70754,-9.13771 | hours: unknown\n- Arco do Triunfo da Rua Augusta | 38.70844,-9.13682 | hours: unknown\n- Igreja da Conceição Velha | 38.70888,-9.13422 | hours: Mo-Fr 09:15-17:00; Su 10:00-13:00\n- Ministerium Cantina | 38.70812,-9.13549 | hours: unknown\n- Regicídio do Rei Dom Carlos I | 38.70801,-9.13779 | hours: unknown\n- Igreja da Madalena | 38.71011,-9.13482 | hours: unknown\n- Nosolo Italia | 38.70796,-9.13542 | hours: unknown\n- Tímpano dos Paços do Concelho | 38.70813,-9.13881 | hours: unknown\n- Convento da Boa Hora | 38.70946,-9.13945 | hours: unknown\n- Museu da Cerveja | 38.70838,-9.13561 | hours: Mo-Su 10:00-00:00\n- Núcleo Museológico da Muralha de D. Dinis | 38.70875,-9.13859 | hours: unknown\n- Antigo Convento de Corpus Christi | 38.71077,-9.13622 | hours: unknown\n- Baía do Peixe | 38.70707,-9.13755 | hours: 08:00-24:00\n- Mário de Sá Carneiro | 38.70960,-9.13710 | hours: unknown\n- Igreja Paroquial de São Nicolau e São Julião | 38.71091,-9.13666 | hours: unknown\n- RIB - Beef & Wine Lisboa | 38.70823,-9.13777 | hours: unknown\n- Galerias Romanas | 38.70975,-9.13667 | hours: unknown\n- Igreja de Santo António de Lisboa | 38.70998,-9.13370 | hours: Mo-Su 08:00-17:00\n- Can the Can Lisboa | 38.70765,-9.13525 | hours: unknown\n- Núcleo Arqueológico da rua dos corrieiros | 38.70980,-9.13698 | hours: unknown\n- Igreja de Nossa Senhora da Vitória | 38.71085,-9.13888 | hours: unknown\n- Terra Nova by Populi | 38.70754,-9.13521 | hours: 09:30-02:00\n- 3ª Divisão do Lado Occidental | 38.70985,-9.13642 | hours: unknown\n- Sé de Lisboa | 38.70982,-9.13280 | hours: Mo-Sa 09:30-19:00\n- Da Prata 52 | 38.70955,-9.13628 | hours: Mo-Tu 10:00-23:30;We 17:00-23:30;Th-Sa 10:00-23:30\n- Edifício dos Leões | 38.70976,-9.13796 | hours: unknown\n- Orthodox Church | 38.71084,-9.13351 | hours: unknown\n- Yuki Ramen | 38.70954,-9.13607 | hours: Mo-Su 12:00-23:00\n- Cetária da Rua dos Fanqueiros | 38.70991,-9.13549 | hours: unknown\n- Entry of Theotokos into the Temple | 38.71088,-9.13348 | hours: unknown\n- Kiku | 38.70945,-9.13750 | hours: 11:30-23:00\n- Augusto Rosa | 38.70973,-9.13391 | hours: unknown\n- Igreja de Nossa Senhora dos Mártires | 38.71032,-9.14138 | hours: unknown\n- Juicy | 38.70955,-9.13600 | hours: unknown\n- Lápides das Pedras Negras | 38.71039,-9.13490 | hours: unknown\n- Igreja do Corpo Santo | 38.70724,-9.14239 | hours: unknown\n- Bella Ciao | 38.70957,-9.13606 | hours: unknown\n- Visconde de Valmor | 38.70893,-9.14010 | hours: unknown\n- Igreja do Santíssimo Sacramento | 38.71118,-9.14045 | hours: unknown\n- Restaurante Central | 38.70880,-9.13455 | hours: unknown\n- Largo José Saramago | 38.70868,-9.13286 | hours: unknown\n- Igreja de São João da Praça | 38.70974,-9.13075 | hours: unknown\n- Cervejaria Paço Real | 38.70977,-9.13629 | hours: unknown\n- Casa dos Bicos | 38.70916,-9.13264 | hours: unknown\n- Igreja de São Cristóvão e de São Lourenço | 38.71281,-9.13555 | hours: unknown\n- Café do Rio | 38.70880,-9.13435 | hours: unknown\n- Convento de Sao Francisco da Cidade | 38.70900,-9.14035 | hours: unknown\n- Igreja do Convento de Santa Maria do Carmo | 38.71218,-9.14016 | hours: unknown\n- My Story Ouro | 38.70949,-9.13799 | hours: unknown\n- Palácio dos Condes de Penafiel | 38.71087,-9.13445 | hours: unknown\n- Igreja de Nossa Senhora da Encarnação | 38.71005,-9.14288 | hours: unknown\n- Restaurante Ruca | 38.70980,-9.13608 | hours: unknown\n- Comemoração do Navio-Escola Sagres | 38.70658,-9.14132 | hours: unknown\n- Igreja do Loreto | 38.71087,-9.14276 | hours: Mo-Fr 10:00-20:00; Sa-Su 10:00-21:00\n- Nova Pombalina | 38.70942,-9.13498 | hours: Mo-Sa 07:00-19:30\n- Alcindo Monteiro | 38.71075,-9.14002 | hours: unknown\n- Igreja de Santiago | 38.71172,-9.13087 | hours: unknown\n- Moma | 38.70988,-9.13687 | hours: unknown\n- Palácio Caldas | 38.71174,-9.13541 | hours: unknown\n- Igreja de São Brás e de Santa Luzia | 38.71187,-9.13030 | hours: unknown\n- Adega Popular 33 | 38.70984,-9.13596 | hours: unknown\n- Ary dos Santos | 38.71077,-9.13281 | hours: unknown\n- Igreja de São Miguel | 38.71113,-9.12938 | hours: unknown\n- Pizzeria Romana al Taglio | 38.70989,-9.13626 | hours: Mo-Su 11:00-22:30\n- Alexandre O'Neill (escritor) | 38.71076,-9.13279 | hours: unknown\n- Igreja das Chagas | 38.70899,-9.14508 | hours: unknown\n- Boa Bon | 38.70992,-9.13621 | hours: Mo-Th 12:00-22:00; Fr-Su 12:00-23:00\n- Alexandre Delgado O'Neill (fotógrafo) | 38.71076,-9.13278 | hours: unknown\n- Igreja de Santa Cruz do Castelo | 38.71372,-9.13217 | hours: unknown\n- A Minhota da Prata | 38.70996,-9.13666 | hours: Mo-Fr 08:00-21:00\n- Artur de Oliveira Ramos (18 de Dezembro de 1998) | 38.71159,-9.13373 | hours: unknown\n- Igreja de São Paulo | 38.70795,-9.14547 | hours: unknown\n- Shifu | 38.70981,-9.13549 | hours: 12:00-23:00\n- Carlotae | 38.70968,-9.14176 | hours: unknown\n- Igreja de São Lourenço | 38.71464,-9.13518 | hours: unknown\n- Crossroad 10 | 38.70948,-9.13846 | hours: Mo-Fr 12:00-21:30; Sa 12:30-21:30\n- Incêndio do Chiado (25 de Agosto de 2013) | 38.71158,-9.13957 | hours: unknown\n- Igreja de São Domingos | 38.71466,-9.13829 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 27.014999999999418,
+  "raw_text": "Day 1 - Monday 2027-05-03\n09:30-10:15 Praça do Comércio - est. cost $0\n10:20-10:45 Arco do Triunfo da Rua Augusta - est. cost $10\n10:55-11:35 Igreja da Conceição Velha - est. cost $0\n11:45-12:30 Casa dos Bicos - est. cost $0\n14:00-15:30 Sé de Lisboa - est. cost $0\n16:00-16:45 Igreja de Santo António de Lisboa - est. cost $0\n\nDay 2 - Tuesday 2027-05-04\n09:30-10:00 Igreja da Madalena - est. cost $0\n10:10-10:50 Galerias Romanas - est. cost $0\n11:00-11:30 Núcleo Arqueológico da rua dos corrieiros - est. cost $0\n12:15-14:45 Oceanário de Lisboa - est. cost $50\n15:30-16:00 Igreja de São Domingos - est. cost $0\n16:15-16:45 Igreja do Loreto - est. cost $0\n\nDay 3 - Wednesday 2027-05-05\n09:30-10:15 Igreja do Convento de Santa Maria do Carmo - est. cost $10\n10:45-13:00 Calouste Gulbenkian Museum - est. cost $20\n14:00-14:30 Igreja de Nossa Senhora dos Mártires - est. cost $0\n14:45-15:15 Igreja do Santíssimo Sacramento - est. cost $0\n15:30-16:00 Igreja de Nossa Senhora da Encarnação - est. cost $0\n16:15-16:45 Igreja do Corpo Santo - est. cost $0\n\nDay 4 - Thursday 2027-05-06\n09:30-10:00 Igreja de São João da Praça - est. cost $0\n10:10-10:40 Igreja de Santiago - est. cost $0\n10:50-11:20 Igreja de São Miguel - est. cost $0\n11:30-12:00 Igreja de Santa Cruz do Castelo - est. cost $0\n14:00-14:30 Orthodox Church - est. cost $0\n15:30-16:30 Museu da Cerveja - est. cost $10",
+  "mapper_seconds": 14.328999999997905,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Praça do Comércio",
+            "candidate_id": "geoapify:51b5b577f3e14522c059bbefb71a935a4340f00101f9011aab8c0000000000920313507261c3a76120646f20436f6dc3a97263696f",
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Arco do Triunfo da Rua Augusta",
+            "candidate_id": "geoapify:5131873e9f0c4622c0593eeb2c3aae5a4340f00102f901fb087c020000000092031e4172636f20646f20547269756e666f206461205275612041756775737461",
+            "start": "10:20",
+            "end": "10:45",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Igreja da Conceição Velha",
+            "candidate_id": "geoapify:5157772675b84422c0596a3e8bbdbc5a4340f00102f9012cb9bd050000000092031b496772656a6120646120436f6e636569c3a7c3a36f2056656c6861",
+            "start": "10:55",
+            "end": "11:35",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Casa dos Bicos",
+            "candidate_id": "geoapify:517c7f1b9dea4322c0597b6af37ec45a4340f00102f901946fc2050000000092030e4361736120646f73204269636f73",
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sé de Lisboa",
+            "candidate_id": "geoapify:51daa0765efe4322c0598a9aba54db5a4340f00101f9010e9a27010000000092030d53c3a9206465204c6973626f61",
+            "start": "14:00",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Igreja de Santo António de Lisboa",
+            "candidate_id": "geoapify:51c4e5f63e744422c059c1c9e678e05a4340f00102f901d0b8bd0500000000920322496772656a612064652053616e746f20416e74c3b36e696f206465204c6973626f61",
+            "start": "16:00",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Igreja da Madalena",
+            "candidate_id": "geoapify:5132eabe14074522c0597d5c9fcbe45a4340f00102f9011bb9bd0500000000920312496772656a61206461204d6164616c656e61",
+            "start": "09:30",
+            "end": "10:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Galerias Romanas",
+            "candidate_id": "geoapify:5198f15b19f94522c05955fbcff5d85a4340f00103f9014460db500100000092031047616c657269617320526f6d616e6173",
+            "start": "10:10",
+            "end": "10:50",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Núcleo Arqueológico da rua dos corrieiros",
+            "candidate_id": "geoapify:51d162844b224622c059ddd8a2bbda5a4340f00103f9019f4af9c40200000092032b4ec3ba636c656f2041727175656f6cc3b36769636f2064612072756120646f7320636f7272696569726f73",
+            "start": "11:00",
+            "end": "11:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Oceanário de Lisboa",
+            "candidate_id": null,
+            "start": "12:15",
+            "end": "14:45",
+            "est_cost_usd": 50.0
+          },
+          {
+            "name": "Igreja de São Domingos",
+            "candidate_id": "geoapify:5143340b42c44622c0594b53ec1c7b5b4340f00102f90161d3af0500000000920317496772656a612064652053c3a36f20446f6d696e676f73",
+            "start": "15:30",
+            "end": "16:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Igreja do Loreto",
+            "candidate_id": "geoapify:51f1cc397f194922c059f3c3eb3cfd5a4340f00102f9011654be0500000000920310496772656a6120646f204c6f7265746f",
+            "start": "16:15",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Igreja do Convento de Santa Maria do Carmo",
+            "candidate_id": "geoapify:511c41d7fcca4722c059c5e6a7ee275b4340f00102f9019772bd050000000092032a496772656a6120646f20436f6e76656e746f2064652053616e7461204d6172696120646f204361726d6f",
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Calouste Gulbenkian Museum",
+            "candidate_id": null,
+            "start": "10:45",
+            "end": "13:00",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Igreja de Nossa Senhora dos Mártires",
+            "candidate_id": "geoapify:51165eca65634822c059c9571032ec5a4340f00102f90181c2bd0500000000920325496772656a61206465204e6f7373612053656e686f726120646f73204dc3a1727469726573",
+            "start": "14:00",
+            "end": "14:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Igreja do Santíssimo Sacramento",
+            "candidate_id": "geoapify:514fdc2b56ee4722c05920f23178075b4340f00102f90189c2bd0500000000920320496772656a6120646f2053616e74c3ad7373696d6f2053616372616d656e746f",
+            "start": "14:45",
+            "end": "15:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Igreja de Nossa Senhora da Encarnação",
+            "candidate_id": "geoapify:51f214bed6254922c05940965bffe65a4340f00102f9016cc2bd0500000000920327496772656a61206465204e6f7373612053656e686f726120646120456e6361726e61c3a7c3a36f",
+            "start": "15:30",
+            "end": "16:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Igreja do Corpo Santo",
+            "candidate_id": "geoapify:51bddf92d6e64822c0593ff299ba865a4340f00102f90128c4bd0500000000920315496772656a6120646f20436f72706f2053616e746f",
+            "start": "16:15",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "Igreja de São João da Praça",
+            "candidate_id": "geoapify:5186a2934df04222c0599acce678d85a4340f00102f9019b77c2050000000092031e496772656a612064652053c3a36f204a6fc3a36f20646120507261c3a761",
+            "start": "09:30",
+            "end": "10:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Igreja de Santiago",
+            "candidate_id": "geoapify:51231295bf014322c059a599bc84195b4340f00102f90197c1df0500000000920312496772656a612064652053616e746961676f",
+            "start": "10:10",
+            "end": "10:40",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Igreja de São Miguel",
+            "candidate_id": "geoapify:51aecee254404222c059c8fc65e6065b4340f00102f901796cc40500000000920315496772656a612064652053c3a36f204d696775656c",
+            "start": "10:50",
+            "end": "11:20",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Igreja de Santa Cruz do Castelo",
+            "candidate_id": "geoapify:51c56b34b8ad4322c059ed8e2e705b5b4340f00102f9017a6cc4050000000092031f496772656a612064652053616e7461204372757a20646f2043617374656c6f",
+            "start": "11:30",
+            "end": "12:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Orthodox Church",
+            "candidate_id": "geoapify:5131783d3d5b4422c059141b3dc8fc5a4340f00103f9016e6511ef0000000092030f4f7274686f646f7820436875726368",
+            "start": "14:00",
+            "end": "14:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Museu da Cerveja",
+            "candidate_id": "geoapify:51c1c018366f4522c05907ca1242ac5a4340f00103f901bdb83595000000009203104d757365752064612043657276656a61",
+            "start": "15:30",
+            "end": "16:30",
+            "est_cost_usd": 10.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.1150062,
+    "tokens": 7985
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.09564650000000001,
+    "tokens": 6423
+  }
+}

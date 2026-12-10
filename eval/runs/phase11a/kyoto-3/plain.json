@@ -1,0 +1,208 @@
+{
+  "prompt": "Plan a 4-day trip to Kyoto for 2 traveller(s).\nDays:\n  Day 1: Thursday 2027-05-20\n  Day 2: Friday 2027-05-21\n  Day 3: Saturday 2027-05-22\n  Day 4: Sunday 2027-05-23\nInterests: nature, viewpoints, food.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): ソラリア西鉄ホテル 京都プレミア 三条鴨川.\nMUST-DO places (every one must appear): Nijo Castle, Ginkaku-ji.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 31.671999999991385,
+  "raw_text": "Day 1 (Thursday 2027-05-20)\n09:00-10:15 Ginkaku-ji - est. cost $7\n10:20-11:15 Philosopher's Path - est. cost $0\n11:30-12:30 Nanzen-ji - est. cost $16\n13:30-14:45 Heian Jingu Shrine Garden - est. cost $8\n15:15-16:15 Gion Shirakawa - est. cost $0\n17:00-18:30 Pontocho Alley - est. cost $60\n\nDay 2 (Friday 2027-05-21)\n08:45-10:30 Nijo Castle - est. cost $18\n10:45-11:45 Kyoto Gyoen National Garden - est. cost $0\n13:30-14:45 Kinkaku-ji - est. cost $7\n15:05-16:00 Ryoan-ji - est. cost $8\n16:30-17:30 Nishiki Market - est. cost $30\n17:45-18:30 Kamo River Walk - est. cost $0\n\nDay 3 (Saturday 2027-05-22)\n08:10-09:00 Arashiyama Bamboo Grove - est. cost $0\n09:05-10:00 Tenryu-ji - est. cost $7\n10:15-11:45 Iwatayama Monkey Park - est. cost $11\n13:15-14:00 Togetsukyo Bridge - est. cost $0\n14:15-15:30 Okochi Sanso Villa - est. cost $14\n16:15-18:00 Fushimi Inari Taisha - est. cost $0\n\nDay 4 (Sunday 2027-05-23)\n08:30-10:00 Kiyomizu-dera - est. cost $7\n10:15-11:15 Ninenzaka and Sannenzaka - est. cost $0\n11:30-12:15 Yasaka Shrine - est. cost $0\n13:15-14:30 Tofuku-ji - est. cost $16\n14:45-15:45 Sanjusangen-do - est. cost $16\n16:30-17:30 Kyoto Tower - est. cost $12",
+  "mapper_seconds": 14.953000000008615,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Ginkaku-ji",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:15",
+            "est_cost_usd": 7.0
+          },
+          {
+            "name": "Philosopher's Path",
+            "candidate_id": null,
+            "start": "10:20",
+            "end": "11:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Nanzen-ji",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "12:30",
+            "est_cost_usd": 16.0
+          },
+          {
+            "name": "Heian Jingu Shrine Garden",
+            "candidate_id": "geoapify:5168254e450ef96040595197410819824140f00102f9012c0c971900000000920312e5b9b3e5ae89e7a59ee5aeaee7a59ee88b91",
+            "start": "13:30",
+            "end": "14:45",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Gion Shirakawa",
+            "candidate_id": null,
+            "start": "15:15",
+            "end": "16:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Pontocho Alley",
+            "candidate_id": null,
+            "start": "17:00",
+            "end": "18:30",
+            "est_cost_usd": 60.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Nijo Castle",
+            "candidate_id": null,
+            "start": "08:45",
+            "end": "10:30",
+            "est_cost_usd": 18.0
+          },
+          {
+            "name": "Kyoto Gyoen National Garden",
+            "candidate_id": "geoapify:51508bbf2d6df86040592b58902bf8824140f00101f90178ee78000000000092030ce4baace983bde5bea1e88b91",
+            "start": "10:45",
+            "end": "11:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Kinkaku-ji",
+            "candidate_id": null,
+            "start": "13:30",
+            "end": "14:45",
+            "est_cost_usd": 7.0
+          },
+          {
+            "name": "Ryoan-ji",
+            "candidate_id": null,
+            "start": "15:05",
+            "end": "16:00",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Nishiki Market",
+            "candidate_id": null,
+            "start": "16:30",
+            "end": "17:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Kamo River Walk",
+            "candidate_id": null,
+            "start": "17:45",
+            "end": "18:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Arashiyama Bamboo Grove",
+            "candidate_id": null,
+            "start": "08:10",
+            "end": "09:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Tenryu-ji",
+            "candidate_id": null,
+            "start": "09:05",
+            "end": "10:00",
+            "est_cost_usd": 7.0
+          },
+          {
+            "name": "Iwatayama Monkey Park",
+            "candidate_id": null,
+            "start": "10:15",
+            "end": "11:45",
+            "est_cost_usd": 11.0
+          },
+          {
+            "name": "Togetsukyo Bridge",
+            "candidate_id": null,
+            "start": "13:15",
+            "end": "14:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Okochi Sanso Villa",
+            "candidate_id": null,
+            "start": "14:15",
+            "end": "15:30",
+            "est_cost_usd": 14.0
+          },
+          {
+            "name": "Fushimi Inari Taisha",
+            "candidate_id": null,
+            "start": "16:15",
+            "end": "18:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "Kiyomizu-dera",
+            "candidate_id": null,
+            "start": "08:30",
+            "end": "10:00",
+            "est_cost_usd": 7.0
+          },
+          {
+            "name": "Ninenzaka and Sannenzaka",
+            "candidate_id": null,
+            "start": "10:15",
+            "end": "11:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Yasaka Shrine",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "12:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Tofuku-ji",
+            "candidate_id": null,
+            "start": "13:15",
+            "end": "14:30",
+            "est_cost_usd": 16.0
+          },
+          {
+            "name": "Sanjusangen-do",
+            "candidate_id": null,
+            "start": "14:45",
+            "end": "15:45",
+            "est_cost_usd": 16.0
+          },
+          {
+            "name": "Kyoto Tower",
+            "candidate_id": null,
+            "start": "16:30",
+            "end": "17:30",
+            "est_cost_usd": 12.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.08542179999999999,
+    "tokens": 5158
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.070313,
+    "tokens": 5400
+  }
+}

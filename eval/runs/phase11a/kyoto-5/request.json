@@ -1,0 +1,17 @@
+{
+  "id": "kyoto-5",
+  "destination": "Kyoto",
+  "start_date": "2027-03-03",
+  "end_date": "2027-03-04",
+  "interests": [
+    "history",
+    "museums"
+  ],
+  "pace": "relaxed",
+  "budget": 90,
+  "travellers": 1,
+  "must_do": [
+    "Kiyomizu-dera",
+    "Tofuku-ji"
+  ]
+}

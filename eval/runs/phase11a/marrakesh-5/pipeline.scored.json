@@ -1,0 +1,53 @@
+{
+  "seconds": 47.17200000000594,
+  "cost_usd": 0.13884036,
+  "calls": 3,
+  "tokens": 13431,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 5,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ebfc80ac4c0520c0599f9e2dd6269e3f40f00103f901695059af0100000092033c4e6963652076696577206f6e207468652041746c6173206d6f756e7461696e732066726f6d2074686520466f6f6420436f7572742054657261737365",
+      "message": "Opening hours for Nice view on the Atlas mountains from the Food Court Terasse could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e366028fb9ec1fc0594d7276210ca23f40f00103f901cdd2f36f01000000",
+      "message": "Opening hours for Tannery could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5170b8ea950df61fc059676cf97612a13f40f00103f9011641e6110100000092030b4461722043686572696661",
+      "message": "Opening hours for Dar Cherifa could not be verified; check before you go.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5174136ba79cf51fc059a89047545ea13f40f00103f9013b273ec90200000092031c53756268616e204172742047616c6c657279204d617272616b656368",
+      "message": "Opening hours for Subhan Art Gallery Marrakech could not be verified; check before you go.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513c201a27cff61fc059ecc97e0bb2a13f40f00103f901ab3ae611010000009203155a696d726f64612041727427732047616c65726965",
+      "message": "Opening hours for Zimroda Art's Galerie could not be verified; check before you go.",
+      "day": "2027-04-18"
+    }
+  ]
+}

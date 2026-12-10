@@ -1,0 +1,18 @@
+{
+  "id": "lisbon-3",
+  "destination": "Lisbon",
+  "start_date": "2027-05-03",
+  "end_date": "2027-05-06",
+  "interests": [
+    "history",
+    "religion",
+    "food"
+  ],
+  "pace": "packed",
+  "budget": null,
+  "travellers": 2,
+  "must_do": [
+    "Oceanário de Lisboa",
+    "Calouste Gulbenkian Museum"
+  ]
+}

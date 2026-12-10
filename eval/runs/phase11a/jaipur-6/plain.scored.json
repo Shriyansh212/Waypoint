@@ -1,0 +1,186 @@
+{
+  "seconds": 42.90699999999197,
+  "cost_usd": 0.09876410000000001,
+  "calls": 1,
+  "tokens": 6431,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 24
+  },
+  "warnings": 0,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Hawa Mahal",
+      "message": "unmapped:Hawa Mahal is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:City Palace",
+      "message": "unmapped:City Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Johari Bazaar",
+      "message": "unmapped:Johari Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bapu Bazaar",
+      "message": "unmapped:Bapu Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Tripolia Bazaar",
+      "message": "unmapped:Tripolia Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bar Palladio",
+      "message": "unmapped:Bar Palladio is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Amer Fort",
+      "message": "unmapped:Amer Fort is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jal Mahal viewpoint",
+      "message": "unmapped:Jal Mahal viewpoint is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Anokhi Museum of Hand Printing",
+      "message": "unmapped:Anokhi Museum of Hand Printing is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:World Trade Park Mall",
+      "message": "unmapped:World Trade Park Mall is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Albert Hall Museum (evening hours)",
+      "message": "unmapped:Albert Hall Museum (evening hours) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Polo Bar, Rambagh Palace",
+      "message": "unmapped:Polo Bar, Rambagh Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kishanpol Bazaar",
+      "message": "unmapped:Kishanpol Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Chandpole Bazaar",
+      "message": "unmapped:Chandpole Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Gem Palace",
+      "message": "unmapped:Gem Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Patrika Gate",
+      "message": "unmapped:Patrika Gate is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Nehru Bazaar",
+      "message": "unmapped:Nehru Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Tapri Central",
+      "message": "unmapped:Tapri Central is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jantar Mantar",
+      "message": "unmapped:Jantar Mantar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Rajasthali Emporium",
+      "message": "unmapped:Rajasthali Emporium is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Sanganer block-print shops",
+      "message": "unmapped:Sanganer block-print shops is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Sireh Deori Bazaar",
+      "message": "unmapped:Sireh Deori Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bar Palladio",
+      "message": "unmapped:Bar Palladio is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Tapri Central",
+      "message": "unmapped:Tapri Central is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    }
+  ]
+}

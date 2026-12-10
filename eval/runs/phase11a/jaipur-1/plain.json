@@ -1,0 +1,119 @@
+{
+  "prompt": "Plan a 3-day trip to Jaipur for 2 traveller(s).\nDays:\n  Day 1: Monday 2027-03-01\n  Day 2: Tuesday 2027-03-02\n  Day 3: Wednesday 2027-03-03\nInterests: history, museums.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): Jaipur Haveli.\nMUST-DO places (every one must appear): City Palace, Hawa Mahal.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 15.797000000005937,
+  "raw_text": "Day 1 (Monday 2027-03-01)\n09:30-11:30 City Palace - est. cost $34\n11:45-12:30 Hawa Mahal - est. cost $2\n13:30-14:30 Jantar Mantar - est. cost $5\n15:00-16:30 Albert Hall Museum - est. cost $4\n\nDay 2 (Tuesday 2027-03-02)\n08:30-11:00 Amber Fort - est. cost $12\n11:30-13:00 Jaigarh Fort - est. cost $3\n14:30-16:00 Anokhi Museum of Hand Printing - est. cost $2\n16:15-16:45 Jal Mahal - est. cost $0\n\nDay 3 (Wednesday 2027-03-03)\n09:00-10:00 Govind Dev Ji Temple - est. cost $0\n10:30-12:30 Nahargarh Fort - est. cost $5\n14:30-15:30 Gaitore Ki Chhatriyan - est. cost $1\n15:45-16:30 Isarlat Sargasuli - est. cost $2",
+  "mapper_seconds": 9.98399999999674,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "City Palace",
+            "candidate_id": "geoapify:519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365",
+            "start": "09:30",
+            "end": "11:30",
+            "est_cost_usd": 34.0
+          },
+          {
+            "name": "Hawa Mahal",
+            "candidate_id": null,
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 2.0
+          },
+          {
+            "name": "Jantar Mantar",
+            "candidate_id": null,
+            "start": "13:30",
+            "end": "14:30",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Albert Hall Museum",
+            "candidate_id": "geoapify:51d36326ad72f4524059b46ce72565e93a40f00102f901c044af0d00000000920312416c626572742048616c6c204d757365756d",
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 4.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Amber Fort",
+            "candidate_id": null,
+            "start": "08:30",
+            "end": "11:00",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "Jaigarh Fort",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "13:00",
+            "est_cost_usd": 3.0
+          },
+          {
+            "name": "Anokhi Museum of Hand Printing",
+            "candidate_id": null,
+            "start": "14:30",
+            "end": "16:00",
+            "est_cost_usd": 2.0
+          },
+          {
+            "name": "Jal Mahal",
+            "candidate_id": "geoapify:517ace4d0227f6524059b454536c16f43a40f00102f901f0c90b08000000009203094a616c204d6168616c",
+            "start": "16:15",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Govind Dev Ji Temple",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Nahargarh Fort",
+            "candidate_id": "geoapify:514caf325e34f452405936e3dec5fbef3a40f00101f901ea4921000000000092030d4e6168617267616820466f7274",
+            "start": "10:30",
+            "end": "12:30",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Gaitore Ki Chhatriyan",
+            "candidate_id": "geoapify:5116ad7b3fc7f4524059c667a5c362f13a40f00102f901e005b90f0000000092030c526f79616c20476169746f72",
+            "start": "14:30",
+            "end": "15:30",
+            "est_cost_usd": 1.0
+          },
+          {
+            "name": "Isarlat Sargasuli",
+            "candidate_id": null,
+            "start": "15:45",
+            "end": "16:30",
+            "est_cost_usd": 2.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.17670450000000001,
+    "tokens": 3012
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.06271610000000001,
+    "tokens": 3521
+  }
+}

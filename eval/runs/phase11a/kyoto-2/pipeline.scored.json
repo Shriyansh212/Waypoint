@@ -1,0 +1,39 @@
+{
+  "seconds": 45.28100000000268,
+  "cost_usd": 0.13848576,
+  "calls": 3,
+  "tokens": 13716,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 3,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5175dc949593f860405919c80d104c814140f00102f90198b5041c00000000920309e69cace883bde5afba",
+      "message": "Opening hours for 本能寺 could not be verified; check before you go.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:516a57d7578df8604059b66801da56814140f00103f901b92da01401000000920324e8b488e6ada3e4b880e4bd8de7b994e794b0e4bfa1e995b7e585ace5bea1e5bb9fe68980",
+      "message": "Opening hours for 贈正一位織田信長公御廟所 could not be verified; check before you go.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:517f48801691f8604059cd26b0d0f0804140f00102f901596c6e3300000000920309e8aa93e9a198e5afba",
+      "message": "Opening hours for 誓願寺 could not be verified; check before you go.",
+      "day": "2027-05-05"
+    }
+  ]
+}

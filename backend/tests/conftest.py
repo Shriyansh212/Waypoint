@@ -117,7 +117,18 @@ class FakeCollection:
     @staticmethod
     def _apply(doc, update):
         for key, value in update.get("$set", {}).items():
-            doc[key] = value
+            # Dotted paths, with digits indexing lists, like the real driver.
+            *parents, last = key.split(".")
+            target = doc
+            for part in parents:
+                if isinstance(target, list):
+                    target = target[int(part)]
+                else:
+                    target = target.setdefault(part, {})
+            if isinstance(target, list):
+                target[int(last)] = value
+            else:
+                target[last] = value
         for key, value in update.get("$inc", {}).items():
             doc[key] = doc.get(key, 0) + value
         for key in update.get("$unset", {}):
@@ -264,3 +275,15 @@ def no_nearby_photo_lookups(request, monkeypatch):
         return None
 
     monkeypatch.setattr(photos, "photo_for_name_near", none)
+
+
+@pytest.fixture(autouse=True)
+def no_background_photo_retries(monkeypatch):
+    """Opening a trip starts a background photo retry. API tests do not want a task outliving
+    the request (it would run on a loop the next test has closed); the retry has its own tests."""
+    from app.api import trips
+
+    async def nothing(*args, **kwargs):
+        return False
+
+    monkeypatch.setattr(trips, "maybe_backfill", nothing)

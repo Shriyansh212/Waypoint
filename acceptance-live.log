@@ -1,0 +1,64 @@
+
+Running 7 tests using 1 worker
+
+  x  1 e2e\acceptance\live.spec.js:71:1 › 1. new single-city trip: form -> live progress -> itinerary (1.8m)
+  -  2 e2e\acceptance\live.spec.js:127:1 › 2. multi-city trip with a travel day
+  -  3 e2e\acceptance\live.spec.js:177:1 › 3. drag a stop to another day; an impossible move is refused with a reason
+  -  4 e2e\acceptance\live.spec.js:234:1 › 4. chatbot: guide link for a city question; plan edited only after confirmation
+  -  5 e2e\acceptance\live.spec.js:270:1 › 6. group trip: two members, merged plan, a vote that changes the plan, fairness panel
+  -  6 e2e\acceptance\live.spec.js:331:1 › 7. sign-in availability, My trips, and revoking a share link
+  -  7 e2e\acceptance\live.spec.js:360:1 › 8. PDF export
+
+
+  1) e2e\acceptance\live.spec.js:71:1 › 1. new single-city trip: form -> live progress -> itinerary 
+
+    Error: the progress page opens the itinerary by itself
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: undefined
+
+      90 |     await page.goto(`/trips/${state.tripId}`);
+      91 |   });
+    > 92 |   expect.soft(state.stuckA, "the progress page opens the itinerary by itself").toBe(false);
+         |                                                                                ^
+      93 |   await expect(page.getByText("Constraints checked")).toBeVisible();
+      94 |   await page.waitForTimeout(3000); // let tiles and photos load
+      95 |   await shot(page, "1c-itinerary");
+        at c:\Users\Sarthak\Desktop\Waypoint\frontend\e2e\acceptance\live.spec.js:92:80
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/^Weather in /)
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/^Weather in /) with timeout 30000ms
+      - waiting for getByText(/^Weather in /)
+
+
+      119 |   await expect(page.getByText("Where to stay")).toBeVisible();
+      120 |   expect(links, "booking links").toBeGreaterThan(0);
+    > 121 |   await expect(page.getByText(/^Weather in /)).toBeVisible();
+          |                                                ^
+      122 |   expect(trip.result.checks.failed).toBe(0);
+      123 |   expect(errors).toEqual([]);
+      124 | });
+        at c:\Users\Sarthak\Desktop\Waypoint\frontend\e2e\acceptance\live.spec.js:121:48
+
+    Error Context: acceptance-out\traces\live-1-new-single-city-trip-form---live-progress---itinerary\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    acceptance-out\traces\live-1-new-single-city-trip-form---live-progress---itinerary\trace.zip
+    Usage:
+
+        npx playwright show-trace acceptance-out\traces\live-1-new-single-city-trip-form---live-progress---itinerary\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e\acceptance\live.spec.js:71:1 › 1. new single-city trip: form -> live progress -> itinerary ─
+  6 did not run

@@ -1,0 +1,81 @@
+{
+  "seconds": 54.953000000008615,
+  "cost_usd": 0.16472964,
+  "calls": 3,
+  "tokens": 16495,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 9,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5196a24bee664822c059a7727f9aff5b4340f00103f9012ea7651c010000009203124d697261646f75726f20646f20546f72656c",
+      "message": "Opening hours for Miradouro do Torel could not be verified; check before you go.",
+      "day": "2027-05-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5188ee40de754822c0596b08500b0f5c4340f00102f901467956020000000092030f4a617264696d20646f20546f72656c",
+      "message": "Opening hours for Jardim do Torel could not be verified; check before you go.",
+      "day": "2027-05-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5130b0d870a24b22c05901929f43cf5a4340f00103f901c8db7e9f0200000092031b4d697261646f75726f2064652053616e7461204361746172696e61",
+      "message": "Opening hours for Miradouro de Santa Catarina could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519baabbbd434c22c059a9a08941fb5b4340f00102f901e61d6d020000000092031a4a617264696d20426f74c3a26e69636f206465204c6973626f61",
+      "message": "Opening hours for Jardim Botânico de Lisboa could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515f06d056284c22c059baeefe58ae5b4340f00102f901d0478b09000000009203184a617264696d20646f205072c3ad6e63697065205265616c",
+      "message": "Opening hours for Jardim do Príncipe Real could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5145d2133bbf4922c0595bd6581d945b4340f00103f9012536fe18000000009203254d697261646f75726f2064652053c3a36f20506564726f20646520416c63c3a26e74617261",
+      "message": "Opening hours for Miradouro de São Pedro de Alcântara could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513fa9f6e9784422c059c3bcc799265b4340f00103f901370b636b000000009203224d697261646f75726f20646f2043617374656c6f2064652053c3a36f204a6f726765",
+      "message": "Opening hours for Miradouro do Castelo de São Jorge could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f6d4eaabab4222c059345bc3561a5b4340f00103f901127ea744010000009203184d697261646f75726f2064652053616e7461204c757a6961",
+      "message": "Opening hours for Miradouro de Santa Luzia could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ebfcdb65bf4222c059063708292e5b4340f00103f9010d7ea7440100000092031b4d697261646f75726f2064617320506f7274617320646f20536f6c",
+      "message": "Opening hours for Miradouro das Portas do Sol could not be verified; check before you go.",
+      "day": "2027-05-21"
+    }
+  ]
+}

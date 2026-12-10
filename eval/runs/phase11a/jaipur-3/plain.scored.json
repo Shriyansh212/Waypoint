@@ -1,0 +1,186 @@
+{
+  "seconds": 36.14100000000326,
+  "cost_usd": 0.10690939999999999,
+  "calls": 1,
+  "tokens": 5850,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 22
+  },
+  "warnings": 2,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Albert Hall Museum",
+      "message": "unmapped:Albert Hall Museum is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:City Palace",
+      "message": "unmapped:City Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jantar Mantar",
+      "message": "unmapped:Jantar Mantar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-13"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514ffc6200f2f45240597396a3117dec3a40f00103f9016d25ddb401000000",
+      "message": "Opening hours for Wind Palace could not be verified; check before you go.",
+      "day": "2027-04-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jal Mahal viewpoint",
+      "message": "unmapped:Jal Mahal viewpoint is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Birla Mandir",
+      "message": "unmapped:Birla Mandir is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-13"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Panna Meena ka Kund",
+      "message": "unmapped:Panna Meena ka Kund is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-14"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Nahargarh Fort",
+      "message": "unmapped:Nahargarh Fort is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-14"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jaigarh Fort",
+      "message": "unmapped:Jaigarh Fort is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-14"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Amber Fort",
+      "message": "unmapped:Amber Fort is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-14"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jal Mahal viewpoint",
+      "message": "unmapped:Jal Mahal viewpoint is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-14"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kanak Vrindavan Garden",
+      "message": "unmapped:Kanak Vrindavan Garden is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-14"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Galtaji Temple",
+      "message": "unmapped:Galtaji Temple is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-15"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Anokhi Museum of Hand Printing",
+      "message": "unmapped:Anokhi Museum of Hand Printing is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-15"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:511abd8cd7c8f3524059fe7b16d055e03a40f00102f90108ad5644000000009203134a617761686172206b616c61204b656e647261",
+      "message": "Opening hours for Jawahar kala Kendra could not be verified; check before you go.",
+      "day": "2027-04-15"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Gaitore Ki Chhatriyan",
+      "message": "unmapped:Gaitore Ki Chhatriyan is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-15"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Sisodia Rani Garden",
+      "message": "unmapped:Sisodia Rani Garden is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-15"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Moti Doongri Ganesh Temple",
+      "message": "unmapped:Moti Doongri Ganesh Temple is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-15"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Patrika Gate",
+      "message": "unmapped:Patrika Gate is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Sanganer Block Printing Workshop",
+      "message": "unmapped:Sanganer Block Printing Workshop is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jaipur Centre for Art",
+      "message": "unmapped:Jaipur Centre for Art is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Johari Bazaar",
+      "message": "unmapped:Johari Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bapu Bazaar",
+      "message": "unmapped:Bapu Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Birla Mandir",
+      "message": "unmapped:Birla Mandir is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-16"
+    }
+  ]
+}

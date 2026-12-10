@@ -1,0 +1,144 @@
+{
+  "seconds": 37.187000000005355,
+  "cost_usd": 0.1085729,
+  "calls": 1,
+  "tokens": 5968,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 1,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 15
+  },
+  "warnings": 2,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Koutoubia Mosque",
+      "message": "unmapped:Koutoubia Mosque is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:El Badi Palace",
+      "message": "unmapped:El Badi Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515f0d03f57bef1fc0598c197291969f3f40f00102f901b8ae8d02000000009203354d7573c3a96520446172205369205361c3af6420d985d8aad8add98120d8afd8a7d8b120d8a7d984d8b3d98a20d8b3d8b9d98ad8af",
+      "message": "Opening hours for Musée Dar Si Saïd متحف دار السي سعيد could not be verified; check before you go.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51bff6fbb1b0f11fc05907e3aa7eaea13f40f00101f901e59c4600000000009203274d7573c3a965206465204d617272616b65636820d985d8aad8add98120d985d8b1d8a7d983d8b4",
+      "message": "Only 8 min between leaving Oukaimden (08:52) and Musée de Marrakech متحف مراكش (09:00), but the trip takes 8 min.",
+      "day": "2027-03-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Almoravid Koubba",
+      "message": "unmapped:Almoravid Koubba is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Ben Youssef Madrasa",
+      "message": "unmapped:Ben Youssef Madrasa is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Maison de la Photographie",
+      "message": "unmapped:Maison de la Photographie is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Le Jardin Secret",
+      "message": "unmapped:Le Jardin Secret is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Majorelle Garden",
+      "message": "unmapped:Majorelle Garden is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e05b9105780120c05972648e2f53a43f40f00102f90164d4d9070000000092030f4d7573c3a9652042657262c3a87265",
+      "message": "Opening hours for Musée Berbère could not be verified; check before you go.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Menara Gardens",
+      "message": "unmapped:Menara Gardens is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bait Dakira Jewish Museum",
+      "message": "unmapped:Bait Dakira Jewish Museum is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Miaara Jewish Cemetery",
+      "message": "unmapped:Miaara Jewish Cemetery is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kasbah Mosque",
+      "message": "unmapped:Kasbah Mosque is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Musée Boucharouite",
+      "message": "unmapped:Musée Boucharouite is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Dar Cherifa",
+      "message": "unmapped:Dar Cherifa is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Mouassine Museum",
+      "message": "unmapped:Mouassine Museum is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Souk Semmarine",
+      "message": "unmapped:Souk Semmarine is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    }
+  ]
+}

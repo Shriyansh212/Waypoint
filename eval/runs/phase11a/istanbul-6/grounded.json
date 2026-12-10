@@ -1,0 +1,208 @@
+{
+  "prompt": "Plan a 4-day trip to Istanbul for 2 traveller(s).\nDays:\n  Day 1: Friday 2027-04-16\n  Day 2: Saturday 2027-04-17\n  Day 3: Sunday 2027-04-18\n  Day 4: Monday 2027-04-19\nInterests: art, viewpoints.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): The Ambassador Hotel.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Hodjapasha | 41.01418,28.97565 | hours: unknown\n- Terrace | 41.00999,28.97653 | hours: unknown\n- Eirene Tower Sanat Galerisi | 41.01451,28.96870 | hours: unknown\n- вид на aya Sofia | 41.01009,28.97792 | hours: unknown\n- Sağır Han | 41.01438,28.96834 | hours: unknown\n- Harmony hotel teras | 41.00264,28.97357 | hours: unknown\n- Sergi Alanı | 41.01366,28.98730 | hours: unknown\n- Agora hotel terrace | 41.01054,28.97619 | hours: unknown\n- Dostlar Tiyatrosu | 41.01898,28.96482 | hours: unknown\n- Overlook over the East | 41.00895,28.98206 | hours: unknown\n- Reşat Nuri Sahnesi | 41.01585,28.95624 | hours: unknown\n- Dolphins | 41.00268,28.98140 | hours: unknown\n- Terziler Sinagogu  / Schneidertempel Sanat Merkezi | 41.02408,28.97407 | hours: unknown\n- Cesme | 41.01166,28.97194 | hours: unknown\n- x-ist | 41.02574,28.98047 | hours: unknown\n- окна с узорами | 41.01221,28.98093 | hours: unknown\n- GalataArt | 41.02652,28.97469 | hours: unknown\n- милый дворик | 41.01138,28.96902 | hours: unknown\n- Casa Botter - Sanat ve Tasarim Merkezi | 41.02927,28.97528 | hours: unknown\n- стена для фото | 41.01464,28.97859 | hours: unknown\n- Bulgur Palas | 41.00701,28.94393 | hours: Tu-Su 10:00-21:00\n- проход к секретному кафе | 41.01342,28.96872 | hours: unknown\n- Fotografevi | 41.03039,28.98635 | hours: unknown\n- محل بيع فضه نسايي السوق المصري | 41.01628,28.97126 | hours: unknown\n- SALT Beyoğlu | 41.03207,28.97610 | hours: Tu-Sa 11:00-19:00; Su 11:00-18:00\n- Taht Istanbul | 41.01582,28.96629 | hours: unknown\n- Garaj Istanbul | 41.03238,28.97745 | hours: unknown\n- Вид на Девичью башню | 41.01697,28.98664 | hours: unknown\n- Borusan Art Center | 41.03381,28.98039 | hours: unknown\n- Sarayburnu Manzarası | 41.01754,28.98575 | hours: unknown\n- Ortaoyuncular Tiyatrosu | 41.03437,28.97919 | hours: unknown\n- Üsküdar Musahipzade Celal Sahnesi | 41.01967,29.01282 | hours: unknown\n- Atatürk Kültür Merkezi | 41.03654,28.98825 | hours: unknown\n- Kuzey Makedonya Kültür Merkezi | 41.03718,28.98760 | hours: Mo-Fr 09:00-17:00\n- Sinemasal House | 41.03189,28.94867 | hours: Mo-Su 09:00-19:00\n- Çevre Tiyatrosu | 41.00678,28.93060 | hours: unknown\n- Semaver Kumpanya Çevre Tiyatrosu | 41.00674,28.93041 | hours: unknown\n- Kerem Yılmazer Sahnesi | 41.01706,29.02381 | hours: unknown\n- Haldun Taner Sahnesi | 40.99189,29.02345 | hours: unknown\n- Yeldeğirmeni Sanat Merkezi | 40.99645,29.02786 | hours: unknown\n- Harbiye Muhsin Ertuğrul Tiyatrosu | 41.04645,28.98865 | hours: unknown\n- Harbiye Cemil Topuzlu Açık Hava Tiyatrosu | 41.04611,28.99004 | hours: unknown\n- Köşe | 40.99520,29.02780 | hours: unknown\n- Galleria Mavist | 40.99525,29.02840 | hours: unknown\n- Eirene Tower Sanat Galerisi | 41.01451,28.96870 | hours: unknown\n- Sergi Alanı | 41.01366,28.98730 | hours: unknown\n- x-ist | 41.02574,28.98047 | hours: unknown\n- GalataArt | 41.02652,28.97469 | hours: unknown\n- Casa Botter - Sanat ve Tasarim Merkezi | 41.02927,28.97528 | hours: unknown\n- Fotografevi | 41.03039,28.98635 | hours: unknown\n- SALT Beyoğlu | 41.03207,28.97610 | hours: Tu-Sa 11:00-19:00; Su 11:00-18:00\n- Galleria Mavist | 40.99525,29.02840 | hours: unknown\n- Hobby Galeri | 40.98756,29.02527 | hours: unknown\n- Bahariye Sanat | 40.98718,29.02700 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 20.437000000005355,
+  "raw_text": "Day 1 (Friday 2027-04-16)\n09:30-10:30 Sağır Han - est. cost $0\n10:45-11:45 Eirene Tower Sanat Galerisi - est. cost $0\n12:00-12:30 проход к секретному кафе - est. cost $0\n13:30-14:15 милый дворик - est. cost $0\n14:30-15:15 Cesme - est. cost $0\n15:30-16:30 Agora hotel terrace - est. cost $0\n\nDay 2 (Saturday 2027-04-17)\n09:30-10:15 Terrace - est. cost $0\n10:30-11:15 Overlook over the East - est. cost $0\n11:30-12:00 окна с узорами - est. cost $0\n12:15-12:45 стена для фото - est. cost $0\n14:00-14:45 Sarayburnu Manzarası - est. cost $0\n15:00-15:45 Вид на Девичью башню - est. cost $0\n\nDay 3 (Sunday 2027-04-18)\n09:30-10:30 Casa Botter - Sanat ve Tasarim Merkezi - est. cost $0\n10:45-11:30 GalataArt - est. cost $0\n11:45-12:30 Terziler Sinagogu / Schneidertempel Sanat Merkezi - est. cost $0\n13:30-15:00 SALT Beyoğlu - est. cost $0\n15:30-16:15 Fotografevi - est. cost $0\n16:30-17:15 x-ist - est. cost $0\n\nDay 4 (Monday 2027-04-19)\n09:30-10:15 Harmony hotel teras - est. cost $0\n10:30-11:15 Dolphins - est. cost $0\n11:45-12:30 Sergi Alanı - est. cost $0\n14:00-15:00 Taht Istanbul - est. cost $0\n15:15-16:00 Hodjapasha - est. cost $0\n16:15-17:00 محل بيع فضه نسايي السوق المصري - est. cost $0",
+  "mapper_seconds": 12.530999999988126,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Sağır Han",
+            "candidate_id": "geoapify:51ae772403e5f73c405980e09c5bd7814440f00103f901fd7bbe1b0300000092030b5361c49fc4b1722048616e",
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Eirene Tower Sanat Galerisi",
+            "candidate_id": null,
+            "start": "10:45",
+            "end": "11:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "проход к секретному кафе",
+            "candidate_id": "geoapify:510de2033bfef73c4059c6c958c8b7814440f00103f901391ff22d02000000",
+            "start": "12:00",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "милый дворик",
+            "candidate_id": "geoapify:512dd1596611f83c4059ca56f20c75814440f00103f90171007a2d02000000",
+            "start": "13:30",
+            "end": "14:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Cesme",
+            "candidate_id": "geoapify:511e2f490ad1f83c405913a2d7fa7d814440f00103f901e8e8a630010000009203054365736d65",
+            "start": "14:30",
+            "end": "15:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Agora hotel terrace",
+            "candidate_id": "geoapify:51dd932ccce7f93c4059bad7497d59814440f00103f901011e313101000000",
+            "start": "15:30",
+            "end": "16:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Terrace",
+            "candidate_id": "geoapify:515a7f4b00fef93c4059c4a9205047814440f00103f90121d33b980200000092030754657272616365",
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Overlook over the East",
+            "candidate_id": "geoapify:51a14acd1e68fb3c40599a9f765325814440f00103f901730b2ccd01000000",
+            "start": "10:30",
+            "end": "11:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "окна с узорами",
+            "candidate_id": "geoapify:51f60258891efb3c40593f2b7af18f814440f00103f901794b1a3002000000",
+            "start": "11:30",
+            "end": "12:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "стена для фото",
+            "candidate_id": "geoapify:513f2201fe84fa3c40593a877ce1df814440f00103f901f514163002000000",
+            "start": "12:15",
+            "end": "12:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sarayburnu Manzarası",
+            "candidate_id": "geoapify:5131ac87d459fc3c405975e382d83e824440f00103f901118a82300100000092031553617261796275726e75204d616e7a61726173c4b1",
+            "start": "14:00",
+            "end": "14:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Вид на Девичью башню",
+            "candidate_id": "geoapify:51bac4ecc094fc3c4059c69569ea2b824440f00103f9011970459802000000",
+            "start": "15:00",
+            "end": "15:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Casa Botter - Sanat ve Tasarim Merkezi",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "GalataArt",
+            "candidate_id": null,
+            "start": "10:45",
+            "end": "11:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Terziler Sinagogu / Schneidertempel Sanat Merkezi",
+            "candidate_id": "geoapify:517ee13a6b5cf93c4059c4c610ef14834440f00102f901d83ef821000000009203325465727a696c65722053696e61676f677520202f205363686e656964657274656d70656c2053616e6174204d65726b657a69",
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "SALT Beyoğlu",
+            "candidate_id": null,
+            "start": "13:30",
+            "end": "15:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Fotografevi",
+            "candidate_id": null,
+            "start": "15:30",
+            "end": "16:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "x-ist",
+            "candidate_id": null,
+            "start": "16:30",
+            "end": "17:15",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "Harmony hotel teras",
+            "candidate_id": "geoapify:51d55350f63bf93c4059e690798956804440f00103f901e5c05ded010000009203134861726d6f6e7920686f74656c207465726173",
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Dolphins",
+            "candidate_id": "geoapify:51286618d23cfb3c4059504134a957804440f00103f901ee09ce7f01000000",
+            "start": "10:30",
+            "end": "11:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sergi Alanı",
+            "candidate_id": null,
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Taht Istanbul",
+            "candidate_id": "geoapify:510bd869ff5ef73c4059f10b546b06824440f00103f90193d31de201000000",
+            "start": "14:00",
+            "end": "15:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Hodjapasha",
+            "candidate_id": "geoapify:51bac2bb5cc4f93c405910292ec7d0814440f00103f9013dac82300100000092030a486f646a617061736861",
+            "start": "15:15",
+            "end": "16:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "محل بيع فضه نسايي السوق المصري",
+            "candidate_id": "geoapify:512f06c545a4f83c40595486167e15824440f00103f901ad09a81101000000",
+            "start": "16:15",
+            "end": "17:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.1109378,
+    "tokens": 6096
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0861853,
+    "tokens": 4855
+  }
+}

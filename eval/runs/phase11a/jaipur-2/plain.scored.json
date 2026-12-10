@@ -1,0 +1,60 @@
+{
+  "seconds": 11.797000000005937,
+  "cost_usd": 0.1752281,
+  "calls": 1,
+  "tokens": 1756,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 5
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Amber Fort",
+      "message": "unmapped:Amber Fort is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jantar Mantar",
+      "message": "unmapped:Jantar Mantar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Johari Bazaar",
+      "message": "unmapped:Johari Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bapu Bazaar",
+      "message": "unmapped:Bapu Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d559d2f6d4f4524059a4c74a276deb3a40f00103f901f15e09a0000000009203164c61786d69204d6973687468616e204268616e646172",
+      "message": "Opening hours for Laxmi Mishthan Bhandar could not be verified; check before you go.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Tripolia Bazaar",
+      "message": "unmapped:Tripolia Bazaar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    }
+  ]
+}

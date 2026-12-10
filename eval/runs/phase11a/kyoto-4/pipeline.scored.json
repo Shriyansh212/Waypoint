@@ -1,0 +1,60 @@
+{
+  "seconds": 73.93700000000536,
+  "cost_usd": 0.20046,
+  "calls": 4,
+  "tokens": 18834,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 6,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514f9326dbbff7604059002e86111d7f4140f00102f9019292290600000000920327e4baace983bde5b882e4b8ade5a4aee58db8e5a3b2e5b882e5a0b4e7acace4b880e5b882e5a0b4",
+      "message": "Opening hours for 京都市中央卸売市場第一市場 could not be verified; check before you go.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519265773745f86040594f8935a671804140f00103f901c1a889d80200000092030b5355494e41e5aea4e794ba",
+      "message": "Opening hours for SUINA室町 could not be verified; check before you go.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5120274c184df86040592aac545051814140f00103f901617c05be0000000092030fe59cb0e4b88be5ba97e88897e8a197",
+      "message": "Opening hours for 地下店舗街 could not be verified; check before you go.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51cb5a917ba0f860405979d60641e0804140f00102f9019552df1c00000000920309e4baace983bd42414c",
+      "message": "Opening hours for 京都BAL could not be verified; check before you go.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+      "message": "Opening hours for 錦市場 could not be verified; check before you go.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:518d2cf41cecf8604059f6dcf8c907814140f00103f901b6b4cf400100000092030ce4baace5b1b1e9a39fe59381",
+      "message": "Opening hours for 京山食品 could not be verified; check before you go.",
+      "day": "2027-06-09"
+    }
+  ]
+}

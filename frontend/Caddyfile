@@ -1,0 +1,8 @@
+# Serves the built single-page app. Every path that is not a file falls back to index.html so
+# deep links like /trips/<id> work. The API is called directly (VITE_API_BASE_URL), not proxied.
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	try_files {path} /index.html
+	file_server
+}

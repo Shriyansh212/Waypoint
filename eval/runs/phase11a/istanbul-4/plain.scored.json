@@ -1,0 +1,88 @@
+{
+  "seconds": 20.343999999997322,
+  "cost_usd": 0.0972929,
+  "calls": 1,
+  "tokens": 3774,
+  "ok": true,
+  "rules": {
+    "CLOSED": 1,
+    "TRANSFER": 1,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 7
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:512c02d302e2fa3c40591ce756ad16814440f00102f901c35f8c0600000000920308417961736f667961",
+      "message": "Only 0 min between leaving Star Holiday Hotel (09:00) and Ayasofya (09:00), but the trip takes 0 min.",
+      "day": "2027-03-04"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Hippodrome of Constantinople",
+      "message": "unmapped:Hippodrome of Constantinople is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-04"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Süleymaniye Mosque",
+      "message": "unmapped:Süleymaniye Mosque is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:517e54c37e4ff83c405980f0a1444b814440f00103f9015e1671190100000092030c4b6170616c69204361727369",
+      "message": "Opening hours for Kapali Carsi could not be verified; check before you go.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Rüstem Pasha Mosque",
+      "message": "unmapped:Rüstem Pasha Mosque is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "CLOSED",
+      "severity": "error",
+      "item": "geoapify:5160058c0c39fa3c40591783d5ba8c804440f00102f9015220c8440000000092032042c3bc79c3bc6b205361726179204d6f7a61696b6c657269204dc3bc7a657369",
+      "message": "Büyük Saray Mozaikleri Müzesi is visited 15:45-16:45 on Friday, but it is closed all day.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Chora Church (Kariye Mosque)",
+      "message": "unmapped:Chora Church (Kariye Mosque) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Aqueduct of Valens",
+      "message": "unmapped:Aqueduct of Valens is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Little Hagia Sophia Mosque",
+      "message": "unmapped:Little Hagia Sophia Mosque is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Column of Constantine (Çemberlitaş)",
+      "message": "unmapped:Column of Constantine (Çemberlitaş) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-06"
+    }
+  ]
+}

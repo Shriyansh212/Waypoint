@@ -1,0 +1,81 @@
+{
+  "seconds": 56.953999999997905,
+  "cost_usd": 0.14376226,
+  "calls": 3,
+  "tokens": 15610,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 9,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510f26c5c727f41fc0595a924d0350a03f40f00103f90185c28d7e0100000092030e536e61636b204c6120506c616365",
+      "message": "Opening hours for Snack La Place could not be verified; check before you go.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d151ba237ef01fc0599572a8a7b99e3f40f00102f9019810af01000000009203194a617264696e205369646920486d656420456c204b616d656c",
+      "message": "Opening hours for Jardin Sidi Hmed El Kamel could not be verified; check before you go.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51332c6f2a9d0120c059fc02bac914a43f40f00102f9013a48ba090000000092031642617373696e2064657320636172706573204b6fc3af",
+      "message": "Opening hours for Bassin des carpes Koï could not be verified; check before you go.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e366028fb9ec1fc0594d7276210ca23f40f00103f901cdd2f36f01000000",
+      "message": "Opening hours for Tannery could not be verified; check before you go.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513c453bb5eafa1fc059af34dde57a9f3f40f00102f90116a3b6150000000092031050617263204c616c6c61204861736e61",
+      "message": "Opening hours for Parc Lalla Hasna could not be verified; check before you go.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51950e0d283df81fc059c4bed0142b9f3f40f00102f901d2abfa0c000000009203124a617264696e2053696469204d696d6f756e",
+      "message": "Opening hours for Jardin Sidi Mimoun could not be verified; check before you go.",
+      "day": "2027-05-24"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e8bde52483fc1fc0592b133a94ad9e3f40f00102f90167488707000000009203164a617264696e73206465204c61204d616d6f756e6961",
+      "message": "Opening hours for Jardins de La Mamounia could not be verified; check before you go.",
+      "day": "2027-05-24"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ebfc80ac4c0520c0599f9e2dd6269e3f40f00103f901695059af0100000092033c4e6963652076696577206f6e207468652041746c6173206d6f756e7461696e732066726f6d2074686520466f6f6420436f7572742054657261737365",
+      "message": "Opening hours for Nice view on the Atlas mountains from the Food Court Terasse could not be verified; check before you go.",
+      "day": "2027-05-24"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51509ec3c606f41fc059b374aa2116a03f40f00103f901309f5f270000000092031d4772616e642042616c636f6e20647520436166c3a920476c6163696572",
+      "message": "Opening hours for Grand Balcon du Café Glacier could not be verified; check before you go.",
+      "day": "2027-05-24"
+    }
+  ]
+}

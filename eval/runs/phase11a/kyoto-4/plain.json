@@ -1,0 +1,133 @@
+{
+  "prompt": "Plan a 3-day trip to Kyoto for 3 traveller(s).\nDays:\n  Day 1: Monday 2027-06-07\n  Day 2: Tuesday 2027-06-08\n  Day 3: Wednesday 2027-06-09\nInterests: shopping, markets, nightlife.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): ホテルグレイスリー 京都三条.\nBudget: $250 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Fushimi Inari Taisha.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 14.25,
+  "raw_text": "Day 1 (Monday 2027-06-07)\n09:30-11:30 Fushimi Inari Taisha - est. cost $0\n12:30-14:00 Nishiki Market - est. cost $25\n14:15-15:45 Teramachi Shopping Arcade - est. cost $15\n16:00-17:30 Shinkyogoku Shopping Street - est. cost $10\n19:00-20:45 Pontocho Alley - est. cost $25\n\nDay 2 (Tuesday 2027-06-08)\n10:30-12:00 Kyoto Handicraft Center - est. cost $15\n12:30-14:00 Kyoto Station Building shops - est. cost $10\n14:30-16:00 Kyoto Daimaru Department Store - est. cost $10\n16:30-18:00 Gion Shijo shopping district - est. cost $10\n19:00-21:00 Kiyamachi Street - est. cost $25\n\nDay 3 (Wednesday 2027-06-09)\n10:30-12:00 Demachiyanagi Masugata Shopping Street - est. cost $10\n13:00-14:30 Nishiki Market - est. cost $20\n15:00-16:30 Teramachi Kyogoku Shopping Street - est. cost $10\n19:00-21:00 Pontocho Alley - est. cost $25",
+  "mapper_seconds": 12.235000000000582,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Fushimi Inari Taisha",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Nishiki Market",
+            "candidate_id": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+            "start": "12:30",
+            "end": "14:00",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "Teramachi Shopping Arcade",
+            "candidate_id": null,
+            "start": "14:15",
+            "end": "15:45",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Shinkyogoku Shopping Street",
+            "candidate_id": null,
+            "start": "16:00",
+            "end": "17:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Pontocho Alley",
+            "candidate_id": null,
+            "start": "19:00",
+            "end": "20:45",
+            "est_cost_usd": 25.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Kyoto Handicraft Center",
+            "candidate_id": null,
+            "start": "10:30",
+            "end": "12:00",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Kyoto Station Building shops",
+            "candidate_id": null,
+            "start": "12:30",
+            "end": "14:00",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Kyoto Daimaru Department Store",
+            "candidate_id": null,
+            "start": "14:30",
+            "end": "16:00",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Gion Shijo shopping district",
+            "candidate_id": null,
+            "start": "16:30",
+            "end": "18:00",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Kiyamachi Street",
+            "candidate_id": null,
+            "start": "19:00",
+            "end": "21:00",
+            "est_cost_usd": 25.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Demachiyanagi Masugata Shopping Street",
+            "candidate_id": null,
+            "start": "10:30",
+            "end": "12:00",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Nishiki Market",
+            "candidate_id": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+            "start": "13:00",
+            "end": "14:30",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Teramachi Kyogoku Shopping Street",
+            "candidate_id": null,
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Pontocho Alley",
+            "candidate_id": null,
+            "start": "19:00",
+            "end": "21:00",
+            "est_cost_usd": 25.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.06431619999999999,
+    "tokens": 2815
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.07289849999999999,
+    "tokens": 3730
+  }
+}

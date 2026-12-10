@@ -1,0 +1,16 @@
+{
+  "id": "marrakesh-3",
+  "destination": "Marrakesh",
+  "start_date": "2027-03-05",
+  "end_date": "2027-03-08",
+  "interests": [
+    "history",
+    "museums"
+  ],
+  "pace": "packed",
+  "budget": null,
+  "travellers": 2,
+  "must_do": [
+    "Koutoubia Mosque"
+  ]
+}

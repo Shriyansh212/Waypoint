@@ -1,0 +1,126 @@
+{
+  "prompt": "Plan a 3-day trip to Istanbul for 3 traveller(s).\nDays:\n  Day 1: Thursday 2027-03-04\n  Day 2: Friday 2027-03-05\n  Day 3: Saturday 2027-03-06\nInterests: history, museums.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): Star Holiday Hotel.\nBudget: $250 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Hagia Sophia.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Sultanahmet Meydanı | 41.00652,28.97598 | hours: unknown\n- Ayasofya Tarih ve Deneyim Müzesi | 41.00645,28.97537 | hours: Mo-Su 09:00-19:00\n- Theodosius Dikilitaşı | 41.00593,28.97540 | hours: unknown\n- Türk ve İslam Eserleri Müzesi | 41.00628,28.97491 | hours: Mo-Su 09:00-18:30\n- İbrahim Paşa Sarayı | 41.00641,28.97493 | hours: unknown\n- Marmara Üniversitesi Cumhuriyet Müzesi ve Sanat Galerisi | 41.00519,28.97439 | hours: Tu-Su 10:00-16:00\n- Antiochos Sarayı'nın Kalıntıları | 41.00729,28.97534 | hours: unknown\n- Binbirdirek Sarnıcı | 41.00761,28.97442 | hours: unknown\n- Sultan Ahmet Medresesi | 41.00653,28.97722 | hours: unknown\n- Sağlık Müzesi | 41.00831,28.97523 | hours: unknown\n- Lausos Sarayı'nın Kalıntıları | 41.00759,28.97555 | hours: unknown\n- Marmara Üniversitesi Cumhuriyet Müzesi | 41.00486,28.97396 | hours: unknown\n- Örme Dikilitaş | 41.00541,28.97484 | hours: unknown\n- İstanbul Cumhuriyet Eğitim Müzesi | 41.00496,28.97393 | hours: unknown\n- Eski Sultanahmet Adliye Binası | 41.00677,28.97431 | hours: unknown\n- The Hippodrome Exhibition | 41.00413,28.97519 | hours: unknown\n- Istiklal Marsi | 41.00793,28.97524 | hours: unknown\n- Büyük Saray Mozaikleri Müzesi | 41.00429,28.97743 | hours: closed\n- Milyon Taşı | 41.00807,28.97802 | hours: unknown\n- Şerefiye Sarnıcı | 41.00741,28.97240 | hours: Mo-Su 09:00-18:00\n- Magnaura Sarayı | 41.00545,28.97966 | hours: unknown\n- Türkiye Gazeteciler Cemiyeti Basın Müzesi | 41.00856,28.97222 | hours: unknown\n- Piskoposluk Sarayı | 41.00732,28.98065 | hours: unknown\n- Vezir Hanı | 41.00932,28.97201 | hours: unknown\n- Bukoleon Sarayı Kalıntıları | 41.00245,28.97584 | hours: unknown\n- Halı Müzesi | 41.00873,28.98096 | hours: unknown\n- Çemberlitaş Sütunu | 41.00855,28.97128 | hours: unknown\n- Alay Köşkü | 41.01104,28.97839 | hours: unknown\n- Bizans Lahdi | 41.00435,28.98122 | hours: unknown\n- Aya İrini Kilisesi | 41.00974,28.98106 | hours: unknown\n- Atik Ali Paşa Medresesi | 41.00832,28.96999 | hours: unknown\n- Kapali Carsi | 41.01011,28.96996 | hours: unknown\n- Atik Ali Paşa Medresesi | 41.00841,28.96998 | hours: unknown\n- Eski Şark Eserleri Müzesi | 41.01145,28.98046 | hours: Tu-Su 09:00-19:00\n- Koca Sinan Paşa Külliyesi | 41.00881,28.96906 | hours: unknown\n- Istanbul Photography Museum | 41.00464,28.96775 | hours: Tu-Su 10:00-18:00\n- Kara Mustafa Paşa Külliyesi | 41.00872,28.96776 | hours: unknown\n- Музей Яхья Кемаля Беятлы | 41.00851,28.96774 | hours: unknown\n- Rüstem Paşa Medresesi | 41.01318,28.97270 | hours: unknown\n- İstanbul Arkeoloji Müzesi | 41.01165,28.98173 | hours: Tu-Su 09:00-19:00\n- Bâbüsselâm | 41.01140,28.98324 | hours: unknown\n- Lions Rug and kilims Art Gallery | 41.01287,28.97789 | hours: unknown\n- Beyazıt Meydanı | 41.00924,28.96660 | hours: unknown\n- Yahya Kemal Museum | 41.00874,28.96761 | hours: unknown\n- Zülüflü Baltacılar Koğuşu | 41.01203,28.98226 | hours: unknown\n- İstanbul Arkeoloji Müzeleri | 41.01170,28.98132 | hours: 09:00-21:00\n- SARNIÇ CISTERN | 41.01208,28.98384 | hours: unknown\n- Çinili Köşk | 41.01203,28.98124 | hours: Tu-Su 09:00-19:00\n- Hamal | 41.01449,28.97291 | hours: unknown\n- İslam bilim ve teknoloji tarihi müzesi | 41.01322,28.97897 | hours: Mo-Su 09:00-16:00\n- Saray Mutfakları | 41.01174,28.98462 | hours: unknown\n- Топкапы Дворец | 41.01131,28.98320 | hours: unknown\n- Sohum Kalesi Kitâbesi | 41.01238,28.98404 | hours: unknown\n- Topkapı Sarayı | 41.01134,28.98320 | hours: Mo, We-Su 09:00-18:00\n- Atatürk | 41.01505,28.97682 | hours: unknown\n- Tasciri Spettacolo | 41.01404,28.97561 | hours: unknown\n- Harem-i Hümayûn | 41.01306,28.98327 | hours: unknown\n- Hodjapasta | 41.01427,28.97569 | hours: unknown\n- Ранневизантийская базилика | 41.01272,28.98392 | hours: unknown\n- PTT Müzesi | 41.01472,28.97390 | hours: Mo-Fr 09:00-12:00,12:30-16:00\n- İbrahim Paşa Sarayı | 41.00641,28.97493 | hours: unknown\n- Sultanahmet Camii | 41.00538,28.97685 | hours: Mo-Su 08:30-12:15, 14:00-16:45, 17:45-18:30\n- Sultan Ahmet Türbesi | 41.00678,28.97703 | hours: unknown\n- Sultan Ahmet Medresesi | 41.00653,28.97722 | hours: unknown\n- Alman Çeşmesi | 41.00712,28.97668 | hours: unknown\n- Eski Sultanahmet Adliye Binası | 41.00677,28.97431 | hours: unknown\n- Üçler Mescidi | 41.00553,28.97433 | hours: unknown\n- Haseki Hürrem Hamamı | 41.00695,28.97886 | hours: unknown\n- Keçecizâde Fuad Paşa Türbesi | 41.00656,28.97284 | hours: unknown\n- Sıbyan Mektebi | 41.00803,28.97909 | hours: unknown\n- Sultan III. Murad Türbesi | 41.00788,28.97942 | hours: unknown\n- Ayasofya | 41.00850,28.98001 | hours: Mo-Su 09:00-19:30\n- Şehzadeler Türbesi | 41.00802,28.97939 | hours: unknown\n- Sultan 2. Mahmut Türbesi | 41.00848,28.97259 | hours: unknown\n- Sultan II. Selim Türbesi | 41.00792,28.97970 | hours: unknown\n- Sultan III. Mehmet Türbesi | 41.00778,28.97990 | hours: unknown\n- Katip Sinan Camii | 41.00594,28.97079 | hours: unknown\n- İshakpaşa Hamamı | 41.00657,28.98122 | hours: unknown\n- Cankurtaran Mescidi | 41.00491,28.98079 | hours: unknown\n- Çemberlitaş Sütunu | 41.00855,28.97128 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 17.0,
+  "raw_text": "Day 1 (Thursday 2027-03-04)\n09:30-11:00 Ayasofya - est. cost $80 (whole party)\n11:15-11:45 Sultanahmet Camii - est. cost $0\n11:55-12:15 Sultan Ahmet Türbesi - est. cost $0\n12:20-12:40 Sultanahmet Meydanı - est. cost $0\n12:45-13:00 Theodosius Dikilitaşı - est. cost $0\n\nDay 2 (Friday 2027-03-05)\n09:30-12:00 İstanbul Arkeoloji Müzeleri - est. cost $35 (whole party)\n12:10-12:40 Çinili Köşk - est. cost $0\n12:45-13:30 Eski Şark Eserleri Müzesi - est. cost $0\n14:15-15:30 İslam bilim ve teknoloji tarihi müzesi - est. cost $10 (whole party)\n\nDay 3 (Saturday 2027-03-06)\n09:30-11:30 Türk ve İslam Eserleri Müzesi - est. cost $30 (whole party)\n12:00-12:45 Şerefiye Sarnıcı - est. cost $15 (whole party)\n13:30-14:30 Istanbul Photography Museum - est. cost $10 (whole party)\n15:00-16:30 Kapali Carsi - est. cost $0",
+  "mapper_seconds": 7.5939999999973224,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Ayasofya",
+            "candidate_id": "geoapify:512c02d302e2fa3c40591ce756ad16814440f00102f901c35f8c0600000000920308417961736f667961",
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 80.0
+          },
+          {
+            "name": "Sultanahmet Camii",
+            "candidate_id": "geoapify:51e748f30f13fa3c4059a20cc96eb0804440f00101f901928113010000000092031153756c74616e61686d65742043616d6969",
+            "start": "11:15",
+            "end": "11:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sultan Ahmet Türbesi",
+            "candidate_id": "geoapify:514a8be06c1efa3c405918ebf648de804440f00102f901e53232060000000092031553756c74616e2041686d65742054c3bc7262657369",
+            "start": "11:55",
+            "end": "12:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sultanahmet Meydanı",
+            "candidate_id": "geoapify:51cb8e6fcedaf93c405979ad3bf5d5804440f00102f901564b85010000000092031453756c74616e61686d6574204d657964616ec4b1",
+            "start": "12:20",
+            "end": "12:40",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Theodosius Dikilitaşı",
+            "candidate_id": "geoapify:514325d5d1b3f93c405964fe2e3cc2804440f00102f901c1d9ce42000000009203175468656f646f736975732044696b696c697461c59fc4b1",
+            "start": "12:45",
+            "end": "13:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "İstanbul Arkeoloji Müzeleri",
+            "candidate_id": "geoapify:512214766e36fb3c405971f70d237e814440f00102f9016c67fd130000000092031dc4b07374616e62756c2041726b656f6c6f6a69204dc3bc7a656c657269",
+            "start": "09:30",
+            "end": "12:00",
+            "est_cost_usd": 35.0
+          },
+          {
+            "name": "Çinili Köşk",
+            "candidate_id": "geoapify:5125c85a2b32fb3c40591ba97c0f8a814440f00102f9014bd528060000000092030ec387696e696c69204bc3b6c59f6b",
+            "start": "12:10",
+            "end": "12:40",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Eski Şark Eserleri Müzesi",
+            "candidate_id": "geoapify:51727ca0b4fbfa3c405956ec893a75814440f00102f9014cd528060000000092031b45736b6920c59e61726b20457365726c657269204dc3bc7a657369",
+            "start": "12:45",
+            "end": "13:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "İslam bilim ve teknoloji tarihi müzesi",
+            "candidate_id": "geoapify:514ad63ca29dfa3c40599fd85427b1814440f00103f901d7a8cb3001000000920328c4b0736c616d2062696c696d2076652074656b6e6f6c6f6a6920746172696869206dc3bc7a657369",
+            "start": "14:15",
+            "end": "15:30",
+            "est_cost_usd": 10.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Türk ve İslam Eserleri Müzesi",
+            "candidate_id": "geoapify:513d61890794f93c4059cc0e4cc9cd804440f00103f90160d2c9300100000092032054c3bc726b20766520c4b0736c616d20457365726c657269204dc3bc7a657369",
+            "start": "09:30",
+            "end": "11:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Şerefiye Sarnıcı",
+            "candidate_id": "geoapify:51bd82dfe7eef83c4059805dfff7f2804440f00102f901725cd34400000000920313c59e65726566697965205361726ec4b163c4b1",
+            "start": "12:00",
+            "end": "12:45",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Istanbul Photography Museum",
+            "candidate_id": "geoapify:51bc92e4b9bef73c4059b2e19f0898804440f00103f901c75ebf6b0000000092031b497374616e62756c2050686f746f677261706879204d757365756d",
+            "start": "13:30",
+            "end": "14:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Kapali Carsi",
+            "candidate_id": "geoapify:517e54c37e4ff83c405980f0a1444b814440f00103f9015e1671190100000092030c4b6170616c69204361727369",
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.1064437,
+    "tokens": 6525
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.07907259999999999,
+    "tokens": 4156
+  }
+}

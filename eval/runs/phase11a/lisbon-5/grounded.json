@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Lisbon for 1 traveller(s).\nDays:\n  Day 1: Sunday 2027-06-06\n  Day 2: Monday 2027-06-07\nInterests: shopping, markets, nightlife.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): Lost Lisbon :: Chiado House.\nBudget: $90 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Jerónimos Monastery, São Jorge Castle.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Armazéns do Chiado | 38.71100,-9.13939 | hours: Mo-Su 10:00-23:00\n- Mercado da Baixa | 38.71372,-9.13793 | hours: unknown\n- CR7 Corner | 38.70916,-9.13612 | hours: unknown\n- Espaço Chiado | 38.71124,-9.14242 | hours: unknown\n- mercado de camôes | 38.71203,-9.14309 | hours: unknown\n- Brew | 38.70927,-9.13885 | hours: unknown\n- Centro Comercial Mouraria | 38.71637,-9.13544 | hours: unknown\n- Mercado da Ribeira | 38.70699,-9.14569 | hours: Mo-We 10:00-00:00; Th-Sa 10:00-02:00; Su 10:00-24:00\n- Merendinha | 38.70975,-9.13919 | hours: unknown\n- Centro Comercial Martim Moniz | 38.71679,-9.13662 | hours: unknown\n- Centro Commercial do Mouraria | 38.71678,-9.13537 | hours: unknown\n- D. Afonso o Gordo | 38.71031,-9.13479 | hours: Mo-Su 09:00-00:00\n- Tivoli Fórum | 38.72023,-9.14461 | hours: unknown\n- Feira da Ladra | 38.71539,-9.12593 | hours: unknown\n- The George | 38.71025,-9.13879 | hours: Mo-Fr 17:00-02:00; Sa 11:00-02:00; Su 11:00-01:00\n- Shopping Place | 38.72276,-9.15190 | hours: unknown\n- Mercado de Santa Clara | 38.71553,-9.12561 | hours: We-Fr 10:00-18:00; Tu,Sa 06:00-18:00\n- Banana Cafe Yellow | 38.70796,-9.13167 | hours: unknown\n- Galerias Marquês de Pombal | 38.72588,-9.14783 | hours: unknown\n- Mercado do Forno do Tijolo | 38.72175,-9.13241 | hours: unknown\n- Lisboa Vadia | 38.71153,-9.13549 | hours: unknown\n- Centro Comercial Sol | 38.72790,-9.14517 | hours: Mo-Fr 09:00-20:00; Sa 11:00-18:00\n- Mercado do Forno do Tijolo | 38.72236,-9.13214 | hours: unknown\n- Bruxas beer bar | 38.71156,-9.13556 | hours: unknown\n- Amoreiras Square | 38.72135,-9.16170 | hours: unknown\n- Mercado de Sapadores | 38.72182,-9.12903 | hours: unknown\n- Apprazível | 38.71059,-9.14012 | hours: unknown\n- Amoreiras Plaza | 38.72266,-9.16072 | hours: 24/7\n- Mercado D´Santos | 38.70717,-9.15722 | hours: unknown\n- RubyRosa | 38.71167,-9.13839 | hours: unknown\n- Picoas Plaza | 38.73071,-9.14821 | hours: Mo-Sa 10:00-20:00\n- Mercado D'Santos | 38.70714,-9.15733 | hours: unknown\n- Bartô | 38.71142,-9.13383 | hours: 22:00-02:00\n- Saldanha Residence | 38.73198,-9.14531 | hours: 10:00-22:00\n- Dona Ajuda | 38.72139,-9.15357 | hours: Mo-Su 11:00-19:00\n- Banana Cafe Red | 38.70824,-9.13101 | hours: unknown\n- Amoreiras Shopping Center | 38.72307,-9.16233 | hours: unknown\n- Mercado frutaria | 38.72895,-9.12963 | hours: unknown\n- Cerveja Canil | 38.71237,-9.13712 | hours: unknown\n- Atrium Saldanha | 38.73285,-9.14470 | hours: unknown\n- busca mercado | 38.72951,-9.13012 | hours: unknown\n- Bairrazza | 38.70738,-9.14252 | hours: unknown\n- Centro Comercial Almada | 38.68304,-9.15175 | hours: Mo-Fr 08:00-21:30; Sa 08:00-19:45\n- Mini mercado e frutaria | 38.73038,-9.12867 | hours: unknown\n- Onda Jazz | 38.70943,-9.13102 | hours: unknown\n- Centro Comercial | 38.68347,-9.15295 | hours: unknown\n- lyca | 38.73084,-9.13064 | hours: unknown\n- Antù Cais do Sodré | 38.70735,-9.14259 | hours: unknown\n- Península Galerias | 38.73411,-9.14669 | hours: unknown\n- merceria y cafe | 38.73085,-9.13072 | hours: unknown\n- Cais do Pirata | 38.70735,-9.14288 | hours: unknown\n- Galeria Comercial | 38.72846,-9.10972 | hours: unknown\n- Mini Mercado e Frutaria | 38.72050,-9.16200 | hours: unknown\n- Banana Cafe Blue | 38.70853,-9.13035 | hours: unknown\n- O Faraó | 38.67988,-9.15606 | hours: unknown\n- Mercado 31 de Janeiro | 38.73123,-9.14446 | hours: Mo-Sa 07:00-14:00\n- Copenhagen | 38.70738,-9.14293 | hours: 22:00-04:00\n- Montra de Almada | 38.67947,-9.15544 | hours: unknown\n- Mercado de Campo de Ourique | 38.71621,-9.16678 | hours: Su,We 10:00-00:00;Mo,Tu 10:00-23:00;Th-Sa 10:00-01:00\n- Wine Bar do Castelo | 38.71185,-9.13292 | hours: unknown\n- Centro Comercial Renovação | 38.67971,-9.15661 | hours: unknown\n- galeria 80 | 38.73273,-9.13097 | hours: unknown\n- Lusco Arte Bar | 38.71275,-9.13584 | hours: We-Su 18:00-02:00\n- Sommer | 38.67976,-9.15754 | hours: unknown\n- Mercado Morais Soares | 38.73314,-9.13155 | hours: unknown\n- MALT | 38.70710,-9.14305 | hours: We-Th 09:00-02:00; Fr-Sa 20:00-03:00\n- Centro Comercial São João | 38.67927,-9.15664 | hours: 08:00-19:00\n- Mercado de Arroios | 38.73524,-9.13266 | hours: Mo-Sa 07:00-14:00\n- Oslo | 38.70712,-9.14319 | hours: unknown\n- Centro Comecial das Olaias | 38.73923,-9.12511 | hours: Mo-Su 08:00-23:00\n- Mercado Municipal de Almada | 38.68199,-9.15574 | hours: Tu-Sa 07:00-14:00\n- British Bar | 38.70690,-9.14318 | hours: unknown\n- Centro Comercial M. Bica | 38.67814,-9.15577 | hours: 08:00-21:00\n- Mercado da Picheleira | 38.73649,-9.12410 | hours: unknown\n- Cervejaria Cais Bar | 38.70711,-9.14323 | hours: unknown\n- Centro Comercial São João Baptista | 38.67879,-9.15827 | hours: unknown\n- Olaias Mini Mercado | 38.73772,-9.12541 | hours: Mo-Su 08:00-23:00\n- Liverpool | 38.70709,-9.14327 | hours: unknown\n- Galeria Comercial Campo Pequeno | 38.74245,-9.14606 | hours: unknown\n- Mercado Municipal Rosa Agulhas | 38.70490,-9.17936 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 20.75,
+  "raw_text": "Day 1 (Sunday 2027-06-06)\n10:00-11:30 Jerónimos Monastery - est. cost $20\n12:15-13:45 Mercado da Ribeira - est. cost $0\n14:15-15:30 Armazéns do Chiado - est. cost $0\n\nDay 2 (Monday 2027-06-07)\n15:45-17:15 São Jorge Castle - est. cost $17\n17:45-19:00 The George - est. cost $10\n19:30-21:30 Mercado da Ribeira - est. cost $0",
+  "mapper_seconds": 5.860000000000582,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Jerónimos Monastery",
+            "candidate_id": null,
+            "start": "10:00",
+            "end": "11:30",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Mercado da Ribeira",
+            "candidate_id": "geoapify:51943fbdd99a4a22c0594c164340805a4340f00102f90153385e02000000009203124d65726361646f2064612052696265697261",
+            "start": "12:15",
+            "end": "13:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Armazéns do Chiado",
+            "candidate_id": "geoapify:5136352d305b4722c059bb35ef3e015b4340f00102f901a2c0bd050000000092031341726d617ac3a96e7320646f2043686961646f",
+            "start": "14:15",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "São Jorge Castle",
+            "candidate_id": null,
+            "start": "15:45",
+            "end": "17:15",
+            "est_cost_usd": 17.0
+          },
+          {
+            "name": "The George",
+            "candidate_id": "geoapify:51e0dd25cc0f4722c0590c129150e95a4340f00103f901521be0ff0000000092030a5468652047656f726765",
+            "start": "17:45",
+            "end": "19:00",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Mercado da Ribeira",
+            "candidate_id": "geoapify:51943fbdd99a4a22c0594c164340805a4340f00102f90153385e02000000009203124d65726361646f2064612052696265697261",
+            "start": "19:30",
+            "end": "21:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0803489,
+    "tokens": 5929
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0597402,
+    "tokens": 3759
+  }
+}

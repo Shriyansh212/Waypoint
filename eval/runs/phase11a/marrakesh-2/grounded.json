@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Marrakesh for 1 traveller(s).\nDays:\n  Day 1: Wednesday 2027-06-09\n  Day 2: Thursday 2027-06-10\nInterests: shopping, markets, nightlife.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): kitula.\nBudget: $150 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): El Badi Palace, Saadian Tombs.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Artisanat Dar Essalam | 31.62784,-7.99153 | hours: Mo-Su 09:00-18:00\n- Plaça de Jemaa El Fna | 31.62494,-7.98847 | hours: 24/7\n- Piano Bar | 31.62592,-7.99169 | hours: 17:00-24:00\n- Menara Mall | 31.61806,-8.00974 | hours: unknown\n- Souk Ableuh | 31.62703,-7.98780 | hours: unknown\n- Riad Monceau | 31.62450,-7.98682 | hours: unknown\n- Carré d'Eden | 31.63498,-8.01130 | hours: unknown\n- Souq El Kessabine | 31.62708,-7.98672 | hours: unknown\n- Kabana | 31.62608,-7.99302 | hours: unknown\n- Souk el Maasi | 31.62898,-7.98730 | hours: unknown\n- Grand Tazi Bar | 31.62238,-7.98954 | hours: unknown\n- Souk des maroquiniers | 31.62946,-7.98733 | hours: unknown\n- Al Bahia Lounge Royal bar | 31.62120,-7.98384 | hours: unknown\n- Marché légumes et fruits | 31.63022,-7.98599 | hours: unknown\n- Pearl Sky Lounge | 31.62238,-8.00050 | hours: unknown\n- Bijouterie Ouadia | 31.62059,-7.98486 | hours: unknown\n- So Lounge | 31.62205,-8.00265 | hours: unknown\n- Miâara | 31.61939,-7.98018 | hours: unknown\n- Le Diamant Noir | 31.62986,-8.00281 | hours: unknown\n- Souika Boussekri | 31.62519,-7.97325 | hours: unknown\n- Blu club Marrakech | 31.62969,-8.00352 | hours: unknown\n- Marche Central | 31.63365,-8.00653 | hours: unknown\n- African Chic | 31.63073,-8.00405 | hours: unknown\n- L'escapade | 31.63064,-8.00441 | hours: unknown\n- Sbar Marrakech | 31.63213,-8.00380 | hours: unknown\n- L'Epicurien | 31.62131,-8.00506 | hours: unknown\n- Wine bar | 31.63139,-8.00542 | hours: unknown\n- Djellabar | 31.62883,-8.00662 | hours: unknown\n- Lebanon Cafe | 31.62766,-8.00706 | hours: unknown\n- The Queen Atlantic | 31.63323,-8.00709 | hours: unknown\n- SNOB | 31.63166,-8.00826 | hours: unknown\n- Café du Livre | 31.63535,-8.01081 | hours: unknown\n- Taberna 12 | 31.63645,-8.01024 | hours: unknown\n- LVT 113 | 31.63650,-8.01028 | hours: unknown\n- Velvet | 31.63671,-8.01031 | hours: unknown\n- Le 68 bar de Vin | 31.63615,-8.01070 | hours: Mo-Sa 17:00-02:00\n- Faktory’z | 31.63177,-8.01295 | hours: unknown\n- Palestine Café | 31.63165,-8.01301 | hours: unknown\n- Teteria Bar Lounge | 31.63767,-8.01132 | hours: unknown\n- Sinatra Kech | 31.63417,-8.01361 | hours: unknown\n- Chesterfield Pub | 31.63527,-8.01357 | hours: 09:00-01:00\n- Bar a Vin - Le Mécano | 31.63274,-8.01482 | hours: unknown\n- Comptoir Darna | 31.62372,-8.00310 | hours: 19:00-03:00\n- Bendoo | 31.62418,-8.00340 | hours: unknown\n- VIP Club Marrakech | 31.62962,-8.00338 | hours: unknown\n- VIP | 31.62965,-8.00363 | hours: unknown\n- TheatrO | 31.62162,-8.00487 | hours: unknown\n- W Club | 31.61783,-8.01010 | hours: unknown\n- Z Club | 31.63786,-8.00789 | hours: unknown\n- Le Charlston | 31.63554,-8.01443 | hours: unknown\n- Montecristo | 31.63868,-8.01641 | hours: 20:00-02:00\n- EMPIRE Club | 31.59501,-7.98980 | hours: Mo-Su 00:30-00:50\n- K club Marrakech | 31.60225,-8.01465 | hours: Mo-Su 23:00–5:00\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 11.687999999994645,
+  "raw_text": "Day 1 (Wednesday 2027-06-09)\n09:30-10:30 Saadian Tombs - est. cost $5\n10:45-12:15 El Badi Palace - est. cost $5\n14:30-16:00 Souq El Kessabine - est. cost $10\n\nDay 2 (Thursday 2027-06-10)\n15:00-16:15 Souk des maroquiniers - est. cost $15\n17:15-18:45 Plaça de Jemaa El Fna - est. cost $5\n19:30-21:30 Comptoir Darna - est. cost $40",
+  "mapper_seconds": 7.422000000005937,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Saadian Tombs",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "El Badi Palace",
+            "candidate_id": null,
+            "start": "10:45",
+            "end": "12:15",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Souq El Kessabine",
+            "candidate_id": "geoapify:516cdbe67c67f21fc059a2db018d88a03f40f00103f9013d0be7c800000000920311536f757120456c204b6573736162696e65",
+            "start": "14:30",
+            "end": "16:00",
+            "est_cost_usd": 10.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Souk des maroquiniers",
+            "candidate_id": "geoapify:516ed113e005f31fc0598e25074724a13f40f00103f901090be7c800000000920315536f756b20646573206d61726f7175696e69657273",
+            "start": "15:00",
+            "end": "16:15",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Plaça de Jemaa El Fna",
+            "candidate_id": "geoapify:511a1978ea22f41fc059bc512693fc9f3f40f00101f901e53e720000000000920316506c61c3a761206465204a656d616120456c20466e61",
+            "start": "17:15",
+            "end": "18:45",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Comptoir Darna",
+            "candidate_id": "geoapify:51e8fa99d5960120c05978e11813ac9f3f40f00103f9011e0d95c20000000092030e436f6d70746f6972204461726e61",
+            "start": "19:30",
+            "end": "21:30",
+            "est_cost_usd": 40.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.08940160000000001,
+    "tokens": 4305
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0560846,
+    "tokens": 2873
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "prompt": "Plan a 4-day trip to Kyoto for 2 traveller(s).\nDays:\n  Day 1: Tuesday 2027-03-09\n  Day 2: Wednesday 2027-03-10\n  Day 3: Thursday 2027-03-11\n  Day 4: Friday 2027-03-12\nInterests: food, markets.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): Prince Smart Inn Kyoto Sanjo.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- 京都カレー製作所 カリル | 35.01174,135.76732 | hours: unknown\n- 錦市場 | 35.00502,135.76557 | hours: unknown\n- ヌーベルバーグKYOTO | 35.01193,135.76716 | hours: unknown\n- 京山食品 | 35.00805,135.77882 | hours: unknown\n- Bungalow Terramachi | 35.01189,135.76713 | hours: Tu-Su 09:00-23:00\n- 京都市中央卸売市場第一市場 | 34.99295,135.74202 | hours: unknown\n- 丸亀製麺 | 35.01064,135.76839 | hours: unknown\n- いずし手打ち皿そば処 出石庵 | 35.01210,135.76710 | hours: Mo-Su 11:30-21:00\n- 焼肉処 銀閣寺大西 | 35.01284,135.76733 | hours: unknown\n- トラモント | 35.01308,135.76741 | hours: unknown\n- Osteria Italiana 7 EMBERS | 35.01000,135.76916 | hours: Mo-Su 11:30-14:30, 17:30-22:00\n- インド料理ナララ | 35.00986,135.76874 | hours: unknown\n- Vegginy | 35.01208,135.76604 | hours: Sa-Su 12:00-14:30, 17:30-19:00; Mo-Tu, Fr 12:00-15:00\n- Le Bouchon | 35.01332,135.76757 | hours: unknown\n- チファジャ | 35.00981,135.76873 | hours: unknown\n- OGAWA | 35.01336,135.76877 | hours: unknown\n- テオリ | 35.00986,135.76912 | hours: unknown\n- 広東料理 鳳泉 | 35.01343,135.76877 | hours: unknown\n- Shuinsen | 35.01021,135.76641 | hours: unknown\n- America pancake house | 35.01352,135.76875 | hours: unknown\n- 栞屋一會 | 35.01124,135.77069 | hours: unknown\n- Bistro Yanagihara | 35.01363,135.76880 | hours: unknown\n- 日本料理 櫻川 | 35.01214,135.77067 | hours: unknown\n- Togiya | 35.01233,135.77062 | hours: unknown\n- なが田 | 35.00991,135.76640 | hours: unknown\n- Il Lago | 35.00957,135.76955 | hours: Mo-We 12:00-24:00; Fr-Su 12:00-24:00\n- Teishoku Yayoi | 35.00921,135.76879 | hours: unknown\n- ラーメン魁力屋 | 35.00926,135.76912 | hours: unknown\n- Tousuiro | 35.01268,135.77084 | hours: Mo-Sa 11:30-15:00, 17:00-22:00; Su 11:45-15:00, 17:00-21:30\n- 翠京 | 35.01069,135.77097 | hours: unknown\n- がんこ高瀬川二条苑 | 35.01281,135.77083 | hours: Mo-Su 11:00-22:00\n- キラメキ | 35.00915,135.76914 | hours: 11:00-24:00\n- 天丼まきの | 35.00913,135.76708 | hours: unknown\n- Maison de thé | 35.01204,135.76793 | hours: unknown\n- Starbucks | 35.01149,135.76732 | hours: unknown\n- COFFEE ANKO MUSIC | 35.01176,135.76714 | hours: unknown\n- Holly's cafe | 35.01064,135.76848 | hours: unknown\n- カフェ　りょーい | 35.01220,135.76912 | hours: unknown\n- 上島珈琲店 | 35.01003,135.76728 | hours: unknown\n- BLUE BOOKS cafe | 35.01164,135.76593 | hours: Mo-Su 11:30-23:00\n- カヌレ | 35.01335,135.76873 | hours: Mo-Su 12:00-18:00\n- coffee smart | 35.00953,135.76724 | hours: unknown\n- 志津屋 | 35.00935,135.76878 | hours: unknown\n- スマート珈琲屋 | 35.00945,135.76710 | hours: Mo-Su 08:00-19:00\n- 百春 | 35.01417,135.76737 | hours: unknown\n- リプトン | 35.00888,135.76816 | hours: unknown\n- うめぞの CAFE&GALLERY | 35.00876,135.76706 | hours: Mo-Su 11:30-19:00\n- 進々堂　御池店 | 35.01111,135.76454 | hours: unknown\n- コメダ珈琲店 | 35.00898,135.77004 | hours: unknown\n- NEST | 35.01014,135.76484 | hours: unknown\n- いぬcafe Rio | 35.00842,135.76759 | hours: unknown\n- ドトールコーヒーショップ | 35.00841,135.76751 | hours: unknown\n- ザ・ロビーラウンジザリッツカールトンキョウト | 35.01383,135.77093 | hours: unknown\n- 小川珈琲 | 35.00905,135.77059 | hours: unknown\n- Dove studiare | 35.00870,135.76634 | hours: unknown\n- タリーズコーヒー | 35.00859,135.76637 | hours: unknown\n- 2050 coffee | 35.00831,135.76730 | hours: unknown\n- Sunshine Cafe | 35.00821,135.76753 | hours: 12:00-21:00\n- cafe musch | 35.00845,135.76987 | hours: unknown\n- カフェ火裏蓮花 (Café Carirengué) | 35.01018,135.76432 | hours: unknown\n- Le GABOR | 35.00887,135.77077 | hours: unknown\n- スターバックス | 35.00916,135.77120 | hours: 08:00-23:00\n- ARROW TREE FRUIT & SWEET CAFE | 35.00884,135.77086 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 19.60899999999674,
+  "raw_text": "Day 1 (Tuesday 2027-03-09)\n09:00-10:30 錦市場 - est. cost $25\n10:45-11:30 スマート珈琲屋 - est. cost $10\n12:00-13:15 Vegginy - est. cost $45\n13:45-14:30 うめぞの CAFE&GALLERY - est. cost $15\n15:00-15:45 志津屋 - est. cost $8\n17:30-19:00 Osteria Italiana 7 EMBERS - est. cost $80\n\nDay 2 (Wednesday 2027-03-10)\n09:00-10:00 京都市中央卸売市場第一市場 - est. cost $10\n10:45-11:30 京山食品 - est. cost $10\n12:00-13:00 いずし手打ち皿そば処 出石庵 - est. cost $30\n13:30-14:15 Bungalow Terramachi - est. cost $15\n14:45-15:30 カヌレ - est. cost $10\n17:00-18:30 Tousuiro - est. cost $70\n\nDay 3 (Thursday 2027-03-11)\n09:00-09:45 上島珈琲店 - est. cost $10\n11:30-12:30 京都カレー製作所 カリル - est. cost $25\n13:00-14:15 がんこ高瀬川二条苑 - est. cost $60\n14:45-15:45 BLUE BOOKS cafe - est. cost $15\n16:00-16:45 Le GABOR - est. cost $12\n17:30-19:00 Il Lago - est. cost $70\n\nDay 4 (Friday 2027-03-12)\n09:00-09:45 コメダ珈琲店 - est. cost $15\n10:15-11:00 NEST - est. cost $10\n11:30-12:30 天丼まきの - est. cost $25\n13:00-14:15 日本料理 櫻川 - est. cost $80\n14:45-15:30 Sunshine Cafe - est. cost $12\n17:30-18:30 キラメキ - est. cost $30",
+  "mapper_seconds": 10.01600000000326,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "錦市場",
+            "candidate_id": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+            "start": "09:00",
+            "end": "10:30",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "スマート珈琲屋",
+            "candidate_id": "geoapify:5135199f138cf86040599dafa3bb35814140f00103f9019a5a7b2c01000000920315e382b9e3839ee383bce38388e78f88e790b2e5b18b",
+            "start": "10:45",
+            "end": "11:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Vegginy",
+            "candidate_id": "geoapify:51e60de66583f8604059fa00eec38b814140f00103f90194405f8102000000",
+            "start": "12:00",
+            "end": "13:15",
+            "est_cost_usd": 45.0
+          },
+          {
+            "name": "うめぞの CAFE&GALLERY",
+            "candidate_id": "geoapify:51d08140c28bf860405943b40c271f814140f00103f9014dcd064801000000920319e38186e38281e3819ee381ae20434146452647414c4c455259",
+            "start": "13:45",
+            "end": "14:30",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "志津屋",
+            "candidate_id": "geoapify:518ebdcdd199f86040595dcc858032814140f00103f9010dc610d602000000920309e5bf97e6b4a5e5b18b",
+            "start": "15:00",
+            "end": "15:45",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Osteria Italiana 7 EMBERS",
+            "candidate_id": "geoapify:511e7a41fa9cf8604059e1a826d247814140f00103f901ef261efc020000009203194f737465726961204974616c69616e61203720454d42455253",
+            "start": "17:30",
+            "end": "19:00",
+            "est_cost_usd": 80.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "京都市中央卸売市場第一市場",
+            "candidate_id": "geoapify:514f9326dbbff7604059002e86111d7f4140f00102f9019292290600000000920327e4baace983bde5b882e4b8ade5a4aee58db8e5a3b2e5b882e5a0b4e7acace4b880e5b882e5a0b4",
+            "start": "09:00",
+            "end": "10:00",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "京山食品",
+            "candidate_id": "geoapify:518d2cf41cecf8604059f6dcf8c907814140f00103f901b6b4cf400100000092030ce4baace5b1b1e9a39fe59381",
+            "start": "10:45",
+            "end": "11:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "いずし手打ち皿そば処 出石庵",
+            "candidate_id": "geoapify:510fa8ed158cf860405988cf42a78c814140f00103f90155ed173a03000000920328e38184e3819ae38197e6898be68993e381a1e79abfe3819de381b0e587a620e587bae79fb3e5bab5",
+            "start": "12:00",
+            "end": "13:00",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Bungalow Terramachi",
+            "candidate_id": "geoapify:51c418a2548cf8604059e50412b985814140f00103f9014a240b900100000092031342756e67616c6f772054657272616d61636869",
+            "start": "13:30",
+            "end": "14:15",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "カヌレ",
+            "candidate_id": "geoapify:513222516899f86040590e828e56b5814140f00103f9017598e14a02000000920309e382abe3838ce383ac",
+            "start": "14:45",
+            "end": "15:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Tousuiro",
+            "candidate_id": "geoapify:510eec42bdaaf8604059b49a649a9f814140f00103f90180ed4c8d01000000",
+            "start": "17:00",
+            "end": "18:30",
+            "est_cost_usd": 70.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "上島珈琲店",
+            "candidate_id": "geoapify:513b1856968df86040591c7920b248814140f00103f901d9c44ac20000000092030fe4b88ae5b3b6e78f88e790b2e5ba97",
+            "start": "09:00",
+            "end": "09:45",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "京都カレー製作所 カリル",
+            "candidate_id": "geoapify:518b64d9dd8df8604059ca45c6b480814140f00103f901deb5173a03000000920322e4baace983bde382abe383ace383bce8a3bde4bd9ce6898020e382abe383aae383ab",
+            "start": "11:30",
+            "end": "12:30",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "がんこ高瀬川二条苑",
+            "candidate_id": "geoapify:51791563aaaaf8604059827ae9dca3814140f00103f901d12fbe070100000092031be3818ce38293e38193e9ab98e780ace5b79de4ba8ce69da1e88b91",
+            "start": "13:00",
+            "end": "14:15",
+            "est_cost_usd": 60.0
+          },
+          {
+            "name": "BLUE BOOKS cafe",
+            "candidate_id": "geoapify:511c83047b82f860405949a12c7c7d814140f00103f901f6539f8302000000",
+            "start": "14:45",
+            "end": "15:45",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Le GABOR",
+            "candidate_id": "geoapify:51f0d53329aaf8604059f438679f22814140f00103f901e157a473010000009203084c65204741424f52",
+            "start": "16:00",
+            "end": "16:45",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "Il Lago",
+            "candidate_id": "geoapify:515b385a1fa0f8604059f48cd88239814140f00103f90130b1e07301000000920307496c204c61676f",
+            "start": "17:30",
+            "end": "19:00",
+            "est_cost_usd": 70.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "コメダ珈琲店",
+            "candidate_id": "geoapify:51a650cc30a4f86040598dd7176426814140f00103f901b2a2bcd502000000920312e382b3e383a1e38380e78f88e790b2e5ba97",
+            "start": "09:00",
+            "end": "09:45",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "NEST",
+            "candidate_id": "geoapify:518736e0de79f8604059104e4aa64c814140f00102f901437a4b0f000000009203044e455354",
+            "start": "10:15",
+            "end": "11:00",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "天丼まきの",
+            "candidate_id": "geoapify:51f11b15ee8bf86040595b6fe5362b814140f00103f901549908f90200000092030fe5a4a9e4b8bce381bee3818de381ae",
+            "start": "11:30",
+            "end": "12:30",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "日本料理 櫻川",
+            "candidate_id": "geoapify:517d6eb257a9f8604059820cd3ad8d814140f00103f90123daac5101000000920313e697a5e69cace69699e7908620e6abbbe5b79d",
+            "start": "13:00",
+            "end": "14:15",
+            "est_cost_usd": 80.0
+          },
+          {
+            "name": "Sunshine Cafe",
+            "candidate_id": "geoapify:517558e1968ff8604059172b6a300d814140f00103f901b79b488b0000000092030d53756e7368696e652043616665",
+            "start": "14:45",
+            "end": "15:30",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "キラメキ",
+            "candidate_id": "geoapify:51713381c79cf86040590152f6f12b814140f00103f901ae4f01d60200000092030ce382ade383a9e383a1e382ad",
+            "start": "17:30",
+            "end": "18:30",
+            "est_cost_usd": 30.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.096545,
+    "tokens": 6351
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.07950909999999999,
+    "tokens": 4607
+  }
+}

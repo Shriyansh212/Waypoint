@@ -1,0 +1,16 @@
+{
+  "id": "lisbon-2",
+  "destination": "Lisbon",
+  "start_date": "2027-04-14",
+  "end_date": "2027-04-15",
+  "interests": [
+    "art",
+    "viewpoints"
+  ],
+  "pace": "relaxed",
+  "budget": 150,
+  "travellers": 1,
+  "must_do": [
+    "São Jorge Castle"
+  ]
+}

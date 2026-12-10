@@ -1,0 +1,208 @@
+{
+  "prompt": "Plan a 4-day trip to Lisbon for 2 traveller(s).\nDays:\n  Day 1: Monday 2027-05-03\n  Day 2: Tuesday 2027-05-04\n  Day 3: Wednesday 2027-05-05\n  Day 4: Thursday 2027-05-06\nInterests: history, religion, food.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): Vincci Baixa Suites Apartments.\nMUST-DO places (every one must appear): Oceanário de Lisboa, Calouste Gulbenkian Museum.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 41.14100000000326,
+  "raw_text": "Day 1 (Monday 2027-05-03)\n09:30-10:15 Sé de Lisboa (Lisbon Cathedral) - est. cost $0\n10:30-11:30 Carmo Convent and Archaeological Museum - est. cost $16\n11:50-13:20 Castelo de São Jorge - est. cost $32\n14:15-15:00 Igreja de São Roque - est. cost $0\n15:30-17:30 Calouste Gulbenkian Museum - est. cost $22\n18:00-19:30 Time Out Market Lisboa - est. cost $50\n\nDay 2 (Tuesday 2027-05-04)\n10:00-11:30 Jerónimos Monastery - est. cost $26\n11:40-12:10 Pastéis de Belém - est. cost $15\n12:25-13:15 Belém Tower - est. cost $14\n15:00-16:45 Oceanário de Lisboa - est. cost $50\n17:15-17:45 Igreja de São Domingos - est. cost $0\n18:30-20:00 Cervejaria Ramiro - est. cost $90\n\nDay 3 (Wednesday 2027-05-05)\n10:00-11:15 Igreja e Mosteiro de São Vicente de Fora - est. cost $10\n11:30-12:30 National Pantheon (Igreja de Santa Engrácia) - est. cost $10\n14:15-15:45 Museu Nacional do Azulejo - est. cost $16\n16:15-17:30 Museu do Fado - est. cost $20\n17:45-18:15 Igreja de Santo António - est. cost $5\n18:45-20:15 Cervejaria Trindade - est. cost $70\n\nDay 4 (Thursday 2027-05-06)\n09:30-10:30 Basílica da Estrela - est. cost $0\n11:00-11:40 Santa Justa Lift - est. cost $12\n11:50-13:00 Lisbon Story Centre - est. cost $22\n14:30-16:30 Museu Nacional de Arte Antiga - est. cost $22\n17:00-17:30 Manteigaria (pastel de nata tasting) - est. cost $8\n18:00-19:30 Taberna da Rua das Flores - est. cost $70",
+  "mapper_seconds": 23.422000000005937,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Sé de Lisboa (Lisbon Cathedral)",
+            "candidate_id": "geoapify:51daa0765efe4322c0598a9aba54db5a4340f00101f9010e9a27010000000092030d53c3a9206465204c6973626f61",
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Carmo Convent and Archaeological Museum",
+            "candidate_id": null,
+            "start": "10:30",
+            "end": "11:30",
+            "est_cost_usd": 16.0
+          },
+          {
+            "name": "Castelo de São Jorge",
+            "candidate_id": null,
+            "start": "11:50",
+            "end": "13:20",
+            "est_cost_usd": 32.0
+          },
+          {
+            "name": "Igreja de São Roque",
+            "candidate_id": null,
+            "start": "14:15",
+            "end": "15:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Calouste Gulbenkian Museum",
+            "candidate_id": null,
+            "start": "15:30",
+            "end": "17:30",
+            "est_cost_usd": 22.0
+          },
+          {
+            "name": "Time Out Market Lisboa",
+            "candidate_id": null,
+            "start": "18:00",
+            "end": "19:30",
+            "est_cost_usd": 50.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Jerónimos Monastery",
+            "candidate_id": null,
+            "start": "10:00",
+            "end": "11:30",
+            "est_cost_usd": 26.0
+          },
+          {
+            "name": "Pastéis de Belém",
+            "candidate_id": null,
+            "start": "11:40",
+            "end": "12:10",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Belém Tower",
+            "candidate_id": null,
+            "start": "12:25",
+            "end": "13:15",
+            "est_cost_usd": 14.0
+          },
+          {
+            "name": "Oceanário de Lisboa",
+            "candidate_id": null,
+            "start": "15:00",
+            "end": "16:45",
+            "est_cost_usd": 50.0
+          },
+          {
+            "name": "Igreja de São Domingos",
+            "candidate_id": "geoapify:5143340b42c44622c0594b53ec1c7b5b4340f00102f90161d3af0500000000920317496772656a612064652053c3a36f20446f6d696e676f73",
+            "start": "17:15",
+            "end": "17:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Cervejaria Ramiro",
+            "candidate_id": null,
+            "start": "18:30",
+            "end": "20:00",
+            "est_cost_usd": 90.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Igreja e Mosteiro de São Vicente de Fora",
+            "candidate_id": null,
+            "start": "10:00",
+            "end": "11:15",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "National Pantheon (Igreja de Santa Engrácia)",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "12:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Museu Nacional do Azulejo",
+            "candidate_id": null,
+            "start": "14:15",
+            "end": "15:45",
+            "est_cost_usd": 16.0
+          },
+          {
+            "name": "Museu do Fado",
+            "candidate_id": null,
+            "start": "16:15",
+            "end": "17:30",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Igreja de Santo António",
+            "candidate_id": "geoapify:51c4e5f63e744422c059c1c9e678e05a4340f00102f901d0b8bd0500000000920322496772656a612064652053616e746f20416e74c3b36e696f206465204c6973626f61",
+            "start": "17:45",
+            "end": "18:15",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Cervejaria Trindade",
+            "candidate_id": null,
+            "start": "18:45",
+            "end": "20:15",
+            "est_cost_usd": 70.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "Basílica da Estrela",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Santa Justa Lift",
+            "candidate_id": "geoapify:5151f348335c4722c059f2c4f1a5265b4340f00102f901cd67de0600000000920317456c657661646f722064652053616e7461204a75737461",
+            "start": "11:00",
+            "end": "11:40",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "Lisbon Story Centre",
+            "candidate_id": null,
+            "start": "11:50",
+            "end": "13:00",
+            "est_cost_usd": 22.0
+          },
+          {
+            "name": "Museu Nacional de Arte Antiga",
+            "candidate_id": null,
+            "start": "14:30",
+            "end": "16:30",
+            "est_cost_usd": 22.0
+          },
+          {
+            "name": "Manteigaria (pastel de nata tasting)",
+            "candidate_id": null,
+            "start": "17:00",
+            "end": "17:30",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Taberna da Rua das Flores",
+            "candidate_id": null,
+            "start": "18:00",
+            "end": "19:30",
+            "est_cost_usd": 70.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.09028229999999998,
+    "tokens": 5635
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.08992009999999999,
+    "tokens": 6513
+  }
+}

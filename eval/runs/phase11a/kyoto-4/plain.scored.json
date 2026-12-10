@@ -1,0 +1,130 @@
+{
+  "seconds": 14.25,
+  "cost_usd": 0.06431619999999999,
+  "calls": 1,
+  "tokens": 2815,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 3,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 12
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "DAY_TOO_LONG",
+      "severity": "error",
+      "item": "day:2027-06-07",
+      "message": "Monday runs 11h20m (09:30-20:50), over the 10h limit for a balanced pace.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Fushimi Inari Taisha",
+      "message": "unmapped:Fushimi Inari Taisha is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+      "message": "Opening hours for 錦市場 could not be verified; check before you go.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Teramachi Shopping Arcade",
+      "message": "unmapped:Teramachi Shopping Arcade is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Shinkyogoku Shopping Street",
+      "message": "unmapped:Shinkyogoku Shopping Street is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Pontocho Alley",
+      "message": "unmapped:Pontocho Alley is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-07"
+    },
+    {
+      "code": "DAY_TOO_LONG",
+      "severity": "error",
+      "item": "day:2027-06-08",
+      "message": "Tuesday runs 10h30m (10:30-21:00), over the 10h limit for a balanced pace.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kyoto Handicraft Center",
+      "message": "unmapped:Kyoto Handicraft Center is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kyoto Station Building shops",
+      "message": "unmapped:Kyoto Station Building shops is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kyoto Daimaru Department Store",
+      "message": "unmapped:Kyoto Daimaru Department Store is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Gion Shijo shopping district",
+      "message": "unmapped:Gion Shijo shopping district is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kiyamachi Street",
+      "message": "unmapped:Kiyamachi Street is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "DAY_TOO_LONG",
+      "severity": "error",
+      "item": "day:2027-06-09",
+      "message": "Wednesday runs 10h30m (10:30-21:00), over the 10h limit for a balanced pace.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Demachiyanagi Masugata Shopping Street",
+      "message": "unmapped:Demachiyanagi Masugata Shopping Street is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Teramachi Kyogoku Shopping Street",
+      "message": "unmapped:Teramachi Kyogoku Shopping Street is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Pontocho Alley",
+      "message": "unmapped:Pontocho Alley is not a place we have data for, so it cannot be checked.",
+      "day": "2027-06-09"
+    }
+  ]
+}

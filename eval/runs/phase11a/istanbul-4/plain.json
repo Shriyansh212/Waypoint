@@ -1,0 +1,119 @@
+{
+  "prompt": "Plan a 3-day trip to Istanbul for 3 traveller(s).\nDays:\n  Day 1: Thursday 2027-03-04\n  Day 2: Friday 2027-03-05\n  Day 3: Saturday 2027-03-06\nInterests: history, museums.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): Star Holiday Hotel.\nBudget: $250 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Hagia Sophia.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 20.343999999997322,
+  "raw_text": "Day 1 (Thursday 2027-03-04)\n09:00-10:30 Hagia Sophia - est. cost $81 (whole party)\n10:45-12:00 Blue Mosque (Sultanahmet Mosque) - est. cost $0\n13:30-15:30 Istanbul Archaeology Museums - est. cost $51\n16:00-16:30 Hippodrome of Constantinople - est. cost $0\n\nDay 2 (Friday 2027-03-05)\n09:30-11:00 Süleymaniye Mosque - est. cost $0\n11:30-13:00 Grand Bazaar - est. cost $0\n14:30-15:15 Rüstem Pasha Mosque - est. cost $0\n15:45-16:45 Great Palace Mosaic Museum - est. cost $15\n\nDay 3 (Saturday 2027-03-06)\n09:30-11:00 Chora Church (Kariye Mosque) - est. cost $0\n11:45-12:30 Aqueduct of Valens - est. cost $0\n14:00-15:00 Little Hagia Sophia Mosque - est. cost $0\n15:30-16:15 Column of Constantine (Çemberlitaş) - est. cost $0",
+  "mapper_seconds": 7.202999999994063,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Hagia Sophia",
+            "candidate_id": "geoapify:512c02d302e2fa3c40591ce756ad16814440f00102f901c35f8c0600000000920308417961736f667961",
+            "start": "09:00",
+            "end": "10:30",
+            "est_cost_usd": 81.0
+          },
+          {
+            "name": "Blue Mosque (Sultanahmet Mosque)",
+            "candidate_id": "geoapify:51e748f30f13fa3c4059a20cc96eb0804440f00101f901928113010000000092031153756c74616e61686d65742043616d6969",
+            "start": "10:45",
+            "end": "12:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Istanbul Archaeology Museums",
+            "candidate_id": "geoapify:512214766e36fb3c405971f70d237e814440f00102f9016c67fd130000000092031dc4b07374616e62756c2041726b656f6c6f6a69204dc3bc7a656c657269",
+            "start": "13:30",
+            "end": "15:30",
+            "est_cost_usd": 51.0
+          },
+          {
+            "name": "Hippodrome of Constantinople",
+            "candidate_id": null,
+            "start": "16:00",
+            "end": "16:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Süleymaniye Mosque",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Grand Bazaar",
+            "candidate_id": "geoapify:517e54c37e4ff83c405980f0a1444b814440f00103f9015e1671190100000092030c4b6170616c69204361727369",
+            "start": "11:30",
+            "end": "13:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Rüstem Pasha Mosque",
+            "candidate_id": null,
+            "start": "14:30",
+            "end": "15:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Great Palace Mosaic Museum",
+            "candidate_id": "geoapify:5160058c0c39fa3c40591783d5ba8c804440f00102f9015220c8440000000092032042c3bc79c3bc6b205361726179204d6f7a61696b6c657269204dc3bc7a657369",
+            "start": "15:45",
+            "end": "16:45",
+            "est_cost_usd": 15.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Chora Church (Kariye Mosque)",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Aqueduct of Valens",
+            "candidate_id": null,
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Little Hagia Sophia Mosque",
+            "candidate_id": null,
+            "start": "14:00",
+            "end": "15:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Column of Constantine (Çemberlitaş)",
+            "candidate_id": null,
+            "start": "15:30",
+            "end": "16:15",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0972929,
+    "tokens": 3774
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.07348210000000001,
+    "tokens": 4038
+  }
+}

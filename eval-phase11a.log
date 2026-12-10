@@ -1,0 +1,49 @@
+done jaipur-2 in 97s
+done jaipur-1 in 137s
+done jaipur-3 in 130s
+done jaipur-4 in 104s
+done jaipur-5 in 94s
+done lisbon-1 in 15s
+done jaipur-6 in 139s
+done lisbon-3 in 4s
+done lisbon-4 in 4s
+done lisbon-2 in 87s
+done lisbon-5 in 124s
+done lisbon-6 in 208s
+done kyoto-1 in 120s
+done kyoto-2 in 89s
+done kyoto-3 in 146s
+done kyoto-4 in 131s
+done kyoto-5 in 91s
+done istanbul-1 in 104s
+done kyoto-6 in 127s
+done istanbul-2 in 100s
+done istanbul-3 in 150s
+done istanbul-4 in 97s
+done istanbul-5 in 84s
+done istanbul-6 in 134s
+done marrakesh-1 in 106s
+done marrakesh-2 in 83s
+done marrakesh-3 in 153s
+done marrakesh-4 in 107s
+done marrakesh-5 in 82s
+done marrakesh-6 in 143s
+
+### Errors per plan, by rule (27 requests)
+
+| Method | CLOSED | TRANSFER | DAY_TOO_LONG | BUDGET | MUST_DO_MISSING | UNKNOWN_PLACE | all errors |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| plain | 0.04 | 0.48 | 0.22 | 0.00 | 0.00 | 11.78 | 12.52 |
+| grounded | 0.11 | 2.30 | 0.00 | 0.00 | 0.00 | 2.22 | 4.63 |
+| pipeline | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+### Summary
+
+| Method | plans produced | zero-error plans | % zero-error (of all requests) | unverified-hours warnings per plan | avg time per trip (s) | avg LLM cost per trip (USD) | avg LLM calls |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| plain | 27/27 | 0 | 0% | 1.2 | 23 | 0.094 | 1.0 |
+| grounded | 27/27 | 0 | 0% | 8.1 | 17 | 0.086 | 1.0 |
+| pipeline | 27/27 | 27 | 100% | 8.6 | 57 | 0.176 | 3.0 |
+
+Zero-error % is over every request: a run that produced no plan counts as not clean.
+Rates in the first table are per plan produced. Cost is as reported by the LLM client (the CLI adds its own prompt tokens per call, so it overstates cost, most for the multi-call pipeline). Baseline time and cost cover generation only, not the mapper.

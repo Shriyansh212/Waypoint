@@ -1,0 +1,792 @@
+{
+  "hotel": {
+    "id": "geoapify:517209d16bfdf61fc059763ef2bd75a03f40f00103f901d505425f01000000",
+    "name": "kitula",
+    "matrix_index": 0
+  },
+  "hotel_point": {
+    "lat": 31.6267966,
+    "lon": -7.9912011
+  },
+  "dates": [
+    "2027-06-09",
+    "2027-06-10"
+  ],
+  "pace": "relaxed",
+  "must_do_ids": [],
+  "unmatched_must_dos": [
+    "El Badi Palace",
+    "Saadian Tombs"
+  ],
+  "candidates": [
+    {
+      "cid": "c001",
+      "id": "geoapify:511721866753f71fc0594d8d8642baa03f40f00103f9016a909741010000009203154172746973616e61742044617220457373616c616d",
+      "name": "Artisanat Dar Essalam"
+    },
+    {
+      "cid": "c002",
+      "id": "geoapify:51c63b7606fc0420c05912d49574399e3f40f00103f9011deee3c50000000092030b4d656e617261204d616c6c",
+      "name": "Menara Mall"
+    },
+    {
+      "cid": "c003",
+      "id": "geoapify:5119083cc6cd0520c05922ab068f8ca23f40f00102f9018a192c110000000092030d43617272c3a92064274564656e",
+      "name": "Carré d'Eden"
+    },
+    {
+      "cid": "c004",
+      "id": "geoapify:511a1978ea22f41fc059bc512693fc9f3f40f00101f901e53e720000000000920316506c61c3a761206465204a656d616120456c20466e61",
+      "name": "Plaça de Jemaa El Fna"
+    },
+    {
+      "cid": "c005",
+      "id": "geoapify:512257451383f31fc0591ba842f284a03f40f00103f901e402fb810100000092030b536f756b2041626c657568",
+      "name": "Souk Ableuh"
+    },
+    {
+      "cid": "c006",
+      "id": "geoapify:516cdbe67c67f21fc059a2db018d88a03f40f00103f9013d0be7c800000000920311536f757120456c204b6573736162696e65",
+      "name": "Souq El Kessabine"
+    },
+    {
+      "cid": "c007",
+      "id": "geoapify:510db4f116fef21fc0593377e39304a13f40f00103f901ab06e7c80000000092030d536f756b20656c204d61617369",
+      "name": "Souk el Maasi"
+    },
+    {
+      "cid": "c008",
+      "id": "geoapify:516ed113e005f31fc0598e25074724a13f40f00103f901090be7c800000000920315536f756b20646573206d61726f7175696e69657273",
+      "name": "Souk des maroquiniers"
+    },
+    {
+      "cid": "c009",
+      "id": "geoapify:519e53da2ca8f11fc0593f389f3a56a13f40f00103f901be301eef0000000092031a4d61726368c3a9206cc3a967756d657320657420667275697473",
+      "name": "Marché légumes et fruits"
+    },
+    {
+      "cid": "c010",
+      "id": "geoapify:51482b63e87df01fc059464fdbd0de9e3f40f00102f901e408ce020000000092031142696a6f757465726965204f7561646961",
+      "name": "Bijouterie Ouadia"
+    },
+    {
+      "cid": "c011",
+      "id": "geoapify:51dfbb7262b4eb1fc0592112cf23909e3f40f00103f9011eca37d6000000009203074d69c3a2617261",
+      "name": "Miâara"
+    },
+    {
+      "cid": "c012",
+      "id": "geoapify:51cee8a27c9ce41fc05917450f7c0ca03f40f00103f901f9b9f48a00000000920310536f75696b6120426f757373656b7269",
+      "name": "Souika Boussekri"
+    },
+    {
+      "cid": "c013",
+      "id": "geoapify:51e9a4e9e95c0320c059af26340337a23f40f00102f901f47a06160000000092030e4d61726368652043656e7472616c",
+      "name": "Marche Central"
+    },
+    {
+      "cid": "c014",
+      "id": "geoapify:516dab59677cf71fc0595e656d533ca03f40f00103f901674a93c2000000009203095069616e6f20426172",
+      "name": "Piano Bar"
+    },
+    {
+      "cid": "c015",
+      "id": "geoapify:510ba5e5f681f21fc059e16fc50fdf9f3f40f00103f9017ae9a78b0000000092030c52696164204d6f6e63656175",
+      "name": "Riad Monceau"
+    },
+    {
+      "cid": "c016",
+      "id": "geoapify:5137dcecb4daf81fc059cac8b49146a03f40f00103f901615d62f3010000009203064b6162616e61",
+      "name": "Kabana"
+    },
+    {
+      "cid": "c017",
+      "id": "geoapify:51d408a2934af51fc059344e9e0d549f3f40f00103f9012ab99ec20000000092030e4772616e642054617a6920426172",
+      "name": "Grand Tazi Bar"
+    },
+    {
+      "cid": "c018",
+      "id": "geoapify:513689e6a672ef1fc059915f3fc4069f3f40f00103f901465097bf00000000920319416c204261686961204c6f756e676520526f79616c20626172",
+      "name": "Al Bahia Lounge Royal bar"
+    },
+    {
+      "cid": "c019",
+      "id": "geoapify:51613e0fa4410020c0591c96067e549f3f40f00103f901fe3195c200000000920310506561726c20536b79204c6f756e6765",
+      "name": "Pearl Sky Lounge"
+    },
+    {
+      "cid": "c020",
+      "id": "geoapify:517ee772de5a0120c0596fde93e23e9f3f40f00103f901154e298b01000000920309536f204c6f756e6765",
+      "name": "So Lounge"
+    },
+    {
+      "cid": "c021",
+      "id": "geoapify:51f0582206700120c0593ffed2a23ea13f40f00103f90115b3a5f60100000092030f4c65204469616d616e74204e6f6972",
+      "name": "Le Diamant Noir"
+    },
+    {
+      "cid": "c022",
+      "id": "geoapify:510ea2b5a2cd0120c0590f15996f33a13f40f00103f9019459264703000000920312426c7520636c7562204d617272616b656368",
+      "name": "Blu club Marrakech"
+    },
+    {
+      "cid": "c023",
+      "id": "geoapify:51a35de04d120220c0590a26a36f77a13f40f00103f9011c3393c20000000092030c4166726963616e2043686963",
+      "name": "African Chic"
+    },
+    {
+      "cid": "c024",
+      "id": "geoapify:513777aa32420220c0597203f4b171a13f40f00103f901418de72e0300000092030a4c276573636170616465",
+      "name": "L'escapade"
+    },
+    {
+      "cid": "c025",
+      "id": "geoapify:51e48d27ddf10120c0591de15927d3a13f40f00103f9015640fb5f0200000092030e53626172204d617272616b656368",
+      "name": "Sbar Marrakech"
+    },
+    {
+      "cid": "c026",
+      "id": "geoapify:51952a51f6960220c059cf4a5af10d9f3f40f00103f901a62d63190300000092030b4c2745706963757269656e",
+      "name": "L'Epicurien"
+    },
+    {
+      "cid": "c027",
+      "id": "geoapify:5124cf9ac4c50220c0598f705af0a2a13f40f00103f90161c03a540200000092030857696e6520626172",
+      "name": "Wine bar"
+    },
+    {
+      "cid": "c028",
+      "id": "geoapify:51bbb2b04c640320c0598b3d6a02fba03f40f00103f901717d9dc200000000920309446a656c6c61626172",
+      "name": "Djellabar"
+    },
+    {
+      "cid": "c029",
+      "id": "geoapify:51df81a6ca9c0320c0590c811255aea03f40f00103f901ba2f9b2c0000000092030c4c6562616e6f6e2043616665",
+      "name": "Lebanon Cafe"
+    },
+    {
+      "cid": "c030",
+      "id": "geoapify:51a2574d21a10320c059634ff16e1ba23f40f00103f9017bb1782a0100000092031254686520517565656e2041746c616e746963",
+      "name": "The Queen Atlantic"
+    },
+    {
+      "cid": "c031",
+      "id": "geoapify:518f09e7093a0420c0593216f2adb4a13f40f00103f901797c455801000000920304534e4f42",
+      "name": "SNOB"
+    },
+    {
+      "cid": "c032",
+      "id": "geoapify:513db4345c890520c059ec9a351da6a23f40f00103f901c55cc13a0100000092030e436166c3a9206475204c69767265",
+      "name": "Café du Livre"
+    },
+    {
+      "cid": "c033",
+      "id": "geoapify:51ecff779f3e0520c0593309cd64eea23f40f00103f901c3db5c540200000092030a54616265726e61203132",
+      "name": "Taberna 12"
+    },
+    {
+      "cid": "c034",
+      "id": "geoapify:5173eb7fca420520c059d85537cdf1a23f40f00103f901ec1cc654020000009203074c565420313133",
+      "name": "LVT 113"
+    },
+    {
+      "cid": "c035",
+      "id": "geoapify:5194c95f10470520c05954742497ffa23f40f00103f90109033b540200000092030656656c766574",
+      "name": "Velvet"
+    },
+    {
+      "cid": "c036",
+      "id": "geoapify:5168dab4087b0520c0591fc830dddaa23f40f00103f901cfedc064010000009203104c65203638206261722064652056696e",
+      "name": "Le 68 bar de Vin"
+    },
+    {
+      "cid": "c037",
+      "id": "geoapify:511f4b1fbaa00620c0592fb65a71bba13f40f00103f90135d737490100000092030b46616b746f7279e280997a",
+      "name": "Faktory’z"
+    },
+    {
+      "cid": "c038",
+      "id": "geoapify:515040c9d3a80620c059b0236992b3a13f40f00103f90175ac19580100000092030f50616c657374696e6520436166c3a9",
+      "name": "Palestine Café"
+    },
+    {
+      "cid": "c039",
+      "id": "geoapify:5174cfba46cb0520c0591c28f04e3ea33f40f00103f90160c03a54020000009203125465746572696120426172204c6f756e6765",
+      "name": "Teteria Bar Lounge"
+    },
+    {
+      "cid": "c040",
+      "id": "geoapify:511689096af80620c0599daa31d758a23f40f00103f9011ac4b17e0100000092030c53696e61747261204b656368",
+      "name": "Sinatra Kech"
+    },
+    {
+      "cid": "c041",
+      "id": "geoapify:51902d701ef30620c059018e9834a1a23f40f00103f901e82292c200000000920310436865737465726669656c6420507562",
+      "name": "Chesterfield Pub"
+    },
+    {
+      "cid": "c042",
+      "id": "geoapify:51a76730fc960720c05932c45675fba13f40f00103f901d4e9b17e0100000092031642617220612056696e202d204c65204dc3a963616e6f",
+      "name": "Bar a Vin - Le Mécano"
+    },
+    {
+      "cid": "c043",
+      "id": "geoapify:51e8fa99d5960120c05978e11813ac9f3f40f00103f9011e0d95c20000000092030e436f6d70746f6972204461726e61",
+      "name": "Comptoir Darna"
+    },
+    {
+      "cid": "c044",
+      "id": "geoapify:5128d9452cbd0120c059bcafca85ca9f3f40f00103f90199e5979d0100000092030642656e646f6f",
+      "name": "Bendoo"
+    },
+    {
+      "cid": "c045",
+      "id": "geoapify:511da78d8fbb0120c059b8f5e4ab2ea13f40f00103f90139fa8c4b0300000092031256495020436c7562204d617272616b656368",
+      "name": "VIP Club Marrakech"
+    },
+    {
+      "cid": "c046",
+      "id": "geoapify:514ed60341db0120c059a66a16c330a13f40f00103f9019635c8bf00000000920303564950",
+      "name": "VIP"
+    },
+    {
+      "cid": "c047",
+      "id": "geoapify:51c560b47d7e0220c05942a89c40229f3f40f00103f9015c8aaec2000000009203075468656174724f",
+      "name": "TheatrO"
+    },
+    {
+      "cid": "c048",
+      "id": "geoapify:51559808652b0520c059f0ec3c3b2a9e3f40f00103f9016a54c654020000009203065720436c7562",
+      "name": "W Club"
+    },
+    {
+      "cid": "c049",
+      "id": "geoapify:51fbef1c250a0420c0596ffb79ae4aa33f40f00103f901d36cc654020000009203065a20436c7562",
+      "name": "Z Club"
+    },
+    {
+      "cid": "c050",
+      "id": "geoapify:5156ed3fd7630720c059ec6f6479b2a23f40f00103f9011d48b27e0100000092030c4c6520436861726c73746f6e",
+      "name": "Le Charlston"
+    },
+    {
+      "cid": "c051",
+      "id": "geoapify:51e9a0a6f1660820c0595f059db580a33f40f00103f901e2a9cb660000000092030b4d6f6e746563726973746f",
+      "name": "Montecristo"
+    },
+    {
+      "cid": "c052",
+      "id": "geoapify:51e72d686b8ef51fc0594763a36252983f40f00103f9017e17ba8c0100000092030b454d5049524520436c7562",
+      "name": "EMPIRE Club"
+    },
+    {
+      "cid": "c053",
+      "id": "geoapify:51d70d25a47f0720c0596c5ed5592d9a3f40f00103f901952b4e55010000009203104b20636c7562204d617272616b656368",
+      "name": "K club Marrakech"
+    }
+  ],
+  "view_ids": [
+    "geoapify:511721866753f71fc0594d8d8642baa03f40f00103f9016a909741010000009203154172746973616e61742044617220457373616c616d",
+    "geoapify:511a1978ea22f41fc059bc512693fc9f3f40f00101f901e53e720000000000920316506c61c3a761206465204a656d616120456c20466e61",
+    "geoapify:516dab59677cf71fc0595e656d533ca03f40f00103f901674a93c2000000009203095069616e6f20426172",
+    "geoapify:51c63b7606fc0420c05912d49574399e3f40f00103f9011deee3c50000000092030b4d656e617261204d616c6c",
+    "geoapify:512257451383f31fc0591ba842f284a03f40f00103f901e402fb810100000092030b536f756b2041626c657568",
+    "geoapify:510ba5e5f681f21fc059e16fc50fdf9f3f40f00103f9017ae9a78b0000000092030c52696164204d6f6e63656175",
+    "geoapify:5119083cc6cd0520c05922ab068f8ca23f40f00102f9018a192c110000000092030d43617272c3a92064274564656e",
+    "geoapify:516cdbe67c67f21fc059a2db018d88a03f40f00103f9013d0be7c800000000920311536f757120456c204b6573736162696e65",
+    "geoapify:5137dcecb4daf81fc059cac8b49146a03f40f00103f901615d62f3010000009203064b6162616e61",
+    "geoapify:510db4f116fef21fc0593377e39304a13f40f00103f901ab06e7c80000000092030d536f756b20656c204d61617369",
+    "geoapify:51d408a2934af51fc059344e9e0d549f3f40f00103f9012ab99ec20000000092030e4772616e642054617a6920426172",
+    "geoapify:516ed113e005f31fc0598e25074724a13f40f00103f901090be7c800000000920315536f756b20646573206d61726f7175696e69657273",
+    "geoapify:513689e6a672ef1fc059915f3fc4069f3f40f00103f901465097bf00000000920319416c204261686961204c6f756e676520526f79616c20626172",
+    "geoapify:519e53da2ca8f11fc0593f389f3a56a13f40f00103f901be301eef0000000092031a4d61726368c3a9206cc3a967756d657320657420667275697473",
+    "geoapify:51613e0fa4410020c0591c96067e549f3f40f00103f901fe3195c200000000920310506561726c20536b79204c6f756e6765",
+    "geoapify:51482b63e87df01fc059464fdbd0de9e3f40f00102f901e408ce020000000092031142696a6f757465726965204f7561646961",
+    "geoapify:517ee772de5a0120c0596fde93e23e9f3f40f00103f901154e298b01000000920309536f204c6f756e6765",
+    "geoapify:51dfbb7262b4eb1fc0592112cf23909e3f40f00103f9011eca37d6000000009203074d69c3a2617261",
+    "geoapify:51f0582206700120c0593ffed2a23ea13f40f00103f90115b3a5f60100000092030f4c65204469616d616e74204e6f6972",
+    "geoapify:51cee8a27c9ce41fc05917450f7c0ca03f40f00103f901f9b9f48a00000000920310536f75696b6120426f757373656b7269",
+    "geoapify:510ea2b5a2cd0120c0590f15996f33a13f40f00103f9019459264703000000920312426c7520636c7562204d617272616b656368",
+    "geoapify:51e9a4e9e95c0320c059af26340337a23f40f00102f901f47a06160000000092030e4d61726368652043656e7472616c",
+    "geoapify:51a35de04d120220c0590a26a36f77a13f40f00103f9011c3393c20000000092030c4166726963616e2043686963",
+    "geoapify:513777aa32420220c0597203f4b171a13f40f00103f901418de72e0300000092030a4c276573636170616465",
+    "geoapify:51e48d27ddf10120c0591de15927d3a13f40f00103f9015640fb5f0200000092030e53626172204d617272616b656368",
+    "geoapify:51952a51f6960220c059cf4a5af10d9f3f40f00103f901a62d63190300000092030b4c2745706963757269656e",
+    "geoapify:5124cf9ac4c50220c0598f705af0a2a13f40f00103f90161c03a540200000092030857696e6520626172",
+    "geoapify:51bbb2b04c640320c0598b3d6a02fba03f40f00103f901717d9dc200000000920309446a656c6c61626172",
+    "geoapify:51df81a6ca9c0320c0590c811255aea03f40f00103f901ba2f9b2c0000000092030c4c6562616e6f6e2043616665",
+    "geoapify:51a2574d21a10320c059634ff16e1ba23f40f00103f9017bb1782a0100000092031254686520517565656e2041746c616e746963",
+    "geoapify:518f09e7093a0420c0593216f2adb4a13f40f00103f901797c455801000000920304534e4f42",
+    "geoapify:513db4345c890520c059ec9a351da6a23f40f00103f901c55cc13a0100000092030e436166c3a9206475204c69767265",
+    "geoapify:51ecff779f3e0520c0593309cd64eea23f40f00103f901c3db5c540200000092030a54616265726e61203132",
+    "geoapify:5173eb7fca420520c059d85537cdf1a23f40f00103f901ec1cc654020000009203074c565420313133",
+    "geoapify:5194c95f10470520c05954742497ffa23f40f00103f90109033b540200000092030656656c766574",
+    "geoapify:5168dab4087b0520c0591fc830dddaa23f40f00103f901cfedc064010000009203104c65203638206261722064652056696e",
+    "geoapify:511f4b1fbaa00620c0592fb65a71bba13f40f00103f90135d737490100000092030b46616b746f7279e280997a",
+    "geoapify:515040c9d3a80620c059b0236992b3a13f40f00103f90175ac19580100000092030f50616c657374696e6520436166c3a9",
+    "geoapify:5174cfba46cb0520c0591c28f04e3ea33f40f00103f90160c03a54020000009203125465746572696120426172204c6f756e6765",
+    "geoapify:511689096af80620c0599daa31d758a23f40f00103f9011ac4b17e0100000092030c53696e61747261204b656368",
+    "geoapify:51902d701ef30620c059018e9834a1a23f40f00103f901e82292c200000000920310436865737465726669656c6420507562",
+    "geoapify:51a76730fc960720c05932c45675fba13f40f00103f901d4e9b17e0100000092031642617220612056696e202d204c65204dc3a963616e6f",
+    "geoapify:51e8fa99d5960120c05978e11813ac9f3f40f00103f9011e0d95c20000000092030e436f6d70746f6972204461726e61",
+    "geoapify:5128d9452cbd0120c059bcafca85ca9f3f40f00103f90199e5979d0100000092030642656e646f6f",
+    "geoapify:511da78d8fbb0120c059b8f5e4ab2ea13f40f00103f90139fa8c4b0300000092031256495020436c7562204d617272616b656368",
+    "geoapify:514ed60341db0120c059a66a16c330a13f40f00103f9019635c8bf00000000920303564950",
+    "geoapify:51c560b47d7e0220c05942a89c40229f3f40f00103f9015c8aaec2000000009203075468656174724f",
+    "geoapify:51559808652b0520c059f0ec3c3b2a9e3f40f00103f9016a54c654020000009203065720436c7562",
+    "geoapify:51fbef1c250a0420c0596ffb79ae4aa33f40f00103f901d36cc654020000009203065a20436c7562",
+    "geoapify:5156ed3fd7630720c059ec6f6479b2a23f40f00103f9011d48b27e0100000092030c4c6520436861726c73746f6e",
+    "geoapify:51e9a0a6f1660820c0595f059db580a33f40f00103f901e2a9cb660000000092030b4d6f6e746563726973746f",
+    "geoapify:51e72d686b8ef51fc0594763a36252983f40f00103f9017e17ba8c0100000092030b454d5049524520436c7562",
+    "geoapify:51d70d25a47f0720c0596c5ed5592d9a3f40f00103f901952b4e55010000009203104b20636c7562204d617272616b656368"
+  ],
+  "matrix_mode": "shared",
+  "matrix_places": [
+    "geoapify:511a1978ea22f41fc059bc512693fc9f3f40f00101f901e53e720000000000920316506c61c3a761206465204a656d616120456c20466e61",
+    "geoapify:516cdbe67c67f21fc059a2db018d88a03f40f00103f9013d0be7c800000000920311536f757120456c204b6573736162696e65",
+    "geoapify:516ed113e005f31fc0598e25074724a13f40f00103f901090be7c800000000920315536f756b20646573206d61726f7175696e69657273",
+    "geoapify:51e8fa99d5960120c05978e11813ac9f3f40f00103f9011e0d95c20000000092030e436f6d70746f6972204461726e61",
+    "geoapify:510db4f116fef21fc0593377e39304a13f40f00103f901ab06e7c80000000092030d536f756b20656c204d61617369",
+    "geoapify:51902d701ef30620c059018e9834a1a23f40f00103f901e82292c200000000920310436865737465726669656c6420507562",
+    "geoapify:511721866753f71fc0594d8d8642baa03f40f00103f9016a909741010000009203154172746973616e61742044617220457373616c616d"
+  ],
+  "matrix": {
+    "profile": "driving-car",
+    "minutes": [
+      [
+        0.0,
+        6.178833333333333,
+        8.1055,
+        8.566666666666666,
+        4.823833333333334,
+        8.704666666666666,
+        4.982833333333334,
+        1.0118333333333334
+      ],
+      [
+        5.398166666666667,
+        0.0,
+        4.805166666666667,
+        8.961833333333335,
+        6.351166666666667,
+        9.099833333333333,
+        7.077833333333333,
+        5.057
+      ],
+      [
+        7.324833333333333,
+        4.805166666666667,
+        0.0,
+        7.6165,
+        8.277666666666667,
+        7.754499999999999,
+        9.004333333333333,
+        6.983666666666666
+      ],
+      [
+        8.650333333333332,
+        8.961833333333335,
+        7.6165,
+        0.0,
+        10.368166666666667,
+        0.13799999999999998,
+        10.162333333333333,
+        8.309166666666666
+      ],
+      [
+        4.615666666666667,
+        6.626333333333333,
+        8.552833333333332,
+        10.076333333333334,
+        0.0,
+        10.214333333333334,
+        4.114833333333333,
+        4.274500000000001
+      ],
+      [
+        8.788333333333332,
+        9.099833333333333,
+        7.754499999999999,
+        0.13799999999999998,
+        10.506333333333334,
+        0.0,
+        10.300333333333333,
+        8.447166666666666
+      ],
+      [
+        5.223333333333333,
+        7.642833333333333,
+        9.569333333333333,
+        9.394333333333332,
+        4.287166666666667,
+        9.5325,
+        0.0,
+        4.8821666666666665
+      ],
+      [
+        1.0118333333333334,
+        5.837666666666666,
+        7.764333333333334,
+        8.2255,
+        4.482666666666666,
+        8.3635,
+        4.641666666666667,
+        0.0
+      ]
+    ],
+    "distance_m": [
+      [
+        0.0,
+        2061.62,
+        2530.43,
+        3344.32,
+        1959.49,
+        3378.84,
+        2668.89,
+        209.23
+      ],
+      [
+        1630.54,
+        0.0,
+        1125.94,
+        2154.92,
+        2448.08,
+        2189.44,
+        3505.08,
+        1533.09
+      ],
+      [
+        2099.35,
+        1125.94,
+        0.0,
+        1762.83,
+        2916.89,
+        1797.35,
+        3973.88,
+        2001.9
+      ],
+      [
+        3359.47,
+        2154.92,
+        1762.83,
+        0.0,
+        4654.01,
+        34.52,
+        5284.98,
+        3262.03
+      ],
+      [
+        1853.31,
+        2587.17,
+        3055.98,
+        4532.69,
+        0.0,
+        4567.21,
+        2167.97,
+        1755.87
+      ],
+      [
+        3393.99,
+        2189.44,
+        1797.35,
+        34.52,
+        4688.53,
+        0.0,
+        5319.5,
+        3296.55
+      ],
+      [
+        2534.21,
+        3495.2,
+        3964.01,
+        5160.92,
+        2095.22,
+        5195.44,
+        0.0,
+        2436.77
+      ],
+      [
+        209.23,
+        1964.18,
+        2432.98,
+        3246.88,
+        1862.04,
+        3281.4,
+        2571.44,
+        0.0
+      ]
+    ],
+    "source": "openrouteservice",
+    "fetched_at": "2026-12-10T09:10:26.029596Z"
+  },
+  "places": {
+    "geoapify:511a1978ea22f41fc059bc512693fc9f3f40f00101f901e53e720000000000920316506c61c3a761206465204a656d616120456c20466e61": {
+      "name": "Plaça de Jemaa El Fna",
+      "lat": 31.6249408,
+      "lon": -7.9884654,
+      "categories": [
+        "commercial.marketplace"
+      ],
+      "hours_raw": "24/7",
+      "hours_confidence": "verified",
+      "opening_hours": {
+        "windows": [
+          {
+            "weekday": 0,
+            "open": "00:00:00",
+            "close": "00:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 1,
+            "open": "00:00:00",
+            "close": "00:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 2,
+            "open": "00:00:00",
+            "close": "00:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 3,
+            "open": "00:00:00",
+            "close": "00:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 4,
+            "open": "00:00:00",
+            "close": "00:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 5,
+            "open": "00:00:00",
+            "close": "00:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 6,
+            "open": "00:00:00",
+            "close": "00:00:00",
+            "close_next_day": true
+          }
+        ],
+        "ph_off": false
+      }
+    },
+    "geoapify:516cdbe67c67f21fc059a2db018d88a03f40f00103f9013d0be7c800000000920311536f757120456c204b6573736162696e65": {
+      "name": "Souq El Kessabine",
+      "lat": 31.6270836,
+      "lon": -7.9867229,
+      "categories": [
+        "commercial.marketplace"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:516ed113e005f31fc0598e25074724a13f40f00103f901090be7c800000000920315536f756b20646573206d61726f7175696e69657273": {
+      "name": "Souk des maroquiniers",
+      "lat": 31.6294598,
+      "lon": -7.9873271,
+      "categories": [
+        "commercial.marketplace"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:51e8fa99d5960120c05978e11813ac9f3f40f00103f9011e0d95c20000000092030e436f6d70746f6972204461726e61": {
+      "name": "Comptoir Darna",
+      "lat": 31.6237194,
+      "lon": -8.0031039,
+      "categories": [
+        "adult",
+        "adult.nightclub",
+        "internet_access",
+        "internet_access.free",
+        "no_fee",
+        "no_fee.no"
+      ],
+      "hours_raw": "19:00-03:00",
+      "hours_confidence": "verified",
+      "opening_hours": {
+        "windows": [
+          {
+            "weekday": 0,
+            "open": "19:00:00",
+            "close": "03:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 1,
+            "open": "19:00:00",
+            "close": "03:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 2,
+            "open": "19:00:00",
+            "close": "03:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 3,
+            "open": "19:00:00",
+            "close": "03:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 4,
+            "open": "19:00:00",
+            "close": "03:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 5,
+            "open": "19:00:00",
+            "close": "03:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 6,
+            "open": "19:00:00",
+            "close": "03:00:00",
+            "close_next_day": true
+          }
+        ],
+        "ph_off": false
+      }
+    },
+    "geoapify:510db4f116fef21fc0593377e39304a13f40f00103f901ab06e7c80000000092030d536f756b20656c204d61617369": {
+      "name": "Souk el Maasi",
+      "lat": 31.6289761,
+      "lon": -7.9872974,
+      "categories": [
+        "commercial.marketplace"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:51902d701ef30620c059018e9834a1a23f40f00103f901e82292c200000000920310436865737465726669656c6420507562": {
+      "name": "Chesterfield Pub",
+      "lat": 31.6352723,
+      "lon": -8.0135736,
+      "categories": [
+        "catering",
+        "catering.bar"
+      ],
+      "hours_raw": "09:00-01:00",
+      "hours_confidence": "verified",
+      "opening_hours": {
+        "windows": [
+          {
+            "weekday": 0,
+            "open": "09:00:00",
+            "close": "01:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 1,
+            "open": "09:00:00",
+            "close": "01:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 2,
+            "open": "09:00:00",
+            "close": "01:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 3,
+            "open": "09:00:00",
+            "close": "01:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 4,
+            "open": "09:00:00",
+            "close": "01:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 5,
+            "open": "09:00:00",
+            "close": "01:00:00",
+            "close_next_day": true
+          },
+          {
+            "weekday": 6,
+            "open": "09:00:00",
+            "close": "01:00:00",
+            "close_next_day": true
+          }
+        ],
+        "ph_off": false
+      }
+    },
+    "geoapify:511721866753f71fc0594d8d8642baa03f40f00103f9016a909741010000009203154172746973616e61742044617220457373616c616d": {
+      "name": "Artisanat Dar Essalam",
+      "lat": 31.6278421,
+      "lon": -7.9915291,
+      "categories": [
+        "commercial",
+        "commercial.shopping_mall"
+      ],
+      "hours_raw": "Mo-Su 09:00-18:00",
+      "hours_confidence": "verified",
+      "opening_hours": {
+        "windows": [
+          {
+            "weekday": 0,
+            "open": "09:00:00",
+            "close": "18:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 1,
+            "open": "09:00:00",
+            "close": "18:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 2,
+            "open": "09:00:00",
+            "close": "18:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 3,
+            "open": "09:00:00",
+            "close": "18:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 4,
+            "open": "09:00:00",
+            "close": "18:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 5,
+            "open": "09:00:00",
+            "close": "18:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 6,
+            "open": "09:00:00",
+            "close": "18:00:00",
+            "close_next_day": false
+          }
+        ],
+        "ph_off": false
+      }
+    }
+  }
+}

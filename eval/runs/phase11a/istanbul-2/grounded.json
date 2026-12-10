@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Istanbul for 1 traveller(s).\nDays:\n  Day 1: Friday 2027-05-21\n  Day 2: Saturday 2027-05-22\nInterests: nature, viewpoints, food.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): Ambassador.\nBudget: $150 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Basilica Cistern, Galata Tower.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Mehmet Akif Ersoy Parkı | 41.00777,28.97545 | hours: unknown\n- Terrace | 41.00999,28.97653 | hours: unknown\n- Spectra Restaurant | 41.00532,28.97420 | hours: unknown\n- Sultan Ahmet Parkı | 41.00711,28.97810 | hours: unknown\n- вид на aya Sofia | 41.01009,28.97792 | hours: unknown\n- Grace Rooftop Restaurant | 41.00626,28.97367 | hours: Mo-Su 08:00-01:00\n- Binbirdirek Parkı | 41.00749,28.97373 | hours: 24/7\n- Harmony hotel teras | 41.00264,28.97357 | hours: unknown\n- Firuz Aga Restaurant | 41.00812,28.97608 | hours: unknown\n- Yirmiüç Nisan Parkı | 41.00392,28.97326 | hours: unknown\n- Agora hotel terrace | 41.01054,28.97619 | hours: unknown\n- Sultanahmet Halkin Koftecisi | 41.00815,28.97588 | hours: unknown\n- Çatladıkapı Parkı | 41.00161,28.97622 | hours: unknown\n- Overlook over the East | 41.00895,28.98206 | hours: unknown\n- 龍吟公館 | 41.00524,28.97408 | hours: unknown\n- Hoca Ahmet Yesevi Parkı | 41.00286,28.97139 | hours: unknown\n- Dolphins | 41.00268,28.98140 | hours: unknown\n- Semazen Cafe and Restaurant | 41.00813,28.97628 | hours: unknown\n- Balıkhane Parkı | 41.00232,28.97253 | hours: unknown\n- Cesme | 41.01166,28.97194 | hours: unknown\n- Hafız Mustafa | 41.00798,28.97691 | hours: unknown\n- Cundi Parkı | 41.00309,28.97005 | hours: unknown\n- окна с узорами | 41.01221,28.98093 | hours: unknown\n- Can Restoran | 41.00801,28.97689 | hours: unknown\n- Kadırga Parkı | 41.00450,28.96897 | hours: unknown\n- милый дворик | 41.01138,28.96902 | hours: unknown\n- The Terrace Restaurant | 41.00814,28.97645 | hours: unknown\n- Alay Meydanı | 41.01011,28.98181 | hours: unknown\n- стена для фото | 41.01464,28.97859 | hours: unknown\n- Tarihi Sultanahmet Köftecisi Selim Usta | 41.00800,28.97697 | hours: Mo-Su 10:30-23:00\n- Çatladıkapı Sahil Parkı | 41.00182,28.97152 | hours: unknown\n- проход к секретному кафе | 41.01342,28.96872 | hours: unknown\n- Apollon Restaurant | 41.00588,28.97351 | hours: unknown\n- Zülüflü Baltacılar Avlusu | 41.01205,28.98261 | hours: unknown\n- محل بيع فضه نسايي السوق المصري | 41.01628,28.97126 | hours: unknown\n- Mom's Garden | 41.00463,28.97505 | hours: unknown\n- Divan Meydanı | 41.01206,28.98370 | hours: unknown\n- Taht Istanbul | 41.01582,28.96629 | hours: unknown\n- Pudding Shop Lale Restaurant | 41.00802,28.97704 | hours: unknown\n- Gülhane Parkı | 41.01303,28.98090 | hours: unknown\n- Вид на Девичью башню | 41.01697,28.98664 | hours: unknown\n- Meşhur Sultanahmet Köftecisi | 41.00801,28.97716 | hours: unknown\n- Enderûn Avlusu | 41.01301,28.98469 | hours: unknown\n- Sarayburnu Manzarası | 41.01754,28.98575 | hours: unknown\n- Pudding Shop Lale Restaurant | 41.00798,28.97725 | hours: Mo-Su 07:00-23:00\n- Sarsılmaz Parkı | 41.01403,28.96690 | hours: unknown\n- Sultan Restoran | 41.00799,28.97723 | hours: unknown\n- Sofa-ı Hümâyûn | 41.01378,28.98535 | hours: unknown\n- Aras (scam place) | 41.00828,28.97553 | hours: unknown\n- Kumkapı İstasyon Parkı | 41.00321,28.96281 | hours: unknown\n- Sultanahamet Köftecisi | 41.00796,28.97731 | hours: unknown\n- Yeni Cami Meydani | 41.01646,28.97154 | hours: 24/7\n- Masal | 41.00823,28.97657 | hours: unknown\n- Marmara Denizi ve Adalar Özel Çevre Koruma Bölgesi | 40.61037,28.02841 | hours: unknown\n- Mozaik Cafe and Restaurant | 41.00827,28.97639 | hours: unknown\n- Barutluk Sarnıcı | 41.00910,28.98341 | hours: unknown\n- Kucuk Ev Cafe and Restaurant | 41.00827,28.97649 | hours: unknown\n- Fish place | 41.00432,28.96471 | hours: unknown\n- Alaturka Cuisine Cafe and Restaurant | 41.00830,28.97541 | hours: unknown\n- istanbul enjoyer | 41.00819,28.97686 | hours: unknown\n- Rumeli Cafe Restaurant | 41.00831,28.97639 | hours: unknown\n- Million Restaurant | 41.00833,28.97629 | hours: unknown\n- Baran 2 Restoran | 41.00823,28.97486 | hours: unknown\n- Buhara 93 Restaurant | 41.00445,28.97518 | hours: unknown\n- Osman | 41.00623,28.97324 | hours: unknown\n- Fuego Restaurant | 41.00821,28.97694 | hours: unknown\n- Fatih Belediyesi Sultanahmet Sosyal Tesisleri | 41.00695,28.97544 | hours: Mo-Su 08:30-22:00\n- Optimist cafe | 41.00562,28.97462 | hours: unknown\n- Mado | 41.00811,28.97603 | hours: unknown\n- Hafız Mustafa Edebiyat Kıraathanesi | 41.00804,28.97658 | hours: unknown\n- Mado | 41.00815,28.97578 | hours: unknown\n- Seda Cafe & Restaurant | 41.00549,28.97384 | hours: Mo-Su 10:00-20:00\n- Mugs&Co | 41.00556,28.97368 | hours: unknown\n- Cafe Grande | 41.00822,28.97499 | hours: unknown\n- Mado | 41.00832,28.97546 | hours: unknown\n- Viyana Kahvesi | 41.00798,28.97741 | hours: unknown\n- Erhan Cafe & restaurant | 41.00608,28.97328 | hours: unknown\n- Sultanahmet Kahvesi | 41.00834,28.97535 | hours: unknown\n- Küçük Ev | 41.00826,28.97680 | hours: unknown\n- Marmaris bufe | 41.00613,28.97323 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 11.343999999997322,
+  "raw_text": "Day 1 (Friday 2027-05-21)\n09:30-10:30 Basilica Cistern - est. cost $20 (whole party, 0 if free)\n11:00-12:00 Sultan Ahmet Parkı - est. cost $0 (whole party, 0 if free)\n15:00-16:30 Tarihi Sultanahmet Köftecisi Selim Usta - est. cost $12 (whole party, 0 if free)\n\nDay 2 (Saturday 2027-05-22)\n10:00-11:30 Galata Tower - est. cost $25 (whole party, 0 if free)\n13:00-14:30 Gülhane Parkı - est. cost $0 (whole party, 0 if free)\n15:00-16:00 Sarayburnu Manzarası - est. cost $0 (whole party, 0 if free)",
+  "mapper_seconds": 5.7189999999973224,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Basilica Cistern",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Sultan Ahmet Parkı",
+            "candidate_id": "geoapify:51caaf49736afa3c4059728f2629ed804440f00102f901490284010000000092031353756c74616e2041686d6574205061726bc4b1",
+            "start": "11:00",
+            "end": "12:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Tarihi Sultanahmet Köftecisi Selim Usta",
+            "candidate_id": "geoapify:5146c6b4801afa3c40598ca2073e06814440f00103f90161cf8d1d010000009203285461726968692053756c74616e61686d6574204bc3b6667465636973692053656c696d2055737461",
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 12.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Galata Tower",
+            "candidate_id": null,
+            "start": "10:00",
+            "end": "11:30",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "Gülhane Parkı",
+            "candidate_id": "geoapify:512a0c0d2254fb3c40596798cdd0b3814440f00102f901dabf85010000000092030f47c3bc6c68616e65205061726bc4b1",
+            "start": "13:00",
+            "end": "14:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sarayburnu Manzarası",
+            "candidate_id": "geoapify:5131ac87d459fc3c405975e382d83e824440f00103f901118a82300100000092031553617261796275726e75204d616e7a61726173c4b1",
+            "start": "15:00",
+            "end": "16:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.08956839999999999,
+    "tokens": 5268
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.07449489999999999,
+    "tokens": 3896
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "prompt": "Plan a 4-day trip to Marrakesh for 2 traveller(s).\nDays:\n  Day 1: Thursday 2027-05-06\n  Day 2: Friday 2027-05-07\n  Day 3: Saturday 2027-05-08\n  Day 4: Sunday 2027-05-09\nInterests: history, religion, food.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): Oukaimden.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Place Djemaa el-Fna ساحة جامع الفناء | 31.62542,-7.98891 | hours: 24/7\n- Mosquée El Mouassine | 31.62945,-7.98919 | hours: unknown\n- Snack La Place | 31.62622,-7.98843 | hours: unknown\n- Almoravid Koubba القبة المرابطية | 31.63146,-7.98716 | hours: unknown\n- Mosquée de la Koutoubia جامع الكتبية | 31.62375,-7.99336 | hours: unknown\n- Café Argana | 31.62663,-7.98895 | hours: unknown\n- Palais Youssef Ben Tachfine | 31.62129,-7.99364 | hours: unknown\n- Mosquée Azbezd | 31.62999,-7.98451 | hours: unknown\n- Restaurant Al Baraka | 31.62591,-7.99032 | hours: Mo-Su 10:00-15:00,19:00-23:00\n- Bab el Khemis | 31.63910,-7.98584 | hours: unknown\n- Ben Youssef Mosquée مسجد ابن يوسف | 31.63205,-7.98687 | hours: unknown\n- L’Adresse | 31.62682,-7.98965 | hours: unknown\n- Mémorial Yves Saint Laurent نصب تذكاري إيف سانت لورينت | 31.64139,-8.00336 | hours: unknown\n- Mosque Ben Saleh | 31.62959,-7.98273 | hours: unknown\n- Taj'inDarna | 31.62569,-7.98784 | hours: unknown\n- Casa Isidora | 31.66438,-8.01586 | hours: unknown\n- Bab Doukkala Mosque | 31.63123,-7.99581 | hours: unknown\n- Chez Ben Driss | 31.62549,-7.98780 | hours: Mo-Su 07:30-00:00\n- Lalla Zahra Bin Alkouch | 31.62479,-7.99297 | hours: unknown\n- Synagogue Laazama | 31.62007,-7.98230 | hours: unknown\n- Taj'in Darna | 31.62546,-7.98777 | hours: unknown\n- Sidi Ali Bil Kasim | 31.62472,-7.99534 | hours: unknown\n- Mosquée Moulay El Yazid مسجد القصبة | 31.61764,-7.98845 | hours: unknown\n- Toubkal | 31.62541,-7.98774 | hours: unknown\n- Palais Youssef Ben Tachfine | 31.62129,-7.99364 | hours: unknown\n- Knock Knock | 31.62730,-7.98849 | hours: unknown\n- Almoravid Koubba القبة المرابطية | 31.63146,-7.98716 | hours: unknown\n- Tiznit | 31.62712,-7.98797 | hours: Mo-Su 12:00-00:00\n- Sidi Ahmed Bin Mohammed | 31.63211,-7.98907 | hours: unknown\n- Les Terrasses de l'Alhambra | 31.62677,-7.98757 | hours: unknown\n- Sidi Abdelaziz Amsfah | 31.63239,-7.98888 | hours: unknown\n- Chez Lamine Hadj | 31.62697,-7.98771 | hours: unknown\n- Palais Bahia قصر الباهية | 31.62163,-7.98194 | hours: Mo-Su 09:00-17:00\n- Mechoui Alley | 31.62703,-7.98769 | hours: unknown\n- Sidi Bou 'Amar | 31.63378,-7.99290 | hours: unknown\n- Cafe Chez ZaZa | 31.62746,-7.98841 | hours: unknown\n- Sidi Souhaili | 31.61773,-7.99268 | hours: unknown\n- Guerrab | 31.62721,-7.98785 | hours: unknown\n- Bab Nkob | 31.62836,-8.00044 | hours: unknown\n- Chez Bahia | 31.62481,-7.98745 | hours: unknown\n- Bab Nkob | 31.62817,-8.00089 | hours: unknown\n- La Farmacie | 31.62651,-7.98721 | hours: unknown\n- Lalla Fatima al Nasiriyah | 31.61506,-7.99035 | hours: unknown\n- Mabrouka | 31.62403,-7.98971 | hours: Mo-Su 09:00-02:00\n- Tomb of Sidi Mohammed Ben Slimane Al-Jazouli | 31.63645,-7.99191 | hours: unknown\n- Restaurant Mythe | 31.62718,-7.98765 | hours: unknown\n- Bab Doukkala | 31.63399,-7.99899 | hours: unknown\n- Snack Amir | 31.62392,-7.98917 | hours: unknown\n- Les Jardins des Bala | 31.62594,-7.99140 | hours: unknown\n- Chez Chegrouni | 31.62672,-7.98710 | hours: Mo-Su 12:00-23:00\n- My Taher | 31.62606,-7.98677 | hours: Mo-Su 10:00-00:00\n- Oscar Progrès | 31.62383,-7.98980 | hours: Mo-Su 12:00-23:00\n- Amor n Akoch | 31.62683,-7.98701 | hours: unknown\n- Gargot | 31.62380,-7.98982 | hours: unknown\n- Le Salama | 31.62627,-7.98675 | hours: unknown\n- Le Grand Bazar Marrakech | 31.62688,-7.98698 | hours: unknown\n- Le Samovar | 31.62518,-7.98872 | hours: unknown\n- Grand Balcon du Café Glacier | 31.62534,-7.98831 | hours: unknown\n- 7 Saints | 31.62524,-7.98793 | hours: unknown\n- Carte | 31.62466,-7.98979 | hours: unknown\n- Les Premices | 31.62521,-7.98783 | hours: unknown\n- Dachterassencafé | 31.62718,-7.98887 | hours: unknown\n- Aqua | 31.62613,-7.98748 | hours: unknown\n- Zeitoun Cafè | 31.62677,-7.98767 | hours: unknown\n- Foundounk Gargaa | 31.62609,-7.99105 | hours: Su-Sa 10:00-19:00\n- Laiterie Yacoute | 31.62620,-7.99103 | hours: unknown\n- Café de France | 31.62634,-7.98731 | hours: Mo-Su 07:00-23:00\n- Méchoui Quessabine | 31.62714,-7.98699 | hours: unknown\n- Le Cantine Des Gazelles | 31.62593,-7.98620 | hours: unknown\n- Cafe Le Bled | 31.62599,-7.98618 | hours: unknown\n- Bakchich Cafe | 31.62589,-7.98617 | hours: unknown\n- Cafe Iceberg | 31.62334,-7.99021 | hours: unknown\n- Henna Art Cafe | 31.62373,-7.98708 | hours: unknown\n- Café Rouge | 31.62814,-7.99101 | hours: unknown\n- Café Fine Mama | 31.62306,-7.98972 | hours: unknown\n- Cafe Ennaser | 31.62305,-7.99002 | hours: unknown\n- Cafe Kif Kif | 31.62527,-7.99250 | hours: unknown\n- Café Koutoubia | 31.62516,-7.99266 | hours: unknown\n- Chez Omar | 31.62520,-7.99270 | hours: unknown\n- Cafe Imzzane | 31.62284,-7.99022 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 17.952999999994063,
+  "raw_text": "Day 1\n09:30-10:15 Mosquée de la Koutoubia جامع الكتبية - est. cost $0\n10:30-11:15 Palais Youssef Ben Tachfine - est. cost $0\n11:30-12:00 Sidi Ali Bil Kasim - est. cost $0\n12:15-12:45 Lalla Zahra Bin Alkouch - est. cost $0\n13:15-14:15 Restaurant Al Baraka - est. cost $30\n15:00-16:30 Place Djemaa el-Fna ساحة جامع الفناء - est. cost $10\n\nDay 2\n09:30-11:00 Palais Bahia قصر الباهية - est. cost $15\n11:15-12:00 Synagogue Laazama - est. cost $5\n12:15-12:45 Mosquée Moulay El Yazid مسجد القصبة - est. cost $0\n13:00-13:30 Sidi Souhaili - est. cost $0\n14:00-15:00 Chez Ben Driss - est. cost $20\n15:30-16:00 Lalla Fatima al Nasiriyah - est. cost $0\n\nDay 3\n09:30-10:30 Ben Youssef Mosquée مسجد ابن يوسف - est. cost $10\n10:45-11:30 Almoravid Koubba القبة المرابطية - est. cost $5\n11:45-12:15 Mosquée El Mouassine - est. cost $0\n12:30-13:00 Sidi Abdelaziz Amsfah - est. cost $0\n13:30-14:30 Tiznit - est. cost $25\n15:00-15:30 Sidi Ahmed Bin Mohammed - est. cost $0\n\nDay 4\n09:30-10:00 Mosquée Azbezd - est. cost $0\n10:15-10:45 Mosque Ben Saleh - est. cost $0\n11:00-11:30 Bab el Khemis - est. cost $0\n11:45-12:30 Tomb of Sidi Mohammed Ben Slimane Al-Jazouli - est. cost $0\n13:00-14:00 Chez Chegrouni - est. cost $20\n14:30-15:30 Mechoui Alley - est. cost $25",
+  "mapper_seconds": 13.85899999999674,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Mosquée de la Koutoubia جامع الكتبية",
+            "candidate_id": "geoapify:51d0d1c89d65f91fc0593697d28faa9f3f40f00101f9017502bb00000000009203304d6f737175c3a965206465206c61204b6f75746f7562696120d8acd8a7d985d8b920d8a7d984d983d8aad8a8d98ad8a9",
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Palais Youssef Ben Tachfine",
+            "candidate_id": null,
+            "start": "10:30",
+            "end": "11:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sidi Ali Bil Kasim",
+            "candidate_id": "geoapify:51726155b43bfb1fc059c6623c78ed9f3f40f00102f901f2727450000000009203125369646920416c692042696c204b6173696d",
+            "start": "11:30",
+            "end": "12:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Lalla Zahra Bin Alkouch",
+            "candidate_id": "geoapify:51e3e088a4ccf81fc05946a579f5f19f3f40f00102f90159c09813000000009203174c616c6c61205a616872612042696e20416c6b6f756368",
+            "start": "12:15",
+            "end": "12:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Restaurant Al Baraka",
+            "candidate_id": "geoapify:5172851c0016f61fc0593b3366b73ba03f40f00103f9014a856f0b0100000092031452657374617572616e7420416c20426172616b61",
+            "start": "13:15",
+            "end": "14:15",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Place Djemaa el-Fna ساحة جامع الفناء",
+            "candidate_id": "geoapify:51415d4997a3f41fc059aa436e861ba03f40f00103f901271885de00000000920332506c61636520446a656d616120656c2d466e6120d8b3d8a7d8add8a920d8acd8a7d985d8b920d8a7d984d981d986d8a7d8a1",
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 10.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Palais Bahia قصر الباهية",
+            "candidate_id": "geoapify:51dcbe0e0f81ed1fc0597c031352239f3f40f00101f9012c9b6c000000000092032250616c61697320426168696120d982d8b5d8b120d8a7d984d8a8d8a7d987d98ad8a9",
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Synagogue Laazama",
+            "candidate_id": "geoapify:5199ff46f1e0ed1fc059c9a2fa18bd9e3f40f00103f901a963d63f0100000092031153796e61676f677565204c61617a616d61",
+            "start": "11:15",
+            "end": "12:00",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Mosquée Moulay El Yazid مسجد القصبة",
+            "candidate_id": "geoapify:51fcd42fb099f41fc05973ce93a71b9e3f40f00101f9013c7631000000000092032e4d6f737175c3a965204d6f756c617920456c2059617a696420d985d8b3d8acd8af20d8a7d984d982d8b5d8a8d8a9",
+            "start": "12:15",
+            "end": "12:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sidi Souhaili",
+            "candidate_id": "geoapify:51523d3ec681f81fc059f4f2a073239e3f40f00102f901aa32442d0000000092030d5369646920536f756861696c69",
+            "start": "13:00",
+            "end": "13:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Chez Ben Driss",
+            "candidate_id": "geoapify:51c426327381f31fc059dee8633e20a03f40f00103f9010a40f6d70100000092030e4368657a2042656e204472697373",
+            "start": "14:00",
+            "end": "15:00",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Lalla Fatima al Nasiriyah",
+            "candidate_id": "geoapify:5113025e0b1ff61fc059a0791c8f749d3f40f00102f901a932442d000000009203194c616c6c6120466174696d6120616c204e6173697269796168",
+            "start": "15:30",
+            "end": "16:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Ben Youssef Mosquée مسجد ابن يوسف",
+            "candidate_id": "geoapify:51824b1be1b1f21fc0598766182ecba13f40f00101f901de031b000000000092032d42656e20596f7573736566204d6f737175c3a96520d985d8b3d8acd8af20d8a7d8a8d98620d98ad988d8b3d981",
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Almoravid Koubba القبة المرابطية",
+            "candidate_id": null,
+            "start": "10:45",
+            "end": "11:30",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Mosquée El Mouassine",
+            "candidate_id": "geoapify:5196a6882e10f51fc0590dbfd91923a13f40f00101f901e2031b00000000009203154d6f737175c3a96520456c204d6f75617373696e65",
+            "start": "11:45",
+            "end": "12:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sidi Abdelaziz Amsfah",
+            "candidate_id": "geoapify:517dccbbab9cf41fc05950d3e391e4a13f40f00102f90196df342d000000009203155369646920416264656c617a697a20416d73666168",
+            "start": "12:30",
+            "end": "13:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Tiznit",
+            "candidate_id": "geoapify:51ef25e88aadf31fc0593c52d8a08aa03f40f00103f90162ae2bd10200000092030654697a6e6974",
+            "start": "13:30",
+            "end": "14:30",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "Sidi Ahmed Bin Mohammed",
+            "candidate_id": "geoapify:51900a0852cef41fc0597990530ed2a13f40f00102f90195df342d00000000920317536964692041686d65642042696e204d6f68616d6d6564",
+            "start": "15:00",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "Mosquée Azbezd",
+            "candidate_id": "geoapify:51d02e3ab423f01fc0592fbc372b47a13f40f00103f9017034049b0000000092030f4d6f737175c3a96520417a62657a64",
+            "start": "09:30",
+            "end": "10:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Mosque Ben Saleh",
+            "candidate_id": "geoapify:51e32da1cc50ee1fc059016663ca2ca13f40f00103f9015f9f5f27000000009203104d6f737175652042656e2053616c6568",
+            "start": "10:15",
+            "end": "10:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Bab el Khemis",
+            "candidate_id": "geoapify:51e8e8a7ee80f11fc0594bdc74159ca33f40f00103f901f910a95102000000",
+            "start": "11:00",
+            "end": "11:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Tomb of Sidi Mohammed Ben Slimane Al-Jazouli",
+            "candidate_id": "geoapify:51f0aa6285b6f71fc0593be68970eea23f40f00103f9011f20ca550100000092032c546f6d62206f662053696469204d6f68616d6d65642042656e20536c696d616e6520416c2d4a617a6f756c69",
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Chez Chegrouni",
+            "candidate_id": "geoapify:5110801365caf21fc059c61bf40071a03f40f00103f9014d9f5f270000000092030e4368657a2043686567726f756e69",
+            "start": "13:00",
+            "end": "14:00",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Mechoui Alley",
+            "candidate_id": "geoapify:5125eda1d865f31fc059ceaed6e484a03f40f00103f901cf31f1320100000092030d4d6563686f756920416c6c6579",
+            "start": "14:30",
+            "end": "15:30",
+            "est_cost_usd": 25.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0959075,
+    "tokens": 6680
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0873991,
+    "tokens": 5547
+  }
+}

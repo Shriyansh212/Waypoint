@@ -191,6 +191,29 @@ function ViewerNotice() {
   );
 }
 
+const PHOTO_RETRIES = 3;
+const PHOTO_RETRY_MS = 20000;
+
+/** Stops of the plan that have no photo yet. */
+function lacksPhotos(result) {
+  const planned = new Set((result?.days ?? []).flatMap((d) => d.stops.map((s) => s.place_id)));
+  return (result?.places ?? []).some((p) => planned.has(p.id) && !p.photo);
+}
+
+/** Copy photos the server found since the page loaded onto the trip we show, touching nothing else. */
+function withNewPhotos(shown, fresh) {
+  const fill = (mine, theirs) => {
+    const found = new Map((theirs?.places ?? []).filter((p) => p.photo).map((p) => [p.id, p.photo]));
+    return {
+      ...mine,
+      places: (mine.places ?? []).map((p) => (!p.photo && found.has(p.id) ? { ...p, photo: found.get(p.id) } : p)),
+    };
+  };
+  const next = fill(shown, fresh);
+  if (shown.legs?.length) next.legs = shown.legs.map((leg, i) => fill(leg, fresh?.legs?.[i]));
+  return next;
+}
+
 function TripView({ trip: loaded, tripId, readOnly = false, banner, pdfPath }) {
   // The page owns the trip so an edit can replace it with the re-checked plan.
   const [trip, setTrip] = useState(loaded);
@@ -227,6 +250,30 @@ function TripView({ trip: loaded, tripId, readOnly = false, banner, pdfPath }) {
       live = false;
     };
   }, [editable, tripId]);
+
+  // Photos are looked up while the trip is planned and Wikimedia sometimes refuses; opening the
+  // trip makes the server try the missing ones again, so ask for them a few times before the
+  // icon stands in for good.
+  const needsPhotos = Boolean(tripId) && !readOnly && lacksPhotos(whole);
+  useEffect(() => {
+    if (!needsPhotos) return undefined;
+    let tries = 0;
+    let live = true;
+    const timer = setInterval(async () => {
+      tries += 1;
+      try {
+        const fresh = await getTrip(tripId);
+        if (live) setTrip((current) => ({ ...current, result: withNewPhotos(current.result, fresh.result) }));
+      } catch {
+        /* the icons stay; nothing to tell the visitor */
+      }
+      if (tries >= PHOTO_RETRIES) clearInterval(timer);
+    }, PHOTO_RETRY_MS);
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
+  }, [needsPhotos, tripId]);
 
   useEffect(() => {
     const previous = document.title;

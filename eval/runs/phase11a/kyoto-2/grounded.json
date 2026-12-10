@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Kyoto for 1 traveller(s).\nDays:\n  Day 1: Tuesday 2027-05-04\n  Day 2: Wednesday 2027-05-05\nInterests: history, religion, food.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): ホテル本能寺.\nBudget: $150 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Kinkaku-ji.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- パートナーシティ提携記念碑 | 35.01137,135.76767 | hours: unknown\n- 本能寺 | 35.01013,135.76810 | hours: unknown\n- 京都カレー製作所 カリル | 35.01174,135.76732 | hours: unknown\n- 京都市市民憲章 | 35.01124,135.76862 | hours: unknown\n- 廣誠院 | 35.01201,135.77022 | hours: unknown\n- ヌーベルバーグKYOTO | 35.01193,135.76716 | hours: unknown\n- 世界遺産条約採択40周年記念 | 35.01121,135.76861 | hours: unknown\n- 白山神社 | 35.01184,135.76589 | hours: unknown\n- Bungalow Terramachi | 35.01189,135.76713 | hours: Tu-Su 09:00-23:00\n- 京都市役所 | 35.01117,135.76861 | hours: unknown\n- カトリック河原町教会 | 35.00973,135.76962 | hours: unknown\n- 丸亀製麺 | 35.01064,135.76839 | hours: unknown\n- 京都歴史都市会議 京都宣言 | 35.01117,135.76863 | hours: unknown\n- 天性寺 | 35.00926,135.76772 | hours: unknown\n- いずし手打ち皿そば処 出石庵 | 35.01210,135.76710 | hours: Mo-Su 11:30-21:00\n- 桂小五郎像 | 35.01190,135.76920 | hours: unknown\n- 法雲寺 | 35.01358,135.76952 | hours: unknown\n- 焼肉処 銀閣寺大西 | 35.01284,135.76733 | hours: unknown\n- 桂小五郎像 | 35.01190,135.76920 | hours: unknown\n- 辨天堂 | 35.00903,135.76807 | hours: unknown\n- トラモント | 35.01308,135.76741 | hours: unknown\n- 明治天皇行幸所織工場阯 | 35.01235,135.76911 | hours: unknown\n- 矢田寺 | 35.00891,135.76726 | hours: unknown\n- Osteria Italiana 7 EMBERS | 35.01000,135.76916 | hours: Mo-Su 11:30-14:30, 17:30-22:00\n- 後伏見天皇七世皇孫日承王墓 | 35.01044,135.76855 | hours: unknown\n- 瑞泉寺 | 35.00864,135.77091 | hours: unknown\n- インド料理ナララ | 35.00986,135.76874 | hours: unknown\n- 明治天皇行幸所勸業場阯 | 35.01130,135.76960 | hours: unknown\n- 長仙院 | 35.00750,135.76834 | hours: unknown\n- Vegginy | 35.01208,135.76604 | hours: Sa-Su 12:00-14:30, 17:30-19:00; Mo-Tu, Fr 12:00-15:00\n- 長州屋敷址 | 35.01122,135.76959 | hours: unknown\n- 誓願寺 | 35.00734,135.76769 | hours: unknown\n- Le Bouchon | 35.01332,135.76757 | hours: unknown\n- 贈正一位織田信長公御廟所 | 35.01046,135.76725 | hours: unknown\n- 京都ハリストス正教会 生神女福音大聖堂 | 35.01443,135.76426 | hours: unknown\n- チファジャ | 35.00981,135.76873 | hours: unknown\n- 大本山本能寺 | 35.01045,135.76725 | hours: unknown\n- 頂源院 | 35.00722,135.76857 | hours: unknown\n- OGAWA | 35.01336,135.76877 | hours: unknown\n- 本坊 文化会館 建設功労者之碑 | 35.01025,135.76860 | hours: unknown\n- 大善寺 | 35.00711,135.76809 | hours: unknown\n- テオリ | 35.00986,135.76912 | hours: unknown\n- 南無妙法蓮華経 | 35.01033,135.76733 | hours: unknown\n- 御所八幡宮 | 35.01052,135.76265 | hours: unknown\n- 広東料理 鳳泉 | 35.01343,135.76877 | hours: unknown\n- 立正安国 | 35.01035,135.76728 | hours: unknown\n- 行願寺 | 35.01630,135.76767 | hours: Mo-Su 08:00-17:00\n- Shuinsen | 35.01021,135.76641 | hours: unknown\n- 信長公三百五十年 記念碑 | 35.01011,135.76861 | hours: unknown\n- 誠心院 | 35.00673,135.76751 | hours: unknown\n- America pancake house | 35.01352,135.76875 | hours: unknown\n- 南無妙法蓮華経 | 35.01007,135.76852 | hours: unknown\n- 宝蔵寺 | 35.00665,135.76854 | hours: unknown\n- 栞屋一會 | 35.01124,135.77069 | hours: unknown\n- 贈正一位織田信長公御廟所 | 35.01008,135.76884 | hours: unknown\n- 西光寺 寅薬師 | 35.00643,135.76741 | hours: unknown\n- Bistro Yanagihara | 35.01363,135.76880 | hours: unknown\n- 大村益次郎卿遭難之碑 | 35.01175,135.77037 | hours: unknown\n- 蛸薬師堂 永福寺 | 35.00619,135.76734 | hours: unknown\n- 日本料理 櫻川 | 35.01214,135.77067 | hours: unknown\n- 象山先生遭難之碑 | 35.01178,135.77037 | hours: unknown\n- 土佐稲荷 | 35.00627,135.76978 | hours: unknown\n- Togiya | 35.01233,135.77062 | hours: unknown\n- 二之船入跡 | 35.01139,135.77048 | hours: unknown\n- 醒ヶ井地蔵尊 | 35.00601,135.76864 | hours: unknown\n- なが田 | 35.00991,135.76640 | hours: unknown\n- 史蹟 高瀬川一之船入 | 35.01226,135.77046 | hours: unknown\n- 赤門正覚寺 | 35.00583,135.76839 | hours: unknown\n- Il Lago | 35.00957,135.76955 | hours: Mo-We 12:00-24:00; Fr-Su 12:00-24:00\n- 高瀬川開鑿者 角倉氏邸址 | 35.01249,135.77036 | hours: unknown\n- 安養寺(傾蓮華寺) | 35.00578,135.76733 | hours: unknown\n- Teishoku Yayoi | 35.00921,135.76879 | hours: unknown\n- 島津製作所創業之地 | 35.01262,135.77031 | hours: unknown\n- 常楽寺 | 35.00561,135.76788 | hours: unknown\n- ラーメン魁力屋 | 35.00926,135.76912 | hours: unknown\n- 法雲寺 | 35.01350,135.76913 | hours: unknown\n- 善長寺 | 35.00554,135.76744 | hours: unknown\n- Tousuiro | 35.01268,135.77084 | hours: Mo-Sa 11:30-15:00, 17:00-22:00; Su 11:45-15:00, 17:00-21:30\n- 加賀藩邸跡 | 35.01070,135.77048 | hours: unknown\n- 西導院 | 35.00525,135.76855 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 12.639999999999418,
+  "raw_text": "Day 1 (Tuesday 2027-05-04)\n09:30-11:00 Kinkaku-ji - est. cost $4\n11:30-12:15 行願寺 - est. cost $0\n12:45-13:30 京都ハリストス正教会 生神女福音大聖堂 - est. cost $0\n\nDay 2 (Wednesday 2027-05-05)\n09:30-10:30 本能寺 - est. cost $0\n10:45-11:15 贈正一位織田信長公御廟所 - est. cost $0\n11:45-12:30 誓願寺 - est. cost $0",
+  "mapper_seconds": 7.171999999991385,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Kinkaku-ji",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "行願寺",
+            "candidate_id": "geoapify:5114933aa390f8604059948296fc15824140f00102f901db19a92300000000920309e8a18ce9a198e5afba",
+            "start": "11:30",
+            "end": "12:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "京都ハリストス正教会 生神女福音大聖堂",
+            "candidate_id": "geoapify:51cfacc50575f8604059d65a39ccd8814140f00102f901de3cc40f00000000920337e4baace983bde3838fe383aae382b9e38388e382b9e6ada3e69599e4bc9a20e7949fe7a59ee5a5b3e7a68fe99fb3e5a4a7e88196e5a082",
+            "start": "12:45",
+            "end": "13:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "本能寺",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "贈正一位織田信長公御廟所",
+            "candidate_id": null,
+            "start": "10:45",
+            "end": "11:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "誓願寺",
+            "candidate_id": "geoapify:517f48801691f8604059cd26b0d0f0804140f00102f901596c6e3300000000920309e8aa93e9a198e5afba",
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0649933,
+    "tokens": 5277
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0615596,
+    "tokens": 4299
+  }
+}

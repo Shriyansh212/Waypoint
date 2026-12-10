@@ -1,0 +1,60 @@
+{
+  "seconds": 13.672000000005937,
+  "cost_usd": 0.0738487,
+  "calls": 1,
+  "tokens": 2504,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 5
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Basilica Cistern",
+      "message": "unmapped:Basilica Cistern is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:512a0c0d2254fb3c40596798cdd0b3814440f00102f901dabf85010000000092030f47c3bc6c68616e65205061726bc4b1",
+      "message": "Opening hours for Gülhane Parkı could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Galata Tower",
+      "message": "unmapped:Galata Tower is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Pierre Loti Hill",
+      "message": "unmapped:Pierre Loti Hill is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Spice Bazaar (Egyptian Bazaar)",
+      "message": "unmapped:Spice Bazaar (Egyptian Bazaar) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Suleymaniye Mosque terrace and gardens",
+      "message": "unmapped:Suleymaniye Mosque terrace and gardens is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-22"
+    }
+  ]
+}

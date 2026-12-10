@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Istanbul for 1 traveller(s).\nDays:\n  Day 1: Wednesday 2027-03-10\n  Day 2: Thursday 2027-03-11\nInterests: food, markets.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): Social House Istanbul.\nBudget: $90 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Topkapi Palace, Dolmabahçe Palace.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 13.735000000000582,
+  "raw_text": "Day 1 - Wednesday 2027-03-10\n09:45-11:45 Dolmabahçe Palace - est. cost $30 (whole party, 0 if free)\n13:30-15:00 Spice Bazaar (Mısır Çarşısı) - est. cost $0 (whole party, 0 if free)\n15:30-16:30 Karaköy Güllüoğlu (baklava) - est. cost $5 (whole party, 0 if free)\n\nDay 2 - Thursday 2027-03-11\n09:30-12:00 Topkapi Palace - est. cost $30 (whole party, 0 if free)\n14:00-16:00 Grand Bazaar - est. cost $0 (whole party, 0 if free)\n16:30-17:30 Eminönü Balık Ekmek (fish sandwich) - est. cost $5 (whole party, 0 if free)",
+  "mapper_seconds": 5.827999999994063,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Dolmabahçe Palace",
+            "candidate_id": null,
+            "start": "09:45",
+            "end": "11:45",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Spice Bazaar (Mısır Çarşısı)",
+            "candidate_id": "geoapify:511a314e8b93f83c40597a3719db1a824440f00102f901dbcb7101000000009203134dc4b173c4b17220c3876172c59fc4b173c4b1",
+            "start": "13:30",
+            "end": "15:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Karaköy Güllüoğlu (baklava)",
+            "candidate_id": null,
+            "start": "15:30",
+            "end": "16:30",
+            "est_cost_usd": 5.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Topkapi Palace",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "12:00",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Grand Bazaar",
+            "candidate_id": "geoapify:510539f641dbf73c4059fd0525fb5b814440f00102f90155bb1b12000000009203104b6170616cc4b120c3876172c59fc4b1",
+            "start": "14:00",
+            "end": "16:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Eminönü Balık Ekmek (fish sandwich)",
+            "candidate_id": null,
+            "start": "16:30",
+            "end": "17:30",
+            "est_cost_usd": 5.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0863448,
+    "tokens": 2952
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0736574,
+    "tokens": 3601
+  }
+}

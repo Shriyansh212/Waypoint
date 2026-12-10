@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Marrakesh for 1 traveller(s).\nDays:\n  Day 1: Saturday 2027-04-17\n  Day 2: Sunday 2027-04-18\nInterests: art, viewpoints.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): Salem (Laksor).\nBudget: $90 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Ben Youssef Madrasa, Jardin Majorelle.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Dar Cherifa | 31.62919,-7.99029 | hours: unknown\n- Tower | 31.63107,-7.99043 | hours: unknown\n- Subhan Art Gallery Marrakech | 31.63035,-7.98986 | hours: unknown\n- Tannery | 31.63300,-7.98118 | hours: unknown\n- Zimroda Art's Galerie | 31.63162,-7.99102 | hours: unknown\n- Concerie | 31.63341,-7.98046 | hours: unknown\n- Maison de la Photographie | 31.63199,-7.98437 | hours: Mo-Su 09:30-19:00\n- Nice view on the Atlas mountains from the Food Court Terasse | 31.61778,-8.01035 | hours: unknown\n- Théâtre Royal | 31.62970,-8.01484 | hours: unknown\n- Centre Culturel Français | 31.64184,-8.02558 | hours: unknown\n- Dar Cherifa | 31.62919,-7.99029 | hours: unknown\n- Subhan Art Gallery Marrakech | 31.63035,-7.98986 | hours: unknown\n- Zimroda Art's Galerie | 31.63162,-7.99102 | hours: unknown\n- Maison de la Photographie | 31.63199,-7.98437 | hours: Mo-Su 09:30-19:00\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 6.563000000009197,
+  "raw_text": "Day 1 (Saturday 2027-04-17)\n09:30-11:00 Ben Youssef Madrasa - est. cost $5\n11:30-12:30 Maison de la Photographie - est. cost $5\n14:00-15:30 Subhan Art Gallery Marrakech - est. cost $0\n\nDay 2 (Sunday 2027-04-18)\n09:30-11:30 Jardin Majorelle - est. cost $10\n13:00-14:30 Zimroda Art's Galerie - est. cost $0\n15:30-16:30 Nice view on the Atlas mountains from the Food Court Terasse - est. cost $0",
+  "mapper_seconds": 8.546999999991385,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Ben Youssef Madrasa",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Maison de la Photographie",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "12:30",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Subhan Art Gallery Marrakech",
+            "candidate_id": null,
+            "start": "14:00",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Jardin Majorelle",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Zimroda Art's Galerie",
+            "candidate_id": null,
+            "start": "13:00",
+            "end": "14:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Nice view on the Atlas mountains from the Food Court Terasse",
+            "candidate_id": "geoapify:51ebfc80ac4c0520c0599f9e2dd6269e3f40f00103f901695059af0100000092033c4e6963652076696577206f6e207468652041746c6173206d6f756e7461696e732066726f6d2074686520466f6f6420436f7572742054657261737365",
+            "start": "15:30",
+            "end": "16:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.049765199999999996,
+    "tokens": 2319
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.06555620000000001,
+    "tokens": 2602
+  }
+}

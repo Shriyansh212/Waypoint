@@ -1,0 +1,88 @@
+{
+  "seconds": 52.937000000005355,
+  "cost_usd": 0.16990659,
+  "calls": 3,
+  "tokens": 17515,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 10,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d0dcf934ddfb3c4059ad63a6fe8b814440f00102f9014c95d34b0000000092030f5341524e49c387204349535445524e",
+      "message": "Opening hours for SARNIÇ CISTERN could not be verified; check before you go.",
+      "day": "2027-05-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51c972124809fc3c40598cf5c49f80814440f00102f9014053ee01000000009203115361726179204d757466616b6c6172c4b1",
+      "message": "Opening hours for Saray Mutfakları could not be verified; check before you go.",
+      "day": "2027-05-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51fca47ddbe2f93c4059fa233a054f804440f00102f901c3659f460000000092031f42756b6f6c656f6e205361726179c4b1204b616cc4b16e74c4b16c6172c4b1",
+      "message": "Opening hours for Bukoleon Sarayı Kalıntıları could not be verified; check before you go.",
+      "day": "2027-05-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51663b9dc8d8f83c4059e93e7be19d804440f00101f90178b3450000000000920321536f6b756c6c7520c59e65686974204d65686d6564205061c59f612043616d6969",
+      "message": "Opening hours for Sokullu Şehit Mehmed Paşa Camii could not be verified; check before you go.",
+      "day": "2027-05-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51aaa359fda5f83c4059f57ebc4318814440f00102f901bfd5c34400000000920315c387656d6265726c697461c59f2053c3bc74756e75",
+      "message": "Opening hours for Çemberlitaş Sütunu could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51cb8e6fcedaf93c405979ad3bf5d5804440f00102f901564b85010000000092031453756c74616e61686d6574204d657964616ec4b1",
+      "message": "Opening hours for Sultanahmet Meydanı could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514325d5d1b3f93c405964fe2e3cc2804440f00102f901c1d9ce42000000009203175468656f646f736975732044696b696c697461c59fc4b1",
+      "message": "Opening hours for Theodosius Dikilitaşı could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519b022895e2f83c405990e29ded59804440f00102f901e9271212000000009203174bc3bcc3a7c3bc6b20417961736f6679612043616d6969",
+      "message": "Opening hours for Küçük Ayasofya Camii could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513cb4d9a216fa3c405986b7bd9305814440f00103f9015ec282300100000092030e486166c4b17a204d757374616661",
+      "message": "Opening hours for Hafız Mustafa could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51811c6d6bf3f83c4059a406dcabaf814440f00101f9015c8261000000000092031752c3bc7374656d205061c59f61204d6564726573657369",
+      "message": "Opening hours for Rüstem Paşa Medresesi could not be verified; check before you go.",
+      "day": "2027-05-07"
+    }
+  ]
+}

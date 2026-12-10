@@ -1,0 +1,60 @@
+{
+  "seconds": 6.563000000009197,
+  "cost_usd": 0.049765199999999996,
+  "calls": 1,
+  "tokens": 2319,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 5
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Ben Youssef Madrasa",
+      "message": "unmapped:Ben Youssef Madrasa is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Maison de la Photographie",
+      "message": "unmapped:Maison de la Photographie is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Subhan Art Gallery Marrakech",
+      "message": "unmapped:Subhan Art Gallery Marrakech is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jardin Majorelle",
+      "message": "unmapped:Jardin Majorelle is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Zimroda Art's Galerie",
+      "message": "unmapped:Zimroda Art's Galerie is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ebfc80ac4c0520c0599f9e2dd6269e3f40f00103f901695059af0100000092033c4e6963652076696577206f6e207468652041746c6173206d6f756e7461696e732066726f6d2074686520466f6f6420436f7572742054657261737365",
+      "message": "Opening hours for Nice view on the Atlas mountains from the Food Court Terasse could not be verified; check before you go.",
+      "day": "2027-04-18"
+    }
+  ]
+}

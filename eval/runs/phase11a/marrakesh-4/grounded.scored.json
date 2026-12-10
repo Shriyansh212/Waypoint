@@ -1,0 +1,102 @@
+{
+  "seconds": 13.640999999988708,
+  "cost_usd": 0.0859991,
+  "calls": 1,
+  "tokens": 5026,
+  "ok": true,
+  "rules": {
+    "CLOSED": 1,
+    "TRANSFER": 2,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 1
+  },
+  "warnings": 8,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bahia Palace",
+      "message": "unmapped:Bahia Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:512257451383f31fc0591ba842f284a03f40f00103f901e402fb810100000092030b536f756b2041626c657568",
+      "message": "Opening hours for Souk Ableuh could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510db4f116fef21fc0593377e39304a13f40f00103f901ab06e7c80000000092030d536f756b20656c204d61617369",
+      "message": "Opening hours for Souk el Maasi could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:516cdbe67c67f21fc059a2db018d88a03f40f00103f9013d0be7c800000000920311536f757120456c204b6573736162696e65",
+      "message": "Opening hours for Souq El Kessabine could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519e53da2ca8f11fc0593f389f3a56a13f40f00103f901be301eef0000000092031a4d61726368c3a9206cc3a967756d657320657420667275697473",
+      "message": "Opening hours for Marché légumes et fruits could not be verified; check before you go.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:516ed113e005f31fc0598e25074724a13f40f00103f901090be7c800000000920315536f756b20646573206d61726f7175696e69657273",
+      "message": "Opening hours for Souk des maroquiniers could not be verified; check before you go.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5190c7c2c6abf21fc05962a7b3ee7aa03f40f00103f90178e4cae7020000009203184c65204772616e642042617a6172204d617272616b656368",
+      "message": "Opening hours for Le Grand Bazar Marrakech could not be verified; check before you go.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:518f72309b00f31fc05921bd97b157a03f40f00103f9013a9f5f270000000092030f436166c3a9206465204672616e6365",
+      "message": "Only 0 min between leaving Café de France (17:30) and Hotel Mimosa (17:30), but the trip takes 0 min.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519b0de83baef41fc05976d954826aa03f40f00103f901349f5f270000000092030c436166c3a920417267616e61",
+      "message": "Opening hours for Café Argana could not be verified; check before you go.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "CLOSED",
+      "severity": "error",
+      "item": "geoapify:5110801365caf21fc059c61bf40071a03f40f00103f9014d9f5f270000000092030e4368657a2043686567726f756e69",
+      "message": "Chez Chegrouni is visited 11:30-12:30 on Saturday, but it is open 12:00-23:00.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51cee8a27c9ce41fc05917450f7c0ca03f40f00103f901f9b9f48a00000000920310536f75696b6120426f757373656b7269",
+      "message": "Opening hours for Souika Boussekri could not be verified; check before you go.",
+      "day": "2027-03-13"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:513cd0549973f21fc05977b6ecb545a03f40f00103f901553f17c402000000",
+      "message": "Only 0 min between leaving My Taher (18:30) and Hotel Mimosa (18:30), but the trip takes 0 min.",
+      "day": "2027-03-13"
+    }
+  ]
+}

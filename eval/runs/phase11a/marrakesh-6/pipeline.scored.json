@@ -1,0 +1,116 @@
+{
+  "seconds": 65.29700000000594,
+  "cost_usd": 0.18918383,
+  "calls": 3,
+  "tokens": 19025,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 14,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d0d1c89d65f91fc0593697d28faa9f3f40f00101f9017502bb00000000009203304d6f737175c3a965206465206c61204b6f75746f7562696120d8acd8a7d985d8b920d8a7d984d983d8aad8a8d98ad8a9",
+      "message": "Opening hours for Mosquée de la Koutoubia جامع الكتبية could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51c375e389a5f91fc059f66081670d9f3f40f00101f901f67c72000000000092031b50616c61697320596f75737365662042656e205461636866696e65",
+      "message": "Opening hours for Palais Youssef Ben Tachfine could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5199ff46f1e0ed1fc059c9a2fa18bd9e3f40f00103f901a963d63f0100000092031153796e61676f677565204c61617a616d61",
+      "message": "Opening hours for Synagogue Laazama could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f0aa6285b6f71fc0593be68970eea23f40f00103f9011f20ca550100000092032c546f6d62206f662053696469204d6f68616d6d65642042656e20536c696d616e6520416c2d4a617a6f756c69",
+      "message": "Opening hours for Tomb of Sidi Mohammed Ben Slimane Al-Jazouli could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e8e8a7ee80f11fc0594bdc74159ca33f40f00103f901f910a95102000000",
+      "message": "Opening hours for Bab el Khemis could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51c7200b2cdbf21fc0599e3f6d54a7a13f40f00102f901b0f799240000000092032e416c6d6f7261766964204b6f7562626120d8a7d984d982d8a8d8a920d8a7d984d985d8b1d8a7d8a8d8b7d98ad8a9",
+      "message": "Opening hours for Almoravid Koubba القبة المرابطية could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51824b1be1b1f21fc0598766182ecba13f40f00101f901de031b000000000092032d42656e20596f7573736566204d6f737175c3a96520d985d8b3d8acd8af20d8a7d8a8d98620d98ad988d8b3d981",
+      "message": "Opening hours for Ben Youssef Mosquée مسجد ابن يوسف could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5138e7960cb6fb1fc05941ca993798a13f40f00102f901cc69d5070000000092031342616220446f756b6b616c61204d6f73717565",
+      "message": "Opening hours for Bab Doukkala Mosque could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5182f314e7f7fe1fc0592e4a1ed84ca23f40f00102f90191f284070000000092030c42616220446f756b6b616c61",
+      "message": "Opening hours for Bab Doukkala could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510f26c5c727f41fc0595a924d0350a03f40f00103f90185c28d7e0100000092030e536e61636b204c6120506c616365",
+      "message": "Opening hours for Snack La Place could not be verified; check before you go.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5125eda1d865f31fc059ceaed6e484a03f40f00103f901cf31f1320100000092030d4d6563686f756920416c6c6579",
+      "message": "Opening hours for Mechoui Alley could not be verified; check before you go.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d126e208adf21fc05977ac08ed8ba03f40f00103f9011b69bebe000000009203134dc3a963686f75692051756573736162696e65",
+      "message": "Opening hours for Méchoui Quessabine could not be verified; check before you go.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5196a6882e10f51fc0590dbfd91923a13f40f00101f901e2031b00000000009203154d6f737175c3a96520456c204d6f75617373696e65",
+      "message": "Opening hours for Mosquée El Mouassine could not be verified; check before you go.",
+      "day": "2027-05-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51fcd42fb099f41fc05973ce93a71b9e3f40f00101f9013c7631000000000092032e4d6f737175c3a965204d6f756c617920456c2059617a696420d985d8b3d8acd8af20d8a7d984d982d8b5d8a8d8a9",
+      "message": "Opening hours for Mosquée Moulay El Yazid مسجد القصبة could not be verified; check before you go.",
+      "day": "2027-05-09"
+    }
+  ]
+}

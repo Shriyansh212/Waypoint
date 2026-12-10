@@ -198,7 +198,7 @@ export default function NewTrip() {
   };
 
   return (
-    <Page>
+    <Page roomy>
       <section className="hero-card relative overflow-hidden rounded-3xl px-6 py-8 sm:px-10 sm:py-12">
         <svg
           aria-hidden="true"
@@ -234,12 +234,12 @@ export default function NewTrip() {
 
       <BackendBanner status={backend.status} retry={backend.retry} />
 
-      <form onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
+      <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-start">
         {serverError && (
-          <ErrorState title="We could not start your trip" message={serverError} />
+          <ErrorState className="lg:col-span-2" title="We could not start your trip" message={serverError} />
         )}
 
-        <Card>
+        <Card className="lg:row-span-2">
           <div className="space-y-5">
             <label className="flex items-center gap-2 text-sm text-slate-700">
               <input
@@ -437,7 +437,7 @@ export default function NewTrip() {
         </Card>
 
         {!form.multi && (
-        <Card title="Must-dos (optional)">
+        <Card title="Must-dos (optional)" className="lg:col-span-2">
           <Autocomplete
             label="Search places in the city"
             placeholder={form.city ? `Search in ${form.city.title}` : "Choose a destination first"}
@@ -479,7 +479,7 @@ export default function NewTrip() {
         </Card>
         )}
 
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex items-center justify-end gap-3 lg:col-span-2">
           {quota && (
             <span
               data-testid="plans-left"

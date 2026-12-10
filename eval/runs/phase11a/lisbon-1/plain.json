@@ -1,0 +1,119 @@
+{
+  "prompt": "Plan a 3-day trip to Lisbon for 2 traveller(s).\nDays:\n  Day 1: Monday 2027-03-08\n  Day 2: Tuesday 2027-03-09\n  Day 3: Wednesday 2027-03-10\nInterests: food, markets.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): Lx Rossio Hotel.\nMUST-DO places (every one must appear): Belém Tower, Jerónimos Monastery.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 7.921999999991385,
+  "raw_text": "Day 1 (Monday 2027-03-08)\n09:00-11:30 Jerónimos Monastery - est. cost $36\n11:45-12:30 Belém Tower - est. cost $24\n14:30-16:00 Time Out Market Lisboa - est. cost $50\n16:15-17:30 Praça da Figueira - est. cost $0\n\nDay 2 (Tuesday 2027-03-09)\n09:30-11:00 Mercado da Ribeira Gourmet Walk - est. cost $30\n11:30-13:00 Pastéis de Belém Tasting - est. cost $12\n15:00-16:30 Alfama District Food Stroll - est. cost $40\n17:00-18:00 Miradouro de Santa Luzia - est. cost $0\n\nDay 3 (Wednesday 2027-03-10)\n09:30-11:00 Mercado de Campo de Ourique - est. cost $30\n11:30-13:00 Rua Augusta Shops and Cafés - est. cost $20\n15:00-16:30 LX Factory - est. cost $20\n17:00-18:00 Elevador de Santa Justa - est. cost $12",
+  "mapper_seconds": 11.343999999997322,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Jerónimos Monastery",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "11:30",
+            "est_cost_usd": 36.0
+          },
+          {
+            "name": "Belém Tower",
+            "candidate_id": null,
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 24.0
+          },
+          {
+            "name": "Time Out Market Lisboa",
+            "candidate_id": null,
+            "start": "14:30",
+            "end": "16:00",
+            "est_cost_usd": 50.0
+          },
+          {
+            "name": "Praça da Figueira",
+            "candidate_id": null,
+            "start": "16:15",
+            "end": "17:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Mercado da Ribeira Gourmet Walk",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Pastéis de Belém Tasting",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "13:00",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "Alfama District Food Stroll",
+            "candidate_id": null,
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 40.0
+          },
+          {
+            "name": "Miradouro de Santa Luzia",
+            "candidate_id": null,
+            "start": "17:00",
+            "end": "18:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Mercado de Campo de Ourique",
+            "candidate_id": "geoapify:51f4684ad5655522c0591ca81395ab5b4340f00102f901fd6bed120000000092031b4d65726361646f2064652043616d706f206465204f757269717565",
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Rua Augusta Shops and Cafés",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "13:00",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "LX Factory",
+            "candidate_id": null,
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Elevador de Santa Justa",
+            "candidate_id": null,
+            "start": "17:00",
+            "end": "18:00",
+            "est_cost_usd": 12.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0615107,
+    "tokens": 1968
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0638036,
+    "tokens": 3597
+  }
+}

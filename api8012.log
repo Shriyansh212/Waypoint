@@ -1,0 +1,25 @@
+INFO:     Started server process [27664]
+INFO:     Waiting for application startup.
+2026-12-10 18:40:34,142 WARNING waypoint GROUP_SECRET is not set: group links will stop working at every restart
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8012 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64600 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64602 - "POST /api/trips/fc57bb67bee1f0fe/chat HTTP/1.1" 200 OK
+2026-12-10 18:41:10,993 INFO waypoint.chat chat_usage model=claude-haiku-5-5 in=10923 out=314 cost_usd=0.0036735 (reported)
+INFO:     127.0.0.1:62604 - "POST /api/trips/fc57bb67bee1f0fe/chat HTTP/1.1" 200 OK
+2026-12-10 18:41:25,552 INFO waypoint.chat chat_usage model=claude-haiku-5-5 in=10810 out=626 cost_usd=0.0035218100000000002 (reported)
+2026-12-10 18:41:38,934 INFO waypoint.weather weather job checked 0 of 0 trips
+INFO:     127.0.0.1:60441 - "POST /api/trips/fc57bb67bee1f0fe/chat HTTP/1.1" 200 OK
+2026-12-10 18:41:49,204 INFO waypoint.chat chat_usage model=claude-haiku-5-5 in=10923 out=409 cost_usd=0.0015455000000000002 (reported)
+INFO:     127.0.0.1:56642 - "POST /api/trips/fc57bb67bee1f0fe/chat HTTP/1.1" 200 OK
+2026-12-10 18:42:10,895 INFO waypoint.chat chat_usage model=claude-haiku-5-5 in=10923 out=366 cost_usd=0.0015240000000000002 (reported)
+INFO:     127.0.0.1:60105 - "POST /api/trips/fc57bb67bee1f0fe/chat HTTP/1.1" 200 OK
+2026-12-10 18:42:36,403 INFO waypoint.chat chat_usage model=claude-haiku-5-5 in=10923 out=315 cost_usd=0.0014985000000000003 (reported)
+INFO:     127.0.0.1:61755 - "GET /api/trips/fc57bb67bee1f0fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60541 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60543 - "GET /api/trips/fc57bb67bee1f0fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60546 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60548 - "GET /api/trips/fc57bb67bee1f0fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63098 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63100 - "GET /api/trips/fc57bb67bee1f0fe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52382 - "GET /api/trips/fc57bb67bee1f0fe HTTP/1.1" 200 OK

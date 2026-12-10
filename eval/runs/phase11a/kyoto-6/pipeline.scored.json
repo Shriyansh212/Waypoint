@@ -1,0 +1,88 @@
+{
+  "seconds": 50.75,
+  "cost_usd": 0.17805885,
+  "calls": 3,
+  "tokens": 14765,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 10,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f11b15ee8bf86040595b6fe5362b814140f00103f901549908f90200000092030fe5a4a9e4b8bce381bee3818de381ae",
+      "message": "Opening hours for 天丼まきの could not be verified; check before you go.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51b846ba5586f86040591e43119c44814140f00103f9015cf9113e01000000920309e381aae3818ce794b0",
+      "message": "Opening hours for なが田 could not be verified; check before you go.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5173ac414e8ef8604059dd596034d0814140f00103f9014f5ee34a02000000920306e799bee698a5",
+      "message": "Opening hours for 百春 could not be verified; check before you go.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:518d2cf41cecf8604059f6dcf8c907814140f00103f901b6b4cf400100000092030ce4baace5b1b1e9a39fe59381",
+      "message": "Opening hours for 京山食品 could not be verified; check before you go.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+      "message": "Opening hours for 錦市場 could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514f9326dbbff7604059002e86111d7f4140f00102f9019292290600000000920327e4baace983bde5b882e4b8ade5a4aee58db8e5a3b2e5b882e5a0b4e7acace4b880e5b882e5a0b4",
+      "message": "Opening hours for 京都市中央卸売市場第一市場 could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5102a08a1b77f8604059ab8aba206c814140f00103f9011f7bc5a502000000920315e980b2e38085e5a082e38080e5bea1e6b1a0e5ba97",
+      "message": "Opening hours for 進々堂　御池店 could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:518ebdcdd199f86040595dcc858032814140f00103f9010dc610d602000000920309e5bf97e6b4a5e5b18b",
+      "message": "Opening hours for 志津屋 could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51affa12e0aaf86040593cbd529621814140f00103f901bc85f4d50200000092031d4152524f57205452454520465255495420262053574545542043414645",
+      "message": "Opening hours for ARROW TREE FRUIT & SWEET CAFE could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:517d6eb257a9f8604059820cd3ad8d814140f00103f90123daac5101000000920313e697a5e69cace69699e7908620e6abbbe5b79d",
+      "message": "Opening hours for 日本料理 櫻川 could not be verified; check before you go.",
+      "day": "2027-03-12"
+    }
+  ]
+}

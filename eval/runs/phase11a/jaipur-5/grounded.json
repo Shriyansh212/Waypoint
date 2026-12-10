@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Jaipur for 1 traveller(s).\nDays:\n  Day 1: Tuesday 2027-05-18\n  Day 2: Wednesday 2027-05-19\nInterests: nature, viewpoints, food.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): Sukh Sagar.\nBudget: $90 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Hawa Mahal, Amber Fort.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Ram Niwas Public Gardens | 26.91312,75.81992 | hours: unknown\n- Chhoti roundabout view | 26.92420,75.81862 | hours: unknown\n- Ganesh Restaurant | 26.91687,75.82020 | hours: unknown\n- Jaipur Zoo | 26.91270,75.82098 | hours: unknown\n- rooftop view | 26.92409,75.82077 | hours: unknown\n- Sweet Dreams Hotel Rooftop Restaurant | 26.91709,75.82002 | hours: unknown\n- Public Park , jaipur | 26.91157,75.81715 | hours: unknown\n- Iswari Minar Swarga Sali | 26.92444,75.82082 | hours: Mo-Su 09:00-17:00\n- Mohan Restaurant | 26.91745,75.81854 | hours: unknown\n- Farm land | 26.91345,75.81107 | hours: unknown\n- Wind Palace | 26.92378,75.82727 | hours: unknown\n- Mehta Pustak Bhandar | 26.91946,75.82161 | hours: unknown\n- Central Park | 26.90439,75.80993 | hours: unknown\n- Sunset Point | 26.93673,75.81224 | hours: unknown\n- Samrat street food | 26.92107,75.82214 | hours: unknown\n- statue circle park | 26.90768,75.80626 | hours: unknown\n- Sunrise point | 26.94003,75.81708 | hours: unknown\n- Khandelwal | 26.91983,75.82448 | hours: unknown\n- statue circle park | 26.90805,75.80513 | hours: unknown\n- Surya Mahal Restaurant | 26.91624,75.81127 | hours: unknown\n- statue circle park | 26.90724,75.80467 | hours: unknown\n- Laxmi Mishthan Bhandar | 26.91963,75.82550 | hours: unknown\n- sri ram colony park | 26.92314,75.80419 | hours: unknown\n- Natraj vegetarian Restaurant | 26.91619,75.81098 | hours: unknown\n- maidan | 26.92399,75.80452 | hours: Mo-Su 08:00-20:00\n- The Johri | 26.91858,75.82642 | hours: unknown\n- Kanwar Nagar Public Park | 26.92965,75.82727 | hours: 24/7\n- Shree Gopi Bhojnalaya (Cheap and good Vegetarian Food) | 26.92232,75.82244 | hours: unknown\n- Adarsh Nagar Park | 26.90134,75.82872 | hours: unknown\n- The Door's Restaurant | 26.91576,75.81012 | hours: unknown\n- parking area | 26.92378,75.80130 | hours: unknown\n- the doors restaurant | 26.91579,75.81012 | hours: unknown\n- Pandit Deendayal Upadhya Circle | 26.90512,75.83535 | hours: unknown\n- Midtown Multicuisine Restaurant | 26.92378,75.82057 | hours: unknown\n- Government Secretariat Park | 26.90365,75.80284 | hours: unknown\n- Barbeque Nation - 1st floor | 26.91653,75.80956 | hours: unknown\n- Subhash Chowk New Amer Road Park | 26.93122,75.83214 | hours: 24/7\n- Yo China | 26.91643,75.80945 | hours: unknown\n- Colony Park | 26.93469,75.82383 | hours: unknown\n- V2 FINE DINING | 26.90788,75.81267 | hours: unknown\n- Nehru Park | 26.90566,75.79941 | hours: unknown\n- The Akky South Indian | 26.92453,75.81581 | hours: unknown\n- Pondrik Park | 26.93466,75.82577 | hours: unknown\n- Black Pizza | 26.90613,75.82216 | hours: unknown\n- Saheed Bahgat Singh Park | 26.89694,75.82888 | hours: unknown\n- dasaprakash | 26.91630,75.80800 | hours: unknown\n- Dushehera Maidan | 26.89763,75.83115 | hours: unknown\n- Banana Leaf | 26.90863,75.80948 | hours: unknown\n- Deer Park | 26.90478,75.79795 | hours: unknown\n- Retreat | 26.91550,75.80645 | hours: unknown\n- National Institute Of Ayurved Hostal Park | 26.93429,75.83294 | hours: unknown\n- Kabul Chicken Sajji | 26.92216,75.83005 | hours: unknown\n- Tilak Park | 26.89259,75.82208 | hours: 24/7\n- Old Kebab Shop | 26.91696,75.80539 | hours: Mo-Su 16:00-23:00\n- Chandra Shekar Azad Park | 26.89356,75.82773 | hours: 24/7\n- thali and more | 26.91096,75.80567 | hours: unknown\n- National Institute Of Ayurved Park | 26.93560,75.83315 | hours: Mo-Su 06:00-22:00\n- Annpoornam | 26.91487,75.80476 | hours: unknown\n- nurse ka chok | 26.92302,75.80376 | hours: unknown\n- Green Restaurant Pure Vegetarian | 26.91707,75.80472 | hours: unknown\n- Tal Katora lake , Jaipur | 26.93287,75.82499 | hours: unknown\n- Old Green Tandori Dhaba | 26.91739,75.80460 | hours: unknown\n- Nahargarh WLS | 26.99592,75.83386 | hours: unknown\n- Blue door Cafe  , Jaipur | 26.92662,75.82693 | hours: Su,Sa,Fr,Th,Tu-We,Mo 09:30-22:00\n- Jhalana Conservation Reserve | 26.86983,75.84424 | hours: unknown\n- Lassi Kachori | 26.91709,75.81923 | hours: unknown\n- nehru garden boat pond | 26.88269,75.80216 | hours: unknown\n- Кафе | 26.91755,75.81691 | hours: Mo-Su 09:00-22:00\n- Dravyavati River | 26.93629,75.77726 | hours: unknown\n- Sahu Ki Chai | 26.91839,75.82131 | hours: unknown\n- Dravyavati River | 26.93866,75.78300 | hours: unknown\n- Heeralal's | 26.91132,75.81961 | hours: unknown\n- Animal cave | 26.95299,75.83231 | hours: unknown\n- Cafe Coffee Day | 26.91124,75.81972 | hours: unknown\n- India Coffe House | 26.91716,75.81459 | hours: Mo-Su 08:00-21:00\n- indian coffe house | 26.91715,75.81450 | hours: unknown\n- Noir Cafe | 26.91476,75.81252 | hours: 24/7\n- V2 Cafe Lounge | 26.91617,75.81067 | hours: unknown\n- chai | 26.92418,75.82030 | hours: unknown\n- The Pizza Unlimited | 26.92398,75.81552 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 11.702999999994063,
+  "raw_text": "Day 1 (Tuesday 2027-05-18)\n09:00-10:30 Wind Palace - est. cost $3 (whole party, 0 if free)\n11:00-12:30 Tal Katora lake , Jaipur - est. cost $0 (whole party, 0 if free)\n13:30-15:00 Sunrise point - est. cost $0 (whole party, 0 if free)\n\nDay 2 (Wednesday 2027-05-19)\n08:30-11:00 Amber Fort - est. cost $12 (whole party, 0 if free)\n12:00-13:30 Sunset Point - est. cost $0 (whole party, 0 if free)\n14:30-15:30 Samrat street food - est. cost $5 (whole party, 0 if free)",
+  "mapper_seconds": 15.937000000005355,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Wind Palace",
+            "candidate_id": "geoapify:514ffc6200f2f45240597396a3117dec3a40f00103f9016d25ddb401000000",
+            "start": "09:00",
+            "end": "10:30",
+            "est_cost_usd": 3.0
+          },
+          {
+            "name": "Tal Katora lake , Jaipur",
+            "candidate_id": "geoapify:5123ab11b0ccf4524059f65cf3bdd0ee3a40f00102f901f2f68e130000000092031854616c204b61746f7261206c616b65202c204a6169707572",
+            "start": "11:00",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sunrise point",
+            "candidate_id": "geoapify:51f107a8154bf45240597065e487a5f03a40f00103f901bb5305e10200000092030d53756e7269736520706f696e74",
+            "start": "13:30",
+            "end": "15:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Amber Fort",
+            "candidate_id": null,
+            "start": "08:30",
+            "end": "11:00",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "Sunset Point",
+            "candidate_id": "geoapify:51ea4207b8fbf352405914a7a498cdef3a40f00103f90189c3859f01000000",
+            "start": "12:00",
+            "end": "13:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Samrat street food",
+            "candidate_id": "geoapify:51a968acfd9df4524059454b1e4fcbeb3a40f00103f90145a7c1aa0100000092031253616d7261742073747265657420666f6f64",
+            "start": "14:30",
+            "end": "15:30",
+            "est_cost_usd": 5.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.093877,
+    "tokens": 5225
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0594554,
+    "tokens": 3366
+  }
+}

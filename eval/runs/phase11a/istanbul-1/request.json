@@ -1,0 +1,18 @@
+{
+  "id": "istanbul-1",
+  "destination": "Istanbul",
+  "start_date": "2027-05-05",
+  "end_date": "2027-05-07",
+  "interests": [
+    "history",
+    "religion",
+    "food"
+  ],
+  "pace": "balanced",
+  "budget": null,
+  "travellers": 2,
+  "must_do": [
+    "Hagia Sophia",
+    "Topkapi Palace"
+  ]
+}

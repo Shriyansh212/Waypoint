@@ -1,0 +1,208 @@
+{
+  "prompt": "Plan a 4-day trip to Marrakesh for 2 traveller(s).\nDays:\n  Day 1: Thursday 2027-05-06\n  Day 2: Friday 2027-05-07\n  Day 3: Saturday 2027-05-08\n  Day 4: Sunday 2027-05-09\nInterests: history, religion, food.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): Oukaimden.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 30.26600000000326,
+  "raw_text": "Day 1 (Thursday 2027-05-06)\n09:30-10:15 Koutoubia Mosque (exterior and gardens) - est. cost $0\n10:30-11:30 Saadian Tombs - est. cost $14\n11:40-12:10 Kasbah Mosque and Bab Agnaou - est. cost $0\n12:20-13:20 El Badi Palace - est. cost $14\n14:45-16:00 Bahia Palace - est. cost $14\n16:15-17:45 Jemaa el-Fna food stalls - est. cost $30\n\nDay 2 (Friday 2027-05-07)\n09:30-10:30 Marrakech Museum - est. cost $14\n10:40-11:40 Ben Youssef Madrasa - est. cost $10\n11:50-12:20 Almoravid Koubba - est. cost $10\n12:30-13:15 Spice and food souks (Souk Semmarine) - est. cost $10\n14:45-16:00 Maison de la Photographie - est. cost $12\n16:15-17:15 Le Jardin Secret - est. cost $16\n\nDay 3 (Saturday 2027-05-08)\n09:30-10:15 Miara Jewish Cemetery - est. cost $4\n10:30-11:15 Lazama Synagogue - est. cost $4\n11:30-12:15 Place des Ferblantiers and Mellah market - est. cost $0\n12:30-13:15 Dar Si Said Museum - est. cost $8\n14:45-15:45 Bab Debbagh Tanneries - est. cost $6\n16:00-16:45 Mouassine Mosque and fountain (exterior) - est. cost $0\n\nDay 4 (Sunday 2027-05-09)\n09:30-10:45 Majorelle Garden and Berber Museum - est. cost $25\n11:15-12:15 Menara Gardens - est. cost $4\n12:45-13:15 Ali ben Youssef Mosque (exterior) - est. cost $0\n14:45-15:15 Bab Doukkala Mosque (exterior) - est. cost $0\n15:30-16:30 Dar el Bacha (Museum of Confluences) - est. cost $8\n16:45-18:15 Jemaa el-Fna evening food stalls - est. cost $30",
+  "mapper_seconds": 14.0,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Koutoubia Mosque (exterior and gardens)",
+            "candidate_id": "geoapify:51d0d1c89d65f91fc0593697d28faa9f3f40f00101f9017502bb00000000009203304d6f737175c3a965206465206c61204b6f75746f7562696120d8acd8a7d985d8b920d8a7d984d983d8aad8a8d98ad8a9",
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Saadian Tombs",
+            "candidate_id": null,
+            "start": "10:30",
+            "end": "11:30",
+            "est_cost_usd": 14.0
+          },
+          {
+            "name": "Kasbah Mosque and Bab Agnaou",
+            "candidate_id": null,
+            "start": "11:40",
+            "end": "12:10",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "El Badi Palace",
+            "candidate_id": null,
+            "start": "12:20",
+            "end": "13:20",
+            "est_cost_usd": 14.0
+          },
+          {
+            "name": "Bahia Palace",
+            "candidate_id": "geoapify:51dcbe0e0f81ed1fc0597c031352239f3f40f00101f9012c9b6c000000000092032250616c61697320426168696120d982d8b5d8b120d8a7d984d8a8d8a7d987d98ad8a9",
+            "start": "14:45",
+            "end": "16:00",
+            "est_cost_usd": 14.0
+          },
+          {
+            "name": "Jemaa el-Fna food stalls",
+            "candidate_id": "geoapify:51415d4997a3f41fc059aa436e861ba03f40f00103f901271885de00000000920332506c61636520446a656d616120656c2d466e6120d8b3d8a7d8add8a920d8acd8a7d985d8b920d8a7d984d981d986d8a7d8a1",
+            "start": "16:15",
+            "end": "17:45",
+            "est_cost_usd": 30.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Marrakech Museum",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 14.0
+          },
+          {
+            "name": "Ben Youssef Madrasa",
+            "candidate_id": null,
+            "start": "10:40",
+            "end": "11:40",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Almoravid Koubba",
+            "candidate_id": null,
+            "start": "11:50",
+            "end": "12:20",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Spice and food souks (Souk Semmarine)",
+            "candidate_id": null,
+            "start": "12:30",
+            "end": "13:15",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Maison de la Photographie",
+            "candidate_id": null,
+            "start": "14:45",
+            "end": "16:00",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "Le Jardin Secret",
+            "candidate_id": null,
+            "start": "16:15",
+            "end": "17:15",
+            "est_cost_usd": 16.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Miara Jewish Cemetery",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "Lazama Synagogue",
+            "candidate_id": "geoapify:5199ff46f1e0ed1fc059c9a2fa18bd9e3f40f00103f901a963d63f0100000092031153796e61676f677565204c61617a616d61",
+            "start": "10:30",
+            "end": "11:15",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "Place des Ferblantiers and Mellah market",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "12:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Dar Si Said Museum",
+            "candidate_id": null,
+            "start": "12:30",
+            "end": "13:15",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Bab Debbagh Tanneries",
+            "candidate_id": null,
+            "start": "14:45",
+            "end": "15:45",
+            "est_cost_usd": 6.0
+          },
+          {
+            "name": "Mouassine Mosque and fountain (exterior)",
+            "candidate_id": "geoapify:5196a6882e10f51fc0590dbfd91923a13f40f00101f901e2031b00000000009203154d6f737175c3a96520456c204d6f75617373696e65",
+            "start": "16:00",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "Majorelle Garden and Berber Museum",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:45",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "Menara Gardens",
+            "candidate_id": null,
+            "start": "11:15",
+            "end": "12:15",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "Ali ben Youssef Mosque (exterior)",
+            "candidate_id": "geoapify:51824b1be1b1f21fc0598766182ecba13f40f00101f901de031b000000000092032d42656e20596f7573736566204d6f737175c3a96520d985d8b3d8acd8af20d8a7d8a8d98620d98ad988d8b3d981",
+            "start": "12:45",
+            "end": "13:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Bab Doukkala Mosque (exterior)",
+            "candidate_id": "geoapify:5138e7960cb6fb1fc05941ca993798a13f40f00102f901cc69d5070000000092031342616220446f756b6b616c61204d6f73717565",
+            "start": "14:45",
+            "end": "15:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Dar el Bacha (Museum of Confluences)",
+            "candidate_id": null,
+            "start": "15:30",
+            "end": "16:30",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Jemaa el-Fna evening food stalls",
+            "candidate_id": "geoapify:51415d4997a3f41fc059aa436e861ba03f40f00103f901271885de00000000920332506c61636520446a656d616120656c2d466e6120d8b3d8a7d8add8a920d8acd8a7d985d8b920d8a7d984d981d986d8a7d8a1",
+            "start": "16:45",
+            "end": "18:15",
+            "est_cost_usd": 30.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.09186609999999999,
+    "tokens": 4812
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.08500139999999999,
+    "tokens": 5368
+  }
+}

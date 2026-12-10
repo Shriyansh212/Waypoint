@@ -1,0 +1,109 @@
+{
+  "seconds": 7.921999999991385,
+  "cost_usd": 0.0615107,
+  "calls": 1,
+  "tokens": 1968,
+  "ok": true,
+  "rules": {
+    "CLOSED": 1,
+    "TRANSFER": 1,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 11
+  },
+  "warnings": 0,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jerónimos Monastery",
+      "message": "unmapped:Jerónimos Monastery is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Belém Tower",
+      "message": "unmapped:Belém Tower is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Time Out Market Lisboa",
+      "message": "unmapped:Time Out Market Lisboa is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Praça da Figueira",
+      "message": "unmapped:Praça da Figueira is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Mercado da Ribeira Gourmet Walk",
+      "message": "unmapped:Mercado da Ribeira Gourmet Walk is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Pastéis de Belém Tasting",
+      "message": "unmapped:Pastéis de Belém Tasting is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Alfama District Food Stroll",
+      "message": "unmapped:Alfama District Food Stroll is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Miradouro de Santa Luzia",
+      "message": "unmapped:Miradouro de Santa Luzia is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51f4684ad5655522c0591ca81395ab5b4340f00102f901fd6bed120000000092031b4d65726361646f2064652043616d706f206465204f757269717565",
+      "message": "Only 9 min between leaving Lx Rossio Hotel (09:21) and Mercado de Campo de Ourique (09:30), but the trip takes 9 min.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "CLOSED",
+      "severity": "error",
+      "item": "geoapify:51f4684ad5655522c0591ca81395ab5b4340f00102f901fd6bed120000000092031b4d65726361646f2064652043616d706f206465204f757269717565",
+      "message": "Mercado de Campo de Ourique is visited 09:30-11:00 on Wednesday, but it is open 10:00-00:00.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Rua Augusta Shops and Cafés",
+      "message": "unmapped:Rua Augusta Shops and Cafés is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:LX Factory",
+      "message": "unmapped:LX Factory is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Elevador de Santa Justa",
+      "message": "unmapped:Elevador de Santa Justa is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    }
+  ]
+}

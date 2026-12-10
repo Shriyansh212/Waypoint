@@ -1,0 +1,32 @@
+{
+  "seconds": 43.23400000001129,
+  "cost_usd": 0.13980521999999998,
+  "calls": 3,
+  "tokens": 12775,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 2,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:511eaff6668a4722c0598c2d0439285b4340f00103f901f0eb651c010000009203124d697261646f75726f20646f204361726d6f",
+      "message": "Opening hours for Miradouro do Carmo could not be verified; check before you go.",
+      "day": "2027-04-14"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f6d4eaabab4222c059345bc3561a5b4340f00103f901127ea744010000009203184d697261646f75726f2064652053616e7461204c757a6961",
+      "message": "Opening hours for Miradouro de Santa Luzia could not be verified; check before you go.",
+      "day": "2027-04-15"
+    }
+  ]
+}

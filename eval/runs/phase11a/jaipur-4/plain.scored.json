@@ -1,0 +1,109 @@
+{
+  "seconds": 23.35899999999674,
+  "cost_usd": 0.1025813,
+  "calls": 1,
+  "tokens": 4135,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 2,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 8
+  },
+  "warnings": 3,
+  "violations": [
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365",
+      "message": "Only 2 min between leaving Sukh Sagar (09:28) and City Palace (09:30), but the trip takes 2 min.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365",
+      "message": "Opening hours for City Palace could not be verified; check before you go.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jantar Mantar",
+      "message": "unmapped:Jantar Mantar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Hawa Mahal",
+      "message": "unmapped:Hawa Mahal is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Albert Hall Museum",
+      "message": "unmapped:Albert Hall Museum is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5189ea52c8baf452405954a1269fc3ed3a40f00103f9011f17dde200000000920317476f76696e6420446576204a69204b61204d616e646972",
+      "message": "Opening hours for Govind Dev Ji Ka Mandir could not be verified; check before you go.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:5189ea52c8baf452405954a1269fc3ed3a40f00103f9011f17dde200000000920317476f76696e6420446576204a69204b61204d616e646972",
+      "message": "Only 5 min between leaving Govind Dev Ji Ka Mandir (18:15) and Sukh Sagar (18:20), but the trip takes 5 min.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Amber Fort",
+      "message": "unmapped:Amber Fort is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-03"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Galta Ji Temple",
+      "message": "unmapped:Galta Ji Temple is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-03"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Birla Mandir",
+      "message": "unmapped:Birla Mandir is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-03"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Moti Doongri Ganesh Temple",
+      "message": "unmapped:Moti Doongri Ganesh Temple is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514caf325e34f452405936e3dec5fbef3a40f00101f901ea4921000000000092030d4e6168617267616820466f7274",
+      "message": "Opening hours for Nahargah Fort could not be verified; check before you go.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Anokhi Museum of Hand Printing",
+      "message": "unmapped:Anokhi Museum of Hand Printing is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-04"
+    }
+  ]
+}

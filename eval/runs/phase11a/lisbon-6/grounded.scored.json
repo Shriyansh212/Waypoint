@@ -1,0 +1,158 @@
+{
+  "seconds": 27.73399999999674,
+  "cost_usd": 0.08190069999999999,
+  "calls": 1,
+  "tokens": 7168,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 5,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 1
+  },
+  "warnings": 14,
+  "violations": [
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51b5b577f3e14522c059bbefb71a935a4340f00101f9011aab8c0000000000920313507261c3a76120646f20436f6dc3a97263696f",
+      "message": "Only 7 min between leaving Lisboa Prata (09:23) and Praça do Comércio (09:30), but the trip takes 7 min.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51b5b577f3e14522c059bbefb71a935a4340f00101f9011aab8c0000000000920313507261c3a76120646f20436f6dc3a97263696f",
+      "message": "Opening hours for Praça do Comércio could not be verified; check before you go.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ef343e38444522c0593c2707fd965a4340f00103f90182053795000000009203134c6973626f612053746f72792043656e746572",
+      "message": "Opening hours for Lisboa Story Center could not be verified; check before you go.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Arco do Triunfo da Rua Augusta",
+      "message": "unmapped:Arco do Triunfo da Rua Augusta is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5169519fe40e4722c0591517ec2bb45a4340f00103f901c52d621e010000009203114d7573657520646f2044696e686569726f",
+      "message": "Opening hours for Museu do Dinheiro could not be verified; check before you go.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51a0d4a8d1f54622c0597e8d2441b85a4340f00103f901a63500240100000092032b4ec3ba636c656f204d7573656f6cc3b36769636f206461204d7572616c686120646520442e2044696e6973",
+      "message": "Opening hours for Núcleo Museológico da Muralha de D. Dinis could not be verified; check before you go.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513434f9c1544622c059d512e115775a4340f00103f901df6f6a2f010000009203214d75736575206465204c6973626f61202d20546f727265c3a36f20506f656e7465",
+      "message": "Opening hours for Museu de Lisboa - Torreão Poente could not be verified; check before you go.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51daa0765efe4322c0598a9aba54db5a4340f00101f9010e9a27010000000092030d53c3a9206465204c6973626f61",
+      "message": "Only 11 min between leaving Lisboa Prata (09:19) and Sé de Lisboa (09:30), but the trip takes 11 min.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515abe897cf24322c0594fe4ee18c35a4340f00103f90187bb7302030000009203204d75736575206465204c6973626f61202d204361736120646f73204269636f73",
+      "message": "Opening hours for Museu de Lisboa - Casa dos Bicos could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510a2a8b1ac84322c05949e97a26f35a4340f00101f9013b83b2000000000092031f4d75736575206465204c6973626f61202d2054656174726f20526f6d616e6f",
+      "message": "Opening hours for Museu de Lisboa - Teatro Romano could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5135fe8ef2dd4322c059d1a3f32be75a4340f00103f901393965070100000092032a4d7573657520646f20416c6a756265202d20526573697374c3aa6e6369612065204c6962657264616465",
+      "message": "Opening hours for Museu do Aljube - Resistência e Liberdade could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f72c06608f4422c0591dcbcfbae75a4340f00102f9017bc2bd05000000009203204d75736575206465204c6973626f61202d2053616e746f20416e74c3b36e696f",
+      "message": "Opening hours for Museu de Lisboa - Santo António could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51f72c06608f4422c0591dcbcfbae75a4340f00102f9017bc2bd05000000009203204d75736575206465204c6973626f61202d2053616e746f20416e74c3b36e696f",
+      "message": "Only 1 min between leaving Museu de Lisboa - Santo António (17:30) and Lisboa Prata (17:31), but the trip takes 1 min.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:511fd6bb139b4422c059a1714072465b4340f00102f901fa7d120a0000000092032d4ec3ba636c656f204d7573656f6cc3b36769636f20646f2043617374656c6f2064652053c3a36f204a6f726765",
+      "message": "Opening hours for Núcleo Museológico do Castelo de São Jorge could not be verified; check before you go.",
+      "day": "2027-03-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ea97e370414522c0591e2cadd0515b4340f00103f901d2626b6b0000000092030e4361736120646120416368616461",
+      "message": "Opening hours for Casa da Achada could not be verified; check before you go.",
+      "day": "2027-03-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514351b0c45d4122c059f89a8cc3035b4340f00102f9017d27a9410000000092030d4d7573657520646f204661646f",
+      "message": "Opening hours for Museu do Fado could not be verified; check before you go.",
+      "day": "2027-03-04"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:5157772675b84422c0596a3e8bbdbc5a4340f00102f9012cb9bd050000000092031b496772656a6120646120436f6e636569c3a7c3a36f2056656c6861",
+      "message": "Only 1 min between leaving Igreja da Conceição Velha (17:00) and Lisboa Prata (17:01), but the trip takes 1 min.",
+      "day": "2027-03-04"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51af8916eafa4722c05924473a03235b4340f00103f90135f91a2e0100000092031c4d757365752041727175656f6cc3b36769636f20646f204361726d6f",
+      "message": "Only 6 min between leaving Lisboa Prata (09:24) and Museu Arqueológico do Carmo (09:30), but the trip takes 6 min.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51af8916eafa4722c05924473a03235b4340f00103f90135f91a2e0100000092031c4d757365752041727175656f6cc3b36769636f20646f204361726d6f",
+      "message": "Opening hours for Museu Arqueológico do Carmo could not be verified; check before you go.",
+      "day": "2027-03-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5165315640464922c0595f494d16525b4340f00103f90168544311030000009203134d757365752064652053c3a36f20526f717565",
+      "message": "Opening hours for Museu de São Roque could not be verified; check before you go.",
+      "day": "2027-03-05"
+    }
+  ]
+}

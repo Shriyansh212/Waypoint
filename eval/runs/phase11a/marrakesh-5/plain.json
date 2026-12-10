@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Marrakesh for 1 traveller(s).\nDays:\n  Day 1: Saturday 2027-04-17\n  Day 2: Sunday 2027-04-18\nInterests: art, viewpoints.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): Salem (Laksor).\nBudget: $90 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Ben Youssef Madrasa, Jardin Majorelle.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 10.062999999994645,
+  "raw_text": "Day 1 (Saturday 2027-04-17):\n09:30-11:00 Ben Youssef Madrasa - est. cost $5 (whole party, 0 if free)\n11:30-13:00 Jardin Majorelle - est. cost $14\n15:00-16:30 Le Jardin Secret - est. cost $6\n\nDay 2 (Sunday 2027-04-18):\n09:30-11:00 Musée de Marrakech - est. cost $6\n11:30-13:00 Saadian Tombs - est. cost $6\n16:30-18:00 Jemaa el-Fnaa viewpoint terrace (Café Glacier) - est. cost $4",
+  "mapper_seconds": 9.014999999999418,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Ben Youssef Madrasa",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Jardin Majorelle",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "13:00",
+            "est_cost_usd": 14.0
+          },
+          {
+            "name": "Le Jardin Secret",
+            "candidate_id": null,
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 6.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Musée de Marrakech",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 6.0
+          },
+          {
+            "name": "Saadian Tombs",
+            "candidate_id": null,
+            "start": "11:30",
+            "end": "13:00",
+            "est_cost_usd": 6.0
+          },
+          {
+            "name": "Jemaa el-Fnaa viewpoint terrace (Café Glacier)",
+            "candidate_id": null,
+            "start": "16:30",
+            "end": "18:00",
+            "est_cost_usd": 4.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.046114300000000004,
+    "tokens": 1821
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.06372589999999999,
+    "tokens": 2493
+  }
+}

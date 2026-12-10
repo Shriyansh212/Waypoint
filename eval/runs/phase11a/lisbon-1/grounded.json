@@ -1,0 +1,126 @@
+{
+  "prompt": "Plan a 3-day trip to Lisbon for 2 traveller(s).\nDays:\n  Day 1: Monday 2027-03-08\n  Day 2: Tuesday 2027-03-09\n  Day 3: Wednesday 2027-03-10\nInterests: food, markets.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): Lx Rossio Hotel.\nMUST-DO places (every one must appear): Belém Tower, Jerónimos Monastery.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- Squisito | 38.70754,-9.13771 | hours: unknown\n- Mercado da Baixa | 38.71372,-9.13793 | hours: unknown\n- Ministerium Cantina | 38.70812,-9.13549 | hours: unknown\n- mercado de camôes | 38.71203,-9.14309 | hours: unknown\n- Nosolo Italia | 38.70796,-9.13542 | hours: unknown\n- Mercado da Ribeira | 38.70699,-9.14569 | hours: Mo-We 10:00-00:00; Th-Sa 10:00-02:00; Su 10:00-24:00\n- Museu da Cerveja | 38.70838,-9.13561 | hours: Mo-Su 10:00-00:00\n- Centro Commercial do Mouraria | 38.71678,-9.13537 | hours: unknown\n- Baía do Peixe | 38.70707,-9.13755 | hours: 08:00-24:00\n- Feira da Ladra | 38.71539,-9.12593 | hours: unknown\n- RIB - Beef & Wine Lisboa | 38.70823,-9.13777 | hours: unknown\n- Mercado de Santa Clara | 38.71553,-9.12561 | hours: We-Fr 10:00-18:00; Tu,Sa 06:00-18:00\n- Can the Can Lisboa | 38.70765,-9.13525 | hours: unknown\n- Mercado do Forno do Tijolo | 38.72175,-9.13241 | hours: unknown\n- Terra Nova by Populi | 38.70754,-9.13521 | hours: 09:30-02:00\n- Mercado do Forno do Tijolo | 38.72236,-9.13214 | hours: unknown\n- Da Prata 52 | 38.70955,-9.13628 | hours: Mo-Tu 10:00-23:30;We 17:00-23:30;Th-Sa 10:00-23:30\n- Mercado de Sapadores | 38.72182,-9.12903 | hours: unknown\n- Yuki Ramen | 38.70954,-9.13607 | hours: Mo-Su 12:00-23:00\n- Mercado D´Santos | 38.70717,-9.15722 | hours: unknown\n- Kiku | 38.70945,-9.13750 | hours: 11:30-23:00\n- Mercado D'Santos | 38.70714,-9.15733 | hours: unknown\n- Juicy | 38.70955,-9.13600 | hours: unknown\n- Dona Ajuda | 38.72139,-9.15357 | hours: Mo-Su 11:00-19:00\n- Bella Ciao | 38.70957,-9.13606 | hours: unknown\n- Mercado frutaria | 38.72895,-9.12963 | hours: unknown\n- Restaurante Central | 38.70880,-9.13455 | hours: unknown\n- busca mercado | 38.72951,-9.13012 | hours: unknown\n- Cervejaria Paço Real | 38.70977,-9.13629 | hours: unknown\n- Mini mercado e frutaria | 38.73038,-9.12867 | hours: unknown\n- Café do Rio | 38.70880,-9.13435 | hours: unknown\n- lyca | 38.73084,-9.13064 | hours: unknown\n- My Story Ouro | 38.70949,-9.13799 | hours: unknown\n- merceria y cafe | 38.73085,-9.13072 | hours: unknown\n- Restaurante Ruca | 38.70980,-9.13608 | hours: unknown\n- Mini Mercado e Frutaria | 38.72050,-9.16200 | hours: unknown\n- Nova Pombalina | 38.70942,-9.13498 | hours: Mo-Sa 07:00-19:30\n- Mercado 31 de Janeiro | 38.73123,-9.14446 | hours: Mo-Sa 07:00-14:00\n- Moma | 38.70988,-9.13687 | hours: unknown\n- Mercado de Campo de Ourique | 38.71621,-9.16678 | hours: Su,We 10:00-00:00;Mo,Tu 10:00-23:00;Th-Sa 10:00-01:00\n- Adega Popular 33 | 38.70984,-9.13596 | hours: unknown\n- galeria 80 | 38.73273,-9.13097 | hours: unknown\n- Pizzeria Romana al Taglio | 38.70989,-9.13626 | hours: Mo-Su 11:00-22:30\n- Mercado Morais Soares | 38.73314,-9.13155 | hours: unknown\n- Boa Bon | 38.70992,-9.13621 | hours: Mo-Th 12:00-22:00; Fr-Su 12:00-23:00\n- Mercado de Arroios | 38.73524,-9.13266 | hours: Mo-Sa 07:00-14:00\n- A Minhota da Prata | 38.70996,-9.13666 | hours: Mo-Fr 08:00-21:00\n- Mercado Municipal de Almada | 38.68199,-9.15574 | hours: Tu-Sa 07:00-14:00\n- Shifu | 38.70981,-9.13549 | hours: 12:00-23:00\n- Mercado da Picheleira | 38.73649,-9.12410 | hours: unknown\n- Crossroad 10 | 38.70948,-9.13846 | hours: Mo-Fr 12:00-21:30; Sa 12:30-21:30\n- Olaias Mini Mercado | 38.73772,-9.12541 | hours: Mo-Su 08:00-23:00\n- Moma Grill | 38.71005,-9.13691 | hours: unknown\n- Mercado Municipal Rosa Agulhas | 38.70490,-9.17936 | hours: unknown\n- Maria Catita | 38.70926,-9.13433 | hours: unknown\n- Obrigado Lisboa | 38.71007,-9.13698 | hours: unknown\n- Alfândega | 38.70880,-9.13389 | hours: unknown\n- Ginginha do Carmo | 38.70849,-9.13574 | hours: unknown\n- Martinho da Arcada | 38.70869,-9.13585 | hours: Mo-Sa 07:00-23:00\n- 113 | 38.70868,-9.13744 | hours: unknown\n- Cotidiano | 38.70894,-9.13630 | hours: Mo-Su 09:00-18:00\n- Pastelaria Néné | 38.70939,-9.13707 | hours: unknown\n- Brunch Cafe | 38.70880,-9.13443 | hours: unknown\n- Queijadas Finas de Sintra | 38.70975,-9.13634 | hours: unknown\n- Hygge House (Baixa) | 38.70968,-9.13564 | hours: Mo-Su 07:30-17:00\n- Cais 1929 | 38.70653,-9.13428 | hours: unknown\n- Portela | 38.70930,-9.13458 | hours: unknown\n- Banana café | 38.70815,-9.13946 | hours: Mo-Th 09:00-20:00; Fr 09:00-0:00; Sa-Su 10:00-0:00\n- Basilio | 38.70911,-9.13400 | hours: unknown\n- Casa Pereira da Conceição | 38.71017,-9.13738 | hours: Mo-Su 10:00-21:00\n- Dear Breakfast | 38.70899,-9.13945 | hours: 09:00-17:00\n- Campesina | 38.71029,-9.13719 | hours: unknown\n- Co-op Layday | 38.70982,-9.13877 | hours: unknown\n- São Nicolau | 38.71044,-9.13742 | hours: unknown\n- Meeting tea | 38.70990,-9.13885 | hours: unknown\n- Nicolau Cafe | 38.71056,-9.13622 | hours: 08:30-22:30\n- Cantinho da sé | 38.71002,-9.13443 | hours: 07:00-22:00\n- Taberna Moderna | 38.70913,-9.13337 | hours: unknown\n- Há Café No Alfarrabista | 38.71047,-9.13522 | hours: unknown\n- Quiosque Lisboa | 38.70966,-9.13367 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 19.922000000005937,
+  "raw_text": "Day 1 - Monday 2027-03-08\n10:00-11:30 Mercado da Ribeira - est. cost $20\n11:45-12:30 Mercado da Baixa - est. cost $10\n14:00-15:00 Martinho da Arcada - est. cost $25\n15:15-16:00 Museu da Cerveja - est. cost $15\n16:15-17:00 Ginginha do Carmo - est. cost $8\n\nDay 2 - Tuesday 2027-03-09\n10:00-11:30 Jerónimos Monastery - est. cost $30\n11:45-12:30 Belém Tower - est. cost $22\n15:00-16:30 Mercado de Santa Clara - est. cost $15\n16:40-17:30 Feira da Ladra - est. cost $10\n\nDay 3 - Wednesday 2027-03-10\n09:30-10:45 Mercado 31 de Janeiro - est. cost $15\n11:15-12:45 Mercado de Campo de Ourique - est. cost $25\n14:30-15:30 Casa Pereira da Conceição - est. cost $12\n15:45-16:30 Terra Nova by Populi - est. cost $20",
+  "mapper_seconds": 12.781000000002678,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Mercado da Ribeira",
+            "candidate_id": "geoapify:51943fbdd99a4a22c0594c164340805a4340f00102f90153385e02000000009203124d65726361646f2064612052696265697261",
+            "start": "10:00",
+            "end": "11:30",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Mercado da Baixa",
+            "candidate_id": "geoapify:51080f89319f4622c059d141f2295b5b4340f00103f90188f70177020000009203104d65726361646f206461204261697861",
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Martinho da Arcada",
+            "candidate_id": "geoapify:51407969d48d4522c0590ec40d53b65a4340f00103f9010aa46f89000000009203124d617274696e686f20646120417263616461",
+            "start": "14:00",
+            "end": "15:00",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "Museu da Cerveja",
+            "candidate_id": "geoapify:51c1c018366f4522c05907ca1242ac5a4340f00103f901bdb83595000000009203104d757365752064612043657276656a61",
+            "start": "15:15",
+            "end": "16:00",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Ginginha do Carmo",
+            "candidate_id": "geoapify:511254e817804522c059f90fe9b7af5a4340f00103f901ec3e37950000000092031147696e67696e686120646f204361726d6f",
+            "start": "16:15",
+            "end": "17:00",
+            "est_cost_usd": 8.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Jerónimos Monastery",
+            "candidate_id": null,
+            "start": "10:00",
+            "end": "11:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Belém Tower",
+            "candidate_id": null,
+            "start": "11:45",
+            "end": "12:30",
+            "est_cost_usd": 22.0
+          },
+          {
+            "name": "Mercado de Santa Clara",
+            "candidate_id": "geoapify:5134ce6733504022c059589f1a97965b4340f00102f901696cc405000000009203164d65726361646f2064652053616e746120436c617261",
+            "start": "15:00",
+            "end": "16:30",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Feira da Ladra",
+            "candidate_id": "geoapify:51153eb6c0794022c059dfa63ffb915b4340f00103f901379722e40000000092030e4665697261206461204c61647261",
+            "start": "16:40",
+            "end": "17:30",
+            "est_cost_usd": 10.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Mercado 31 de Janeiro",
+            "candidate_id": "geoapify:51932f86a1f64922c059ad6331ca985d4340f00102f9015457cc05000000009203154d65726361646f203331206465204a616e6569726f",
+            "start": "09:30",
+            "end": "10:45",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Mercado de Campo de Ourique",
+            "candidate_id": "geoapify:51f4684ad5655522c0591ca81395ab5b4340f00102f901fd6bed120000000092031b4d65726361646f2064652043616d706f206465204f757269717565",
+            "start": "11:15",
+            "end": "12:45",
+            "est_cost_usd": 25.0
+          },
+          {
+            "name": "Casa Pereira da Conceição",
+            "candidate_id": "geoapify:51b63aefb5564622c059965d30b8e65a4340f00103f9010b08fccc0200000092031b43617361205065726569726120646120436f6e636569c3a7c3a36f",
+            "start": "14:30",
+            "end": "15:30",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "Terra Nova by Populi",
+            "candidate_id": "geoapify:51125ecce0394522c0595120a287905a4340f00103f90152846e77000000009203145465727261204e6f766120627920506f70756c69",
+            "start": "15:45",
+            "end": "16:30",
+            "est_cost_usd": 20.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.08894590000000001,
+    "tokens": 6226
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0566798,
+    "tokens": 3858
+  }
+}

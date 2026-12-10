@@ -104,7 +104,7 @@ function StopCard({ stop, number, date, info, entry, photo, tip, selected, onSel
         selected ? "border-amber-400 ring-2 ring-amber-200" : "border-slate-200"
       } ${drag?.isDragging ? "relative z-10 opacity-80 shadow-lg" : ""}`}
     >
-      <StopPhoto photo={photo} name={name} />
+      <StopPhoto photo={photo} name={name} place={info} />
       <div className="p-4">
         <div className="flex items-start gap-3">
           <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sky-600 text-sm font-bold text-white">

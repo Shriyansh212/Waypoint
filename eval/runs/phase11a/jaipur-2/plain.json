@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Jaipur for 1 traveller(s).\nDays:\n  Day 1: Sunday 2027-03-07\n  Day 2: Monday 2027-03-08\nInterests: food, markets.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): Hotel Rangoli.\nBudget: $150 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Amber Fort, Jantar Mantar.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 11.797000000005937,
+  "raw_text": "Day 1:\n09:00-11:30 Amber Fort - est. cost $10\n12:30-14:00 Jantar Mantar - est. cost $5\n15:00-17:00 Johari Bazaar - est. cost $0\n\nDay 2:\n09:30-11:00 Bapu Bazaar - est. cost $0\n12:30-14:00 Laxmi Misthan Bhandar (LMB) - est. cost $8\n15:00-17:00 Tripolia Bazaar - est. cost $0",
+  "mapper_seconds": 7.7189999999973224,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Amber Fort",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "11:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Jantar Mantar",
+            "candidate_id": null,
+            "start": "12:30",
+            "end": "14:00",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Johari Bazaar",
+            "candidate_id": null,
+            "start": "15:00",
+            "end": "17:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Bapu Bazaar",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Laxmi Misthan Bhandar (LMB)",
+            "candidate_id": "geoapify:51d559d2f6d4f4524059a4c74a276deb3a40f00103f901f15e09a0000000009203164c61786d69204d6973687468616e204268616e646172",
+            "start": "12:30",
+            "end": "14:00",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Tripolia Bazaar",
+            "candidate_id": null,
+            "start": "15:00",
+            "end": "17:00",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.1752281,
+    "tokens": 1756
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.1625742,
+    "tokens": 3204
+  }
+}

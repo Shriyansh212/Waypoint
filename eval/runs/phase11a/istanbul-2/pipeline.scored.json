@@ -1,0 +1,39 @@
+{
+  "seconds": 61.70299999999406,
+  "cost_usd": 0.16018183,
+  "calls": 3,
+  "tokens": 15724,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 3,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5131ac87d459fc3c405975e382d83e824440f00103f901118a82300100000092031553617261796275726e75204d616e7a61726173c4b1",
+      "message": "Opening hours for Sarayburnu Manzarası could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519701672959fa3c405909c03fa54a814440f00103f9014ed2fb2f02000000",
+      "message": "Opening hours for вид на aya Sofia could not be verified; check before you go.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:512a0c0d2254fb3c40596798cdd0b3814440f00102f901dabf85010000000092030f47c3bc6c68616e65205061726bc4b1",
+      "message": "Opening hours for Gülhane Parkı could not be verified; check before you go.",
+      "day": "2027-05-22"
+    }
+  ]
+}

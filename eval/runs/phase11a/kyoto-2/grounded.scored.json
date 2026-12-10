@@ -1,0 +1,53 @@
+{
+  "seconds": 12.639999999999418,
+  "cost_usd": 0.0649933,
+  "calls": 1,
+  "tokens": 5277,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 3
+  },
+  "warnings": 2,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kinkaku-ji",
+      "message": "unmapped:Kinkaku-ji is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51cfacc50575f8604059d65a39ccd8814140f00102f901de3cc40f00000000920337e4baace983bde3838fe383aae382b9e38388e382b9e6ada3e69599e4bc9a20e7949fe7a59ee5a5b3e7a68fe99fb3e5a4a7e88196e5a082",
+      "message": "Opening hours for 京都ハリストス正教会 生神女福音大聖堂 could not be verified; check before you go.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:本能寺",
+      "message": "unmapped:本能寺 is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-05"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:贈正一位織田信長公御廟所",
+      "message": "unmapped:贈正一位織田信長公御廟所 is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-05"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:517f48801691f8604059cd26b0d0f0804140f00102f901596c6e3300000000920309e8aa93e9a198e5afba",
+      "message": "Opening hours for 誓願寺 could not be verified; check before you go.",
+      "day": "2027-05-05"
+    }
+  ]
+}

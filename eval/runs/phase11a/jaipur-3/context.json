@@ -1,0 +1,513 @@
+{
+  "hotel": {
+    "id": "geoapify:51dfe23cf779f4524059698cd651d5ea3a40f00103f9017500fb4301000000",
+    "name": "Hotel Sweet Dreams",
+    "matrix_index": 0
+  },
+  "hotel_point": {
+    "lat": 26.9173175,
+    "lon": 75.8199442
+  },
+  "dates": [
+    "2027-04-13",
+    "2027-04-14",
+    "2027-04-15",
+    "2027-04-16"
+  ],
+  "pace": "packed",
+  "must_do_ids": [],
+  "unmatched_must_dos": [
+    "Nahargarh Fort",
+    "Albert Hall Museum"
+  ],
+  "candidates": [
+    {
+      "cid": "c001",
+      "id": "geoapify:51f0a95269faf4524059556cbbd232ec3a40f00103f901cb65f5b80200000092030e6a6577656c732067616c6c657279",
+      "name": "jewels gallery"
+    },
+    {
+      "cid": "c002",
+      "id": "geoapify:511abd8cd7c8f3524059fe7b16d055e03a40f00102f90108ad5644000000009203134a617761686172206b616c61204b656e647261",
+      "name": "Jawahar kala Kendra"
+    },
+    {
+      "cid": "c003",
+      "id": "geoapify:51f1a95269faf45240595723bbd232ec3a40f00103f901cb65f5b80200000092030e6a6577656c732067616c6c657279",
+      "name": "jewels gallery"
+    },
+    {
+      "cid": "c004",
+      "id": "geoapify:5126dcd03964f452405970d86c9b98ec3a40f00103f9016f4da880020000009203164368686f746920726f756e6461626f75742076696577",
+      "name": "Chhoti roundabout view"
+    },
+    {
+      "cid": "c005",
+      "id": "geoapify:51f064dc7987f45240595006fd3b91ec3a40f00103f901b8732fe10200000092030c726f6f66746f702076696577",
+      "name": "rooftop view"
+    },
+    {
+      "cid": "c006",
+      "id": "geoapify:51aea0c44288f452405951888043a8ec3a40f00103f9012a5186a500000000920318497377617269204d696e6172205377617267612053616c69",
+      "name": "Iswari Minar Swarga Sali"
+    },
+    {
+      "cid": "c007",
+      "id": "geoapify:514ffc6200f2f45240597396a3117dec3a40f00103f9016d25ddb401000000",
+      "name": "Wind Palace"
+    },
+    {
+      "cid": "c008",
+      "id": "geoapify:51ea4207b8fbf352405914a7a498cdef3a40f00103f90189c3859f01000000",
+      "name": "Sunset Point"
+    },
+    {
+      "cid": "c009",
+      "id": "geoapify:51f107a8154bf45240597065e487a5f03a40f00103f901bb5305e10200000092030d53756e7269736520706f696e74",
+      "name": "Sunrise point"
+    }
+  ],
+  "view_ids": [
+    "geoapify:51f0a95269faf4524059556cbbd232ec3a40f00103f901cb65f5b80200000092030e6a6577656c732067616c6c657279",
+    "geoapify:5126dcd03964f452405970d86c9b98ec3a40f00103f9016f4da880020000009203164368686f746920726f756e6461626f75742076696577",
+    "geoapify:511abd8cd7c8f3524059fe7b16d055e03a40f00102f90108ad5644000000009203134a617761686172206b616c61204b656e647261",
+    "geoapify:51f064dc7987f45240595006fd3b91ec3a40f00103f901b8732fe10200000092030c726f6f66746f702076696577",
+    "geoapify:51f1a95269faf45240595723bbd232ec3a40f00103f901cb65f5b80200000092030e6a6577656c732067616c6c657279",
+    "geoapify:51aea0c44288f452405951888043a8ec3a40f00103f9012a5186a500000000920318497377617269204d696e6172205377617267612053616c69",
+    "geoapify:514ffc6200f2f45240597396a3117dec3a40f00103f9016d25ddb401000000",
+    "geoapify:51ea4207b8fbf352405914a7a498cdef3a40f00103f90189c3859f01000000",
+    "geoapify:51f107a8154bf45240597065e487a5f03a40f00103f901bb5305e10200000092030d53756e7269736520706f696e74"
+  ],
+  "matrix_mode": "shared",
+  "matrix_places": [
+    "geoapify:514ffc6200f2f45240597396a3117dec3a40f00103f9016d25ddb401000000",
+    "geoapify:511abd8cd7c8f3524059fe7b16d055e03a40f00102f90108ad5644000000009203134a617761686172206b616c61204b656e647261",
+    "geoapify:51f107a8154bf45240597065e487a5f03a40f00103f901bb5305e10200000092030d53756e7269736520706f696e74",
+    "geoapify:51ea4207b8fbf352405914a7a498cdef3a40f00103f90189c3859f01000000",
+    "geoapify:51aea0c44288f452405951888043a8ec3a40f00103f9012a5186a500000000920318497377617269204d696e6172205377617267612053616c69",
+    "geoapify:5126dcd03964f452405970d86c9b98ec3a40f00103f9016f4da880020000009203164368686f746920726f756e6461626f75742076696577",
+    "geoapify:51f064dc7987f45240595006fd3b91ec3a40f00103f901b8732fe10200000092030c726f6f66746f702076696577",
+    "geoapify:51f0a95269faf4524059556cbbd232ec3a40f00103f901cb65f5b80200000092030e6a6577656c732067616c6c657279",
+    "geoapify:51f1a95269faf45240595723bbd232ec3a40f00103f901cb65f5b80200000092030e6a6577656c732067616c6c657279"
+  ],
+  "matrix": {
+    "profile": "driving-car",
+    "minutes": [
+      [
+        0.0,
+        2.4883333333333337,
+        6.833666666666667,
+        41.34866666666667,
+        43.96183333333333,
+        3.646333333333333,
+        1.7135,
+        1.4125,
+        2.2843333333333335,
+        2.2843333333333335
+      ],
+      [
+        2.2108333333333334,
+        0.0,
+        8.309833333333334,
+        40.25366666666666,
+        42.867,
+        3.4421666666666666,
+        1.5006666666666668,
+        1.1996666666666667,
+        0.43466666666666665,
+        0.43466666666666665
+      ],
+      [
+        6.4783333333333335,
+        8.442833333333333,
+        0.0,
+        47.30316666666667,
+        49.916333333333334,
+        9.333333333333334,
+        7.668,
+        7.367,
+        8.238833333333334,
+        8.238833333333334
+      ],
+      [
+        42.025,
+        39.814166666666665,
+        48.12416666666666,
+        0.0,
+        3.07,
+        42.49316666666667,
+        41.31483333333333,
+        41.01383333333333,
+        40.249,
+        40.249
+      ],
+      [
+        44.638333333333335,
+        42.4275,
+        50.73733333333333,
+        3.07,
+        0.0,
+        45.10633333333333,
+        43.92816666666667,
+        43.62716666666667,
+        42.86216666666667,
+        42.86216666666667
+      ],
+      [
+        2.9939999999999998,
+        2.9051666666666667,
+        9.2705,
+        41.765499999999996,
+        44.37883333333333,
+        0.0,
+        1.5696666666666668,
+        1.9826666666666666,
+        2.7013333333333334,
+        2.7013333333333334
+      ],
+      [
+        1.699,
+        2.1253333333333333,
+        7.909000000000001,
+        40.98566666666667,
+        43.599000000000004,
+        1.9416666666666667,
+        0.0,
+        1.2028333333333334,
+        1.9215000000000002,
+        1.9215000000000002
+      ],
+      [
+        1.9998333333333334,
+        2.4263333333333335,
+        8.21,
+        41.28666666666666,
+        43.899833333333326,
+        2.2425,
+        0.301,
+        0.0,
+        2.2223333333333333,
+        2.2223333333333333
+      ],
+      [
+        2.0705,
+        1.2530000000000001,
+        8.169500000000001,
+        40.11333333333334,
+        42.7265,
+        3.3018333333333336,
+        1.3601666666666667,
+        1.0593333333333335,
+        0.0,
+        0.0
+      ],
+      [
+        2.0705,
+        1.2530000000000001,
+        8.169500000000001,
+        40.11333333333334,
+        42.7265,
+        3.3018333333333336,
+        1.3601666666666667,
+        1.0593333333333335,
+        0.0,
+        0.0
+      ]
+    ],
+    "distance_m": [
+      [
+        0.0,
+        1920.84,
+        5354.3,
+        15278.25,
+        15912.55,
+        1881.85,
+        1294.51,
+        1063.19,
+        1616.35,
+        1616.35
+      ],
+      [
+        1472.4,
+        0.0,
+        6572.81,
+        14169.39,
+        14803.68,
+        1713.65,
+        1000.16,
+        768.84,
+        340.3,
+        340.3
+      ],
+      [
+        5171.79,
+        6906.58,
+        0.0,
+        20264.0,
+        20898.29,
+        6935.31,
+        6280.25,
+        6048.93,
+        6602.09,
+        6602.09
+      ],
+      [
+        15438.87,
+        13966.48,
+        20539.27,
+        0.0,
+        786.51,
+        15133.23,
+        14966.62,
+        14735.3,
+        14306.77,
+        14306.77
+      ],
+      [
+        16073.17,
+        14600.77,
+        21173.57,
+        786.51,
+        0.0,
+        15767.53,
+        15600.92,
+        15369.6,
+        14941.07,
+        14941.07
+      ],
+      [
+        1718.35,
+        1822.81,
+        6861.58,
+        15180.22,
+        15814.52,
+        0.0,
+        454.28,
+        1014.78,
+        1518.32,
+        1518.32
+      ],
+      [
+        1137.21,
+        1563.29,
+        6326.92,
+        14920.7,
+        15555.0,
+        713.49,
+        0.0,
+        755.26,
+        1258.79,
+        1258.79
+      ],
+      [
+        1368.53,
+        1794.61,
+        6558.24,
+        15152.02,
+        15786.32,
+        944.81,
+        231.32,
+        0.0,
+        1490.11,
+        1490.11
+      ],
+      [
+        1430.41,
+        769.98,
+        6530.81,
+        14127.39,
+        14761.69,
+        1671.65,
+        958.16,
+        726.84,
+        0.0,
+        0.0
+      ],
+      [
+        1430.41,
+        769.98,
+        6530.81,
+        14127.39,
+        14761.69,
+        1671.65,
+        958.16,
+        726.84,
+        0.0,
+        0.0
+      ]
+    ],
+    "source": "openrouteservice",
+    "fetched_at": "2026-12-10T08:51:05.461608Z"
+  },
+  "places": {
+    "geoapify:514ffc6200f2f45240597396a3117dec3a40f00103f9016d25ddb401000000": {
+      "name": "Wind Palace",
+      "lat": 26.9237834,
+      "lon": 75.8272706,
+      "categories": [
+        "tourism",
+        "tourism.attraction",
+        "tourism.attraction.viewpoint"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:511abd8cd7c8f3524059fe7b16d055e03a40f00102f90108ad5644000000009203134a617761686172206b616c61204b656e647261": {
+      "name": "Jawahar kala Kendra",
+      "lat": 26.8763094,
+      "lon": 75.8091334,
+      "categories": [
+        "building",
+        "building.entertainment",
+        "entertainment",
+        "entertainment.culture",
+        "entertainment.culture.arts_centre"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:51f107a8154bf45240597065e487a5f03a40f00103f901bb5305e10200000092030d53756e7269736520706f696e74": {
+      "name": "Sunrise point",
+      "lat": 26.9400258,
+      "lon": 75.8170828,
+      "categories": [
+        "tourism",
+        "tourism.attraction",
+        "tourism.attraction.viewpoint"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:51ea4207b8fbf352405914a7a498cdef3a40f00103f90189c3859f01000000": {
+      "name": "Sunset Point",
+      "lat": 26.9367309,
+      "lon": 75.8122387,
+      "categories": [
+        "tourism",
+        "tourism.attraction",
+        "tourism.attraction.viewpoint"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:51aea0c44288f452405951888043a8ec3a40f00103f9012a5186a500000000920318497377617269204d696e6172205377617267612053616c69": {
+      "name": "Iswari Minar Swarga Sali",
+      "lat": 26.9244425,
+      "lon": 75.8208167,
+      "categories": [
+        "religion",
+        "religion.place_of_worship",
+        "religion.place_of_worship.islam",
+        "tourism",
+        "tourism.attraction",
+        "tourism.attraction.viewpoint",
+        "tourism.sights.place_of_worship"
+      ],
+      "hours_raw": "Mo-Su 09:00-17:00",
+      "hours_confidence": "verified",
+      "opening_hours": {
+        "windows": [
+          {
+            "weekday": 0,
+            "open": "09:00:00",
+            "close": "17:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 1,
+            "open": "09:00:00",
+            "close": "17:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 2,
+            "open": "09:00:00",
+            "close": "17:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 3,
+            "open": "09:00:00",
+            "close": "17:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 4,
+            "open": "09:00:00",
+            "close": "17:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 5,
+            "open": "09:00:00",
+            "close": "17:00:00",
+            "close_next_day": false
+          },
+          {
+            "weekday": 6,
+            "open": "09:00:00",
+            "close": "17:00:00",
+            "close_next_day": false
+          }
+        ],
+        "ph_off": false
+      }
+    },
+    "geoapify:5126dcd03964f452405970d86c9b98ec3a40f00103f9016f4da880020000009203164368686f746920726f756e6461626f75742076696577": {
+      "name": "Chhoti roundabout view",
+      "lat": 26.9242036,
+      "lon": 75.8186173,
+      "categories": [
+        "tourism",
+        "tourism.attraction",
+        "tourism.attraction.viewpoint"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:51f064dc7987f45240595006fd3b91ec3a40f00103f901b8732fe10200000092030c726f6f66746f702076696577": {
+      "name": "rooftop view",
+      "lat": 26.9240911,
+      "lon": 75.8207688,
+      "categories": [
+        "tourism",
+        "tourism.attraction",
+        "tourism.attraction.viewpoint"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:51f0a95269faf4524059556cbbd232ec3a40f00103f901cb65f5b80200000092030e6a6577656c732067616c6c657279": {
+      "name": "jewels gallery",
+      "lat": 26.9226505,
+      "lon": 75.8277839,
+      "categories": [
+        "entertainment",
+        "entertainment.culture",
+        "entertainment.culture.gallery"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    },
+    "geoapify:51f1a95269faf45240595723bbd232ec3a40f00103f901cb65f5b80200000092030e6a6577656c732067616c6c657279": {
+      "name": "jewels gallery",
+      "lat": 26.9226505,
+      "lon": 75.8277839,
+      "categories": [
+        "entertainment",
+        "entertainment.culture",
+        "entertainment.culture.gallery"
+      ],
+      "hours_raw": null,
+      "hours_confidence": "unknown",
+      "opening_hours": null
+    }
+  }
+}

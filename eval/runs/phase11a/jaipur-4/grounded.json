@@ -1,0 +1,140 @@
+{
+  "prompt": "Plan a 3-day trip to Jaipur for 3 traveller(s).\nDays:\n  Day 1: Sunday 2027-05-02\n  Day 2: Monday 2027-05-03\n  Day 3: Tuesday 2027-05-04\nInterests: history, religion, food.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): Sukh Sagar.\nBudget: $250 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): City Palace.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- City Palace | 26.92621,75.82383 | hours: unknown\n- Sanganeri Gate | 26.91587,75.82472 | hours: unknown\n- temple hindu | 26.91256,75.81200 | hours: unknown\n- Ganesh Restaurant | 26.91687,75.82020 | hours: unknown\n- Paanch Batti | 26.91625,75.80986 | hours: unknown\n- Sri Nrisinghji Mandir | 26.91612,75.81036 | hours: unknown\n- Sweet Dreams Hotel Rooftop Restaurant | 26.91709,75.82002 | hours: unknown\n- Tarkeshwar Mahadev | 26.92271,75.82269 | hours: unknown\n- Mohan Restaurant | 26.91745,75.81854 | hours: unknown\n- Diwan-i-Khas | 26.92646,75.82386 | hours: unknown\n- Jain Temple | 26.92375,75.81997 | hours: unknown\n- Mehta Pustak Bhandar | 26.91946,75.82161 | hours: unknown\n- Shaheed Smarak | 26.91740,75.80178 | hours: unknown\n- jal mandir | 26.92349,75.82337 | hours: unknown\n- Samrat street food | 26.92107,75.82214 | hours: unknown\n- Police Shahid Smarak | 26.89890,75.81621 | hours: unknown\n- Jama Masjid | 26.92170,75.82615 | hours: unknown\n- Khandelwal | 26.91983,75.82448 | hours: unknown\n- Suraj Pol Gate | 26.91914,75.84491 | hours: unknown\n- Iswari Minar Swarga Sali | 26.92444,75.82082 | hours: Mo-Su 09:00-17:00\n- Surya Mahal Restaurant | 26.91624,75.81127 | hours: unknown\n- Royal Gaitor | 26.94298,75.82465 | hours: unknown\n- Sitaramji Temple | 26.92459,75.81780 | hours: unknown\n- Laxmi Mishthan Bhandar | 26.91963,75.82550 | hours: unknown\n- Sisodiya Rani Bagh | 26.89938,75.85874 | hours: unknown\n- praer why durlabhaji | 26.92372,75.82386 | hours: unknown\n- Natraj vegetarian Restaurant | 26.91619,75.81098 | hours: unknown\n- Chulgiri Digamber Jain Temple | 26.89077,75.86074 | hours: unknown\n- purohit ji ka katla | 26.92370,75.82510 | hours: unknown\n- The Johri | 26.91858,75.82642 | hours: unknown\n- Man Gate | 26.91674,75.82067 | hours: unknown\n- purohit ji ka katla | 26.92373,75.82514 | hours: unknown\n- Shree Gopi Bhojnalaya (Cheap and good Vegetarian Food) | 26.92232,75.82244 | hours: unknown\n- Ajmeri Gate | 26.91722,75.81682 | hours: unknown\n- shree chandra bihari ji | 26.92267,75.82719 | hours: unknown\n- The Door's Restaurant | 26.91576,75.81012 | hours: unknown\n- Ajmeri Gate | 26.91734,75.81628 | hours: unknown\n- Mandir Shri Goverdhan Nathji | 26.92435,75.82679 | hours: unknown\n- the doors restaurant | 26.91579,75.81012 | hours: unknown\n- Ajmeri Gate | 26.91760,75.81664 | hours: unknown\n- Shri Chandpol Hanuman Mandir | 26.92652,75.80952 | hours: unknown\n- Midtown Multicuisine Restaurant | 26.92378,75.82057 | hours: unknown\n- Sanganeri Gate | 26.91587,75.82472 | hours: unknown\n- Govind Dev Ji Ka Mandir | 26.92877,75.82390 | hours: unknown\n- Barbeque Nation - 1st floor | 26.91653,75.80956 | hours: unknown\n- Diwan-i-Khas | 26.92646,75.82386 | hours: unknown\n- Gurudwara | 26.92877,75.82635 | hours: unknown\n- Yo China | 26.91643,75.80945 | hours: unknown\n- Moti Doongri Fort | 26.89367,75.81676 | hours: unknown\n- St Andrew's Church | 26.92693,75.80703 | hours: unknown\n- V2 FINE DINING | 26.90788,75.81267 | hours: unknown\n- Nahargah Fort | 26.93744,75.81570 | hours: unknown\n- The Akky South Indian | 26.92453,75.81581 | hours: unknown\n- Sawai Man Singh II Tomb | 26.94271,75.82451 | hours: unknown\n- Black Pizza | 26.90613,75.82216 | hours: unknown\n- Sawai Bhawani Singh Tomb | 26.94280,75.82488 | hours: unknown\n- dasaprakash | 26.91630,75.80800 | hours: unknown\n- Sawai Madho Singh II’s tomb | 26.94292,75.82467 | hours: unknown\n- Banana Leaf | 26.90863,75.80948 | hours: unknown\n- Sawai Pratap Singh tomb | 26.94374,75.82443 | hours: unknown\n- Retreat | 26.91550,75.80645 | hours: unknown\n- Sawai Jai Singh ll Tomb | 26.94378,75.82475 | hours: unknown\n- Kabul Chicken Sajji | 26.92216,75.83005 | hours: unknown\n- Ram Singh II tomb | 26.94392,75.82472 | hours: unknown\n- Old Kebab Shop | 26.91696,75.80539 | hours: Mo-Su 16:00-23:00\n- Sisodiya Rani Bagh | 26.89938,75.85874 | hours: unknown\n- thali and more | 26.91096,75.80567 | hours: unknown\n- Chulgiri Digamber Jain Temple | 26.89077,75.86074 | hours: unknown\n- Annpoornam | 26.91487,75.80476 | hours: unknown\n- Jal Mahal | 26.95347,75.84613 | hours: 24/7\n- Green Restaurant Pure Vegetarian | 26.91707,75.80472 | hours: unknown\n- Old Green Tandori Dhaba | 26.91739,75.80460 | hours: unknown\n- Blue door Cafe  , Jaipur | 26.92662,75.82693 | hours: Su,Sa,Fr,Th,Tu-We,Mo 09:30-22:00\n- Lassi Kachori | 26.91709,75.81923 | hours: unknown\n- Кафе | 26.91755,75.81691 | hours: Mo-Su 09:00-22:00\n- Sahu Ki Chai | 26.91839,75.82131 | hours: unknown\n- Heeralal's | 26.91132,75.81961 | hours: unknown\n- Cafe Coffee Day | 26.91124,75.81972 | hours: unknown\n- India Coffe House | 26.91716,75.81459 | hours: Mo-Su 08:00-21:00\n- indian coffe house | 26.91715,75.81450 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 13.0,
+  "raw_text": "Day 1:\n09:30-11:30 City Palace - est. cost $30 (whole party)\n11:40-12:10 Diwan-i-Khas - est. cost $0\n12:20-13:00 Iswari Minar Swarga Sali - est. cost $5\n15:00-15:45 Jain Temple - est. cost $0\n16:00-16:30 Tarkeshwar Mahadev - est. cost $0\n\nDay 2:\n09:00-09:45 Govind Dev Ji Ka Mandir - est. cost $0\n10:00-10:30 Mandir Shri Goverdhan Nathji - est. cost $0\n10:45-11:15 Jama Masjid - est. cost $0\n11:30-12:00 shree chandra bihari ji - est. cost $0\n12:15-12:45 Gurudwara - est. cost $0\n\nDay 3:\n09:30-11:30 Nahargah Fort - est. cost $15\n12:30-13:15 Jal Mahal - est. cost $0\n14:30-15:30 Royal Gaitor - est. cost $6\n16:30-17:00 Sri Nrisinghji Mandir - est. cost $0\n17:15-18:00 Samrat street food - est. cost $10",
+  "mapper_seconds": 9.25,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "City Palace",
+            "candidate_id": "geoapify:519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365",
+            "start": "09:30",
+            "end": "11:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Diwan-i-Khas",
+            "candidate_id": null,
+            "start": "11:40",
+            "end": "12:10",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Iswari Minar Swarga Sali",
+            "candidate_id": "geoapify:51aea0c44288f452405951888043a8ec3a40f00103f9012a5186a500000000920318497377617269204d696e6172205377617267612053616c69",
+            "start": "12:20",
+            "end": "13:00",
+            "est_cost_usd": 5.0
+          },
+          {
+            "name": "Jain Temple",
+            "candidate_id": "geoapify:51742c4a647af452405968aca2e47aec3a40f00103f9017ed64a170300000092030b4a61696e2054656d706c65",
+            "start": "15:00",
+            "end": "15:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Tarkeshwar Mahadev",
+            "candidate_id": "geoapify:51c218ece1a6f45240597949528836ec3a40f00103f90171b2132b030000009203125461726b657368776172204d616861646576",
+            "start": "16:00",
+            "end": "16:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Govind Dev Ji Ka Mandir",
+            "candidate_id": "geoapify:5189ea52c8baf452405954a1269fc3ed3a40f00103f9011f17dde200000000920317476f76696e6420446576204a69204b61204d616e646972",
+            "start": "09:00",
+            "end": "09:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Mandir Shri Goverdhan Nathji",
+            "candidate_id": "geoapify:51be439b2deaf45240592a7dd756a2ec3a40f00103f901bc1cf1450300000092031c4d616e646972205368726920476f7665726468616e204e6174686a69",
+            "start": "10:00",
+            "end": "10:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Jama Masjid",
+            "candidate_id": "geoapify:51d32e3ab4dff4524059769537a8f4eb3a40f00102f901985642100000000092030b4a616d61204d61736a6964",
+            "start": "10:45",
+            "end": "11:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "shree chandra bihari ji",
+            "candidate_id": "geoapify:51f65a75c2f0f45240597464405134ec3a40f00103f90133a5f6b8020000009203177368726565206368616e64726120626968617269206a69",
+            "start": "11:30",
+            "end": "12:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Gurudwara",
+            "candidate_id": "geoapify:5103ad65d7e2f4524059a89f81a2c3ed3a40f00103f901d63caa0001000000920309477572756477617261",
+            "start": "12:15",
+            "end": "12:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Nahargah Fort",
+            "candidate_id": "geoapify:514caf325e34f452405936e3dec5fbef3a40f00101f901ea4921000000000092030d4e6168617267616820466f7274",
+            "start": "09:30",
+            "end": "11:30",
+            "est_cost_usd": 15.0
+          },
+          {
+            "name": "Jal Mahal",
+            "candidate_id": "geoapify:517ace4d0227f6524059b454536c16f43a40f00102f901f0c90b08000000009203094a616c204d6168616c",
+            "start": "12:30",
+            "end": "13:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Royal Gaitor",
+            "candidate_id": "geoapify:5116ad7b3fc7f4524059c667a5c362f13a40f00102f901e005b90f0000000092030c526f79616c20476169746f72",
+            "start": "14:30",
+            "end": "15:30",
+            "est_cost_usd": 6.0
+          },
+          {
+            "name": "Sri Nrisinghji Mandir",
+            "candidate_id": "geoapify:5130890edcdcf3524059f7555e9786ea3a40f00103f90132b7e5e200000000920315537269204e726973696e67686a69204d616e646972",
+            "start": "16:30",
+            "end": "17:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Samrat street food",
+            "candidate_id": "geoapify:51a968acfd9df4524059454b1e4fcbeb3a40f00103f90145a7c1aa0100000092031253616d7261742073747265657420666f6f64",
+            "start": "17:15",
+            "end": "18:00",
+            "est_cost_usd": 10.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0661123,
+    "tokens": 5314
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0789282,
+    "tokens": 4536
+  }
+}

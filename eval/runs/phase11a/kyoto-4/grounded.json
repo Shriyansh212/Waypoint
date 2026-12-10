@@ -1,0 +1,140 @@
+{
+  "prompt": "Plan a 3-day trip to Kyoto for 3 traveller(s).\nDays:\n  Day 1: Monday 2027-06-07\n  Day 2: Tuesday 2027-06-08\n  Day 3: Wednesday 2027-06-09\nInterests: shopping, markets, nightlife.\nPace: balanced: 4 to 5 stops per day, a day of at most 10 hours.\nHotel (start and end every day here): ホテルグレイスリー 京都三条.\nBudget: $250 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Fushimi Inari Taisha.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- 京都BAL | 35.00679,135.76958 | hours: unknown\n- 錦市場 | 35.00502,135.76557 | hours: unknown\n- Bar Han | 35.01219,135.77031 | hours: unknown\n- ろうじ店舗 | 35.00936,135.76236 | hours: 10:00-20:30\n- 京山食品 | 35.00805,135.77882 | hours: unknown\n- 水心 | 35.01167,135.77061 | hours: unknown\n- 地下店舗街 | 35.01029,135.75941 | hours: unknown\n- 京都市中央卸売市場第一市場 | 34.99295,135.74202 | hours: unknown\n- Tang’s Gastro Pub. Craft Beers. | 35.01177,135.77061 | hours: unknown\n- 髙島屋 | 35.00307,135.76843 | hours: Mo-Su 10:00-20:00\n- do you | 35.01210,135.77063 | hours: unknown\n- SUINA室町 | 35.00347,135.75845 | hours: unknown\n- ION | 35.00991,135.76652 | hours: unknown\n- イズミヤ | 35.01711,135.75120 | hours: unknown\n- 季の美ハウス | 35.01369,135.76879 | hours: Mo-Tu off; We-Th, Su 15:00-21:00; Fr-Sa 15:00-22:00\n- BiVi | 35.01012,135.74121 | hours: unknown\n- バー 文久 | 35.00954,135.76967 | hours: unknown\n- Vivi二条 (Vivi Nijo) | 35.01053,135.74115 | hours: unknown\n- Bar K6 | 35.01332,135.77056 | hours: unknown\n- みやこみち | 34.98447,135.75689 | hours: unknown\n- Bar K-ya | 35.00960,135.76562 | hours: unknown\n- 京都アバンティ | 34.98346,135.76030 | hours: unknown\n- le club Jazz | 35.00891,135.76610 | hours: unknown\n- イオンモールKYOTO | 34.98281,135.75585 | hours: unknown\n- sama sama | 35.00944,135.77101 | hours: unknown\n- イオンモールKYOTO | 34.98272,135.75460 | hours: unknown\n- SEVEN&SEVEN BAR | 35.01217,135.76400 | hours: unknown\n- キタオオジタウン | 35.04503,135.75838 | hours: unknown\n- Sidra | 35.01077,135.77254 | hours: 15:00-01:00\n- イオンモール 京都五条 | 34.99755,135.72717 | hours: unknown\n- 居酒屋 赤垣屋 | 35.01273,135.77254 | hours: Mo-Sa 17:00-23:00\n- 京都ファミリー | 35.00437,135.72094 | hours: unknown\n- Butterfly club | 35.00794,135.76968 | hours: unknown\n- イオン京都洛南ショッピングセンター | 34.97549,135.73649 | hours: unknown\n- Bar Cordon Noir | 35.00832,135.77088 | hours: Th-Tu 19:00-03:00\n- SHUKURA Sake Bar | 35.00832,135.77096 | hours: unknown\n- Fantasista | 35.00810,135.77058 | hours: unknown\n- Ki Bar 気 | 35.00821,135.77097 | hours: Mo-Su 16:00-01:00\n- Sake bar | 35.00814,135.77099 | hours: unknown\n- Zaza pub | 35.00778,135.77027 | hours: unknown\n- peppermoon | 35.00803,135.77092 | hours: unknown\n- れんこんや | 35.00764,135.77026 | hours: Mo-Sa 17:00-22:00\n- Brown Sugar Bar | 35.00789,135.77097 | hours: unknown\n- Kakuuchi | 35.00781,135.77097 | hours: unknown\n- Bar Time | 35.00769,135.77077 | hours: Mo-Su 20:00-06:00\n- 居酒屋 ザコトラ商店 | 35.01185,135.77357 | hours: Mo-Sa 12:00-15:00\n- māgo | 35.01387,135.77285 | hours: unknown\n- ピッグアンドホイッスル | 35.00927,135.77285 | hours: Mo-Su 17:00-01:00\n- Kitsune Club | 35.00797,135.76974 | hours: unknown\n- Metro | 35.01708,135.77251 | hours: unknown\n- HELLO WORLD | 35.00427,135.77028 | hours: unknown\n- Live House Nano | 35.01217,135.75534 | hours: unknown\n- ライブハウス磔磔（たくたく） | 35.00098,135.76441 | hours: unknown\n- DX Toji - Strip Club | 34.98290,135.75002 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 20.452999999994063,
+  "raw_text": "Day 1 (Monday 2027-06-07)\n09:00-10:30 Fushimi Inari Taisha - est. cost $0 (whole party, 0 if free)\n11:00-12:30 錦市場 - est. cost $20 (whole party, 0 if free)\n12:45-14:15 髙島屋 - est. cost $0 (whole party, 0 if free)\n14:30-15:30 京都BAL - est. cost $0 (whole party, 0 if free)\n15:45-17:00 Sidra - est. cost $25 (whole party, 0 if free)\n\nDay 2 (Tuesday 2027-06-08)\n12:30-14:00 ろうじ店舗 - est. cost $0 (whole party, 0 if free)\n14:15-15:30 ION - est. cost $0 (whole party, 0 if free)\n16:00-17:00 SUINA室町 - est. cost $0 (whole party, 0 if free)\n18:00-19:30 ピッグアンドホイッスル - est. cost $30 (whole party, 0 if free)\n19:45-21:00 Bar Cordon Noir - est. cost $30 (whole party, 0 if free)\n\nDay 3 (Wednesday 2027-06-09)\n12:15-13:15 地下店舗街 - est. cost $0 (whole party, 0 if free)\n14:00-15:30 イオンモールKYOTO - est. cost $0 (whole party, 0 if free)\n15:45-16:45 京都アバンティ - est. cost $0 (whole party, 0 if free)\n18:00-19:30 Ki Bar 気 - est. cost $30 (whole party, 0 if free)\n20:00-21:30 Bar Time - est. cost $30 (whole party, 0 if free)",
+  "mapper_seconds": 8.953000000008615,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Fushimi Inari Taisha",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "錦市場",
+            "candidate_id": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+            "start": "11:00",
+            "end": "12:30",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "髙島屋",
+            "candidate_id": "geoapify:51c9264b2696f86040597d09f6f164804140f00102f901ea5c881400000000920309e9ab99e5b3b6e5b18b",
+            "start": "12:45",
+            "end": "14:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "京都BAL",
+            "candidate_id": "geoapify:51cb5a917ba0f860405979d60641e0804140f00102f9019552df1c00000000920309e4baace983bd42414c",
+            "start": "14:30",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sidra",
+            "candidate_id": "geoapify:51e02d90a0b8f8604059759c91f760814140f00103f901cbdd6931010000009203055369647261",
+            "start": "15:45",
+            "end": "17:00",
+            "est_cost_usd": 25.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "ろうじ店舗",
+            "candidate_id": "geoapify:511afd683865f8604059daa5b2cd32814140f00103f901efb125be0000000092030fe3828de38186e38198e5ba97e88897",
+            "start": "12:30",
+            "end": "14:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "ION",
+            "candidate_id": "geoapify:5192011e4f87f860405917f74bd244814140f00102f9015d8f4c0f00000000920303494f4e",
+            "start": "14:15",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "SUINA室町",
+            "candidate_id": "geoapify:519265773745f86040594f8935a671804140f00103f901c1a889d80200000092030b5355494e41e5aea4e794ba",
+            "start": "16:00",
+            "end": "17:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "ピッグアンドホイッスル",
+            "candidate_id": "geoapify:518b828538bbf860405988e1d9d42f814140f00103f901999dab4001000000920321e38394e38383e382b0e382a2e383b3e38389e3839be382a4e38383e382b9e383ab",
+            "start": "18:00",
+            "end": "19:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Bar Cordon Noir",
+            "candidate_id": "geoapify:51c681fc11abf8604059e62494be10814140f00103f9012d9e5c460100000092030f42617220436f72646f6e204e6f6972",
+            "start": "19:45",
+            "end": "21:00",
+            "est_cost_usd": 30.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "地下店舗街",
+            "candidate_id": "geoapify:5120274c184df86040592aac545051814140f00103f901617c05be0000000092030fe59cb0e4b88be5ba97e88897e8a197",
+            "start": "12:15",
+            "end": "13:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "イオンモールKYOTO",
+            "candidate_id": null,
+            "start": "14:00",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "京都アバンティ",
+            "candidate_id": "geoapify:515d2ff55d54f8604059d92eb120e47d4140f00102f90113814e1a00000000920315e4baace983bde382a2e38390e383b3e38386e382a3",
+            "start": "15:45",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Ki Bar 気",
+            "candidate_id": "geoapify:51705b00bfabf8604059e84aa9f00c814140f00103f9016180fec70100000092030a4b692042617220e6b097",
+            "start": "18:00",
+            "end": "19:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Bar Time",
+            "candidate_id": "geoapify:51af14b82baaf86040596d0a1ae9fb804140f00103f90122104917030000009203084261722054696d65",
+            "start": "20:00",
+            "end": "21:30",
+            "est_cost_usd": 30.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.0897781,
+    "tokens": 5904
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.078701,
+    "tokens": 3679
+  }
+}

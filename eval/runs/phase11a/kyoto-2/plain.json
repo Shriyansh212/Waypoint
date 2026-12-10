@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Kyoto for 1 traveller(s).\nDays:\n  Day 1: Tuesday 2027-05-04\n  Day 2: Wednesday 2027-05-05\nInterests: history, religion, food.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): ホテル本能寺.\nBudget: $150 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Kinkaku-ji.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 12.468999999997322,
+  "raw_text": "Day 1 (Tuesday 2027-05-04)\n09:30-10:30 Kinkaku-ji - est. cost $4\n10:50-11:50 Ryoan-ji - est. cost $4\n13:30-15:00 Nijo Castle - est. cost $8\n\nDay 2 (Wednesday 2027-05-05)\n09:30-10:45 Fushimi Inari Taisha - est. cost $0\n12:45-14:00 Kiyomizu-dera - est. cost $4\n14:30-15:30 Nishiki Market - est. cost $15",
+  "mapper_seconds": 10.547000000005937,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Kinkaku-ji",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "Ryoan-ji",
+            "candidate_id": null,
+            "start": "10:50",
+            "end": "11:50",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "Nijo Castle",
+            "candidate_id": null,
+            "start": "13:30",
+            "end": "15:00",
+            "est_cost_usd": 8.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Fushimi Inari Taisha",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "10:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Kiyomizu-dera",
+            "candidate_id": null,
+            "start": "12:45",
+            "end": "14:00",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "Nishiki Market",
+            "candidate_id": null,
+            "start": "14:30",
+            "end": "15:30",
+            "est_cost_usd": 15.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.07726539999999998,
+    "tokens": 2581
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.056893400000000004,
+    "tokens": 3880
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "istanbul-5",
+  "destination": "Istanbul",
+  "start_date": "2027-03-10",
+  "end_date": "2027-03-11",
+  "interests": [
+    "food",
+    "markets"
+  ],
+  "pace": "relaxed",
+  "budget": 90,
+  "travellers": 1,
+  "must_do": [
+    "Topkapi Palace",
+    "Dolmabahçe Palace"
+  ]
+}

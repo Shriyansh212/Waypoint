@@ -1,0 +1,158 @@
+{
+  "seconds": 53.78100000000268,
+  "cost_usd": 0.18146522999999998,
+  "calls": 3,
+  "tokens": 14954,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 20,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51dd932ccce7f93c4059bad7497d59814440f00103f901011e313101000000",
+      "message": "Opening hours for Agora hotel terrace could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51a14acd1e68fb3c40599a9f765325814440f00103f901730b2ccd01000000",
+      "message": "Opening hours for Overlook over the East could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51bac4ecc094fc3c4059c69569ea2b824440f00103f9011970459802000000",
+      "message": "Opening hours for Вид на Девичью башню could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5131ac87d459fc3c405975e382d83e824440f00103f901118a82300100000092031553617261796275726e75204d616e7a61726173c4b1",
+      "message": "Opening hours for Sarayburnu Manzarası could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51725426b6bffc3c40598da38389bf814440f00102f901189d3f5b0000000092030c536572676920416c616ec4b1",
+      "message": "Opening hours for Sergi Alanı could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d55350f63bf93c4059e690798956804440f00103f901e5c05ded010000009203134861726d6f6e7920686f74656c207465726173",
+      "message": "Opening hours for Harmony hotel teras could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51b52aaffb21073d405958eff7d58b7f4440f00102f9017df2a7260000000092031b59656c6465c49f69726d656e692053616e6174204d65726b657a69",
+      "message": "Opening hours for Yeldeğirmeni Sanat Merkezi could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510bd869ff5ef73c4059f10b546b06824440f00103f90193d31de201000000",
+      "message": "Opening hours for Taht Istanbul could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ae772403e5f73c405980e09c5bd7814440f00103f901fd7bbe1b0300000092030b5361c49fc4b1722048616e",
+      "message": "Opening hours for Sağır Han could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:518f3c2185fcf73c405927136278db814440f00103f9013deafcbe0200000092031b456972656e6520546f7765722053616e61742047616c6572697369",
+      "message": "Opening hours for Eirene Tower Sanat Galerisi could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519701672959fa3c405909c03fa54a814440f00103f9014ed2fb2f02000000",
+      "message": "Opening hours for вид на aya Sofia could not be verified; check before you go.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:517ee13a6b5cf93c4059c4c610ef14834440f00102f901d83ef821000000009203325465727a696c65722053696e61676f677520202f205363686e656964657274656d70656c2053616e6174204d65726b657a69",
+      "message": "Opening hours for Terziler Sinagogu  / Schneidertempel Sanat Merkezi could not be verified; check before you go.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51fc63100eacf93c40593a6beb3bbf834440f00103f9013deb27f9020000009203264361736120426f74746572202d2053616e6174207665205461736172696d204d65726b657a69",
+      "message": "Opening hours for Casa Botter - Sanat ve Tasarim Merkezi could not be verified; check before you go.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51845b2d663afa3c4059d2ebf6ed24844440f00103f9016725fe260000000092030e476172616a20497374616e62756c",
+      "message": "Opening hours for Garaj Istanbul could not be verified; check before you go.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5157c0f34185f93c405967ea251065834440f00103f9018d7db4700100000092030947616c617461417274",
+      "message": "Opening hours for GalataArt could not be verified; check before you go.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515a7f4b00fef93c4059c4a9205047814440f00103f90121d33b980200000092030754657272616365",
+      "message": "Opening hours for Terrace could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d65240dafffa3c40596936396b4b834440f00103f90124e9309c01000000920305782d697374",
+      "message": "Opening hours for x-ist could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51a9e502affdfc3c405962b29465ad844440f00102f901716c973d0000000092031941746174c3bc726b204bc3bc6c74c3bc72204d65726b657a69",
+      "message": "Opening hours for Atatürk Kültür Merkezi could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510dc061fdfafa3c40594768c80c54844440f00103f901c0277f2f00000000920312426f727573616e204172742043656e746572",
+      "message": "Opening hours for Borusan Art Center could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515ae6087481fc3c4059af6d69c9e3834440f00103f901d59ed3100300000092030b466f746f67726166657669",
+      "message": "Opening hours for Fotografevi could not be verified; check before you go.",
+      "day": "2027-04-19"
+    }
+  ]
+}

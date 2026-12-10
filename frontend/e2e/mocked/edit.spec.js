@@ -67,6 +67,8 @@ const slowly = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const dayTab = (page, n) => page.getByRole("tab", { name: new RegExp(`^Day ${n}\\b`) });
 
 test("drag a stop onto another day: re-checking, then new counts, then undo", async ({ page }) => {
+  // Photo-less stops now carry a category banner, so the card runs taller: give the drag room.
+  await page.setViewportSize({ width: 1280, height: 1200 });
   const original = ORIGINAL();
   const stop = FIRST(original);
   const name = nameOf(original, stop.place_id);

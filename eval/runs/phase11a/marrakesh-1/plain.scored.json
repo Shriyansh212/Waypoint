@@ -1,0 +1,109 @@
+{
+  "seconds": 15.84299999999348,
+  "cost_usd": 0.0741758,
+  "calls": 1,
+  "tokens": 3106,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 1,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 11
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Bahia Palace",
+      "message": "unmapped:Bahia Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:El Badi Palace",
+      "message": "unmapped:El Badi Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Menara Gardens",
+      "message": "unmapped:Menara Gardens is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jemaa el-Fna food stalls",
+      "message": "unmapped:Jemaa el-Fna food stalls is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jardin Majorelle",
+      "message": "unmapped:Jardin Majorelle is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Musée Yves Saint Laurent",
+      "message": "unmapped:Musée Yves Saint Laurent is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5177b1383c6fff1fc05955642f4276a03f40f00102f9015d3a87070000000092032043796265722050617263204172736174204d6f756c61792041626465736c616d",
+      "message": "Opening hours for Cyber Parc Arsat Moulay Abdeslam could not be verified; check before you go.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:5177b1383c6fff1fc05955642f4276a03f40f00102f9015d3a87070000000092032043796265722050617263204172736174204d6f756c61792041626465736c616d",
+      "message": "Only 2 min between leaving Cyber Parc Arsat Moulay Abdeslam (16:45) and Les Jardins de la Koutoubia (16:47), but the trip takes 2 min.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Ben Youssef Madrasa",
+      "message": "unmapped:Ben Youssef Madrasa is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-24"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Souks of Marrakesh",
+      "message": "unmapped:Souks of Marrakesh is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-24"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Saadian Tombs",
+      "message": "unmapped:Saadian Tombs is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-24"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Koutoubia Mosque and Gardens",
+      "message": "unmapped:Koutoubia Mosque and Gardens is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-24"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Café Glacier terrace viewpoint",
+      "message": "unmapped:Café Glacier terrace viewpoint is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-24"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "jaipur-1",
+  "destination": "Jaipur",
+  "start_date": "2027-03-01",
+  "end_date": "2027-03-03",
+  "interests": [
+    "history",
+    "museums"
+  ],
+  "pace": "balanced",
+  "budget": null,
+  "travellers": 2,
+  "must_do": [
+    "City Palace",
+    "Hawa Mahal"
+  ]
+}

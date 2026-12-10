@@ -1,0 +1,187 @@
+{
+  "prompt": "Plan a 4-day trip to Kyoto for 2 traveller(s).\nDays:\n  Day 1: Thursday 2027-05-20\n  Day 2: Friday 2027-05-21\n  Day 3: Saturday 2027-05-22\n  Day 4: Sunday 2027-05-23\nInterests: nature, viewpoints, food.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): ソラリア西鉄ホテル 京都プレミア 三条鴨川.\nMUST-DO places (every one must appear): Nijo Castle, Ginkaku-ji.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- 銅駝公園 | 35.01438,135.77000 | hours: unknown\n- 京都御所 | 35.02316,135.76145 | hours: unknown\n- 京都カレー製作所 カリル | 35.01174,135.76732 | hours: unknown\n- 富小路殿公園 | 35.01410,135.76419 | hours: unknown\n- Daiun-In Temple | 35.00213,135.77976 | hours: unknown\n- ヌーベルバーグKYOTO | 35.01193,135.76716 | hours: unknown\n- 新京極六角公園 | 35.00729,135.76725 | hours: unknown\n- 南東から見た二条城東南隅櫓の眺め | 35.01197,135.75120 | hours: unknown\n- Bungalow Terramachi | 35.01189,135.76713 | hours: Tu-Su 09:00-23:00\n- 生祥児童公園 | 35.00723,135.76548 | hours: unknown\n- 西から見た二条城東南隅櫓の眺め | 35.01225,135.75090 | hours: unknown\n- 丸亀製麺 | 35.01064,135.76839 | hours: unknown\n- 川端公園 | 35.01602,135.77212 | hours: unknown\n- View from Kodaiji parking lot | 35.00023,135.78044 | hours: unknown\n- いずし手打ち皿そば処 出石庵 | 35.01210,135.76710 | hours: Mo-Su 11:30-21:00\n- 先斗町公園 | 35.00644,135.77122 | hours: unknown\n- Hokanji Temple and the Yasaka-no-to Pagoda | 34.99857,135.77876 | hours: unknown\n- 焼肉処 銀閣寺大西 | 35.01284,135.76733 | hours: unknown\n- 聖護院東寺領町公園 | 35.01548,135.77390 | hours: unknown\n- 北東から見た二条城本丸の城壁と内堀の眺望 | 35.01493,135.74892 | hours: unknown\n- トラモント | 35.01308,135.76741 | hours: unknown\n- Shinkyogoku | 35.00503,135.76771 | hours: unknown\n- 西から見た二条城東南隅櫓の眺め | 35.01348,135.74693 | hours: unknown\n- Osteria Italiana 7 EMBERS | 35.01000,135.76916 | hours: Mo-Su 11:30-14:30, 17:30-22:00\n- 竹間公園 | 35.01589,135.76122 | hours: unknown\n- Historic Kyoto view | 35.00266,135.78750 | hours: unknown\n- インド料理ナララ | 35.00986,135.76874 | hours: unknown\n- 御射山公園 | 35.00640,135.76143 | hours: unknown\n- Sakura viewpoint | 35.03045,135.77104 | hours: unknown\n- Vegginy | 35.01208,135.76604 | hours: Sa-Su 12:00-14:30, 17:30-19:00; Mo-Tu, Fr 12:00-15:00\n- 富小路広場 | 35.01915,135.76553 | hours: unknown\n- 東山山頂公園 展望台 | 35.00012,135.78755 | hours: unknown\n- Le Bouchon | 35.01332,135.76757 | hours: unknown\n- 鴨川公園 | 35.01874,135.77151 | hours: unknown\n- チファジャ | 35.00981,135.76873 | hours: unknown\n- 夷川公園 | 35.01500,135.75449 | hours: unknown\n- OGAWA | 35.01336,135.76877 | hours: unknown\n- 本能公園 | 35.00757,135.75410 | hours: unknown\n- テオリ | 35.00986,135.76912 | hours: unknown\n- 京都御苑 | 35.02409,135.76324 | hours: Mo-Su 08:45-12:00, 13:00-17:00\n- 広東料理 鳳泉 | 35.01343,135.76877 | hours: unknown\n- 岡崎公園 | 35.01404,135.78319 | hours: unknown\n- Shuinsen | 35.01021,135.76641 | hours: unknown\n- あおくすの庭 | 35.00832,135.78313 | hours: unknown\n- America pancake house | 35.01352,135.76875 | hours: unknown\n- 吉田河原公園 | 35.02354,135.77410 | hours: unknown\n- 栞屋一會 | 35.01124,135.77069 | hours: unknown\n- 平安神宮神苑 | 35.01641,135.78375 | hours: unknown\n- Bistro Yanagihara | 35.01363,135.76880 | hours: unknown\n- 円山公園 | 35.00376,135.78148 | hours: unknown\n- 日本料理 櫻川 | 35.01214,135.77067 | hours: unknown\n- 綾西公園 | 35.00180,135.75545 | hours: unknown\n- Togiya | 35.01233,135.77062 | hours: unknown\n- 有隣児童公園 | 34.99753,135.76438 | hours: unknown\n- なが田 | 35.00991,135.76640 | hours: unknown\n- シェルピンスキーの森 | 35.02330,135.77985 | hours: unknown\n- Il Lago | 35.00957,135.76955 | hours: Mo-We 12:00-24:00; Fr-Su 12:00-24:00\n- 高台寺公園 | 34.99974,135.78003 | hours: unknown\n- Teishoku Yayoi | 35.00921,135.76879 | hours: unknown\n- 仁王門放水口 | 35.01201,135.77206 | hours: unknown\n- ラーメン魁力屋 | 35.00926,135.76912 | hours: unknown\n- 仁王門放水口 | 35.01202,135.77216 | hours: unknown\n- Tousuiro | 35.01268,135.77084 | hours: Mo-Sa 11:30-15:00, 17:00-22:00; Su 11:45-15:00, 17:00-21:30\n- 仁王門放水口 | 35.01202,135.77220 | hours: unknown\n- 翠京 | 35.01069,135.77097 | hours: unknown\n- がんこ高瀬川二条苑 | 35.01281,135.77083 | hours: Mo-Su 11:00-22:00\n- キラメキ | 35.00915,135.76914 | hours: 11:00-24:00\n- 天丼まきの | 35.00913,135.76708 | hours: unknown\n- Maison de thé | 35.01204,135.76793 | hours: unknown\n- Starbucks | 35.01149,135.76732 | hours: unknown\n- COFFEE ANKO MUSIC | 35.01176,135.76714 | hours: unknown\n- Holly's cafe | 35.01064,135.76848 | hours: unknown\n- カフェ　りょーい | 35.01220,135.76912 | hours: unknown\n- 上島珈琲店 | 35.01003,135.76728 | hours: unknown\n- BLUE BOOKS cafe | 35.01164,135.76593 | hours: Mo-Su 11:30-23:00\n- カヌレ | 35.01335,135.76873 | hours: Mo-Su 12:00-18:00\n- coffee smart | 35.00953,135.76724 | hours: unknown\n- 志津屋 | 35.00935,135.76878 | hours: unknown\n- スマート珈琲屋 | 35.00945,135.76710 | hours: Mo-Su 08:00-19:00\n- 百春 | 35.01417,135.76737 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 20.093999999997322,
+  "raw_text": "Day 1 (Thu 2027-05-20)\n09:00-11:00 Nijo Castle - est. cost $18\n11:15-11:40 南東から見た二条城東南隅櫓の眺め - est. cost $0\n13:30-15:00 京都御苑 - est. cost $0\n15:15-16:15 京都御所 - est. cost $0\n16:30-17:15 鴨川公園 - est. cost $0\n\nDay 2 (Fri 2027-05-21)\n09:00-10:30 Ginkaku-ji - est. cost $7\n11:00-12:00 平安神宮神苑 - est. cost $8\n14:00-14:45 岡崎公園 - est. cost $0\n15:15-15:45 聖護院東寺領町公園 - est. cost $0\n16:15-16:45 川端公園 - est. cost $0\n\nDay 3 (Sat 2027-05-22)\n09:00-10:15 東山山頂公園 展望台 - est. cost $0\n10:30-11:00 Historic Kyoto view - est. cost $0\n11:30-12:30 円山公園 - est. cost $0\n14:00-14:45 Hokanji Temple and the Yasaka-no-to Pagoda - est. cost $0\n15:00-15:30 View from Kodaiji parking lot - est. cost $0\n15:45-16:30 高台寺公園 - est. cost $0\n\nDay 4 (Sun 2027-05-23)\n09:30-10:15 先斗町公園 - est. cost $0\n10:30-11:30 Shinkyogoku - est. cost $0\n13:30-15:00 京都御苑 - est. cost $0\n15:30-16:00 北東から見た二条城本丸の城壁と内堀の眺望 - est. cost $0\n16:15-16:40 西から見た二条城東南隅櫓の眺め - est. cost $0",
+  "mapper_seconds": 12.76600000000326,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Nijo Castle",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "11:00",
+            "est_cost_usd": 18.0
+          },
+          {
+            "name": "南東から見た二条城東南隅櫓の眺め",
+            "candidate_id": "geoapify:5131348ddc09f8604059de3b6a4c88814140f00103f90118273c0703000000920330e58d97e69db1e3818be38289e8a68be3819fe4ba8ce69da1e59f8ee69db1e58d97e99a85e6ab93e381aee79cbae38281",
+            "start": "11:15",
+            "end": "11:40",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "京都御苑",
+            "candidate_id": "geoapify:51508bbf2d6df86040592b58902bf8824140f00101f90178ee78000000000092030ce4baace983bde5bea1e88b91",
+            "start": "13:30",
+            "end": "15:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "京都御所",
+            "candidate_id": "geoapify:511772b6ca5df8604059f94784ebf6824140f00103f901c1af236d0100000092030ce4baace983bde5bea1e68980",
+            "start": "15:15",
+            "end": "16:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "鴨川公園",
+            "candidate_id": "geoapify:518c733f80b0f86040594462be7e80824140f00102f901d3d250210000000092030ce9b4a8e5b79de585ace59c92",
+            "start": "16:30",
+            "end": "17:15",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Ginkaku-ji",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:30",
+            "est_cost_usd": 7.0
+          },
+          {
+            "name": "平安神宮神苑",
+            "candidate_id": "geoapify:5168254e450ef96040595197410819824140f00102f9012c0c971900000000920312e5b9b3e5ae89e7a59ee5aeaee7a59ee88b91",
+            "start": "11:00",
+            "end": "12:00",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "岡崎公園",
+            "candidate_id": "geoapify:51ec9c672910f96040597b939210d5814140f00102f9010cabcc190000000092030ce5b2a1e5b48ee585ace59c92",
+            "start": "14:00",
+            "end": "14:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "聖護院東寺領町公園",
+            "candidate_id": "geoapify:5116cb4fc9c3f860405949f2a53cfb814140f00102f9011a442e210000000092031be88196e8adb7e999a2e69db1e5afbae9a098e794bae585ace59c92",
+            "start": "15:15",
+            "end": "15:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "川端公園",
+            "candidate_id": "geoapify:51d705c838b5f8604059a50132f809824140f00102f901c13f2e210000000092030ce5b79de7abafe585ace59c92",
+            "start": "16:15",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "東山山頂公園 展望台",
+            "candidate_id": "geoapify:5133bd699f33f96040595d3e480504804140f00103f901049f8b500100000092031ce69db1e5b1b1e5b1b1e9a082e585ace59c9220e5b195e69c9be58fb0",
+            "start": "09:00",
+            "end": "10:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Historic Kyoto view",
+            "candidate_id": "geoapify:5127124c3533f960405974d5970057804140f00103f901d2d1d7b301000000920313486973746f726963204b796f746f2076696577",
+            "start": "10:30",
+            "end": "11:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "円山公園",
+            "candidate_id": "geoapify:519bec846cfff8604059ee3d08f379804140f00102f9019f943a030000000092030ce58686e5b1b1e585ace59c92",
+            "start": "11:30",
+            "end": "12:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Hokanji Temple and the Yasaka-no-to Pagoda",
+            "candidate_id": "geoapify:515bf91ba3ebf8604059cb30ee06d17f4140f00103f9010c179e4101000000",
+            "start": "14:00",
+            "end": "14:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "View from Kodaiji parking lot",
+            "candidate_id": "geoapify:51e321e758f9f86040599173ac9c07804140f00103f9012b6f5f3501000000",
+            "start": "15:00",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "高台寺公園",
+            "candidate_id": "geoapify:51a4ef6f18f6f860405978fe584bfd7f4140f00102f901954e6d1f0000000092030fe9ab98e58fb0e5afbae585ace59c92",
+            "start": "15:45",
+            "end": "16:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "先斗町公園",
+            "candidate_id": "geoapify:51cd7012daadf86040596f5b6bedd1804140f00102f9016329c80e0000000092030fe58588e69697e794bae585ace59c92",
+            "start": "09:30",
+            "end": "10:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Shinkyogoku",
+            "candidate_id": "geoapify:513d6e193491f8604059840cddb4a4804140f00102f90143db180600000000",
+            "start": "10:30",
+            "end": "11:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "京都御苑",
+            "candidate_id": "geoapify:51508bbf2d6df86040592b58902bf8824140f00101f90178ee78000000000092030ce4baace983bde5bea1e88b91",
+            "start": "13:30",
+            "end": "15:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "北東から見た二条城本丸の城壁と内堀の眺望",
+            "candidate_id": "geoapify:51996d5d20f7f7604059956b651de9814140f00103f9011b273c070300000092033ce58c97e69db1e3818be38289e8a68be3819fe4ba8ce69da1e59f8ee69cace4b8b8e381aee59f8ee5a381e381a8e58685e5a080e381aee79cbae69c9b",
+            "start": "15:30",
+            "end": "16:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "西から見た二条城東南隅櫓の眺め",
+            "candidate_id": null,
+            "start": "16:15",
+            "end": "16:40",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.07672029999999999,
+    "tokens": 6282
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.06641910000000001,
+    "tokens": 5139
+  }
+}

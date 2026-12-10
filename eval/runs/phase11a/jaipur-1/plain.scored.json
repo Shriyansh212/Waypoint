@@ -1,0 +1,102 @@
+{
+  "seconds": 15.797000000005937,
+  "cost_usd": 0.17670450000000001,
+  "calls": 1,
+  "tokens": 3012,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 2,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 7
+  },
+  "warnings": 3,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365",
+      "message": "Opening hours for City Palace could not be verified; check before you go.",
+      "day": "2027-03-01"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Hawa Mahal",
+      "message": "unmapped:Hawa Mahal is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-01"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jantar Mantar",
+      "message": "unmapped:Jantar Mantar is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-01"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51d36326ad72f4524059b46ce72565e93a40f00102f901c044af0d00000000920312416c626572742048616c6c204d757365756d",
+      "message": "Only 3 min between leaving Albert Hall Museum (16:30) and Jaipur Haveli (16:33), but the trip takes 3 min.",
+      "day": "2027-03-01"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Amber Fort",
+      "message": "unmapped:Amber Fort is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Jaigarh Fort",
+      "message": "unmapped:Jaigarh Fort is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Anokhi Museum of Hand Printing",
+      "message": "unmapped:Anokhi Museum of Hand Printing is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:517ace4d0227f6524059b454536c16f43a40f00102f901f0c90b08000000009203094a616c204d6168616c",
+      "message": "Only 7 min between leaving Jal Mahal (16:45) and Jaipur Haveli (16:52), but the trip takes 7 min.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Govind Dev Ji Temple",
+      "message": "unmapped:Govind Dev Ji Temple is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514caf325e34f452405936e3dec5fbef3a40f00101f901ea4921000000000092030d4e6168617267616820466f7274",
+      "message": "Opening hours for Nahargah Fort could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5116ad7b3fc7f4524059c667a5c362f13a40f00102f901e005b90f0000000092030c526f79616c20476169746f72",
+      "message": "Opening hours for Royal Gaitor could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Isarlat Sargasuli",
+      "message": "unmapped:Isarlat Sargasuli is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-03"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "seconds": 13.735000000000582,
+  "cost_usd": 0.0863448,
+  "calls": 1,
+  "tokens": 2952,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 1,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 4
+  },
+  "warnings": 0,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Dolmabahçe Palace",
+      "message": "unmapped:Dolmabahçe Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Karaköy Güllüoğlu (baklava)",
+      "message": "unmapped:Karaköy Güllüoğlu (baklava) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "DAY_TOO_LONG",
+      "severity": "error",
+      "item": "day:2027-03-11",
+      "message": "Thursday runs 8h07m (09:30-17:37), over the 8h limit for a relaxed pace.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Topkapi Palace",
+      "message": "unmapped:Topkapi Palace is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Eminönü Balık Ekmek (fish sandwich)",
+      "message": "unmapped:Eminönü Balık Ekmek (fish sandwich) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    }
+  ]
+}

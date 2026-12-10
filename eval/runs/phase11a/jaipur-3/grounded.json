@@ -1,0 +1,110 @@
+{
+  "prompt": "Plan a 4-day trip to Jaipur for 2 traveller(s).\nDays:\n  Day 1: Tuesday 2027-04-13\n  Day 2: Wednesday 2027-04-14\n  Day 3: Thursday 2027-04-15\n  Day 4: Friday 2027-04-16\nInterests: art, viewpoints.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): Hotel Sweet Dreams.\nMUST-DO places (every one must appear): Nahargarh Fort, Albert Hall Museum.\n\nChoose ONLY from these candidate places (name | latitude,longitude | opening hours):\n- jewels gallery | 26.92265,75.82778 | hours: unknown\n- Chhoti roundabout view | 26.92420,75.81862 | hours: unknown\n- Jawahar kala Kendra | 26.87631,75.80913 | hours: unknown\n- rooftop view | 26.92409,75.82077 | hours: unknown\n- jewels gallery | 26.92265,75.82778 | hours: unknown\n- Iswari Minar Swarga Sali | 26.92444,75.82082 | hours: Mo-Su 09:00-17:00\n- Wind Palace | 26.92378,75.82727 | hours: unknown\n- Sunset Point | 26.93673,75.81224 | hours: unknown\n- Sunrise point | 26.94003,75.81708 | hours: unknown\n\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 13.718000000008033,
+  "raw_text": "Day 1 - Tuesday 2027-04-13\n09:30-11:00 Albert Hall Museum - est. cost $8\n11:45-13:15 Jawahar kala Kendra - est. cost $4\n15:00-16:00 Wind Palace - est. cost $8\n\nDay 2 - Wednesday 2027-04-14\n09:00-11:30 Nahargarh Fort - est. cost $10\n12:15-13:00 Sunrise point - est. cost $0\n16:30-17:45 Sunset Point - est. cost $0\n\nDay 3 - Thursday 2027-04-15\n09:30-10:30 Iswari Minar Swarga Sali - est. cost $4\n11:00-11:45 Chhoti roundabout view - est. cost $0\n12:00-13:00 rooftop view - est. cost $6\n\nDay 4 - Friday 2027-04-16\n10:00-11:30 jewels gallery - est. cost $0",
+  "mapper_seconds": 8.078999999997905,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Albert Hall Museum",
+            "candidate_id": null,
+            "start": "09:30",
+            "end": "11:00",
+            "est_cost_usd": 8.0
+          },
+          {
+            "name": "Jawahar kala Kendra",
+            "candidate_id": "geoapify:511abd8cd7c8f3524059fe7b16d055e03a40f00102f90108ad5644000000009203134a617761686172206b616c61204b656e647261",
+            "start": "11:45",
+            "end": "13:15",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "Wind Palace",
+            "candidate_id": "geoapify:514ffc6200f2f45240597396a3117dec3a40f00103f9016d25ddb401000000",
+            "start": "15:00",
+            "end": "16:00",
+            "est_cost_usd": 8.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Nahargarh Fort",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "11:30",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Sunrise point",
+            "candidate_id": "geoapify:51f107a8154bf45240597065e487a5f03a40f00103f901bb5305e10200000092030d53756e7269736520706f696e74",
+            "start": "12:15",
+            "end": "13:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sunset Point",
+            "candidate_id": "geoapify:51ea4207b8fbf352405914a7a498cdef3a40f00103f90189c3859f01000000",
+            "start": "16:30",
+            "end": "17:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Iswari Minar Swarga Sali",
+            "candidate_id": "geoapify:51aea0c44288f452405951888043a8ec3a40f00103f9012a5186a500000000920318497377617269204d696e6172205377617267612053616c69",
+            "start": "09:30",
+            "end": "10:30",
+            "est_cost_usd": 4.0
+          },
+          {
+            "name": "Chhoti roundabout view",
+            "candidate_id": "geoapify:5126dcd03964f452405970d86c9b98ec3a40f00103f9016f4da880020000009203164368686f746920726f756e6461626f75742076696577",
+            "start": "11:00",
+            "end": "11:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "rooftop view",
+            "candidate_id": "geoapify:51f064dc7987f45240595006fd3b91ec3a40f00103f901b8732fe10200000092030c726f6f66746f702076696577",
+            "start": "12:00",
+            "end": "13:00",
+            "est_cost_usd": 6.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "jewels gallery",
+            "candidate_id": null,
+            "start": "10:00",
+            "end": "11:30",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.08407650000000001,
+    "tokens": 3343
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0509181,
+    "tokens": 2685
+  }
+}

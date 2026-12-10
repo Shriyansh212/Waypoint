@@ -1,0 +1,60 @@
+{
+  "seconds": 11.343999999997322,
+  "cost_usd": 0.08956839999999999,
+  "calls": 1,
+  "tokens": 5268,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 1,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 2
+  },
+  "warnings": 3,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Basilica Cistern",
+      "message": "unmapped:Basilica Cistern is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51caaf49736afa3c4059728f2629ed804440f00102f901490284010000000092031353756c74616e2041686d6574205061726bc4b1",
+      "message": "Opening hours for Sultan Ahmet Parkı could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:5146c6b4801afa3c40598ca2073e06814440f00103f90161cf8d1d010000009203285461726968692053756c74616e61686d6574204bc3b6667465636973692053656c696d2055737461",
+      "message": "Only 3 min between leaving Tarihi Sultanahmet Köftecisi Selim Usta (16:30) and Ambassador (16:33), but the trip takes 3 min.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Galata Tower",
+      "message": "unmapped:Galata Tower is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:512a0c0d2254fb3c40596798cdd0b3814440f00102f901dabf85010000000092030f47c3bc6c68616e65205061726bc4b1",
+      "message": "Opening hours for Gülhane Parkı could not be verified; check before you go.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5131ac87d459fc3c405975e382d83e824440f00103f901118a82300100000092031553617261796275726e75204d616e7a61726173c4b1",
+      "message": "Opening hours for Sarayburnu Manzarası could not be verified; check before you go.",
+      "day": "2027-05-22"
+    }
+  ]
+}

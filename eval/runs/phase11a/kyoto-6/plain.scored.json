@@ -1,0 +1,193 @@
+{
+  "seconds": 31.48399999999674,
+  "cost_usd": 0.09558279999999998,
+  "calls": 1,
+  "tokens": 5008,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 1,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 23
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+      "message": "Only 2 min between leaving Prince Smart Inn Kyoto Sanjo (08:58) and 錦市場 (09:00), but the trip takes 2 min.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d6e2f3827af86040596095fe79a4804140f00102f90110d7052e00000000920309e98ca6e5b882e5a0b4",
+      "message": "Opening hours for 錦市場 could not be verified; check before you go.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Teramachi Shopping Arcade",
+      "message": "unmapped:Teramachi Shopping Arcade is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Gion Shirakawa Lane",
+      "message": "unmapped:Gion Shirakawa Lane is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kodai-ji Temple",
+      "message": "unmapped:Kodai-ji Temple is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Yasaka Shrine",
+      "message": "unmapped:Yasaka Shrine is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Pontocho Alley",
+      "message": "unmapped:Pontocho Alley is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-09"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Fushimi Inari Shrine",
+      "message": "unmapped:Fushimi Inari Shrine is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Gekkeikan Okura Sake Museum (Fushimi)",
+      "message": "unmapped:Gekkeikan Okura Sake Museum (Fushimi) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kyoto Ramen Koji (Kyoto Station)",
+      "message": "unmapped:Kyoto Ramen Koji (Kyoto Station) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Isetan Food Hall (Kyoto Station)",
+      "message": "unmapped:Isetan Food Hall (Kyoto Station) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Sanjusangendo",
+      "message": "unmapped:Sanjusangendo is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Takashimaya Food Hall (Kawaramachi)",
+      "message": "unmapped:Takashimaya Food Hall (Kawaramachi) is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-10"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Arashiyama Bamboo Grove",
+      "message": "unmapped:Arashiyama Bamboo Grove is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Tenryu-ji Temple",
+      "message": "unmapped:Tenryu-ji Temple is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Togetsukyo Bridge and Arashiyama Street Food",
+      "message": "unmapped:Togetsukyo Bridge and Arashiyama Street Food is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kinkaku-ji",
+      "message": "unmapped:Kinkaku-ji is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kitano Tenmangu Shrine",
+      "message": "unmapped:Kitano Tenmangu Shrine is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kiyamachi Street",
+      "message": "unmapped:Kiyamachi Street is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Kiyomizu-dera",
+      "message": "unmapped:Kiyomizu-dera is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Ninenzaka and Sannenzaka Sweets Street",
+      "message": "unmapped:Ninenzaka and Sannenzaka Sweets Street is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Heian Jingu Shrine",
+      "message": "unmapped:Heian Jingu Shrine is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Nanzen-ji Temple",
+      "message": "unmapped:Nanzen-ji Temple is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Philosopher's Path",
+      "message": "unmapped:Philosopher's Path is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Demachiyanagi Masugata Shopping Street",
+      "message": "unmapped:Demachiyanagi Masugata Shopping Street is not a place we have data for, so it cannot be checked.",
+      "day": "2027-03-12"
+    }
+  ]
+}

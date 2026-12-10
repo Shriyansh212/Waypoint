@@ -1,0 +1,214 @@
+{
+  "seconds": 20.437000000005355,
+  "cost_usd": 0.1109378,
+  "calls": 1,
+  "tokens": 6096,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 4,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 7
+  },
+  "warnings": 17,
+  "violations": [
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51ae772403e5f73c405980e09c5bd7814440f00103f901fd7bbe1b0300000092030b5361c49fc4b1722048616e",
+      "message": "Only 8 min between leaving The Ambassador Hotel (09:22) and Sağır Han (09:30), but the trip takes 8 min.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ae772403e5f73c405980e09c5bd7814440f00103f901fd7bbe1b0300000092030b5361c49fc4b1722048616e",
+      "message": "Opening hours for Sağır Han could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Eirene Tower Sanat Galerisi",
+      "message": "unmapped:Eirene Tower Sanat Galerisi is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510de2033bfef73c4059c6c958c8b7814440f00103f901391ff22d02000000",
+      "message": "Opening hours for проход к секретному кафе could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:512dd1596611f83c4059ca56f20c75814440f00103f90171007a2d02000000",
+      "message": "Opening hours for милый дворик could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:511e2f490ad1f83c405913a2d7fa7d814440f00103f901e8e8a630010000009203054365736d65",
+      "message": "Opening hours for Cesme could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51dd932ccce7f93c4059bad7497d59814440f00103f901011e313101000000",
+      "message": "Opening hours for Agora hotel terrace could not be verified; check before you go.",
+      "day": "2027-04-16"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:515a7f4b00fef93c4059c4a9205047814440f00103f90121d33b980200000092030754657272616365",
+      "message": "Only 1 min between leaving The Ambassador Hotel (09:29) and Terrace (09:30), but the trip takes 1 min.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515a7f4b00fef93c4059c4a9205047814440f00103f90121d33b980200000092030754657272616365",
+      "message": "Opening hours for Terrace could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51a14acd1e68fb3c40599a9f765325814440f00103f901730b2ccd01000000",
+      "message": "Opening hours for Overlook over the East could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f60258891efb3c40593f2b7af18f814440f00103f901794b1a3002000000",
+      "message": "Opening hours for окна с узорами could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513f2201fe84fa3c40593a877ce1df814440f00103f901f514163002000000",
+      "message": "Opening hours for стена для фото could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5131ac87d459fc3c405975e382d83e824440f00103f901118a82300100000092031553617261796275726e75204d616e7a61726173c4b1",
+      "message": "Opening hours for Sarayburnu Manzarası could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51bac4ecc094fc3c4059c69569ea2b824440f00103f9011970459802000000",
+      "message": "Opening hours for Вид на Девичью башню could not be verified; check before you go.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51bac4ecc094fc3c4059c69569ea2b824440f00103f9011970459802000000",
+      "message": "Only 7 min between leaving Вид на Девичью башню (15:45) and The Ambassador Hotel (15:52), but the trip takes 7 min.",
+      "day": "2027-04-17"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Casa Botter - Sanat ve Tasarim Merkezi",
+      "message": "unmapped:Casa Botter - Sanat ve Tasarim Merkezi is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:GalataArt",
+      "message": "unmapped:GalataArt is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:517ee13a6b5cf93c4059c4c610ef14834440f00102f901d83ef821000000009203325465727a696c65722053696e61676f677520202f205363686e656964657274656d70656c2053616e6174204d65726b657a69",
+      "message": "Opening hours for Terziler Sinagogu  / Schneidertempel Sanat Merkezi could not be verified; check before you go.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:SALT Beyoğlu",
+      "message": "unmapped:SALT Beyoğlu is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Fotografevi",
+      "message": "unmapped:Fotografevi is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:x-ist",
+      "message": "unmapped:x-ist is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-18"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d55350f63bf93c4059e690798956804440f00103f901e5c05ded010000009203134861726d6f6e7920686f74656c207465726173",
+      "message": "Opening hours for Harmony hotel teras could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51286618d23cfb3c4059504134a957804440f00103f901ee09ce7f01000000",
+      "message": "Opening hours for Dolphins could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Sergi Alanı",
+      "message": "unmapped:Sergi Alanı is not a place we have data for, so it cannot be checked.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510bd869ff5ef73c4059f10b546b06824440f00103f90193d31de201000000",
+      "message": "Opening hours for Taht Istanbul could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51bac2bb5cc4f93c405910292ec7d0814440f00103f9013dac82300100000092030a486f646a617061736861",
+      "message": "Opening hours for Hodjapasha could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:512f06c545a4f83c40595486167e15824440f00103f901ad09a81101000000",
+      "message": "Opening hours for محل بيع فضه نسايي السوق المصري could not be verified; check before you go.",
+      "day": "2027-04-19"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:512f06c545a4f83c40595486167e15824440f00103f901ad09a81101000000",
+      "message": "Only 5 min between leaving محل بيع فضه نسايي السوق المصري (17:00) and The Ambassador Hotel (17:05), but the trip takes 5 min.",
+      "day": "2027-04-19"
+    }
+  ]
+}

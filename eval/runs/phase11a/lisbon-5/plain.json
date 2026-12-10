@@ -1,0 +1,72 @@
+{
+  "prompt": "Plan a 2-day trip to Lisbon for 1 traveller(s).\nDays:\n  Day 1: Sunday 2027-06-06\n  Day 2: Monday 2027-06-07\nInterests: shopping, markets, nightlife.\nPace: relaxed: about 3 stops per day, a day of at most 8 hours.\nHotel (start and end every day here): Lost Lisbon :: Chiado House.\nBudget: $90 in total for the whole party; add up your estimated costs and keep them under it.\nMUST-DO places (every one must appear): Jerónimos Monastery, São Jorge Castle.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 21.625,
+  "raw_text": "Day 1 (Sunday 2027-06-06)\n10:15-11:45 Jerónimos Monastery - est. cost $20 (whole party, 0 if free)\n12:30-14:30 LX Factory (shops and Sunday market) - est. cost $0 (whole party, 0 if free)\n15:30-17:00 São Jorge Castle - est. cost $17 (whole party, 0 if free)\n\nDay 2 (Monday 2027-06-07)\n12:30-14:00 Time Out Market Lisboa - est. cost $0 (whole party, 0 if free)\n15:00-16:45 Baixa and Chiado shopping (Rua Augusta, Armazéns do Chiado) - est. cost $0 (whole party, 0 if free)\n18:00-20:00 Bairro Alto bars and nightlife - est. cost $20 (whole party, 0 if free)",
+  "mapper_seconds": 7.952999999994063,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Jerónimos Monastery",
+            "candidate_id": null,
+            "start": "10:15",
+            "end": "11:45",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "LX Factory (shops and Sunday market)",
+            "candidate_id": null,
+            "start": "12:30",
+            "end": "14:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "São Jorge Castle",
+            "candidate_id": null,
+            "start": "15:30",
+            "end": "17:00",
+            "est_cost_usd": 17.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Time Out Market Lisboa",
+            "candidate_id": null,
+            "start": "12:30",
+            "end": "14:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Baixa and Chiado shopping (Rua Augusta, Armazéns do Chiado)",
+            "candidate_id": "geoapify:5136352d305b4722c059bb35ef3e015b4340f00102f901a2c0bd050000000092031341726d617ac3a96e7320646f2043686961646f",
+            "start": "15:00",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Bairro Alto bars and nightlife",
+            "candidate_id": null,
+            "start": "18:00",
+            "end": "20:00",
+            "est_cost_usd": 20.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.059570399999999996,
+    "tokens": 3120
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.0544631,
+    "tokens": 3763
+  }
+}

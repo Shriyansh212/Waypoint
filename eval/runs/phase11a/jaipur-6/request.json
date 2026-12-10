@@ -1,0 +1,15 @@
+{
+  "id": "jaipur-6",
+  "destination": "Jaipur",
+  "start_date": "2027-06-05",
+  "end_date": "2027-06-08",
+  "interests": [
+    "shopping",
+    "markets",
+    "nightlife"
+  ],
+  "pace": "packed",
+  "budget": null,
+  "travellers": 2,
+  "must_do": []
+}

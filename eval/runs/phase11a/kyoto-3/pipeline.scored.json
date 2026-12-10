@@ -1,0 +1,123 @@
+{
+  "seconds": 64.32800000000861,
+  "cost_usd": 0.16838263,
+  "calls": 3,
+  "tokens": 19801,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 15,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51cd7012daadf86040596f5b6bedd1804140f00102f9016329c80e0000000092030fe58588e69697e794bae585ace59c92",
+      "message": "Opening hours for 先斗町公園 could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51a4ef6f18f6f860405978fe584bfd7f4140f00102f901954e6d1f0000000092030fe9ab98e58fb0e5afbae585ace59c92",
+      "message": "Opening hours for 高台寺公園 could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e321e758f9f86040599173ac9c07804140f00103f9012b6f5f3501000000",
+      "message": "Opening hours for View from Kodaiji parking lot could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515bf91ba3ebf8604059cb30ee06d17f4140f00103f9010c179e4101000000",
+      "message": "Opening hours for Hokanji Temple and the Yasaka-no-to Pagoda could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519bec846cfff8604059ee3d08f379804140f00102f9019f943a030000000092030ce58686e5b1b1e585ace59c92",
+      "message": "Opening hours for 円山公園 could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:518c733f80b0f86040594462be7e80824140f00102f901d3d250210000000092030ce9b4a8e5b79de585ace59c92",
+      "message": "Opening hours for 鴨川公園 could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51b5828271c5f86040590314fe7803834140f00102f901a6b8774400000000920312e59089e794b0e6b2b3e58e9fe585ace59c92",
+      "message": "Opening hours for 吉田河原公園 could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5149b9a063acf8604059310e89d6e5834140f00103f901add9dc300300000092031053616b7572612076696577706f696e74",
+      "message": "Opening hours for Sakura viewpoint could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:511772b6ca5df8604059f94784ebf6824140f00103f901c1af236d0100000092030ce4baace983bde5bea1e68980",
+      "message": "Opening hours for 京都御所 could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51996d5d20f7f7604059956b651de9814140f00103f9011b273c070300000092033ce58c97e69db1e3818be38289e8a68be3819fe4ba8ce69da1e59f8ee69cace4b8b8e381aee59f8ee5a381e381a8e58685e5a080e381aee79cbae69c9b",
+      "message": "Opening hours for 北東から見た二条城本丸の城壁と内堀の眺望 could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513d6e193491f8604059840cddb4a4804140f00102f90143db180600000000",
+      "message": "Opening hours for Shinkyogoku could not be verified; check before you go.",
+      "day": "2027-05-22"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5168254e450ef96040595197410819824140f00102f9012c0c971900000000920312e5b9b3e5ae89e7a59ee5aeaee7a59ee88b91",
+      "message": "Opening hours for 平安神宮神苑 could not be verified; check before you go.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5133bd699f33f96040595d3e480504804140f00103f901049f8b500100000092031ce69db1e5b1b1e5b1b1e9a082e585ace59c9220e5b195e69c9be58fb0",
+      "message": "Opening hours for 東山山頂公園 展望台 could not be verified; check before you go.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5127124c3533f960405974d5970057804140f00103f901d2d1d7b301000000920313486973746f726963204b796f746f2076696577",
+      "message": "Opening hours for Historic Kyoto view could not be verified; check before you go.",
+      "day": "2027-05-23"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ec9c672910f96040597b939210d5814140f00102f9010cabcc190000000092030ce5b2a1e5b48ee585ace59c92",
+      "message": "Opening hours for 岡崎公園 could not be verified; check before you go.",
+      "day": "2027-05-23"
+    }
+  ]
+}

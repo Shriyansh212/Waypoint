@@ -1,0 +1,25 @@
+{
+  "seconds": 55.75,
+  "cost_usd": 0.17693570000000003,
+  "calls": 3,
+  "tokens": 14715,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 1,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51153eb6c0794022c059dfa63ffb915b4340f00103f901379722e40000000092030e4665697261206461204c61647261",
+      "message": "Opening hours for Feira da Ladra could not be verified; check before you go.",
+      "day": "2027-03-09"
+    }
+  ]
+}

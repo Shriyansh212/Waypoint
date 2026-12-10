@@ -1,0 +1,208 @@
+{
+  "prompt": "Plan a 4-day trip to Istanbul for 2 traveller(s).\nDays:\n  Day 1: Friday 2027-04-16\n  Day 2: Saturday 2027-04-17\n  Day 3: Sunday 2027-04-18\n  Day 4: Monday 2027-04-19\nInterests: art, viewpoints.\nPace: packed: 6 stops per day, a day of at most 12 hours.\nHotel (start and end every day here): The Ambassador Hotel.\nRules: only visit a place while it is open; allow realistic travel time between\nplaces (by car or taxi); keep each day within the pace's maximum length, counted from leaving\nthe hotel to getting back.\nAnswer as plain text, one block per day, one line per place to visit (do not list meals\nor rests as lines; lunch is handled separately), exactly like:\n  09:30-11:00 Place name - est. cost $X (whole party, 0 if free)\nUse 24-hour times. Do not add commentary.",
+  "seconds": 34.921999999991385,
+  "raw_text": "Day 1 (Fri 2027-04-16)\n08:45-10:00 Hagia Sophia - est. cost $60\n10:15-11:00 Basilica Cistern - est. cost $40\n11:15-13:45 Topkapi Palace Museum - est. cost $70\n14:45-15:45 Suleymaniye Mosque - est. cost $0\n16:30-17:45 Pera Museum - est. cost $20\n18:15-19:15 Galata Tower - est. cost $50\n\nDay 2 (Sat 2027-04-17)\n09:00-10:30 Istanbul Archaeology Museums - est. cost $30\n10:45-11:30 Great Palace Mosaic Museum - est. cost $14\n12:15-13:30 Chora Church (Kariye Mosque) - est. cost $0\n14:15-15:15 Pierre Loti Hill - est. cost $0\n16:00-17:30 Istanbul Modern - est. cost $30\n17:45-18:45 SALT Galata - est. cost $0\n\nDay 3 (Sun 2027-04-18)\n09:00-10:00 Camlica Hill - est. cost $0\n11:00-12:30 Sakip Sabanci Museum - est. cost $30\n13:30-14:30 Rumeli Fortress - est. cost $12\n15:15-16:45 Dolmabahce Palace - est. cost $50\n17:30-18:45 Arter - est. cost $10\n19:00-19:45 Ortakoy Waterfront Viewpoint - est. cost $0\n\nDay 4 (Mon 2027-04-19)\n09:00-10:00 Camlica Hill Tea Garden Viewpoint - est. cost $0\n10:45-12:00 Maiden's Tower - est. cost $30\n13:00-13:45 Rustem Pasha Mosque - est. cost $0\n14:00-15:30 Grand Bazaar - est. cost $0\n15:45-16:45 Blue Mosque - est. cost $0\n17:00-17:45 Sultanahmet Square (Hippodrome) - est. cost $0",
+  "mapper_seconds": 11.26600000000326,
+  "mapped": {
+    "days": [
+      {
+        "day": 1,
+        "stops": [
+          {
+            "name": "Hagia Sophia",
+            "candidate_id": null,
+            "start": "08:45",
+            "end": "10:00",
+            "est_cost_usd": 60.0
+          },
+          {
+            "name": "Basilica Cistern",
+            "candidate_id": null,
+            "start": "10:15",
+            "end": "11:00",
+            "est_cost_usd": 40.0
+          },
+          {
+            "name": "Topkapi Palace Museum",
+            "candidate_id": null,
+            "start": "11:15",
+            "end": "13:45",
+            "est_cost_usd": 70.0
+          },
+          {
+            "name": "Suleymaniye Mosque",
+            "candidate_id": null,
+            "start": "14:45",
+            "end": "15:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Pera Museum",
+            "candidate_id": null,
+            "start": "16:30",
+            "end": "17:45",
+            "est_cost_usd": 20.0
+          },
+          {
+            "name": "Galata Tower",
+            "candidate_id": null,
+            "start": "18:15",
+            "end": "19:15",
+            "est_cost_usd": 50.0
+          }
+        ]
+      },
+      {
+        "day": 2,
+        "stops": [
+          {
+            "name": "Istanbul Archaeology Museums",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Great Palace Mosaic Museum",
+            "candidate_id": null,
+            "start": "10:45",
+            "end": "11:30",
+            "est_cost_usd": 14.0
+          },
+          {
+            "name": "Chora Church (Kariye Mosque)",
+            "candidate_id": null,
+            "start": "12:15",
+            "end": "13:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Pierre Loti Hill",
+            "candidate_id": null,
+            "start": "14:15",
+            "end": "15:15",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Istanbul Modern",
+            "candidate_id": null,
+            "start": "16:00",
+            "end": "17:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "SALT Galata",
+            "candidate_id": null,
+            "start": "17:45",
+            "end": "18:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 3,
+        "stops": [
+          {
+            "name": "Camlica Hill",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sakip Sabanci Museum",
+            "candidate_id": null,
+            "start": "11:00",
+            "end": "12:30",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Rumeli Fortress",
+            "candidate_id": null,
+            "start": "13:30",
+            "end": "14:30",
+            "est_cost_usd": 12.0
+          },
+          {
+            "name": "Dolmabahce Palace",
+            "candidate_id": null,
+            "start": "15:15",
+            "end": "16:45",
+            "est_cost_usd": 50.0
+          },
+          {
+            "name": "Arter",
+            "candidate_id": null,
+            "start": "17:30",
+            "end": "18:45",
+            "est_cost_usd": 10.0
+          },
+          {
+            "name": "Ortakoy Waterfront Viewpoint",
+            "candidate_id": null,
+            "start": "19:00",
+            "end": "19:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      },
+      {
+        "day": 4,
+        "stops": [
+          {
+            "name": "Camlica Hill Tea Garden Viewpoint",
+            "candidate_id": null,
+            "start": "09:00",
+            "end": "10:00",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Maiden's Tower",
+            "candidate_id": null,
+            "start": "10:45",
+            "end": "12:00",
+            "est_cost_usd": 30.0
+          },
+          {
+            "name": "Rustem Pasha Mosque",
+            "candidate_id": null,
+            "start": "13:00",
+            "end": "13:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Grand Bazaar",
+            "candidate_id": null,
+            "start": "14:00",
+            "end": "15:30",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Blue Mosque",
+            "candidate_id": null,
+            "start": "15:45",
+            "end": "16:45",
+            "est_cost_usd": 0.0
+          },
+          {
+            "name": "Sultanahmet Square (Hippodrome)",
+            "candidate_id": null,
+            "start": "17:00",
+            "end": "17:45",
+            "est_cost_usd": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "generation_usage": {
+    "calls": 1,
+    "cost_usd": 0.10410439999999999,
+    "tokens": 5564
+  },
+  "mapper_usage": {
+    "calls": 1,
+    "cost_usd": 0.06948119999999999,
+    "tokens": 4565
+  }
+}

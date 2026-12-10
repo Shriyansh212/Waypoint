@@ -1,0 +1,81 @@
+{
+  "seconds": 50.421000000002095,
+  "cost_usd": 0.15833886,
+  "calls": 3,
+  "tokens": 15042,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 9,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51dfbb7262b4eb1fc0592112cf23909e3f40f00103f9011eca37d6000000009203074d69c3a2617261",
+      "message": "Opening hours for Miâara could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51cee8a27c9ce41fc05917450f7c0ca03f40f00103f901f9b9f48a00000000920310536f75696b6120426f757373656b7269",
+      "message": "Opening hours for Souika Boussekri could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:516ed113e005f31fc0598e25074724a13f40f00103f901090be7c800000000920315536f756b20646573206d61726f7175696e69657273",
+      "message": "Opening hours for Souk des maroquiniers could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510db4f116fef21fc0593377e39304a13f40f00103f901ab06e7c80000000092030d536f756b20656c204d61617369",
+      "message": "Opening hours for Souk el Maasi could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519e53da2ca8f11fc0593f389f3a56a13f40f00103f901be301eef0000000092031a4d61726368c3a9206cc3a967756d657320657420667275697473",
+      "message": "Opening hours for Marché légumes et fruits could not be verified; check before you go.",
+      "day": "2027-03-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:516cdbe67c67f21fc059a2db018d88a03f40f00103f9013d0be7c800000000920311536f757120456c204b6573736162696e65",
+      "message": "Opening hours for Souq El Kessabine could not be verified; check before you go.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510f26c5c727f41fc0595a924d0350a03f40f00103f90185c28d7e0100000092030e536e61636b204c6120506c616365",
+      "message": "Opening hours for Snack La Place could not be verified; check before you go.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:512257451383f31fc0591ba842f284a03f40f00103f901e402fb810100000092030b536f756b2041626c657568",
+      "message": "Opening hours for Souk Ableuh could not be verified; check before you go.",
+      "day": "2027-03-12"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d126e208adf21fc05977ac08ed8ba03f40f00103f9011b69bebe000000009203134dc3a963686f75692051756573736162696e65",
+      "message": "Opening hours for Méchoui Quessabine could not be verified; check before you go.",
+      "day": "2027-03-13"
+    }
+  ]
+}

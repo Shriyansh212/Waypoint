@@ -1,0 +1,109 @@
+{
+  "seconds": 19.0,
+  "cost_usd": 0.0921547,
+  "calls": 1,
+  "tokens": 6480,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 2,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 2
+  },
+  "warnings": 9,
+  "violations": [
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Belém Tower",
+      "message": "unmapped:Belém Tower is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5130b0d870a24b22c05901929f43cf5a4340f00103f901c8db7e9f0200000092031b4d697261646f75726f2064652053616e7461204361746172696e61",
+      "message": "Opening hours for Miradouro de Santa Catarina could not be verified; check before you go.",
+      "day": "2027-05-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5145d2133bbf4922c0595bd6581d945b4340f00103f9012536fe18000000009203254d697261646f75726f2064652053c3a36f20506564726f20646520416c63c3a26e74617261",
+      "message": "Opening hours for Miradouro de São Pedro de Alcântara could not be verified; check before you go.",
+      "day": "2027-05-19"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:515f06d056284c22c059baeefe58ae5b4340f00102f901d0478b09000000009203184a617264696d20646f205072c3ad6e63697065205265616c",
+      "message": "Opening hours for Jardim do Príncipe Real could not be verified; check before you go.",
+      "day": "2027-05-19"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:515f06d056284c22c059baeefe58ae5b4340f00102f901d0478b09000000009203184a617264696d20646f205072c3ad6e63697065205265616c",
+      "message": "Only 6 min between leaving Jardim do Príncipe Real (18:00) and Lisbon Serviced Appartments (18:06), but the trip takes 6 min.",
+      "day": "2027-05-19"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Miradouro do Castelo de São Jorge",
+      "message": "unmapped:Miradouro do Castelo de São Jorge is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ebfcdb65bf4222c059063708292e5b4340f00103f9010d7ea7440100000092031b4d697261646f75726f2064617320506f7274617320646f20536f6c",
+      "message": "Opening hours for Miradouro das Portas do Sol could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f6d4eaabab4222c059345bc3561a5b4340f00103f901127ea744010000009203184d697261646f75726f2064652053616e7461204c757a6961",
+      "message": "Opening hours for Miradouro de Santa Luzia could not be verified; check before you go.",
+      "day": "2027-05-20"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:511eaff6668a4722c0598c2d0439285b4340f00103f901f0eb651c010000009203124d697261646f75726f20646f204361726d6f",
+      "message": "Opening hours for Miradouro do Carmo could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510a3f822c554722c0592882380f275b4340f00103f901641257fd020000009203244d697261646f75726f20646f20456c657661646f722064652053616e7461204a75737461",
+      "message": "Opening hours for Miradouro do Elevador de Santa Justa could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:516d9d6e8f944722c05940ed0104bd5a4340f00103f901a101661c010000009203254d697261646f75726f2064612041636164656d6961206461732042656c6173204172746573",
+      "message": "Opening hours for Miradouro da Academia das Belas Artes could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5196a24bee664822c059a7727f9aff5b4340f00103f9012ea7651c010000009203124d697261646f75726f20646f20546f72656c",
+      "message": "Opening hours for Miradouro do Torel could not be verified; check before you go.",
+      "day": "2027-05-21"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:519ef06d556d4622c0593b43273a815a4340f00103f90118fb795d0200000092030e4261c3ad6120646f205065697865",
+      "message": "Only 7 min between leaving Baía do Peixe (18:30) and Lisbon Serviced Appartments (18:37), but the trip takes 7 min.",
+      "day": "2027-05-21"
+    }
+  ]
+}

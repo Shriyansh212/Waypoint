@@ -1,0 +1,165 @@
+{
+  "seconds": 17.952999999994063,
+  "cost_usd": 0.0959075,
+  "calls": 1,
+  "tokens": 6680,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 3,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 2
+  },
+  "warnings": 16,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d0d1c89d65f91fc0593697d28faa9f3f40f00101f9017502bb00000000009203304d6f737175c3a965206465206c61204b6f75746f7562696120d8acd8a7d985d8b920d8a7d984d983d8aad8a8d98ad8a9",
+      "message": "Opening hours for Mosquée de la Koutoubia جامع الكتبية could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Palais Youssef Ben Tachfine",
+      "message": "unmapped:Palais Youssef Ben Tachfine is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51726155b43bfb1fc059c6623c78ed9f3f40f00102f901f2727450000000009203125369646920416c692042696c204b6173696d",
+      "message": "Opening hours for Sidi Ali Bil Kasim could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e3e088a4ccf81fc05946a579f5f19f3f40f00102f90159c09813000000009203174c616c6c61205a616872612042696e20416c6b6f756368",
+      "message": "Opening hours for Lalla Zahra Bin Alkouch could not be verified; check before you go.",
+      "day": "2027-05-06"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51dcbe0e0f81ed1fc0597c031352239f3f40f00101f9012c9b6c000000000092032250616c61697320426168696120d982d8b5d8b120d8a7d984d8a8d8a7d987d98ad8a9",
+      "message": "Only 6 min between leaving Oukaimden (09:24) and Palais Bahia قصر الباهية (09:30), but the trip takes 6 min.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5199ff46f1e0ed1fc059c9a2fa18bd9e3f40f00103f901a963d63f0100000092031153796e61676f677565204c61617a616d61",
+      "message": "Opening hours for Synagogue Laazama could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51fcd42fb099f41fc05973ce93a71b9e3f40f00101f9013c7631000000000092032e4d6f737175c3a965204d6f756c617920456c2059617a696420d985d8b3d8acd8af20d8a7d984d982d8b5d8a8d8a9",
+      "message": "Opening hours for Mosquée Moulay El Yazid مسجد القصبة could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51523d3ec681f81fc059f4f2a073239e3f40f00102f901aa32442d0000000092030d5369646920536f756861696c69",
+      "message": "Opening hours for Sidi Souhaili could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5113025e0b1ff61fc059a0791c8f749d3f40f00102f901a932442d000000009203194c616c6c6120466174696d6120616c204e6173697269796168",
+      "message": "Opening hours for Lalla Fatima al Nasiriyah could not be verified; check before you go.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:5113025e0b1ff61fc059a0791c8f749d3f40f00102f901a932442d000000009203194c616c6c6120466174696d6120616c204e6173697269796168",
+      "message": "Only 5 min between leaving Lalla Fatima al Nasiriyah (16:00) and Oukaimden (16:05), but the trip takes 5 min.",
+      "day": "2027-05-07"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51824b1be1b1f21fc0598766182ecba13f40f00101f901de031b000000000092032d42656e20596f7573736566204d6f737175c3a96520d985d8b3d8acd8af20d8a7d8a8d98620d98ad988d8b3d981",
+      "message": "Only 8 min between leaving Oukaimden (09:22) and Ben Youssef Mosquée مسجد ابن يوسف (09:30), but the trip takes 8 min.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51824b1be1b1f21fc0598766182ecba13f40f00101f901de031b000000000092032d42656e20596f7573736566204d6f737175c3a96520d985d8b3d8acd8af20d8a7d8a8d98620d98ad988d8b3d981",
+      "message": "Opening hours for Ben Youssef Mosquée مسجد ابن يوسف could not be verified; check before you go.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Almoravid Koubba القبة المرابطية",
+      "message": "unmapped:Almoravid Koubba القبة المرابطية is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5196a6882e10f51fc0590dbfd91923a13f40f00101f901e2031b00000000009203154d6f737175c3a96520456c204d6f75617373696e65",
+      "message": "Opening hours for Mosquée El Mouassine could not be verified; check before you go.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:517dccbbab9cf41fc05950d3e391e4a13f40f00102f90196df342d000000009203155369646920416264656c617a697a20416d73666168",
+      "message": "Opening hours for Sidi Abdelaziz Amsfah could not be verified; check before you go.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51900a0852cef41fc0597990530ed2a13f40f00102f90195df342d00000000920317536964692041686d65642042696e204d6f68616d6d6564",
+      "message": "Opening hours for Sidi Ahmed Bin Mohammed could not be verified; check before you go.",
+      "day": "2027-05-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d02e3ab423f01fc0592fbc372b47a13f40f00103f9017034049b0000000092030f4d6f737175c3a96520417a62657a64",
+      "message": "Opening hours for Mosquée Azbezd could not be verified; check before you go.",
+      "day": "2027-05-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e32da1cc50ee1fc059016663ca2ca13f40f00103f9015f9f5f27000000009203104d6f737175652042656e2053616c6568",
+      "message": "Opening hours for Mosque Ben Saleh could not be verified; check before you go.",
+      "day": "2027-05-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51e8e8a7ee80f11fc0594bdc74159ca33f40f00103f901f910a95102000000",
+      "message": "Opening hours for Bab el Khemis could not be verified; check before you go.",
+      "day": "2027-05-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f0aa6285b6f71fc0593be68970eea23f40f00103f9011f20ca550100000092032c546f6d62206f662053696469204d6f68616d6d65642042656e20536c696d616e6520416c2d4a617a6f756c69",
+      "message": "Opening hours for Tomb of Sidi Mohammed Ben Slimane Al-Jazouli could not be verified; check before you go.",
+      "day": "2027-05-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5125eda1d865f31fc059ceaed6e484a03f40f00103f901cf31f1320100000092030d4d6563686f756920416c6c6579",
+      "message": "Opening hours for Mechoui Alley could not be verified; check before you go.",
+      "day": "2027-05-09"
+    }
+  ]
+}

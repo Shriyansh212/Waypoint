@@ -1,0 +1,137 @@
+{
+  "seconds": 13.0,
+  "cost_usd": 0.0661123,
+  "calls": 1,
+  "tokens": 5314,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 4,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 1
+  },
+  "warnings": 12,
+  "violations": [
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365",
+      "message": "Only 2 min between leaving Sukh Sagar (09:28) and City Palace (09:30), but the trip takes 2 min.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365",
+      "message": "Opening hours for City Palace could not be verified; check before you go.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNKNOWN_PLACE",
+      "severity": "error",
+      "item": "unmapped:Diwan-i-Khas",
+      "message": "unmapped:Diwan-i-Khas is not a place we have data for, so it cannot be checked.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51742c4a647af452405968aca2e47aec3a40f00103f9017ed64a170300000092030b4a61696e2054656d706c65",
+      "message": "Opening hours for Jain Temple could not be verified; check before you go.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51c218ece1a6f45240597949528836ec3a40f00103f90171b2132b030000009203125461726b657368776172204d616861646576",
+      "message": "Opening hours for Tarkeshwar Mahadev could not be verified; check before you go.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51c218ece1a6f45240597949528836ec3a40f00103f90171b2132b030000009203125461726b657368776172204d616861646576",
+      "message": "Only 3 min between leaving Tarkeshwar Mahadev (16:30) and Sukh Sagar (16:33), but the trip takes 3 min.",
+      "day": "2027-05-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5189ea52c8baf452405954a1269fc3ed3a40f00103f9011f17dde200000000920317476f76696e6420446576204a69204b61204d616e646972",
+      "message": "Opening hours for Govind Dev Ji Ka Mandir could not be verified; check before you go.",
+      "day": "2027-05-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51be439b2deaf45240592a7dd756a2ec3a40f00103f901bc1cf1450300000092031c4d616e646972205368726920476f7665726468616e204e6174686a69",
+      "message": "Opening hours for Mandir Shri Goverdhan Nathji could not be verified; check before you go.",
+      "day": "2027-05-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d32e3ab4dff4524059769537a8f4eb3a40f00102f901985642100000000092030b4a616d61204d61736a6964",
+      "message": "Opening hours for Jama Masjid could not be verified; check before you go.",
+      "day": "2027-05-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51f65a75c2f0f45240597464405134ec3a40f00103f90133a5f6b8020000009203177368726565206368616e64726120626968617269206a69",
+      "message": "Opening hours for shree chandra bihari ji could not be verified; check before you go.",
+      "day": "2027-05-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5103ad65d7e2f4524059a89f81a2c3ed3a40f00103f901d63caa0001000000920309477572756477617261",
+      "message": "Opening hours for Gurudwara could not be verified; check before you go.",
+      "day": "2027-05-03"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:514caf325e34f452405936e3dec5fbef3a40f00101f901ea4921000000000092030d4e6168617267616820466f7274",
+      "message": "Only 41 min between leaving Sukh Sagar (08:49) and Nahargah Fort (09:30), but the trip takes 41 min.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514caf325e34f452405936e3dec5fbef3a40f00101f901ea4921000000000092030d4e6168617267616820466f7274",
+      "message": "Opening hours for Nahargah Fort could not be verified; check before you go.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5116ad7b3fc7f4524059c667a5c362f13a40f00102f901e005b90f0000000092030c526f79616c20476169746f72",
+      "message": "Opening hours for Royal Gaitor could not be verified; check before you go.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5130890edcdcf3524059f7555e9786ea3a40f00103f90132b7e5e200000000920315537269204e726973696e67686a69204d616e646972",
+      "message": "Opening hours for Sri Nrisinghji Mandir could not be verified; check before you go.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51a968acfd9df4524059454b1e4fcbeb3a40f00103f90145a7c1aa0100000092031253616d7261742073747265657420666f6f64",
+      "message": "Opening hours for Samrat street food could not be verified; check before you go.",
+      "day": "2027-05-04"
+    },
+    {
+      "code": "TRANSFER",
+      "severity": "error",
+      "item": "geoapify:51a968acfd9df4524059454b1e4fcbeb3a40f00103f90145a7c1aa0100000092031253616d7261742073747265657420666f6f64",
+      "message": "Only 3 min between leaving Samrat street food (18:00) and Sukh Sagar (18:03), but the trip takes 3 min.",
+      "day": "2027-05-04"
+    }
+  ]
+}

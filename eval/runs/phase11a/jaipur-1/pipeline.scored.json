@@ -1,0 +1,95 @@
+{
+  "seconds": 75.18799999999464,
+  "cost_usd": 0.25415245999999997,
+  "calls": 3,
+  "tokens": 16169,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 11,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513a1f9e25c8f3524059ebeb545458e03a40f00103f901be92b57101000000",
+      "message": "Opening hours for Jawahar Kala Kendra could not be verified; check before you go.",
+      "day": "2027-03-01"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51500f4ac745f4524059d4fa1287c7e43a40f00102f901b1aac30d000000009203114d6f746920446f6f6e67726920466f7274",
+      "message": "Opening hours for Moti Doongri Fort could not be verified; check before you go.",
+      "day": "2027-03-01"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51df7a03826ff4524059239f573cf5e63a40f00103f901b26b6aa201000000",
+      "message": "Opening hours for S R C Museum of indology could not be verified; check before you go.",
+      "day": "2027-03-01"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51fd19396634f55240597d1f0e12a2ee3a40f00103f901679ae28b0200000092030d54757262616e206d757365756d",
+      "message": "Opening hours for Turban museum could not be verified; check before you go.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514caf325e34f452405936e3dec5fbef3a40f00101f901ea4921000000000092030d4e6168617267616820466f7274",
+      "message": "Opening hours for Nahargah Fort could not be verified; check before you go.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5116ad7b3fc7f4524059c667a5c362f13a40f00102f901e005b90f0000000092030c526f79616c20476169746f72",
+      "message": "Opening hours for Royal Gaitor could not be verified; check before you go.",
+      "day": "2027-03-02"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51945c0f7052f35240598d6d08443eea3a40f00103f90161d2204c0200000092030f416d726170616c69204d757365756d",
+      "message": "Opening hours for Amrapali Museum could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5178b306ef2bf2524059f609a01859f03a40f00103f901567aca450300000092031850756d7020486f757365204d757365756d20262043616665",
+      "message": "Opening hours for Pump House Museum & Cafe could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519b007696b7f45240592ecd6a521bed3a40f00102f901b3be291b0000000092030b436974792050616c616365",
+      "message": "Opening hours for City Palace could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5106f75930baf4524059f21e3f8a2ced3a40f00102f901b0c3291b0000000092030c446977616e2d692d4b686173",
+      "message": "Opening hours for Diwan-i-Khas could not be verified; check before you go.",
+      "day": "2027-03-03"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513a8d072f13f6524059d0f5873e4eeb3a40f00102f90104f774330000000092030e537572616a20506f6c2047617465",
+      "message": "Opening hours for Suraj Pol Gate could not be verified; check before you go.",
+      "day": "2027-03-03"
+    }
+  ]
+}

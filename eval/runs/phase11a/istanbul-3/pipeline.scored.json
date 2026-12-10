@@ -1,0 +1,137 @@
+{
+  "seconds": 63.17200000000594,
+  "cost_usd": 0.16905079,
+  "calls": 3,
+  "tokens": 16963,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 17,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51dec5e05dbaf73c4059dfd6cb4683814440f00102f901292c0b170000000092031242c3bc79c3bc6b2053616672616e2048616e",
+      "message": "Opening hours for Büyük Safran Han could not be verified; check before you go.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51039a63d410f83c4059bd1b0b0a83814440f00103f901d0789d380100000092031f4b6170616cc4b1c3a76172c59fc4b1204d657263616e204b6170c4b173c4b1",
+      "message": "Opening hours for Kapalıçarşı Mercan Kapısı could not be verified; check before you go.",
+      "day": "2027-06-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:517ae1ce8591fa3c4059554d10751f834440f00103f901ad03201b0200000092031c536b756c6c20616e6420426f6e657320436f636b7461696c20426172",
+      "message": "Opening hours for Skull and Bones Cocktail Bar could not be verified; check before you go.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d0cc38b297fa3c405922ab5b3d27834440f00103f90199b4d2e90200000092030f416e64726561204b6172616bc3b679",
+      "message": "Opening hours for Andrea Karaköy could not be verified; check before you go.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:511643835ec9f93c4059524832ab77834440f00103f90173466e620000000092031247616c61746120c59e61726bc3bc74657269",
+      "message": "Opening hours for Galata Şarküteri could not be verified; check before you go.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:514c7f40b15ff93c405939f9e3ac3e834440f00103f901815ed43a01000000920310526974696d2047616c61746120507562",
+      "message": "Opening hours for Ritim Galata Pub could not be verified; check before you go.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5171a0d16751f93c4059047690323d834440f00103f901506121470100000092030f4e6172646973204a617a7a20426172",
+      "message": "Opening hours for Nardis Jazz Bar could not be verified; check before you go.",
+      "day": "2027-06-09"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51fc8ba03193fa3c40599593f540d0804440f00103f901c3a8cb3001000000920320c4b07374616e62756c2053616e61746c6172c4b120c3876172c59fc4b173c4b1",
+      "message": "Opening hours for İstanbul Sanatları Çarşısı could not be verified; check before you go.",
+      "day": "2027-06-10"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:519016815957fa3c4059b1b22eb3a2804440f00102f901514b85010000000092031241726173746120c3876172c59fc4b173c4b1",
+      "message": "Opening hours for Arasta Çarşısı could not be verified; check before you go.",
+      "day": "2027-06-10"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:512da8b926eef63c405969e4f38aa7804440f00103f901c517161c02000000",
+      "message": "Opening hours for Kumkapi could not be verified; check before you go.",
+      "day": "2027-06-10"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:510f405767f7f73c40590995a7fd42814440f00102f901e8a10f170000000092030f4b6162616bc3a7c4b12048616ec4b1",
+      "message": "Opening hours for Kabakçı Hanı could not be verified; check before you go.",
+      "day": "2027-06-10"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51bd2f78e283fa3c4059e18d16b199814440f00103f901deb1b9200300000092031047c3bc6c68616e652050617a6172c4b1",
+      "message": "Opening hours for Gülhane Pazarı could not be verified; check before you go.",
+      "day": "2027-06-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51740cc140f0f73c4059b211f8605d814440f00102f90156bb1b120000000092030dc4b0c3a720426564657374656e",
+      "message": "Opening hours for İç Bedesten could not be verified; check before you go.",
+      "day": "2027-06-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5121a3951238f83c4059d31bb55854814440f00102f901faac1b120000000092030f53616e64616c20426564657374656e",
+      "message": "Opening hours for Sandal Bedesten could not be verified; check before you go.",
+      "day": "2027-06-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51b347ef6d2af83c405951d2218646814440f00102f901e7a10f170000000092030a527562692048616ec4b1",
+      "message": "Opening hours for Rubi Hanı could not be verified; check before you go.",
+      "day": "2027-06-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:5146c373000ef73c4059391d120885804440f00103f901efa5ae5e0200000092031c546865204f74746f6d616e2053616e6420446f6f72204c6f756e6765",
+      "message": "Opening hours for The Ottoman Sand Door Lounge could not be verified; check before you go.",
+      "day": "2027-06-11"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:513a37120df7f63c4059658c0fb397804440f00103f901521def4c01000000",
+      "message": "Opening hours for Kumkapi Cafe and Pub could not be verified; check before you go.",
+      "day": "2027-06-11"
+    }
+  ]
+}

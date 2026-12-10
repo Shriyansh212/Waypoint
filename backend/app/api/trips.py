@@ -29,6 +29,7 @@ from app.models.trip import (
 )
 from app.models.weather import WeatherState
 from app.planner.llm import LLMUsage
+from app.services.photo_backfill import maybe_backfill, missing_photo_ids
 from app.services.ratelimit import QuotaExceeded
 from app.services.trip_editor import (
     EditConflict,
@@ -40,6 +41,7 @@ from app.services.usage import summarize_usage
 from app.store import trips
 
 router = APIRouter(prefix="/api/trips")
+_BACKFILLS: set[asyncio.Task] = set()  # the loop holds tasks weakly; keep them alive
 
 HEARTBEAT_SECONDS = 15.0
 
@@ -150,6 +152,13 @@ async def get_trip(
     doc = await trips.get_trip(request.app.state.db, trip_id)
     if doc is None:
         raise HTTPException(404, "trip not found")
+    app = request.app
+    if missing_photo_ids(doc):  # try again in the background; the page asks again shortly
+        task = asyncio.create_task(
+            maybe_backfill(app.state.db, doc, app.state.settings), name=f"photos-{trip_id}"
+        )
+        _BACKFILLS.add(task)  # not app.state.tasks: shutdown need not wait for a photo retry
+        task.add_done_callback(_BACKFILLS.discard)
     return trip_response(doc, **await access_flags(request, doc, group_token))
 
 

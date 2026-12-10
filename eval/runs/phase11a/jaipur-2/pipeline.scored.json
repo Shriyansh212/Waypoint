@@ -1,0 +1,53 @@
+{
+  "seconds": 58.65600000000268,
+  "cost_usd": 0.37668594,
+  "calls": 3,
+  "tokens": 13678,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 5,
+  "violations": [
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:516409cd1e80f3524059328512d080ea3a40f00102f901c6926d18000000009203124368616d656c6977616c61204d61726b6574",
+      "message": "Opening hours for Chameliwala Market could not be verified; check before you go.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ee5fb422c5f3524059e59d4319aaea3a40f00103f901861506e50000000092030e4a6179616e7469204d61726b6574",
+      "message": "Opening hours for Jayanti Market could not be verified; check before you go.",
+      "day": "2027-03-07"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51d559d2f6d4f4524059a4c74a276deb3a40f00103f901f15e09a0000000009203164c61786d69204d6973687468616e204268616e646172",
+      "message": "Opening hours for Laxmi Mishthan Bhandar could not be verified; check before you go.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51286f92d9e1f452405972fe604c22ec3a40f00102f9016b89230a0000000092030b53617269206d61726b6574",
+      "message": "Opening hours for Sari market could not be verified; check before you go.",
+      "day": "2027-03-08"
+    },
+    {
+      "code": "UNVERIFIED_HOURS",
+      "severity": "warning",
+      "item": "geoapify:51ceb689496ef452405911d43abbc6ea3a40f00103f9011dc2865802000000",
+      "message": "Opening hours for Lassi Kachori could not be verified; check before you go.",
+      "day": "2027-03-08"
+    }
+  ]
+}

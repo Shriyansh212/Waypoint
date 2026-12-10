@@ -1,0 +1,17 @@
+{
+  "seconds": 66.93700000000536,
+  "cost_usd": 0.14047486,
+  "calls": 3,
+  "tokens": 12884,
+  "ok": true,
+  "rules": {
+    "CLOSED": 0,
+    "TRANSFER": 0,
+    "DAY_TOO_LONG": 0,
+    "BUDGET": 0,
+    "MUST_DO_MISSING": 0,
+    "UNKNOWN_PLACE": 0
+  },
+  "warnings": 0,
+  "violations": []
+}
