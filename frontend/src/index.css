@@ -1,1 +1,98 @@
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/bricolage-grotesque";
 @import "tailwindcss";
+
+/*
+ * Design tokens. The app was written against Tailwind's slate and sky scales, so redefining those
+ * two scales re-skins every screen at once:
+ *   slate = "ink": a green-tinted neutral, like chart paper and pencil
+ *   sky   = "route": the pine-teal of the line drawn between stops
+ * Warm colours (amber, red) keep their meaning: caution and error.
+ */
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-slate-50: #f4f6f5;
+  --color-slate-100: #e9eeec;
+  --color-slate-200: #d6ded9;
+  --color-slate-300: #b9c5bf;
+  --color-slate-400: #8c9b94;
+  --color-slate-500: #66756e;
+  --color-slate-600: #4f5c56;
+  --color-slate-700: #3d4843;
+  --color-slate-800: #2a332f;
+  --color-slate-900: #18201d;
+  --color-slate-950: #0d1210;
+
+  --color-sky-50: #eef7f4;
+  --color-sky-100: #d6ece5;
+  --color-sky-200: #b0d8cc;
+  --color-sky-300: #7fbdac;
+  --color-sky-400: #4a9b88;
+  --color-sky-500: #2c7f6c;
+  --color-sky-600: #1f6a59;
+  --color-sky-700: #1a5648;
+  --color-sky-800: #17463b;
+  --color-sky-900: #143a32;
+  --color-sky-950: #0a211c;
+
+  --shadow-sm: 0 1px 2px rgb(24 32 29 / 0.06), 0 1px 1px rgb(24 32 29 / 0.04);
+  --shadow-md: 0 4px 14px -4px rgb(24 32 29 / 0.14), 0 2px 4px rgb(24 32 29 / 0.05);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-slate-900);
+    background: var(--color-slate-50);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky-500);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-sky-200);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* One quiet moment on arrival: the page-top hero line draws in like a route being plotted. */
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.route-draw {
+  stroke-dasharray: 100;
+  animation: route-draw 1.4s ease-out 0.15s both;
+}

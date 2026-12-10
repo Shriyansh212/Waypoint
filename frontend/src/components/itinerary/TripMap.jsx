@@ -49,7 +49,7 @@ export default function TripMap({ hotel, stops, route, selectedId, onSelect }) {
   const fitKey = `${stops.map((s) => s.id).join("|")}`;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+    <div className="relative overflow-hidden rounded-xl border border-slate-200 shadow-sm">
       <MapContainer
         center={centre}
         zoom={13}

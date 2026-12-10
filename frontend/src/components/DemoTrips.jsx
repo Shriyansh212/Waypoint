@@ -33,7 +33,7 @@ export default function DemoTrips() {
           <li key={c.slug} className="min-w-0">
             {/* The title link is stretched over the whole card; the photo credit's own links
                 sit above it, so no link is nested inside another. */}
-            <div className="relative h-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition focus-within:border-sky-300 hover:border-sky-300 hover:shadow">
+            <div className="relative h-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition focus-within:border-sky-400 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md">
               <div className="relative z-10">
                 {c.cover ? (
                   <StopPhoto photo={c.cover} name={c.destination} />

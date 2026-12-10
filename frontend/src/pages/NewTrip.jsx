@@ -200,8 +200,8 @@ export default function NewTrip() {
 
   return (
     <Page>
-      <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Plan a trip</h1>
-      <p className="mt-2 text-slate-600">
+      <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">Plan a trip</h1>
+      <p className="mt-3 max-w-xl text-lg leading-relaxed text-slate-600">
         Tell us where and when. We build a day-by-day plan and check it against opening hours and
         travel times.
       </p>

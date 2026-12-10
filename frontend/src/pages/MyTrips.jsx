@@ -67,7 +67,7 @@ function Trips() {
           <li key={trip.id}>
             <Link
               to={trip.status === "running" ? `/trips/${trip.id}/generating` : `/trips/${trip.id}`}
-              className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-sky-300"
+              className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-sky-300"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium text-slate-900">{trip.destination ?? "Trip"}</span>
