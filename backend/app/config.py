@@ -70,8 +70,8 @@ class Settings(BaseSettings):
     # Claude spend guard: trip generations (and group plans) per UTC day, counted per browser
     # cookie. `ip_limit_per_day` caps each address as well, so clearing cookies does not reset
     # the allowance.
-    anon_generations_per_day: int = 2
-    ip_limit_per_day: int = 10
+    anon_generations_per_day: int = 20
+    ip_limit_per_day: int = 60
 
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "waypoint"

@@ -83,7 +83,14 @@ async def create_trip(body: CreateTripRequest, request: Request) -> JSONResponse
         raise
 
     # Hold a reference: the event loop keeps only weak references to tasks.
-    task = asyncio.create_task(app.state.trip_runner.run(trip_id, plain), name=f"trip-{trip_id}")
+    async def run_and_refund() -> None:
+        await app.state.trip_runner.run(trip_id, plain)
+        if limiter:  # a failed plan gave the visitor nothing: do not charge it
+            doc = await trips.get_trip(app.state.db, trip_id)
+            if doc and doc.get("status") == "failed":
+                await limiter.refund(who)
+
+    task = asyncio.create_task(run_and_refund(), name=f"trip-{trip_id}")
     app.state.tasks.add(task)
     task.add_done_callback(app.state.tasks.discard)
     response = JSONResponse(

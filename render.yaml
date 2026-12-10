@@ -16,6 +16,10 @@ services:
         sync: false
       - key: GEMINI_API_KEY # only needed if LLM_PROVIDER=gemini
         sync: false
+      - key: ANON_GENERATIONS_PER_DAY
+        value: "20"
+      - key: IP_LIMIT_PER_DAY
+        value: "60"
       - key: GEOAPIFY_KEY
         sync: false
       - key: ORS_KEY
