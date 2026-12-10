@@ -48,3 +48,14 @@ def short_reason(exc: ToolError) -> str:
             if label.startswith(prefix):
                 return f"{what} did not respond"
     return "a data service did not respond"
+
+
+def failure_reason(state) -> str | None:
+    """Why a run failed, in the words the failing step gave the traveller: the last error
+    event. Without it the page could only say that planning stopped."""
+    if state.status != "failed":
+        return None
+    for event in reversed(state.progress):
+        if event.status == "error":
+            return event.message
+    return None

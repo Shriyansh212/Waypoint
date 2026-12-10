@@ -15,13 +15,14 @@ from dataclasses import dataclass, field
 from datetime import timedelta
 
 from app.graph.deps import GraphDeps
-from app.graph.failures import short_reason
+from app.graph.failures import describe_failure, failure_reason
 from app.graph.graph import build_graph, run_trip
 from app.graph.state import Status, TripState, UserRequest
 from app.models.geo import LatLon
 from app.planning.models import Pace, TransferItem, Violation
 from app.planning.transfers import leg_day_windows, make_transfer, short_name
 from app.planning.validator import count_transfer_checks, validate_transfer_days
+from app.tools._http import NotFoundError, ToolError
 
 logger = logging.getLogger("waypoint.multicity")
 
@@ -56,13 +57,14 @@ async def plan_multi_city(deps: GraphDeps, request: UserRequest) -> MultiOutcome
     await _say(deps, "transfers", "start", "Working out travel between cities")
     try:
         cities = await asyncio.gather(*(tools.resolve_city(leg.city) for leg in legs))
-    except Exception as exc:  # noqa: BLE001
-        await _say(
-            deps, "transfers", "error", f"Could not find a city on the map: {short_reason(exc)}"
-        )
-        return MultiOutcome(
-            status="needs_user_input", error=f"Could not find a city: {short_reason(exc)}"
-        )
+    except NotFoundError as exc:
+        await _say(deps, "transfers", "error", f"Could not find a city on the map: {exc}")
+        return MultiOutcome(status="needs_user_input", error=f"Could not find a city: {exc}")
+    except ToolError as exc:
+        logger.warning("could not look up the cities: %s", exc)
+        reason = describe_failure(exc)
+        await _say(deps, "transfers", "error", reason)
+        return MultiOutcome(status="failed", error=reason)
 
     transfers: list[TransferItem] = []
     for i in range(n - 1):
@@ -142,8 +144,10 @@ async def plan_multi_city(deps: GraphDeps, request: UserRequest) -> MultiOutcome
         status = "complete"
     else:
         status = "needs_user_input"
+    error = next((r for s in states if (r := failure_reason(s))), None)
     return MultiOutcome(
         status=status,
+        error=error,
         legs=states,
         transfers=transfers,
         violations=violations,

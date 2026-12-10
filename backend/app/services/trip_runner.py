@@ -10,6 +10,7 @@ from pymongo.asynchronous.database import AsyncDatabase
 from app.config import Settings
 from app.graph import GraphDeps, UserRequest, build_graph, default_tools, run_trip
 from app.graph.deps import Emit
+from app.graph.failures import failure_reason
 from app.graph.multicity import plan_multi_city
 from app.models.geo import Photo
 from app.models.group import Ballot
@@ -51,17 +52,6 @@ def _plan_data(states, transfer_violations=(), transfer_checks: int = 0) -> dict
         "transfer_violations": [v.model_dump(mode="json") for v in transfer_violations],
         "transfer_checks": transfer_checks,
     }
-
-
-def _failure_reason(state) -> str | None:
-    """Why a run failed, in the words the failing step gave the traveller: the last error
-    event. Without it the page could only say that planning stopped."""
-    if state.status != "failed":
-        return None
-    for event in reversed(state.progress):
-        if event.status == "error":
-            return event.message
-    return None
 
 
 class TripRunner:
@@ -167,7 +157,7 @@ class TripRunner:
             return (
                 state.status,
                 build_result(state, photos),
-                _failure_reason(state),
+                failure_reason(state),
                 _plan_data([state]),
                 self._ballots(state, request),
             )
@@ -178,7 +168,7 @@ class TripRunner:
         results = [build_result(s, await self._photos(s, emit)) for s in outcome.legs]
         merged = merge_legs(results, outcome.transfers, outcome.violations, outcome.transfer_checks)
         data = _plan_data(outcome.legs, outcome.violations, outcome.transfer_checks)
-        return outcome.status, merged, None, data, []
+        return outcome.status, merged, outcome.error, data, []
 
     @staticmethod
     def _ballots(state, request: UserRequest) -> list[Ballot]:
