@@ -24,6 +24,7 @@ from PIL import Image
 from pymongo.asynchronous.database import AsyncDatabase
 from xhtml2pdf import pisa
 
+from app.data.currency import group_indian, round_estimate_inr
 from app.graph.state import UserRequest
 from app.models.place import HoursConfidence
 from app.models.trip import TripResult
@@ -33,7 +34,7 @@ from app.services.staticmap import Fetcher, Marker, render_map
 log = logging.getLogger(__name__)
 
 PDFS = "pdfs"
-PDF_VERSION = 1  # bump when the template or layout changes: cached PDFs then re-render
+PDF_VERSION = 2  # bump when the template or layout changes: cached PDFs then re-render
 PHOTO_WIDTH = 360  # pixels kept per photo; shown at ~92pt wide
 MAX_DOWNLOAD = 6_000_000  # bytes; a larger "photo" is not embedded
 
@@ -247,7 +248,9 @@ async def build_context(result: TripResult, request: Any, fetch: Fetcher) -> dic
                     else _minutes_between(stop.start, stop.depart),
                     "travel": stop.travel_min_from_previous,
                     "must_do": bool(entry and entry.must_do),
-                    "cost": f"{entry.est_cost:.0f}" if entry and entry.est_cost else "",
+                    "cost": group_indian(round_estimate_inr(entry.est_cost))
+                    if entry and entry.est_cost
+                    else "",
                     "address": place.address if place else None,
                     "hours_note": (
                         "opening hours unconfirmed"
@@ -315,7 +318,9 @@ async def build_context(result: TripResult, request: Any, fetch: Fetcher) -> dic
         "interests": ", ".join(request.interests),
         "pace": request.pace.value.capitalize() if request.pace else "",
         "stop_count": sum(len(d.stops) for d in result.days),
-        "cost": f"{result.estimated_cost_usd:.0f}" if result.estimated_cost_usd else "",
+        "cost": group_indian(round_estimate_inr(result.estimated_cost_usd))
+        if result.estimated_cost_usd
+        else "",
         "days": days,
         "stays": _stay_blocks(result),
         "climate": {

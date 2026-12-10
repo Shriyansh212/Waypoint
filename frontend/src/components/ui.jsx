@@ -152,14 +152,20 @@ export function Page({ children, wide = false }) {
             <Mark />
             Waypoint
           </Link>
-          <div className="flex items-center gap-4">
+          <nav aria-label="Main" className="flex items-center gap-4">
             <Link
               to="/"
               className="rounded-md px-1 text-sm font-medium text-sky-700 hover:text-sky-900 hover:underline"
             >
               Plan a trip
             </Link>
-          </div>
+            <Link
+              to="/groups/new"
+              className="rounded-md px-1 text-sm font-medium text-sky-700 hover:text-sky-900 hover:underline"
+            >
+              Plan a group trip
+            </Link>
+          </nav>
         </div>
       </header>
       <main className={`mx-auto px-4 py-8 sm:py-10 ${width}`}>{children}</main>

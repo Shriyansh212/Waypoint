@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiError, streamChat } from "../api";
 import { safeUrl } from "../lib/safe";
+import ChatText from "./ChatText";
 import { PrimaryButton, SecondaryButton, Spinner } from "./ui";
 
 const SUGGESTIONS = [
@@ -123,15 +124,15 @@ function Message({ m, onRetry, onApply, onDecline, onAlternative }) {
   }
   const waiting = m.status === "streaming" && !m.text;
   return (
-    <div className="mr-8 self-start rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800">
+    <div className="mr-8 self-start rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800">
       {waiting && (
         <p className="flex items-center gap-2 text-slate-500">
           <Spinner className="size-4" />
           {m.tool ?? "Thinking"}…
         </p>
       )}
-      {/* Plain text on purpose: the answer is never interpreted as HTML or markdown. */}
-      {m.text && <p className="whitespace-pre-wrap break-words">{m.text}</p>}
+      {/* Paragraphs, lists and bold only, built as React elements: never interpreted as HTML. */}
+      {m.text && <ChatText text={m.text} />}
       {m.status === "streaming" && m.text && <span className="ml-0.5 inline-block h-3 w-1 animate-pulse bg-slate-400" />}
       {m.status === "error" && (
         <div role="alert" className="mt-1 text-red-700">

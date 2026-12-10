@@ -64,6 +64,21 @@
   p {
     text-wrap: pretty;
   }
+  /* Tailwind's reset leaves buttons with the arrow cursor; anything you can press gets the hand. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  summary,
+  select,
+  label[for],
+  input:is([type="checkbox"], [type="radio"], [type="date"], [type="time"], [type="submit"]),
+  a[href] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
   :focus-visible {
     outline: 2px solid var(--color-sky-500);
     outline-offset: 2px;

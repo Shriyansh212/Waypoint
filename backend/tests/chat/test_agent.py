@@ -141,12 +141,14 @@ def test_q4_cost_is_labelled_an_estimate_in_the_data(trip, run_async):
         if n == 1:
             return use(("get_trip", None))
         data = trip_json(prompt)
-        assert "not prices" in data["cost_note"]
-        return say(f"The planner estimates about ${data['estimated_total_usd']:.0f} in total.")
+        assert "not prices" in data["cost_note"] and "rupees" in data["cost_note"]
+        return say(f"The planner estimates about ₹{data['estimated_total_inr']:,} in total.")
 
     answer, *_ = ask(trip, run_async, "How much will this cost?", script)
 
-    assert f"${trip[1]['estimated_cost_usd']:.0f}" in answer
+    from app.data.currency import round_estimate_inr
+
+    assert f"₹{round_estimate_inr(trip[1]['estimated_cost_usd']):,}" in answer
 
 
 def test_q5_stay_link_survives_but_other_links_do_not(trip, run_async):

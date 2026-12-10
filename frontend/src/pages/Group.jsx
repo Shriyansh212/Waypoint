@@ -24,6 +24,7 @@ import {
   Spinner,
 } from "../components/ui";
 import { rememberedToken, useGroup } from "../hooks/useGroup";
+import { formatRupees, usdToInr } from "../lib/currency";
 import { formatDay } from "../lib/format";
 
 const STATUS = {
@@ -79,7 +80,7 @@ function Merged({ merged }) {
           <dt className="inline font-medium text-slate-900">Budget: </dt>
           <dd className="inline">
             {merged.budget_per_person
-              ? `$${merged.budget_per_person} per person (the lowest highest budget)`
+              ? `${formatRupees(usdToInr(merged.budget_per_person))} per person (the lowest highest budget)`
               : "nobody gave one"}
           </dd>
         </div>

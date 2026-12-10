@@ -26,6 +26,7 @@ Rules:
 - interests: choose only from this list: {", ".join(sorted(INTEREST_CATEGORIES))}.
 - pace: relaxed, balanced or packed.
 - budget_usd: a total for the whole trip in US dollars, only if the message gives an amount.
+  If the amount is in rupees (₹, Rs, INR, lakh), convert it at 88 rupees to the dollar.
 - must_do: names of specific places the traveller insists on seeing.
 
 Message:

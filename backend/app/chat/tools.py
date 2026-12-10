@@ -21,6 +21,7 @@ from typing import Any
 from pydantic import TypeAdapter, ValidationError
 
 from app.chat.schemas import ChatOp
+from app.data.currency import round_estimate_inr, usd_to_inr
 from app.data.interests import INTEREST_CATEGORIES
 from app.models.climate import Forecast
 from app.models.edit import EditOp
@@ -41,6 +42,13 @@ SectionsFn = Callable[[str], Awaitable[list[WikiSection]]]
 FindPlacesFn = Callable[[str, str], Awaitable[list[Place]]]  # (city, category) -> places
 _EDIT_OP = TypeAdapter(EditOp)
 ForecastFn = Callable[[float, float, date, date], Awaitable[Forecast]]
+
+
+def _inr(usd: float | None) -> int | None:
+    """A stored dollar estimate as the rounded rupees the page shows (0 stays 0: free)."""
+    if usd is None:
+        return None
+    return round_estimate_inr(usd) if usd else 0
 
 
 def _hhmm(value: str | None) -> str | None:
@@ -97,7 +105,7 @@ def plan_view(
                     "visit_starts": _hhmm(s["start"]),
                     "leaves": _hhmm(s["depart"]),
                     "drive_min_from_previous": s["travel_min_from_previous"],
-                    "est_cost_usd": entry.get("est_cost"),
+                    "est_cost_inr": _inr(entry.get("est_cost")),
                     "opening_hours": hours_label.get(place.get("hours_confidence"), "unverified"),
                     "tip": tips.get(s["place_id"]),
                 }
@@ -130,7 +138,7 @@ def plan_view(
             "end_date": request["end_date"],
             "travellers": request.get("travellers", 1),
             "pace": request.get("pace"),
-            "budget_usd": request.get("budget"),
+            "budget_inr": round(usd_to_inr(request["budget"])) if request.get("budget") else None,
             "interests": request.get("interests", []),
             "must_do": request.get("must_do", []),
         },
@@ -158,8 +166,9 @@ def plan_view(
             "problems": errors,
             "warnings": warnings,
         },
-        "estimated_total_usd": result["estimated_cost_usd"],
-        "cost_note": "all costs are rough estimates by the planner, not prices",
+        "estimated_total_inr": _inr(result["estimated_cost_usd"]),
+        "cost_note": "all costs are in Indian rupees (INR) and are rough estimates by the planner, "
+        "not prices",
     }
     return view
 

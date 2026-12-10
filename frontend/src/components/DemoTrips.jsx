@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getDemoIndex } from "../api";
 import { StopPhoto } from "./itinerary/PhotoCredit";
+import { formatEstimate } from "../lib/currency";
 import { EstimateTag } from "./ui";
 
 /**
@@ -49,7 +50,7 @@ export default function DemoTrips() {
                   {c.title}
                 </Link>
                 <p className="mt-1 text-xs text-slate-600">
-                  {c.stops} stops · about ${Math.round(c.estimated_cost_usd)} <EstimateTag />
+                  {c.stops} stops · about {formatEstimate(c.estimated_cost_usd).replace("~", "")} <EstimateTag />
                 </p>
               </div>
             </div>

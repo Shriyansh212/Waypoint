@@ -18,6 +18,7 @@ Rules and severity:
 from collections.abc import Mapping
 from datetime import date, time
 
+from app.data.currency import format_rupees, round_estimate_inr, usd_to_inr
 from app.models.geo import TravelMatrix
 from app.models.place import HoursConfidence
 from app.planning.models import (
@@ -237,8 +238,9 @@ def validate(
             _error(
                 ViolationCode.BUDGET,
                 "trip",
-                f"Estimated costs total about {total_cost:.0f}, over the budget of "
-                f"{request.budget:.0f}. These are estimates, not quoted prices.",
+                f"Estimated costs total about {format_rupees(round_estimate_inr(total_cost))}, "
+                f"over the budget of {format_rupees(round(usd_to_inr(request.budget)))}. "
+                "These are estimates, not quoted prices.",
             )
         )
 

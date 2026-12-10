@@ -66,7 +66,7 @@
   {% if interests %}<tr><td class="muted">Interests</td><td>{{ interests }}</td></tr>{% endif %}
   {% if pace %}<tr><td class="muted">Pace</td><td>{{ pace }}</td></tr>{% endif %}
   <tr><td class="muted">Stops planned</td><td>{{ stop_count }} across {{ days|length }} day{{ "s" if days|length != 1 }}</td></tr>
-  {% if cost %}<tr><td class="muted">Estimated cost</td><td>about ${{ cost }} (an estimate from per-place guesses, not a quote)</td></tr>{% endif %}
+  {% if cost %}<tr><td class="muted">Estimated cost</td><td>about Rs. {{ cost }} (an estimate from per-place guesses, not a quote)</td></tr>{% endif %}
 </table>
 
 <!-- Days -->
@@ -91,7 +91,7 @@
     <td>
       <b>{{ stop.number }}. {{ stop.name }}</b>{% if stop.must_do %} <span class="tag">MUST-DO</span>{% endif %}
       <div class="small muted">
-        {{ stop.duration }} min{% if stop.travel %} &#183; {{ stop.travel }} min travel from previous{% endif %}{% if stop.cost %} &#183; about ${{ stop.cost }} (estimate){% endif %}{% if stop.hours_note %} &#183; {{ stop.hours_note }}{% endif %}
+        {{ stop.duration }} min{% if stop.travel %} &#183; {{ stop.travel }} min travel from previous{% endif %}{% if stop.cost %} &#183; about Rs. {{ stop.cost }} (estimate){% endif %}{% if stop.hours_note %} &#183; {{ stop.hours_note }}{% endif %}
       </div>
       {% if stop.address %}<div class="small muted">{{ stop.address }}</div>{% endif %}
       {% if stop.tip %}<div style="margin-top: 2pt;">{{ stop.tip }}</div>{% endif %}

@@ -200,8 +200,8 @@ test("a member joins from the invite link and submits their preferences", async 
   await expect(page.getByText("Group trip to Jaipur")).toBeVisible();
   await expect(page.getByLabel("Invite link")).toHaveCount(0); // only the organiser shares it
 
-  await page.getByLabel("Highest").fill("80");
-  await page.getByLabel("Lowest").fill("20");
+  await page.getByLabel("Highest").fill("7040"); // rupees: 80 dollars
+  await page.getByLabel("Lowest").fill("1760"); // rupees: 20 dollars
   await page.getByLabel("Food weight").selectOption("5");
   await page.getByLabel("History weight").selectOption("1");
   await page.getByLabel("Must-dos").fill("Chokhi Dhani\nHawa Mahal");

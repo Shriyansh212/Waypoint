@@ -7,6 +7,7 @@ import DemoTrips from "../components/DemoTrips";
 import { quotaText, useQuota } from "../hooks/useQuota";
 import { Card, ErrorState, Page, PrimaryButton, Spinner } from "../components/ui";
 import { useBackendStatus } from "../hooks/useBackendStatus";
+import { inrToUsd } from "../lib/currency";
 import { addDaysIso, daysBetween, formatDay, todayIso } from "../lib/format";
 import { INTERESTS } from "../lib/interests";
 
@@ -170,7 +171,7 @@ export default function NewTrip() {
       const common = {
         start_date: form.start,
         travellers: Number(form.travellers),
-        budget: form.budget === "" ? null : Number(form.budget),
+        budget: form.budget === "" ? null : inrToUsd(Number(form.budget)), // typed in rupees
         interests: form.interests,
         pace: form.pace,
       };
@@ -203,13 +204,20 @@ export default function NewTrip() {
         Tell us where and when. We build a day-by-day plan and check it against opening hours and
         travel times.
       </p>
-      <p className="mt-2 text-sm text-slate-600">
-        Going with friends?{" "}
-        <Link to="/groups/new" className="font-medium text-sky-700 hover:underline">
-          Plan it as a group
-        </Link>
-        : everyone adds their own wishes through one invite link.
-      </p>
+      <Link
+        to="/groups/new"
+        className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-teal-200 bg-teal-50/60 px-4 py-3 transition hover:border-teal-400 hover:bg-teal-50"
+      >
+        <span>
+          <span className="block font-medium text-slate-900">Plan a group trip</span>
+          <span className="block text-sm text-slate-600">
+            Going with friends? Everyone adds their own wishes through one invite link.
+          </span>
+        </span>
+        <span aria-hidden="true" className="text-lg text-teal-700">
+          →
+        </span>
+      </Link>
 
       <DemoTrips />
 
@@ -346,7 +354,7 @@ export default function NewTrip() {
                 />
               </Field>
               <Field
-                label="Budget (USD, optional)"
+                label="Budget (₹, optional)"
                 htmlFor="budget"
                 error={errors.budget}
                 hint="Whole trip. Costs in the plan are estimates."

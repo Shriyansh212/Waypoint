@@ -1,5 +1,5 @@
 import { Card, EstimateTag } from "../ui";
-import { formatEstimate } from "../../lib/format";
+import { formatEstimate, formatRupees, usdToInr } from "../../lib/currency";
 import { safeUrl } from "../../lib/safe";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -184,7 +184,7 @@ export function CostCard({ result, request, stopsById }) {
       </p>
       {request.budget != null && (
         <p className={`mt-1 text-sm ${over ? "text-red-700" : "text-emerald-700"}`}>
-          {over ? "Over" : "Within"} your budget of ${request.budget}
+          {over ? "Over" : "Within"} your budget of {formatRupees(usdToInr(request.budget))}
         </p>
       )}
       <ul className="mt-3 divide-y divide-slate-100 text-sm">
@@ -208,26 +208,50 @@ export function CostCard({ result, request, stopsById }) {
   );
 }
 
+/** A long summary as short paragraphs of two sentences each, so it can be read, not just scanned. */
+export function summaryParagraphs(summary, perParagraph = 2) {
+  const sentences = summary.trim().split(/(?<=[.!?])\s+(?=[A-Z"'(])/);
+  const paragraphs = [];
+  for (let i = 0; i < sentences.length; i += perParagraph) {
+    paragraphs.push(sentences.slice(i, i + perParagraph).join(" "));
+  }
+  return paragraphs;
+}
+
 export function LocalNotes({ brief }) {
   if (!brief || !brief.summary) return null;
   return (
     <Card title="Local notes">
-      <p className="text-sm text-slate-700">{brief.summary}</p>
+      <div className="space-y-3 text-sm leading-relaxed text-slate-700">
+        {summaryParagraphs(brief.summary).map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
       {brief.highlights.length > 0 && (
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-700">
-          {brief.highlights.map((h, i) => (
-            <li key={i}>
-              {h.text}{" "}
-              {safeUrl(h.source.url) && (
-                <a href={safeUrl(h.source.url)} target="_blank" rel="noopener noreferrer" className="text-xs text-sky-700 underline">
-                  {h.source.title}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        <>
+          <h3 className="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">Highlights</h3>
+          <ul className="mt-2 divide-y divide-slate-100">
+            {brief.highlights.map((h, i) => (
+              <li key={i} className="py-3 first:pt-1 last:pb-1">
+                <p className="text-sm leading-relaxed text-slate-800">{h.text}</p>
+                {safeUrl(h.source.url) && (
+                  <a
+                    href={safeUrl(h.source.url)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 hover:bg-slate-200"
+                  >
+                    {h.source.title}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
-      <p className="mt-2 text-xs text-slate-500">From Wikivoyage, licensed CC BY-SA 4.0.</p>
+      <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+        From Wikivoyage, licensed CC BY-SA 4.0.
+      </p>
     </Card>
   );
 }

@@ -24,12 +24,8 @@ export function formatMinutes(total) {
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 
-// Costs are estimates, so they are always shown with a "~".
-export function formatEstimate(usd) {
-  if (usd == null) return "unknown";
-  if (usd === 0) return "free";
-  return `~$${usd >= 10 ? Math.round(usd) : usd.toFixed(2).replace(/\.00$/, "")}`;
-}
+// Costs are estimates, so they are always shown with a "~" (in rupees: see currency.js).
+export { formatEstimate } from "./currency";
 
 export function todayIso() {
   const d = new Date();
