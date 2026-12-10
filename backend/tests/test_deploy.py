@@ -125,3 +125,30 @@ def test_the_browser_may_patch_edits_from_the_frontend_origin(run_async):
     response = run_async(go())
     assert response.status_code == 200
     assert "PATCH" in response.headers["access-control-allow-methods"]
+
+
+def test_the_session_cookie_may_cross_from_the_frontend_origin_and_no_other(run_async):
+    """Credentials are allowed only for the exact frontend origin, and the custom header that
+    cookie-authenticated writes must carry (CSRF protection) is an allowed request header."""
+
+    async def go(origin):
+        api = FastAPI()
+        install_cors(api, ["https://waypoint.vercel.app"])
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=api), base_url="http://test"
+        ) as c:
+            return await c.options(
+                "/api/trips",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "POST",
+                    "Access-Control-Request-Headers": "x-waypoint,content-type",
+                },
+            )
+
+    ok = run_async(go("https://waypoint.vercel.app"))
+    assert ok.headers["access-control-allow-credentials"] == "true"
+    assert ok.headers["access-control-allow-origin"] == "https://waypoint.vercel.app"
+    assert "x-waypoint" in ok.headers["access-control-allow-headers"].lower()
+    bad = run_async(go("https://evil.example"))
+    assert "access-control-allow-origin" not in bad.headers  # so the browser refuses the call

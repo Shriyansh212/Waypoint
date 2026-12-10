@@ -4,10 +4,19 @@ import secrets
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import model_validator
 
+from app.api.deps import (
+    access_flags,
+    edit_access,
+    owner_access,
+    principal,
+    remember_anon,
+    with_anon_id,
+)
+from app.api.limits import too_many
 from app.graph.state import UserRequest
 from app.models.edit import EditRequest, VersionInfo
 from app.models.trip import (
@@ -19,6 +28,7 @@ from app.models.trip import (
 )
 from app.models.weather import WeatherState
 from app.planner.llm import LLMUsage
+from app.services.ratelimit import QuotaExceeded
 from app.services.trip_editor import (
     EditConflict,
     EditInvalid,
@@ -48,15 +58,46 @@ class CreateTripRequest(UserRequest):
 @router.post("", status_code=202)
 async def create_trip(body: CreateTripRequest, request: Request) -> JSONResponse:
     app = request.app
+    who = with_anon_id(await principal(request))
+    limiter = getattr(app.state, "limiter", None)
+    quota = None
+    if limiter:  # planning costs Claude calls: a daily allowance per user (or browser)
+        try:
+            quota = await limiter.reserve(who)
+        except QuotaExceeded as exc:
+            return too_many(exc)
     trip_id = secrets.token_hex(8)
     plain = UserRequest.model_validate(body.model_dump())
-    await trips.create_trip(app.state.db, trip_id, plain.model_dump(mode="json"), datetime.now(UTC))
+    try:
+        await trips.create_trip(
+            app.state.db,
+            trip_id,
+            plain.model_dump(mode="json"),
+            datetime.now(UTC),
+            owner_id=who.user_id,
+            anon_id=who.anon_id,
+        )
+    except Exception:
+        if limiter:
+            await limiter.refund(who)
+        raise
 
     # Hold a reference: the event loop keeps only weak references to tasks.
     task = asyncio.create_task(app.state.trip_runner.run(trip_id, plain), name=f"trip-{trip_id}")
     app.state.tasks.add(task)
     task.add_done_callback(app.state.tasks.discard)
-    return JSONResponse(CreateTripResponse(id=trip_id).model_dump(), status_code=202)
+    response = JSONResponse(
+        CreateTripResponse(id=trip_id, quota=quota).model_dump(mode="json"), status_code=202
+    )
+    remember_anon(response, request, who)
+    return response
+
+
+async def _reply(request: Request, trip_id: str, group_token: str | None) -> TripResponse:
+    """The trip as the caller (who just passed an access check) sees it now."""
+    doc = await trips.get_trip(request.app.state.db, trip_id)
+    assert doc is not None
+    return trip_response(doc, **await access_flags(request, doc, group_token))
 
 
 def _weather(doc: dict) -> WeatherState | None:
@@ -71,7 +112,7 @@ def _weather(doc: dict) -> WeatherState | None:
     return state
 
 
-def trip_response(doc: dict) -> TripResponse:
+def trip_response(doc: dict, can_edit: bool = False, can_share: bool = False) -> TripResponse:
     calls = [LLMUsage.model_validate(u) for u in doc.get("usage", [])]
     return TripResponse(
         id=doc["_id"],
@@ -89,23 +130,35 @@ def trip_response(doc: dict) -> TripResponse:
         version_count=doc.get("version_count", 0),
         pins=doc.get("pins") or {},
         weather=_weather(doc),
+        can_edit=can_edit,
+        can_share=can_share,
+        owned=bool(doc.get("owner_id")),
+        group_id=doc.get("group_id"),
     )
 
 
 @router.get("/{trip_id}")
-async def get_trip(trip_id: str, request: Request) -> TripResponse:
+async def get_trip(
+    trip_id: str, request: Request, group_token: str | None = Query(default=None)
+) -> TripResponse:
     doc = await trips.get_trip(request.app.state.db, trip_id)
     if doc is None:
         raise HTTPException(404, "trip not found")
-    return trip_response(doc)
+    return trip_response(doc, **await access_flags(request, doc, group_token))
 
 
 @router.patch("/{trip_id}/items")
-async def edit_items(trip_id: str, body: EditRequest, request: Request):
+async def edit_items(
+    trip_id: str,
+    body: EditRequest,
+    request: Request,
+    group_token: str | None = Query(default=None),
+):
     """Move, remove or pin stops. Only the scheduler and validator run (no LLM). Moves and pins
     are hard constraints. If the plan cannot hold the change, nothing is saved and the 409 body
     lists the problems and fixes to try."""
     app = request.app
+    await edit_access(request, trip_id, group_token)  # the owner, or a member of the group
     try:
         await app.state.trip_editor.edit(trip_id, body.operations)
     except LookupError:
@@ -116,42 +169,66 @@ async def edit_items(trip_id: str, body: EditRequest, request: Request):
         raise HTTPException(409, str(exc)) from exc
     except EditInvalid as exc:
         raise HTTPException(422, str(exc)) from exc
-    return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
+    return await _reply(request, trip_id, group_token)
 
 
 @router.post("/{trip_id}/undo")
-async def undo_edit(trip_id: str, request: Request) -> TripResponse:
+async def undo_edit(
+    trip_id: str, request: Request, group_token: str | None = Query(default=None)
+) -> TripResponse:
     """Go back to the plan as it was before the latest edit."""
     app = request.app
+    await edit_access(request, trip_id, group_token)
     try:
         await app.state.trip_editor.undo(trip_id)
     except LookupError:
         raise HTTPException(404, "trip not found") from None
     except (EditUnavailable, EditConflict) as exc:
         raise HTTPException(409, str(exc)) from exc
-    return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
+    return await _reply(request, trip_id, group_token)
 
 
 @router.post("/{trip_id}/weather/check")
-async def check_weather(trip_id: str, request: Request, force: bool = False) -> TripResponse:
+async def check_weather(
+    trip_id: str,
+    request: Request,
+    force: bool = False,
+    group_token: str | None = Query(default=None),
+) -> TripResponse:
     """Look at the forecast for this trip now (reusing a check made in the last few hours unless
     `force`). Called when a trip is opened; a daily job does the same for trips starting soon.
     Only proposes: a swap is applied by the traveller through PATCH /items."""
     app = request.app
-    if await trips.get_trip(app.state.db, trip_id) is None:
-        raise HTTPException(404, "trip not found")
+    await edit_access(request, trip_id, group_token)
     await app.state.weather.check(trip_id, force=force)
-    return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
+    return await _reply(request, trip_id, group_token)
 
 
 @router.post("/{trip_id}/weather/dismiss")
-async def dismiss_weather(trip_id: str, request: Request) -> TripResponse:
+async def dismiss_weather(
+    trip_id: str, request: Request, group_token: str | None = Query(default=None)
+) -> TripResponse:
     """Reject the current swap proposal; the same swap is not offered again for that forecast."""
     app = request.app
-    if await trips.get_trip(app.state.db, trip_id) is None:
-        raise HTTPException(404, "trip not found")
+    await edit_access(request, trip_id, group_token)
     await app.state.weather.dismiss(trip_id)
-    return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
+    return await _reply(request, trip_id, group_token)
+
+
+@router.post("/{trip_id}/claim")
+async def claim_trip(trip_id: str, request: Request) -> TripResponse:
+    """Take a trip that nobody owns (planned before accounts existed). Needs sign-in. Trips made
+    in this browser before signing in are claimed automatically at sign-in instead."""
+    app = request.app
+    who = await principal(request)
+    if not who.user:
+        raise HTTPException(401, "Sign in to claim this trip.")
+    doc = await trips.get_trip(app.state.db, trip_id)
+    if doc is None:
+        raise HTTPException(404, "trip not found")
+    if not await app.state.accounts.claim_trip(trip_id, who.user.id):
+        raise HTTPException(409, "This trip already has an owner.")
+    return await _reply(request, trip_id, None)
 
 
 @router.get("/{trip_id}/versions")
@@ -167,9 +244,7 @@ async def list_versions(trip_id: str, request: Request) -> list[VersionInfo]:
 async def share_trip(trip_id: str, request: Request) -> ShareResponse:
     """Create (or return) the read-only link for a finished trip."""
     db = request.app.state.db
-    doc = await trips.get_trip(db, trip_id)
-    if doc is None:
-        raise HTTPException(404, "trip not found")
+    doc = await owner_access(request, trip_id)
     if doc["status"] not in ("complete", "needs_user_input") or not doc.get("result"):
         raise HTTPException(409, "Only a finished plan can be shared.")
     # 72 random bits: not guessable, and short enough to read out or paste.
@@ -181,8 +256,7 @@ async def share_trip(trip_id: str, request: Request) -> ShareResponse:
 async def unshare_trip(trip_id: str, request: Request) -> Response:
     """Turn the link off. Anyone who has it gets a 404 from then on."""
     db = request.app.state.db
-    if await trips.get_trip(db, trip_id) is None:
-        raise HTTPException(404, "trip not found")
+    await owner_access(request, trip_id)
     await trips.unshare_trip(db, trip_id)
     return Response(status_code=204)
 

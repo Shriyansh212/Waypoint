@@ -5,7 +5,6 @@ import json
 import re
 from datetime import UTC, datetime
 
-import httpx
 import pytest
 
 from app.graph import GraphDeps
@@ -23,6 +22,8 @@ from tests.support.graph_fakes import (
     three_city_tools,
     writer,
 )
+from tests.support.http import JAR as http_jar
+from tests.support.http import client as http_client
 
 BODY = {
     "destination": "Jaipur",
@@ -81,8 +82,7 @@ def api(fake_db, settings):
     return app
 
 
-def client():
-    return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
+client = http_client  # one browser: cookies persist between calls (see tests/support/http.py)
 
 
 async def create_and_finish(**body_overrides) -> str:
@@ -414,7 +414,8 @@ def test_unknown_or_revoked_links_are_404_and_unfinished_trips_cannot_be_shared(
             fresh = await http.post(f"/api/trips/{trip_id}/share")
             unknown = await http.get("/api/shared/nope")
             missing = await http.post("/api/trips/0000000000000000/share")
-            await trips.create_trip(api.state.db, "running1", BODY, datetime.now(UTC))
+            mine = http_jar.get("wp_anon")  # the unfinished trip is this browser's own
+            await trips.create_trip(api.state.db, "running1", BODY, datetime.now(UTC), anon_id=mine)
             running = await http.post("/api/trips/running1/share")
         return share_id, revoked, after, fresh, unknown, missing, running
 

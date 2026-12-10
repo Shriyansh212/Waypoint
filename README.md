@@ -38,6 +38,7 @@ unreachable. Environment variables:
 | `ORS_KEY` | OpenRouteService key |
 | `MONGO_URL` | the Atlas connection string |
 | `MONGO_DB` | `waypoint` |
+| `GOOGLE_CLIENT_ID` | the Google OAuth web client id (see Accounts); empty turns sign-in off |
 | `GROUP_SECRET` | any long random string; signs group invite and member links (see Group trips) |
 | `CORS_ORIGINS` | the exact Vercel address, e.g. `https://waypoint.vercel.app` (comma-separate more; no trailing slash, never `*`; the app refuses to start with `*`) |
 | `HTTP_USER_AGENT` | optional, e.g. `Waypoint/0.1 (you@example.com)`, so Wikimedia can contact you |
@@ -127,6 +128,19 @@ The organiser creates a group (`/groups/new`), becomes member `m1` and shares an
 - **Live updates:** `GET /api/groups/{id}/events?token=` is a Server-Sent Events stream (joins, submissions, planning, votes, applied votes), replayed from `Last-Event-ID`. Each event only says that something changed; the page re-reads the group. A stream ends after five minutes and the browser reconnects by itself.
 - Group trips are single-city, and a group is planned again from scratch (new trip, votes reset) when the organiser presses *Plan again*.
 - Limits: the alternatives come from the candidates found for the plan, so a very small city may have none (then there is no ballot); a voted-in stop has no cost estimate; a member who has not submitted is left out of that plan; real-model behaviour of the `serves` field is untested (the backend tests use a scripted model).
+
+## Accounts
+
+**Sign-in is Google's** (the "Sign in with Google" button), not an emailed magic link. A magic link needs a mail provider and a verified sending domain: a sandbox sender only delivers to its owner and a new domain lands in spam, which a free-tier deployment cannot fix. Google's button needs one public client id; the page gets a signed ID token and [backend/app/services/accounts.py](backend/app/services/accounts.py) verifies it (signature, issuer, audience, expiry, verified email) before anything else happens. The cost: users need a Google account.
+
+- **Session:** a random token in an `httpOnly` cookie (`wp_session`, Secure, SameSite=Lax by default). Only its SHA-256 hash is stored, so a copy of the database cannot be replayed, and signing out deletes the row. Sessions last `SESSION_DAYS` (30).
+- **CSRF:** a write that carries a Waypoint cookie must also carry the header `X-Waypoint` (the pages add it); a form on another site cannot, and a script from another origin is refused by CORS (exact origins, credentials allowed).
+- **Ownership:** a trip has an `owner_id`. A trip planned before signing in belongs to the browser's `wp_anon` cookie until that browser signs in, and then it is claimed (listed under **My trips**). A trip from before accounts has no owner: anyone can read it, nobody can change it until a signed-in user claims it (`POST /api/trips/{id}/claim`, only while nobody owns it).
+- **Who may write:** `PATCH /items`, `/undo` and the weather check and dismiss need the owner, or a member of the group the trip was planned for (the group's token as `?group_token=`); sharing and unsharing need the owner. A caller who is not signed in gets 401 when an account owns the trip (so the page can offer sign-in), otherwise 403. Reading a trip stays open to whoever has its id; **share links** stay read-only (`/api/shared/{id}`, never a write) and the owner can revoke them.
+- **Allowance:** planning a trip or a group costs one generation. Signed-in users get `GENERATIONS_PER_DAY` (5) per UTC day, anonymous visitors `ANON_GENERATIONS_PER_DAY` (2) per browser cookie and `IP_LIMIT_PER_DAY` (10) per address, so clearing cookies does not reset it (behind Render the address is the last `X-Forwarded-For` entry, the one its proxy added). The counts are one Mongo document per key per day, taken with a conditional `$inc`, so simultaneous requests cannot overspend. A refused request is a 429 with `Retry-After`; `GET /api/me` and every create response carry `quota` (limit, used, remaining, resets_at) and the header shows what is left. A request refused as invalid, or a group plan that could not start, costs nothing; a plan that starts and then fails still counts.
+- **Setup:** create an OAuth client id (Web application) in Google Cloud Console, add your site as an authorised JavaScript origin, and set `GOOGLE_CLIENT_ID` on Render. Empty means sign-in is off and everyone is anonymous.
+- **Cookies across sites:** a page on `vercel.app` calling an API on `onrender.com` is cross-site; the cookie then needs `SESSION_COOKIE_SAMESITE=none` and Safari and some other browsers block it anyway. The robust setup is one site: add a Vercel rewrite of `/api/*` to the Render URL and leave `VITE_API_BASE_URL` empty. That change is not made here.
+- Limits: the chat assistant is not rate-limited by this allowance; a signed-in user's other devices need Google sign-in again; there is no account deletion or email change yet.
 
 ## Data tools and test fixtures
 

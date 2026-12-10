@@ -35,6 +35,7 @@ from app.models.group import (
 )
 from app.models.trip import TERMINAL_STATUSES, TripResult
 from app.services import group_token
+from app.services.accounts import Principal
 from app.services.group_merge import fairness, merge_profiles, winner_of
 from app.services.group_token import Claims
 from app.services.trip_editor import (
@@ -244,7 +245,7 @@ class GroupService:
             group=context,
         )
 
-    async def plan(self, group_id: str, token: str) -> str:
+    async def plan(self, group_id: str, token: str, owner: Principal | None = None) -> str:
         doc, member = await self.authenticate(group_id, token)
         self._need_organiser(member)
         picked: dict[str, GroupContext] = {}
@@ -265,7 +266,13 @@ class GroupService:
         request = self.request_for(doc, picked["context"])
         trip_id = secrets.token_hex(8)
         await trips.create_trip(
-            self._db, trip_id, request.model_dump(mode="json"), self._now(), group_id=group_id
+            self._db,
+            trip_id,
+            request.model_dump(mode="json"),
+            self._now(),
+            group_id=group_id,
+            owner_id=owner.user_id if owner else None,
+            anon_id=owner.anon_id if owner else None,
         )
 
         def attach(d: dict[str, Any]):

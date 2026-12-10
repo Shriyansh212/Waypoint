@@ -5,9 +5,11 @@ import asyncio
 import json
 from collections.abc import AsyncIterator
 
-from fastapi import APIRouter, HTTPException, Query, Request
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, HTTPException, Query, Request, Response
+from fastapi.responses import JSONResponse, StreamingResponse
 
+from app.api.deps import principal, remember_anon, with_anon_id
+from app.api.limits import too_many
 from app.models.group import (
     CreateGroupRequest,
     CreateGroupResponse,
@@ -19,6 +21,7 @@ from app.models.group import (
     VoteRequest,
 )
 from app.services.groups import GroupError, GroupService
+from app.services.ratelimit import QuotaExceeded
 
 router = APIRouter(prefix="/api/groups")
 
@@ -62,10 +65,30 @@ async def submit_profile(
     return await _run(_service(request).submit(group_id, token, body))
 
 
-@router.post("/{group_id}/plan", status_code=202)
-async def plan_group(group_id: str, request: Request, token: str = Query()) -> PlanResponse:
-    """Organiser only: merge the profiles submitted so far and plan the trip."""
-    return PlanResponse(trip_id=await _run(_service(request).plan(group_id, token)))
+@router.post("/{group_id}/plan", status_code=202, response_model=PlanResponse)
+async def plan_group(
+    group_id: str, request: Request, response: Response, token: str = Query()
+) -> PlanResponse | JSONResponse:
+    """Organiser only: merge the profiles submitted so far and plan the trip. Costs one of the
+    organiser's daily generations (given back if the plan could not be started)."""
+    service = _service(request)
+    await _run(service.authenticate(group_id, token))  # a stranger must not spend an allowance
+    who = with_anon_id(await principal(request))
+    limiter = getattr(request.app.state, "limiter", None)
+    quota = None
+    if limiter:
+        try:
+            quota = await limiter.reserve(who)
+        except QuotaExceeded as exc:
+            return too_many(exc)
+    try:
+        trip_id = await _run(service.plan(group_id, token, owner=who))
+    except Exception:
+        if limiter:
+            await limiter.refund(who)
+        raise
+    remember_anon(response, request, who)
+    return PlanResponse(trip_id=trip_id, quota=quota)
 
 
 @router.post("/{group_id}/ballots/{ballot_id}/vote")

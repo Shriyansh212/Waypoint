@@ -31,11 +31,17 @@ async def create_trip(
     request: dict[str, Any],
     now: datetime,
     group_id: str | None = None,
+    owner_id: str | None = None,
+    anon_id: str | None = None,
 ) -> None:
     await db[TRIPS].replace_one(
         {"_id": trip_id},
         {
             **({"group_id": group_id} if group_id else {}),  # set for a group trip (Phase 10.5)
+            # Phase 10.6: who may change it. A signed-in creator owns it; an anonymous one is
+            # remembered by browser cookie until they sign in and claim it.
+            **({"owner_id": owner_id} if owner_id else {}),
+            **({"anon_id": anon_id} if anon_id and not owner_id else {}),
             "_id": trip_id,
             "status": "running",
             "request": request,

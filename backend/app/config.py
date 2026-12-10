@@ -52,6 +52,23 @@ class Settings(BaseSettings):
     group_secret: SecretStr = SecretStr("")
     group_invite_days: int = 30
 
+    # Accounts (Phase 10.6). Sign-in is Google's: the OAuth client id (public, from Google Cloud
+    # Console > Credentials > Web client). Empty means sign-in is off and the app runs anonymously.
+    google_client_id: str = ""
+    session_days: int = 30
+    # The session cookie is httpOnly and Secure. SameSite "lax" is right when the page and the API
+    # share a site (the Vercel rewrite of /api, or local dev); a page on vercel.app calling an API
+    # on onrender.com is cross-site, needs "none", and is blocked by Safari and others anyway.
+    session_cookie_secure: bool = True
+    session_cookie_samesite: Literal["lax", "none"] = "lax"
+
+    # Claude spend guard: trip generations (and group plans) per UTC day. Signed-in users get more
+    # than anonymous visitors (counted per browser cookie); `ip_limit_per_day` caps anonymous
+    # visitors per address as well, so clearing cookies does not reset the allowance.
+    generations_per_day: int = 5
+    anon_generations_per_day: int = 2
+    ip_limit_per_day: int = 10
+
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "waypoint"
 

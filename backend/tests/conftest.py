@@ -7,6 +7,7 @@ import bson
 import httpx
 import pytest
 from bson.codec_options import CodecOptions
+from pymongo.errors import DuplicateKeyError
 from pytest_socket import disable_socket, enable_socket
 
 from app.config import Settings
@@ -61,6 +62,10 @@ def _op_holds(op, present, have, arg):
         return False
     if op == "$in":
         return have in arg
+    if op == "$lt":
+        return have < arg
+    if op == "$gt":
+        return have > arg
     return have <= arg if op == "$lte" else have >= arg
 
 
@@ -113,6 +118,8 @@ class FakeCollection:
     def _apply(doc, update):
         for key, value in update.get("$set", {}).items():
             doc[key] = value
+        for key, value in update.get("$inc", {}).items():
+            doc[key] = doc.get(key, 0) + value
         for key in update.get("$unset", {}):
             doc.pop(key, None)
         for key, value in update.get("$push", {}).items():
@@ -136,10 +143,24 @@ class FakeCollection:
         return SimpleNamespace(matched_count=1)
 
     async def update_many(self, flt, update):
-        hits = [d for d in self.docs.values() if all(d.get(k) == v for k, v in flt.items())]
+        hits = [d for d in self.docs.values() if self._matches(d, flt)]
         for doc in hits:
             self._apply(doc, update)
         return SimpleNamespace(modified_count=len(hits))
+
+    async def insert_one(self, doc):
+        if doc["_id"] in self.docs:
+            raise DuplicateKeyError("duplicate _id")
+        self.docs[doc["_id"]] = _bson_roundtrip(dict(doc))
+
+    async def delete_one(self, flt):
+        doc = next((d for d in self.docs.values() if self._matches(d, flt)), None)
+        if doc is not None:
+            del self.docs[doc["_id"]]
+        return SimpleNamespace(deleted_count=int(doc is not None))
+
+    async def create_index(self, *args, **kwargs):
+        return None
 
     async def insert_many(self, docs):
         for doc in docs:
@@ -155,6 +176,20 @@ class FakeDb:
         return self._collections.setdefault(name, FakeCollection())
 
 
+@pytest.fixture(autouse=True)
+def fresh_cookies():
+    """Every test starts as a new browser: no cookies from the previous one, and none of the
+    account machinery (sign-in, daily allowance) left on the app by a test that wired it."""
+    from app.main import app
+    from tests.support import http
+
+    http.JAR.clear()
+    yield
+    for name in ("accounts", "limiter"):
+        if hasattr(app.state, name):
+            delattr(app.state, name)
+
+
 @pytest.fixture
 def fake_db():
     return FakeDb()
@@ -167,7 +202,9 @@ def no_retry_backoff(monkeypatch):
 
 @pytest.fixture
 def settings():
-    return Settings(_env_file=None, geoapify_key="test-key", ors_key="test-key")
+    return Settings(
+        _env_file=None, geoapify_key="test-key", ors_key="test-key", session_cookie_secure=False
+    )
 
 
 @pytest.fixture

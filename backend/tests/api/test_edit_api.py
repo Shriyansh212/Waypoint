@@ -9,6 +9,7 @@ from app.services.trip_editor import TripEditor
 from app.services.trip_runner import TripRunner
 from app.store import trips
 from tests.api.test_trips_api import client, create_and_finish, deps_factory
+from tests.support import http
 from tests.support.graph_fakes import EIGHT, brief, pick, writer
 
 
@@ -258,7 +259,10 @@ def test_a_trip_planned_before_editing_existed_says_so(editable, run_async, fake
 
 def test_an_unfinished_trip_cannot_be_edited(editable, run_async, fake_db):
     async def go():
-        await trips.create_trip(fake_db, "t1", {"start_date": "2026-12-07"}, trips_now())
+        await trips.create_trip(
+            fake_db, "t1", {"start_date": "2026-12-07"}, trips_now(), anon_id="me"
+        )
+        http.JAR.set("wp_anon", "me")  # this browser made it
         return await patch("t1", {"op": "remove", "place_id": "x"})
 
     assert run_async(go()).status_code == 409
