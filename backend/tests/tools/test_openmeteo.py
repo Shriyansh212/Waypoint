@@ -214,3 +214,48 @@ def test_forecast_keeps_the_hourly_rain_chance_per_day(run_async, make_client, s
     assert (
         result.days[1].hourly_rain_pct == []
     )  # incomplete: not trusted, callers use the daily chance
+
+
+def test_the_ten_year_archive_gets_a_longer_timeout_than_the_default(
+    run_async, make_client, settings, load_fixture
+):
+    """Found live: the default 10 s timed out on the archive and the trip had no climate."""
+    seen = []
+
+    def handler(request):
+        seen.append(request.extensions["timeout"])
+        return httpx.Response(200, json=load_fixture("climate_jaipur.1.json"))
+
+    async def go():
+        async with make_client(handler) as client:
+            return await climate(26.9, 75.8, 12, today=TODAY, client=client, settings=settings)
+
+    run_async(go())
+    assert seen[0]["read"] == 30.0
+
+
+def test_climate_is_cached_for_the_place_and_served_for_any_month(
+    run_async, make_client, settings, load_fixture, fake_db
+):
+    from app.graph.deps import default_tools
+
+    calls = []
+
+    def handler(request):
+        calls.append(request.url.path)
+        return httpx.Response(200, json=load_fixture("climate_jaipur.1.json"))
+
+    async def go():
+        async with make_client(handler) as client:
+            tools = default_tools(fake_db, settings=settings, client=client)
+            first = await tools.climate(26.9124, 75.7873, 12)
+            again = await tools.climate(26.9124, 75.7873, 12)
+            july = await tools.climate(26.9124, 75.7873, 7)  # another month, same place
+            return first, again, july
+
+    first, again, july = run_async(go())
+
+    assert len(calls) == 1  # one archive request served all three
+    assert again == first
+    assert july.month == 7 and july.avg_rain_mm > first.avg_rain_mm * 5
+    assert july.monthly == first.monthly

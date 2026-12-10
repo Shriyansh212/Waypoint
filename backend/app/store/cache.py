@@ -21,6 +21,7 @@ from typing import Any
 
 from pymongo.asynchronous.database import AsyncDatabase
 
+from app.models.climate import ClimateSummary
 from app.models.geo import GeocodeResult, Photo
 from app.models.place import Place
 from app.tools.credits import CreditEvent
@@ -35,7 +36,9 @@ PLACES = "places"
 QUERIES = "place_queries"
 CITIES = "cities"
 PHOTOS = "photos"
+CLIMATE = "climate"
 CREDIT_LOG = "credit_log"
+CLIMATE_TTL = timedelta(days=90)  # ten-year averages barely move
 
 
 def is_fresh(cached_at: datetime, now: datetime) -> bool:
@@ -127,6 +130,28 @@ async def get_city(db: AsyncDatabase, key: str, now: datetime) -> GeocodeResult 
 async def put_city(db: AsyncDatabase, key: str, result: GeocodeResult, cached_at: datetime) -> None:
     doc = {"_id": key, "result": result.model_dump(mode="json"), "cached_at": cached_at}
     await db[CITIES].replace_one({"_id": key}, doc, upsert=True)
+
+
+# ---- climate ---------------------------------------------------------------------------
+
+
+def climate_key(lat: float, lon: float) -> str:
+    """One entry per 0.1 degree (about 11 km): it holds all twelve months."""
+    return f"{lat:.1f},{lon:.1f}"
+
+
+async def get_climate(db: AsyncDatabase, key: str, now: datetime) -> ClimateSummary | None:
+    doc = await db[CLIMATE].find_one({"_id": key})
+    if doc is None or now - doc["cached_at"] >= CLIMATE_TTL:
+        return None
+    return ClimateSummary.model_validate(doc["summary"])
+
+
+async def put_climate(
+    db: AsyncDatabase, key: str, summary: ClimateSummary, cached_at: datetime
+) -> None:
+    doc = {"_id": key, "summary": summary.model_dump(mode="json"), "cached_at": cached_at}
+    await db[CLIMATE].replace_one({"_id": key}, doc, upsert=True)
 
 
 # ---- photos ---------------------------------------------------------------------------

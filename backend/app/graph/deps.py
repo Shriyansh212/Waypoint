@@ -17,6 +17,7 @@ from app.services.candidates import CandidateSet, find_candidates
 from app.store import cache
 from app.tools import climate, geocode, route_geometry, search_places, travel_matrix
 from app.tools._http import resolve_settings
+from app.tools.openmeteo import for_month
 from app.tools.wikivoyage import wikivoyage_sections
 
 LODGING_CATEGORY = "accommodation.hotel"
@@ -78,7 +79,15 @@ def default_tools(
         )
 
     async def _climate(lat: float, lon: float, month: int) -> ClimateSummary:
-        return await climate(lat, lon, month, client=client, settings=settings)
+        # The ten-year archive is a big, slow request that Open-Meteo rate-limits per address
+        # (live: it timed out for a shared host). Averages hardly change, so keep them.
+        key = cache.climate_key(lat, lon)
+        now = datetime.now(UTC)
+        found = await cache.get_climate(db, key, now)
+        if found is None:
+            found = await climate(lat, lon, month, client=client, settings=settings)
+            await cache.put_climate(db, key, found, now)
+        return for_month(found, month)
 
     async def _lodging(lat: float, lon: float) -> list[Place]:
         return await search_places(

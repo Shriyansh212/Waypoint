@@ -19,6 +19,23 @@ RAINY_DAY_WEIGHT = 0.5
 BEST_MONTH_COUNT = 3
 
 
+ARCHIVE_TIMEOUT_S = 30.0  # ten years of daily values: the default 10 s is too short for it
+
+
+def for_month(summary: ClimateSummary, month: int) -> ClimateSummary:
+    """The same climate summary with `month` as the chosen month (the cache holds all twelve)."""
+    chosen = summary.monthly[month - 1]
+    return summary.model_copy(
+        update={
+            "month": month,
+            "avg_max_c": chosen.avg_max_c,
+            "avg_min_c": chosen.avg_min_c,
+            "avg_rain_mm": chosen.avg_rain_mm,
+            "rainy_days": chosen.rainy_days,
+        }
+    )
+
+
 async def climate(
     lat: float,
     lon: float,
@@ -44,6 +61,7 @@ async def climate(
             "GET",
             ARCHIVE_URL,
             label="open-meteo archive",
+            timeout=ARCHIVE_TIMEOUT_S,
             params={
                 "latitude": lat,
                 "longitude": lon,

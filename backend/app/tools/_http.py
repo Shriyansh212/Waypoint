@@ -79,6 +79,7 @@ async def request_json(
     params: dict[str, Any] | None = None,
     json: Any = None,
     headers: dict[str, str] | None = None,
+    timeout: float | None = None,
 ) -> Any:
     """Send a request and return decoded JSON.
 
@@ -88,7 +89,14 @@ async def request_json(
     failure: ProviderError | None = None
     for attempt in range(RETRIES + 1):
         try:
-            response = await client.request(method, url, params=params, json=json, headers=headers)
+            response = await client.request(
+                method,
+                url,
+                params=params,
+                json=json,
+                headers=headers,
+                timeout=timeout if timeout is not None else httpx.USE_CLIENT_DEFAULT,
+            )
         except httpx.TransportError as exc:  # includes timeouts
             failure = ProviderError(f"{label}: {type(exc).__name__}")
         else:
