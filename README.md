@@ -142,6 +142,16 @@ The organiser creates a group (`/groups/new`), becomes member `m1` and shares an
 - **Cookies across sites:** a page on `vercel.app` calling an API on `onrender.com` is cross-site; the cookie then needs `SESSION_COOKIE_SAMESITE=none` and Safari and some other browsers block it anyway. The robust setup is one site: add a Vercel rewrite of `/api/*` to the Render URL and leave `VITE_API_BASE_URL` empty. That change is not made here.
 - Limits: the chat assistant is not rate-limited by this allowance; a signed-in user's other devices need Google sign-in again; there is no account deletion or email change yet.
 
+## PDF export
+
+`GET /api/trips/{id}/pdf` (and `GET /api/shared/{share_id}/pdf` for a share link) returns the finished plan as a print layout: a cover (city, dates, a map of every stop), one page per day (static map, times, places, tips, each photo with its author and licence), then the stay, climate, packing and constraints summary, and a credits page (data sources and photo credits). A plan that is still running or failed is a 409. Reading is as open as reading the trip itself.
+
+- **Engine:** the HTML template [backend/app/templates/trip_pdf.html](backend/app/templates/trip_pdf.html) is rendered by xhtml2pdf, a pure-Python engine, so the Docker image needs no browser and no native libraries. WeasyPrint was tried first and dropped: it needs Pango, which is not installable everywhere (it failed to import on the Windows dev machine). The cost: xhtml2pdf supports a CSS subset (the look is plainer) and the built-in font covers Latin text only, so a city name in another script prints as boxes.
+- **Maps:** [backend/app/services/staticmap.py](backend/app/services/staticmap.py) stitches OpenStreetMap tiles with Pillow and draws the day's route and numbered stops. The tile server's usage policy is followed (identifying `HTTP_USER_AGENT`, attribution on the image and in the credits), and a fetch happens only when a PDF is rendered, not on every download. A tile that cannot be loaded leaves a blank background; the route and markers still print.
+- **Photos:** fetched once per render, shrunk and embedded. A photo that cannot be loaded is left out together with its credit.
+- **Cache:** one PDF per trip in the `pdfs` collection, keyed by the plan `rev` (bumped by every edit and undo) and a template version. An unchanged plan is a lookup (`X-PDF-Cache: hit`) and answers `If-None-Match` with 304; an edit makes the next download re-render. Simultaneous first downloads render once.
+- Limits: tiles and photos are fetched sequentially per render in parallel batches, so a first download of a long trip takes a few seconds; very long unbroken words in AI text can overflow a column.
+
 ## Data tools and test fixtures
 
 `backend/app/tools/` holds the async data tools (geocode, search_places, place_details,

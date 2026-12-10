@@ -1,7 +1,8 @@
 """Read-only access to a trip through its share link."""
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 
+from app.api.pdf import pdf_response
 from app.models.trip import SharedRequest, SharedTripResponse, TripResult
 from app.services.demo import PRIVATE_RESULT_FIELDS
 from app.store import trips
@@ -23,3 +24,11 @@ async def get_shared_trip(share_id: str, request: Request) -> SharedTripResponse
         request=SharedRequest.model_validate(doc["request"]),
         result=TripResult.model_validate(doc["result"]),
     )
+
+
+@router.get("/{share_id}/pdf")
+async def get_shared_pdf(share_id: str, request: Request) -> Response:
+    doc = await trips.get_trip_by_share_id(request.app.state.db, share_id)
+    if doc is None or not doc.get("result"):
+        raise HTTPException(404, "This link is not valid or has been turned off.")
+    return await pdf_response(request, doc)

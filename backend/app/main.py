@@ -15,6 +15,7 @@ from app.chat.services import default_services
 from app.config import get_settings
 from app.services.accounts import Accounts, google_verifier
 from app.services.groups import GroupService
+from app.services.pdf import PdfService, http_fetcher
 from app.services.ratelimit import GenerationLimiter
 from app.services.trip_editor import default_editor
 from app.services.trip_runner import TripRunner
@@ -66,6 +67,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         invite_days=settings.group_invite_days,
     )
     app.state.chat = default_services(settings, app.state.db)
+    app.state.pdf = PdfService(app.state.db, http_fetcher(settings.http_user_agent))
     app.state.weather = build_watcher(app.state.db, settings, app.state.trip_editor, app.state.chat)
     if (
         settings.weather_job_interval_hours > 0

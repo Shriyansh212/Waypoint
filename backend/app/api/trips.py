@@ -17,6 +17,7 @@ from app.api.deps import (
     with_anon_id,
 )
 from app.api.limits import too_many
+from app.api.pdf import pdf_response
 from app.graph.state import UserRequest
 from app.models.edit import EditRequest, VersionInfo
 from app.models.trip import (
@@ -309,3 +310,12 @@ async def trip_events(trip_id: str, request: Request, after: int = 0) -> Streami
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+@router.get("/{trip_id}/pdf")
+async def trip_pdf(trip_id: str, request: Request) -> Response:
+    """A print layout of the finished plan, cached per plan version."""
+    doc = await trips.get_trip(request.app.state.db, trip_id)
+    if doc is None:
+        raise HTTPException(404, "trip not found")
+    return await pdf_response(request, doc)
