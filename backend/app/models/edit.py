@@ -47,6 +47,20 @@ class AddOp(BaseModel):
 EditOp = Annotated[MoveOp | RemoveOp | PinOp | AddOp, Field(discriminator="op")]
 
 
+def describe(op: "AddOp | MoveOp | RemoveOp | PinOp", name: str) -> str:
+    """One plain sentence for an operation, written by code from the operation itself."""
+    if isinstance(op, MoveOp):
+        where = f", as stop {op.position}" if op.position else ""
+        return f"Move {name} to day {op.day}{where}"
+    if isinstance(op, RemoveOp):
+        return f"Remove {name} from the plan"
+    if isinstance(op, AddOp):
+        return f"Add {name} to day {op.day} ({op.duration_min} min)"
+    if op.time is None:
+        return f"Let {name} start whenever suits the day (remove its pinned time)"
+    return f"Start {name} at {op.time:%H:%M}" + (f" on day {op.day}" if op.day else "")
+
+
 class EditRequest(BaseModel):
     operations: list[EditOp] = Field(min_length=1, max_length=10)
 

@@ -1,3 +1,4 @@
+import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -12,6 +13,7 @@ from app.chat.services import default_services
 from app.config import get_settings
 from app.services.trip_editor import default_editor
 from app.services.trip_runner import TripRunner
+from app.services.weather import build_watcher
 from app.store import trips as trip_store
 from app.store.mongo import create_client
 
@@ -36,6 +38,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.trip_runner = TripRunner(app.state.db, settings)
     app.state.trip_editor = default_editor(app.state.db, settings)
     app.state.chat = default_services(settings, app.state.db)
+    app.state.weather = build_watcher(app.state.db, settings, app.state.trip_editor, app.state.chat)
+    if (
+        settings.weather_job_interval_hours > 0
+    ):  # see README: free hosts sleep, so also see the script
+        app.state.tasks.add(
+            asyncio.create_task(
+                app.state.weather.run_forever(settings.weather_job_interval_hours),
+                name="weather-job",
+            )
+        )
     try:
         await trip_store.ensure_indexes(app.state.db)
         failed = await trip_store.mark_interrupted(app.state.db, datetime.now(UTC))

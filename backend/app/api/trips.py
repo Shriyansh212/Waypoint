@@ -17,6 +17,7 @@ from app.models.trip import (
     TripEvent,
     TripResponse,
 )
+from app.models.weather import WeatherState
 from app.planner.llm import LLMUsage
 from app.services.trip_editor import (
     EditConflict,
@@ -58,6 +59,18 @@ async def create_trip(body: CreateTripRequest, request: Request) -> JSONResponse
     return JSONResponse(CreateTripResponse(id=trip_id).model_dump(), status_code=202)
 
 
+def _weather(doc: dict) -> WeatherState | None:
+    """The stored rain check. A proposal made for an older plan is stale: the plan was edited
+    since, so it is not offered (the page asks for a fresh check)."""
+    raw = doc.get("weather")
+    if not raw:
+        return None
+    state = WeatherState.model_validate(raw)
+    if state.status == "proposal" and raw.get("rev") != doc.get("rev"):
+        return state.model_copy(update={"status": "stale", "proposal": None})
+    return state
+
+
 def trip_response(doc: dict) -> TripResponse:
     calls = [LLMUsage.model_validate(u) for u in doc.get("usage", [])]
     return TripResponse(
@@ -75,6 +88,7 @@ def trip_response(doc: dict) -> TripResponse:
         editable="rev" in doc,
         version_count=doc.get("version_count", 0),
         pins=doc.get("pins") or {},
+        weather=_weather(doc),
     )
 
 
@@ -115,6 +129,28 @@ async def undo_edit(trip_id: str, request: Request) -> TripResponse:
         raise HTTPException(404, "trip not found") from None
     except (EditUnavailable, EditConflict) as exc:
         raise HTTPException(409, str(exc)) from exc
+    return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
+
+
+@router.post("/{trip_id}/weather/check")
+async def check_weather(trip_id: str, request: Request, force: bool = False) -> TripResponse:
+    """Look at the forecast for this trip now (reusing a check made in the last few hours unless
+    `force`). Called when a trip is opened; a daily job does the same for trips starting soon.
+    Only proposes: a swap is applied by the traveller through PATCH /items."""
+    app = request.app
+    if await trips.get_trip(app.state.db, trip_id) is None:
+        raise HTTPException(404, "trip not found")
+    await app.state.weather.check(trip_id, force=force)
+    return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
+
+
+@router.post("/{trip_id}/weather/dismiss")
+async def dismiss_weather(trip_id: str, request: Request) -> TripResponse:
+    """Reject the current swap proposal; the same swap is not offered again for that forecast."""
+    app = request.app
+    if await trips.get_trip(app.state.db, trip_id) is None:
+        raise HTTPException(404, "trip not found")
+    await app.state.weather.dismiss(trip_id)
     return trip_response(await trips.get_trip(app.state.db, trip_id))  # type: ignore[arg-type]
 
 

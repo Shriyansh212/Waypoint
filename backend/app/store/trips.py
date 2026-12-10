@@ -148,6 +148,31 @@ async def mark_interrupted(db: AsyncDatabase, now: datetime) -> int:
     return outcome.modified_count
 
 
+async def set_weather(db: AsyncDatabase, trip_id: str, weather: dict[str, Any]) -> None:
+    """Store the latest weather check. Touches only `weather`, so it never competes with an edit
+    (the check records the plan `rev` it looked at, and a proposal for an older one is stale)."""
+    await db[TRIPS].update_one({"_id": trip_id}, {"$set": {"weather": weather}})
+
+
+async def weather_candidates(db: AsyncDatabase, starts_by: str, ends_after: str) -> list[str]:
+    """Ids of editable finished trips whose dates reach into [ends_after, starts_by] (ISO dates):
+    they start within the forecast window or are under way."""
+    docs = (
+        await db[TRIPS]
+        .find(
+            {
+                "rev": {"$exists": True},
+                "status": {"$in": ["complete", "needs_user_input"]},
+                "request.start_date": {"$lte": starts_by},
+                "request.end_date": {"$gte": ends_after},
+            },
+            {"_id": 1},
+        )
+        .to_list(length=None)
+    )
+    return [d["_id"] for d in docs]
+
+
 async def ensure_indexes(db: AsyncDatabase) -> None:
     # Sparse: trips that were never shared have no share_id, and must not collide on null.
     await db[TRIPS].create_index("share_id", unique=True, sparse=True)

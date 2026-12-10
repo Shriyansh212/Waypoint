@@ -17,6 +17,7 @@ from app.graph.state import (
 from app.models.climate import ClimateSummary
 from app.models.geo import Photo
 from app.models.place import HoursConfidence
+from app.models.weather import WeatherState
 from app.planner.llm import LLMUsage
 from app.planning.models import DayPlan, Dropped, TransferItem, Violation
 
@@ -119,6 +120,7 @@ class TripResponse(BaseModel):
     editable: bool = False
     version_count: int = 0  # how many edits can be undone
     pins: dict[str, str] = Field(default_factory=dict)  # place id -> "HH:MM" pinned start
+    weather: WeatherState | None = None  # the latest rain check, with any swap proposal
 
 
 class CreateTripResponse(BaseModel):

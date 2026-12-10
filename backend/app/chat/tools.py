@@ -23,7 +23,8 @@ from pydantic import TypeAdapter, ValidationError
 from app.chat.schemas import ChatOp
 from app.data.interests import INTEREST_CATEGORIES
 from app.models.climate import Forecast
-from app.models.edit import AddOp, EditOp, MoveOp, PinOp, RemoveOp
+from app.models.edit import EditOp
+from app.models.edit import describe as describe_op
 from app.models.place import Place
 from app.models.wiki import WikiSection
 from app.tools.wikivoyage import MAX_SECTION_CHARS, rank_sections
@@ -212,7 +213,7 @@ def forecast_view(fc: Forecast) -> dict[str, Any]:
     return {
         "kind": "forecast",
         "note": "Open-Meteo forecast for the trip days that are within 16 days from today.",
-        "days": [d.model_dump() for d in fc.days],
+        "days": [d.model_dump(exclude={"hourly_rain_pct"}) for d in fc.days],
     }
 
 
@@ -269,18 +270,7 @@ class ToolContext:
 
     def describe(self, op: EditOp) -> str:
         """One plain sentence for an operation, written by code from the operation itself."""
-        name = self.names.get(op.place_id, op.place_id)
-        if isinstance(op, MoveOp):
-            where = f", as stop {op.position}" if op.position else ""
-            return f"Move {name} to day {op.day}{where}"
-        if isinstance(op, RemoveOp):
-            return f"Remove {name} from the plan"
-        if isinstance(op, AddOp):
-            return f"Add {name} to day {op.day} ({op.duration_min} min)"
-        assert isinstance(op, PinOp)
-        if op.time is None:
-            return f"Let {name} start whenever suits the day (remove its pinned time)"
-        return f"Start {name} at {op.time:%H:%M}" + (f" on day {op.day}" if op.day else "")
+        return describe_op(op, self.names.get(op.place_id, op.place_id))
 
     def city_for_search(self, asked: str | None) -> str:
         legs = [leg["city"] for leg in (self.request.get("legs") or [])]

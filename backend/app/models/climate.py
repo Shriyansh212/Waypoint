@@ -33,6 +33,9 @@ class DayForecast(BaseModel):
     min_c: float | None
     rain_mm: float | None
     rain_chance_pct: int | None
+    # Chance of rain for each local hour 0..23, when the provider gave it. Lets a check ask
+    # "will it rain while I am at this stop" instead of "will it rain today".
+    hourly_rain_pct: list[int | None] = Field(default_factory=list)
 
 
 class Forecast(BaseModel):

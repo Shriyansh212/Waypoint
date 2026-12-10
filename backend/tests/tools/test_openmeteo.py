@@ -169,3 +169,48 @@ def test_forecast_asks_only_for_dates_inside_the_horizon(run_async, make_client,
     assert [d.rain_chance_pct for d in result.days] == [3, 40] and result.days[1].min_c is None
     with pytest.raises(ValueError):
         run_async(go(date(2027, 3, 1), date(2027, 3, 3)))
+
+
+def test_forecast_keeps_the_hourly_rain_chance_per_day(run_async, make_client, settings):
+    from app.tools import forecast
+
+    seen = []
+    hours = [f"2026-12-09T{h:02d}:00" for h in range(24)] + [
+        f"2026-12-10T{h:02d}:00" for h in range(5)
+    ]
+
+    def handler(request):
+        seen.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "daily": {
+                    "time": ["2026-12-09", "2026-12-10"],
+                    "temperature_2m_max": [24.0, 25.5],
+                    "temperature_2m_min": [10.0, 11.0],
+                    "precipitation_sum": [0.0, 1.2],
+                    "precipitation_probability_max": [3, 40],
+                },
+                # a full first day and a cut-off second one
+                "hourly": {"time": hours, "precipitation_probability": list(range(24)) + [9] * 5},
+            },
+        )
+
+    async def go():
+        async with make_client(handler) as client:
+            return await forecast(
+                26.9,
+                75.8,
+                date(2026, 12, 9),
+                date(2026, 12, 10),
+                today=TODAY,
+                client=client,
+                settings=settings,
+            )
+
+    result = run_async(go())
+    assert seen[0].url.params["hourly"] == "precipitation_probability"
+    assert result.days[0].hourly_rain_pct == list(range(24))
+    assert (
+        result.days[1].hourly_rain_pct == []
+    )  # incomplete: not trusted, callers use the daily chance

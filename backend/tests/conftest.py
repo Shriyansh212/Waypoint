@@ -54,6 +54,16 @@ class FakeCursor:
         return self._docs
 
 
+def _op_holds(op, present, have, arg):
+    if op == "$exists":
+        return present == arg
+    if not present:
+        return False
+    if op == "$in":
+        return have in arg
+    return have <= arg if op == "$lte" else have >= arg
+
+
 class FakeCollection:
     """The slice of the async pymongo collection API that app.store.cache uses."""
 
@@ -63,11 +73,22 @@ class FakeCollection:
 
     @staticmethod
     def _matches(doc, flt):
+        """Equality, $exists, $in, $lte and $gte, on plain or dotted keys."""
+
+        def lookup(key):
+            value = doc
+            for part in key.split("."):
+                if not isinstance(value, dict) or part not in value:
+                    return False, None
+                value = value[part]
+            return True, value
+
         for key, want in flt.items():
-            if isinstance(want, dict) and set(want) == {"$exists"}:
-                if (key in doc) != want["$exists"]:
+            present, have = lookup(key)
+            if isinstance(want, dict) and want and all(k.startswith("$") for k in want):
+                if not all(_op_holds(op, present, have, arg) for op, arg in want.items()):
                     return False
-            elif doc.get(key) != want:
+            elif have != want:
                 return False
         return True
 
@@ -85,9 +106,8 @@ class FakeCollection:
         assert set(flt) == {"_id"}, "fake only supports _id filters"
         self.docs[flt["_id"]] = _bson_roundtrip(doc)
 
-    def find(self, flt):
-        ids = flt["_id"]["$in"]
-        return FakeCursor([_bson_roundtrip(d) for key, d in self.docs.items() if key in ids])
+    def find(self, flt, projection=None):
+        return FakeCursor([_bson_roundtrip(d) for d in self.docs.values() if self._matches(d, flt)])
 
     @staticmethod
     def _apply(doc, update):

@@ -142,6 +142,18 @@ class TripEditor:
         prepared = await self._prepare(trip_id, ops)
         await self._store(prepared.doc, prepared.fields, prepared.label)
 
+    async def inspect(self, trip_id: str):
+        """(doc, result, legs, snapshots) of a trip that can be edited."""
+        doc = await self._load(trip_id)
+        return (doc, *self._legs(doc))
+
+    async def plan(self, trip_id: str, ops: list[EditOp]) -> Prepared:
+        """Work out an edit without saving it; the weather check inspects the plan it would give."""
+        return await self._prepare(trip_id, ops)
+
+    def describe(self, prepared: Prepared) -> Preview:
+        return self._describe(prepared)
+
     async def preview(self, trip_id: str, ops: list[EditOp]) -> Preview:
         """What `edit` would do, without saving anything. Raises what `edit` would raise, so a
         preview that succeeds is a promise the same operations can be applied (unless the plan

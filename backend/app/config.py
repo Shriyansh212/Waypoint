@@ -41,6 +41,11 @@ class Settings(BaseSettings):
     # (via HTTP_USER_AGENT) if you deploy publicly; the default is deliberately generic.
     http_user_agent: str = "Waypoint/0.1 (itinerary planner)"
 
+    # Weather-aware swaps: rain chance (percent, per hour) at which an outdoor stop is a problem,
+    # and how often the in-process job re-checks trips that start soon (0 turns the job off).
+    rain_threshold_pct: int = 60
+    weather_job_interval_hours: float = 24
+
     mongo_url: str = "mongodb://localhost:27017"
     mongo_db: str = "waypoint"
 

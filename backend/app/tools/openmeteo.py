@@ -164,16 +164,30 @@ async def forecast(
                     "temperature_2m_max,temperature_2m_min,precipitation_sum,"
                     "precipitation_probability_max"
                 ),
+                "hourly": "precipitation_probability",
                 "timezone": "auto",
             },
         )
     daily = data["daily"]
+    hourly: dict[str, list[int | None]] = {}
+    block = data.get("hourly") or {}
+    for stamp, pct in zip(
+        block.get("time") or [], block.get("precipitation_probability") or [], strict=False
+    ):
+        hourly.setdefault(stamp[:10], []).append(pct)  # "2026-12-09T14:00" -> the date
     chance = daily.get("precipitation_probability_max") or [None] * len(daily["time"])
     return Forecast(
         lat=lat,
         lon=lon,
         days=[
-            DayForecast(date=d, max_c=hi, min_c=lo, rain_mm=rain, rain_chance_pct=pct)
+            DayForecast(
+                date=d,
+                max_c=hi,
+                min_c=lo,
+                rain_mm=rain,
+                rain_chance_pct=pct,
+                hourly_rain_pct=hourly.get(d, []) if len(hourly.get(d, [])) == 24 else [],
+            )
             for d, hi, lo, rain, pct in zip(
                 daily["time"],
                 daily["temperature_2m_max"],

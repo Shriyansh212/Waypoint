@@ -103,6 +103,17 @@ The assistant has two more tools ([backend/app/chat/](backend/app/chat/)). `modi
 - **A check that fails** gives the assistant the reasons and the alternatives that were tried; it explains them, may check an alternative, and no proposal (no button) exists unless the last check worked.
 - The `beaches` category (Geoapify `beach`) has not been probed against the live API like the other categories.
 
+## Weather-aware swaps
+
+Each place is tagged **indoor**, **outdoor** or **mixed** from its categories ([backend/app/services/weather.py](backend/app/services/weather.py): museums, cafes and malls are indoor; parks, viewpoints and beaches outdoor; forts, temples and markets mixed). Only the places whose categories say nothing go to a model, once, and those tags are stored as `inferred` and labelled "we guessed" in the banner.
+
+For a trip starting within 16 days (or under way), the Open-Meteo forecast gives the rain chance **per hour**. An outdoor stop is at risk when the chance at any hour of its visit is at or over `RAIN_THRESHOLD_PCT` (default 60). Mixed places are not treated as at risk. For each stop at risk the check tries, in order: swapping it with an indoor stop of another day whose daytime (09:00-18:00) is below the threshold, then replacing it with a new indoor place (museums, art). Every try goes through the trip editor's schedule + validate path and is kept only if the plan stays valid and fewer outdoor stops are in the rain.
+
+- **When it runs:** when a trip is opened (`POST /api/trips/{id}/weather/check`, reusing a check made in the last 3 hours unless `?force=true`) and once a day for every editable trip starting within the window (in the API process, `WEATHER_JOB_INTERVAL_HOURS`, 0 = off). A free host that sleeps can miss the daily run, so `uv run python -m scripts.weather_job` does the same once, for a Render cron job or similar.
+- **Nothing is applied by the check.** The trip's `weather` field holds `status` (`proposal`, `no_fix`, `clear`, `dismissed`, `stale`, `not_in_range`, `unavailable`), the stops at risk and the proposal. The banner's **Accept swap** sends the proposal's operations to `PATCH /items` (re-checked, undoable) and then checks again; **No thanks** (`POST .../weather/dismiss`) remembers that proposal so the daily job does not offer the same swap for the same forecast again. A proposal made before a later edit is reported as `stale`.
+- Tests use a fixture forecast and a scripted model, never real weather.
+- Limits: forecasts change, so a proposal reflects the forecast at check time; swaps stay inside one city; a replacement place has no cost estimate; the indoor search relies on the `museums` and `art` categories.
+
 ## Data tools and test fixtures
 
 `backend/app/tools/` holds the async data tools (geocode, search_places, place_details,
