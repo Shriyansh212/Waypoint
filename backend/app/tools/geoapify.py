@@ -1,8 +1,10 @@
+import logging
 import re
 from datetime import datetime
 from typing import Any
 
 import httpx
+from pydantic import ValidationError
 
 from app.config import Settings
 from app.models.geo import GeocodeResult, Suggestion
@@ -23,6 +25,8 @@ from app.tools.credits import (
 )
 from app.tools.opening_hours import parse_opening_hours
 from app.tools.wikimedia import parse_commons_file, parse_wikipedia_tag
+
+logger = logging.getLogger(__name__)
 
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 AUTOCOMPLETE_URL = "https://api.geoapify.com/v1/geocode/autocomplete"
@@ -102,7 +106,14 @@ async def autocomplete(
     for r in data.get("results") or []:
         if r.get("lat") is None or r.get("lon") is None:
             continue
-        title = r.get("name") or r.get("address_line1") or r.get("city") or r.get("formatted")
+        title = next(
+            (
+                t
+                for k in ("name", "address_line1", "city", "formatted")
+                if (t := _clean_name(r.get(k)))
+            ),
+            None,
+        )
         if not title:
             continue
         subtitle = r.get("address_line2") or r.get("formatted")
@@ -207,25 +218,40 @@ async def place_details(
 
 def _to_place(feature: dict[str, Any], fetched_at: datetime) -> Place | None:
     props = feature.get("properties", {})
-    place_id, name = props.get("place_id"), props.get("name")
+    place_id, name = props.get("place_id"), _clean_name(props.get("name"))
     if not place_id or not name:
         return None
     raw_tags = _raw_tags(props)
     lat, lon = props.get("lat"), props.get("lon")
     if lat is None or lon is None:
         lon, lat = feature["geometry"]["coordinates"][:2]
-    return Place(
-        id=f"{PLACE_ID_PREFIX}{place_id}",
-        fetched_at=fetched_at,
-        name=name,
-        lat=lat,
-        lon=lon,
-        address=props.get("formatted"),
-        categories=props.get("categories", []),
-        website=_website(props, raw_tags),
-        **_media_refs(props, raw_tags),
-        **_hours_fields(props.get("opening_hours") or raw_tags.get("opening_hours")).model_dump(),
-    )
+    try:
+        return Place(
+            id=f"{PLACE_ID_PREFIX}{place_id}",
+            fetched_at=fetched_at,
+            name=name,
+            lat=lat,
+            lon=lon,
+            address=props.get("formatted"),
+            categories=props.get("categories", []),
+            website=_website(props, raw_tags),
+            **_media_refs(props, raw_tags),
+            **_hours_fields(
+                props.get("opening_hours") or raw_tags.get("opening_hours")
+            ).model_dump(),
+        )
+    except ValidationError as exc:
+        # One malformed feature (OpenStreetMap data is hand-typed) must not cost the whole city.
+        logger.warning("skipping place %s: %s", place_id, exc.errors()[0]["msg"])
+        return None
+
+
+def _clean_name(raw: Any) -> str | None:
+    """A place name as text. OSM has features named only by a number (a tram line, "113"), which
+    Geoapify returns as a JSON number."""
+    if isinstance(raw, bool) or not isinstance(raw, str | int | float):
+        return None
+    return str(raw).strip() or None
 
 
 def _raw_tags(props: dict[str, Any]) -> dict[str, Any]:

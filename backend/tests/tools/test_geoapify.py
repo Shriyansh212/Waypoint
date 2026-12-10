@@ -280,3 +280,31 @@ def test_autocomplete_cities_and_places_near_a_point(run_async, make_client, set
     assert seen[1].url.params["filter"] == "circle:75.8,26.9,30000"
     assert seen[1].url.params["bias"] == "proximity:75.8,26.9"
     assert "type" not in seen[1].url.params
+
+
+def _feature(place_id, name):
+    return {
+        "type": "Feature",
+        "properties": {"place_id": place_id, "name": name, "lat": 38.7, "lon": -9.1},
+        "geometry": {"type": "Point", "coordinates": [-9.1, 38.7]},
+    }
+
+
+def test_a_place_named_only_by_a_number_is_kept_and_a_malformed_one_is_skipped(settings):
+    """Found live (Lisbon): a tram line named "113" came back as a JSON number and failed the
+    whole city. A name is text; one bad feature costs itself, not the others."""
+    from datetime import datetime
+
+    from app.tools.geoapify import _to_place
+
+    now = datetime(2026, 12, 1, tzinfo=UTC)
+    numbered = _to_place(_feature("a", 113), now)
+    fine = _to_place(_feature("b", "Belém Tower"), now)
+    odd_types = [_to_place(_feature("c", v), now) for v in (None, "", "  ", True, ["x"], {"y": 1})]
+    bad_hours = _feature("d", "Odd Place")
+    bad_hours["properties"]["categories"] = "not-a-list"
+
+    assert numbered is not None and numbered.name == "113"
+    assert fine is not None and fine.name == "Belém Tower"
+    assert odd_types == [None] * 6
+    assert _to_place(bad_hours, now) is None  # rejected by the model: skipped, not raised
