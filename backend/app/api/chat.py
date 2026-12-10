@@ -5,10 +5,11 @@ from collections.abc import AsyncIterator
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
-from app.chat.agent import run_chat, sse
+from app.chat.agent import NOT_CONFIGURED_MESSAGE, run_chat, sse
 from app.chat.schemas import ChatRequest
 from app.chat.tools import ToolContext
 from app.store import trips
+from app.tools._http import MissingApiKeyError
 
 router = APIRouter(prefix="/api/trips")
 
@@ -41,7 +42,12 @@ async def chat(trip_id: str, body: ChatRequest, request: Request) -> StreamingRe
     )
 
     async def stream() -> AsyncIterator[str]:
-        async for event in run_chat(services.llm_factory(), ctx, body.message, body.history):
+        try:
+            llm = services.llm_factory()
+        except MissingApiKeyError:  # say so in the chat panel, not as a broken stream
+            yield sse({"event": "error", "data": {"message": NOT_CONFIGURED_MESSAGE}})
+            return
+        async for event in run_chat(llm, ctx, body.message, body.history):
             yield sse(event)
 
     return StreamingResponse(

@@ -143,3 +143,40 @@ def test_chat_is_rate_limited_per_trip(chat_api, run_async, fake_db, trip):
     ]
 
     assert codes[:RATE_LIMIT_REQUESTS] == [200] * RATE_LIMIT_REQUESTS and codes[-1] == 429
+
+
+def test_a_rate_limited_model_tells_the_traveller_to_wait(chat_api, run_async, fake_db, trip):
+    from app.chat.agent import BUSY_MESSAGE
+    from app.planner.llm import LLMTransientError
+
+    app_, scripts, _ = chat_api
+    seed(run_async, fake_db, result=trip[1])
+
+    class Busy:
+        async def generate_structured(self, *a, **k):
+            raise LLMTransientError("groq API call failed (429): secret-detail")
+
+    scripts["llm"] = Busy()
+    response = post(run_async, "/api/trips/t1/chat", {"message": "hi"})
+    last = parse(response.text)[-1]
+    assert last == ("error", {"message": BUSY_MESSAGE})
+    assert "secret-detail" not in response.text
+
+
+def test_a_server_without_a_model_key_says_so_in_the_chat_not_as_a_broken_stream(
+    chat_api, run_async, fake_db, trip
+):
+    from app.chat.agent import NOT_CONFIGURED_MESSAGE
+    from app.tools import MissingApiKeyError
+
+    app_, scripts, _ = chat_api
+    seed(run_async, fake_db, result=trip[1])
+
+    def no_key():
+        raise MissingApiKeyError("GROQ_API_KEY is not set")
+
+    app_.state.chat.llm_factory = no_key
+    response = post(run_async, "/api/trips/t1/chat", {"message": "hi"})
+    assert response.status_code == 200
+    assert parse(response.text) == [("error", {"message": NOT_CONFIGURED_MESSAGE})]
+    assert "GROQ_API_KEY" not in response.text

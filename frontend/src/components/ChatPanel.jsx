@@ -15,6 +15,22 @@ const HISTORY_TURNS = 6; // how much of the conversation is sent back with each 
 let nextId = 1;
 const newId = () => nextId++;
 
+// What the traveller reads when asking fails, and what to do about it. The backend's own message
+// (rate limit, model not set up, ...) is kept when it is specific; the rest get a next step.
+export function chatErrorMessage(err) {
+  if (err instanceof ApiError) {
+    if (err.status === 0) return err.message; // cannot reach the server / wrong API address
+    if (err.status === 429) return `${err.message} You can keep using the plan meanwhile.`;
+    if (err.status === 409 || err.status === 404) return err.message;
+    if (err.status >= 500)
+      return `The assistant's server returned an error (${err.status}). It may be starting up or busy: wait a few seconds, then press Try again.`;
+    return err.message;
+  }
+  if (err instanceof TypeError || err?.name === "TypeError")
+    return "The connection dropped before the answer finished. Check your connection, then press Try again.";
+  return "The assistant ran into a problem reading the answer. Press Try again.";
+}
+
 function Sources({ sources, attribution, attributionUrl }) {
   if (!sources?.length && !attribution) return null;
   return (
@@ -241,12 +257,16 @@ export default function ChatPanel({ tripId, onClose, onApply }) {
         },
         controller.signal,
       );
-      patch(answerId, (m) => (m.status === "streaming" ? { status: m.text ? "done" : "error", error: "The answer was cut off." } : {}));
+      patch(answerId, (m) =>
+        m.status === "streaming"
+          ? { status: "error", error: "The answer was cut off before it finished. Press Try again." }
+          : {},
+      );
     } catch (err) {
       if (err.name !== "AbortError") {
         patch(answerId, {
           status: "error",
-          error: err instanceof ApiError ? err.message : "Something went wrong. Try again.",
+          error: chatErrorMessage(err),
         });
       }
     } finally {

@@ -352,6 +352,8 @@ OPENAI_COMPAT_DEFAULT_MODELS = {
     "gemini": "gemini-2.5-flash",
 }
 OPENAI_COMPAT_TIMEOUT_SECONDS = 120.0
+# Groq models that take `reasoning_effort` (the quick tier asks for "low").
+REASONING_EFFORT_MODELS = ("openai/gpt-oss",)
 
 
 class OpenAICompatClient:
@@ -370,6 +372,13 @@ class OpenAICompatClient:
         http: httpx.AsyncClient | None = None,
     ) -> None:
         self._provider = provider
+        if model and model.lower().startswith("claude"):
+            logger.warning(
+                "LLM_MODEL=%s is a Claude model, which %s does not serve; using the default",
+                model,
+                provider,
+            )
+            model = None
         self._model = model or OPENAI_COMPAT_DEFAULT_MODELS[provider]
         self._url = OPENAI_COMPAT_BASE_URLS[provider] + "/chat/completions"
         # Several keys may be given, comma-separated. Calls rotate through them, and a key that
@@ -378,6 +387,16 @@ class OpenAICompatClient:
         self._next_key = 0
         self._on_usage = on_usage
         self._http = http or httpx.AsyncClient(timeout=OPENAI_COMPAT_TIMEOUT_SECONDS)
+
+    def resolve_model(self, requested: str | None = None) -> str:
+        """The model to send. Callers name Claude models ("claude-haiku-5-5" for the quick tier,
+        "claude-sonnet-5-5" for the strong one); Groq and Gemini do not have those, so every
+        call runs on the one model configured for this provider, whatever was asked for."""
+        return self._model
+
+    def _supports_low_effort(self) -> bool:
+        # `reasoning_effort` is only understood by reasoning models; others reject the field.
+        return self._provider == "groq" and self._model.startswith(REASONING_EFFORT_MODELS)
 
     async def _post(self, body: dict) -> httpx.Response:
         count = len(self._api_keys)
@@ -415,11 +434,11 @@ class OpenAICompatClient:
             f"and nothing else:\n{json.dumps(schema.model_json_schema())}"
         )
         body = {
-            "model": self._model,
+            "model": self.resolve_model(model),
             "messages": [{"role": "user", "content": instruction}],
             "response_format": {"type": "json_object"},
         }
-        if model == FAST_MODEL and self._provider == "groq":
+        if model == FAST_MODEL and self._supports_low_effort():
             body["reasoning_effort"] = "low"
         response = await self._post(body)
 

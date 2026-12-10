@@ -28,14 +28,14 @@ from app.chat import tools as chat_tools
 from app.chat.schemas import AgentStep, ChatTurn, ToolCall
 from app.data.interests import INTEREST_CATEGORIES
 from app.models.wiki import WikiSection
-from app.planner.llm import LLMClient
+from app.planner.llm import LLMClient, LLMTransientError
 from app.services.trip_editor import (
     EditConflict,
     EditInvalid,
     EditRefused,
     EditUnavailable,
 )
-from app.tools._http import ToolError
+from app.tools._http import MissingApiKeyError, ToolError
 
 logger = logging.getLogger("waypoint.chat")
 
@@ -46,6 +46,14 @@ MAX_ANSWER_CHARS = 1800
 ATTRIBUTION = "From Wikivoyage, CC BY-SA 4.0"
 ATTRIBUTION_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 FALLBACK_ANSWER = "I could not put together an answer from the information I have for this trip."
+# What the chat panel shows when the model cannot answer, each saying what to do next.
+BUSY_MESSAGE = (
+    "The assistant is busy (the language model is rate limited). Wait a minute, then try again."
+)
+NOT_CONFIGURED_MESSAGE = (
+    "The assistant is not set up on this server (no API key for the language model)."
+)
+UNAVAILABLE_MESSAGE = "The assistant is unavailable right now. Try again in a minute."
 STREAM_WORDS_PER_CHUNK = 5
 STREAM_DELAY_S = 0.01
 # Questions that need the forecast get it up front instead of costing a model round trip.
@@ -348,9 +356,17 @@ async def run_chat(
         prompt = build_prompt(ctx.today, history, message, observations, must_answer=must_answer)
         try:
             step = await llm.generate_structured(prompt, AgentStep, model=CHAT_MODEL)
+        except LLMTransientError as exc:
+            logger.warning("chat model busy: %s", exc)
+            yield {"event": "error", "data": {"message": BUSY_MESSAGE}}
+            return
+        except MissingApiKeyError as exc:
+            logger.error("chat model not configured: %s", exc)
+            yield {"event": "error", "data": {"message": NOT_CONFIGURED_MESSAGE}}
+            return
         except ToolError as exc:
             logger.warning("chat model call failed: %s", exc)
-            yield {"event": "error", "data": {"message": "The assistant is unavailable right now."}}
+            yield {"event": "error", "data": {"message": UNAVAILABLE_MESSAGE}}
             return
         except Exception:
             logger.exception("chat step crashed")
