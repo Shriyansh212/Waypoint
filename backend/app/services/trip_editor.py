@@ -20,6 +20,7 @@ from pymongo.asynchronous.database import AsyncDatabase
 
 from app.config import Settings
 from app.graph import default_tools
+from app.graph.failures import short_reason
 from app.graph.nodes import PROFILE
 from app.graph.state import ShortlistEntry
 from app.models.edit import (
@@ -333,7 +334,10 @@ class TripEditor:
         try:
             fresh = await self._matrix(points)
         except ToolError as exc:
-            raise EditUnavailable(f"Travel times are unavailable right now: {exc}") from exc
+            raise EditUnavailable(
+                f"Travel times are unavailable right now ({short_reason(exc)}). "
+                "Please try again in a few minutes."
+            ) from exc
 
         def grow(grid: list[list[float | None]], new: list[list[float | None]]):
             out = [[*row, None] for row in grid] + [[None] * (size + 1)]

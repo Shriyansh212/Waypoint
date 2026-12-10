@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from datetime import timedelta
 
 from app.graph.deps import GraphDeps
+from app.graph.failures import short_reason
 from app.graph.graph import build_graph, run_trip
 from app.graph.state import Status, TripState, UserRequest
 from app.models.geo import LatLon
@@ -56,8 +57,12 @@ async def plan_multi_city(deps: GraphDeps, request: UserRequest) -> MultiOutcome
     try:
         cities = await asyncio.gather(*(tools.resolve_city(leg.city) for leg in legs))
     except Exception as exc:  # noqa: BLE001
-        await _say(deps, "transfers", "error", f"Could not find a city on the map: {exc}")
-        return MultiOutcome(status="needs_user_input", error=f"Could not find a city: {exc}")
+        await _say(
+            deps, "transfers", "error", f"Could not find a city on the map: {short_reason(exc)}"
+        )
+        return MultiOutcome(
+            status="needs_user_input", error=f"Could not find a city: {short_reason(exc)}"
+        )
 
     transfers: list[TransferItem] = []
     for i in range(n - 1):

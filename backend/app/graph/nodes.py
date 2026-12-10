@@ -18,6 +18,7 @@ from typing import Any
 from app.data.interests import INTEREST_CATEGORIES
 from app.graph import guards, prompts
 from app.graph.deps import GraphDeps
+from app.graph.failures import describe_failure, short_reason
 from app.graph.schemas import BriefDraft, PickDraft, Preferences, WriterDraft
 from app.graph.state import AttemptPick, AttemptRecord, ProgressEvent, TripState
 from app.graph.stay import build_stay, centroid
@@ -95,7 +96,10 @@ def node(name: str) -> Callable[[NodeFn], NodeFn]:
                     update = await fn(self, state)
                 except ToolError as exc:
                     logger.warning("node %s failed: %s", name, exc)
-                    update = {"status": "failed", "progress": [_ev(name, str(exc), "error")]}
+                    update = {
+                        "status": "failed",
+                        "progress": [_ev(name, describe_failure(exc), "error")],
+                    }
                 for event in update.get("progress", []):
                     await self._emit(name, event.status, event.message)
                 return update
@@ -249,7 +253,11 @@ class Nodes:
                 prompts.research_prompt(title, req, numbered), BriefDraft, model=HAIKU
             )
         except ToolError as exc:
-            return {"progress": [_ev("research", f"Skipped the local brief: {exc}", "warning")]}
+            return {
+                "progress": [
+                    _ev("research", f"Skipped the local brief: {short_reason(exc)}", "warning")
+                ]
+            }
         brief = guards.build_brief(draft, numbered)
         return {
             "brief": brief,
@@ -278,7 +286,9 @@ class Nodes:
                 state.city.lat, state.city.lon, state.request.start_date.month
             )
         except ToolError as exc:
-            return {"progress": [_ev("climate", f"No climate data: {exc}", "warning")]}
+            return {
+                "progress": [_ev("climate", f"No climate data: {short_reason(exc)}", "warning")]
+            }
         return {"climate": summary, "progress": [_ev("climate", "Fetched typical weather.")]}
 
     # ---- pick_places -------------------------------------------------------
@@ -388,7 +398,9 @@ class Nodes:
                 pool = await self.tools.search_lodging(city.lat, city.lon)
             except ToolError as exc:
                 pool = []
-                events.append(_ev("choose_stay", f"Lodging search failed: {exc}", "warning"))
+                events.append(
+                    _ev("choose_stay", f"Lodging search failed: {short_reason(exc)}", "warning")
+                )
         stay = build_stay(
             centre,
             pool,
@@ -574,7 +586,7 @@ class Nodes:
             except ToolError as exc:
                 # A missing route only costs the map line, so the trip goes on, but say so.
                 logger.warning("route_geometry failed for %s: %s", day.date.isoformat(), exc)
-                failures.append(f"{day.date.isoformat()}: {exc}")
+                failures.append(f"{day.date.isoformat()}: {short_reason(exc)}")
                 return day
             return day.model_copy(update={"route": route})
 
@@ -606,7 +618,10 @@ class Nodes:
                 model=SONNET,
             )
         except ToolError as exc:
-            return {"status": final, "progress": [_ev("write", f"No trip copy: {exc}", "warning")]}
+            return {
+                "status": final,
+                "progress": [_ev("write", f"No trip copy: {short_reason(exc)}", "warning")],
+            }
         # Code merges the text by id. Places, order and times come only from the plan.
         texts = guards.merge_copy(draft, state.plan)
         return {"texts": texts, "status": final, "progress": [_ev("write", "Wrote the trip copy.")]}

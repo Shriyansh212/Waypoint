@@ -53,6 +53,17 @@ def _plan_data(states, transfer_violations=(), transfer_checks: int = 0) -> dict
     }
 
 
+def _failure_reason(state) -> str | None:
+    """Why a run failed, in the words the failing step gave the traveller: the last error
+    event. Without it the page could only say that planning stopped."""
+    if state.status != "failed":
+        return None
+    for event in reversed(state.progress):
+        if event.status == "error":
+            return event.message
+    return None
+
+
 class TripRunner:
     def __init__(
         self,
@@ -156,7 +167,7 @@ class TripRunner:
             return (
                 state.status,
                 build_result(state, photos),
-                None,
+                _failure_reason(state),
                 _plan_data([state]),
                 self._ballots(state, request),
             )
